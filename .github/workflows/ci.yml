@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+jobs:
+  lint:
+    name: 構文・整合性チェック
+    runs-on: ubuntu-latest
+    steps:
+      # WordPress バックアップ本体（wp-content/ 等）は巨大なため、CI に必要なパスのみ取得する
+      - name: チェックアウト（必要パスのみ）
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            restored-html/_scripts
+            markdown-blog-contents
+            docs
+          sparse-checkout-cone-mode: true
+
+      - name: Python セットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 復元スクリプトの構文チェック
+        run: |
+          if [ -d restored-html/_scripts ]; then
+            python -m compileall -q restored-html/_scripts
+          else
+            echo "restored-html/_scripts が未コミットのためスキップします"
+          fi
+
+      - name: Markdown の UTF-8 妥当性チェック
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+
+          targets = []
+          for base in ("markdown-blog-contents", "docs"):
+              p = Path(base)
+              if p.is_dir():
+                  targets += sorted(p.rglob("*.md"))
+          for f in targets:
+              f.read_text(encoding="utf-8")
+          print(f"OK: {len(targets)} 件の Markdown を検証しました")
+          EOF
