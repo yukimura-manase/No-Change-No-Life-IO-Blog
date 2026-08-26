@@ -79,6 +79,20 @@ db-sql/wp_posts.sql
 - `generate_html.py` は `post_type == "post"` かつ `post_status == "publish"` の記事のみを対象にし、Gutenberg ブロックコメントの除去・画像 URL のローカル化・記事間内部リンクの復元 HTML への張り替えを行います。
 - 復元結果の確認はブラウザで `restored-html/index.html` を開くだけです（ビルド・サーバー不要）。
 
+## Zenn スクラップ化パイプライン
+
+復元記事を Zenn のスクラップ（すべて限定公開）へ移行するための分類・生成スクリプトです。
+
+```
+restored-html/_scripts/posts.json
+  → categorize.py   (383 記事を 16 テーマへ分類し categorized.json を出力)
+  → scrap_meta.py   (スクラップのタイトル・トピック・概要と、収録記事インデックスを生成)
+```
+
+- 投稿済みスクラップと記事の対応表は、リポジトリルートの `zenn-scraps-index.md` にあります。
+- `knowledge/<テーマ>.md` は、各テーマの元記事本文から抽出した再利用可能な知識をまとめたもので、スクラップ 2 番目のコメント（要点チートシート）の元原稿です。
+- `categorize.py` / `scrap_meta.py` も `parse_wp_posts.py` と同様、入力パス（`SP` 定数）が過去セッションの scratchpad を絶対パスで指しています。再実行する場合は `posts.json` の置き場所に合わせて書き換えが必要です。
+
 ## Markdown 変換時の注意
 
 - 記事本文の原文は `db-sql/wp_posts.sql`（または復元済み `restored-html/*.html`）から取得します。

@@ -12,13 +12,18 @@
 ├── db-sql/
 │   └── wp_posts.sql         # wp_posts テーブルのダンプ（phpMyAdmin 形式）。記事本文の真実の源
 ├── restored-html/           # 公開記事 383 本を復元した静的 HTML。index.html が年別の記事一覧
-│   └── _scripts/            # 復元スクリプト（parse_wp_posts.py / generate_html.py）
-└── markdown-blog-contents/  # 記事を Markdown に変換して蓄積するディレクトリ（変換作業は進行中）
+│   └── _scripts/            # 復元スクリプト + Zenn スクラップ化スクリプト（下記参照）
+├── markdown-blog-contents/  # 記事を Markdown に変換して蓄積するディレクトリ（変換作業は進行中）
+└── zenn-scraps-index.md     # 復元記事を Zenn のスクラップへ移行した際の対応表
 ```
 
 ## 記事の閲覧方法
 
 ブラウザで `restored-html/index.html` を開くだけです。ビルドやサーバーは不要です。画像は `wp-content/uploads/` へのローカル相対パスに書き換え済みのため、リポジトリ内で完結して表示できます。
+
+## Zenn スクラップへの移行
+
+復元した 383 記事を 16 のテーマに整理し、Zenn のスクラップ（すべて限定公開）へ移行しています。テーマとスクラップの対応表、および各スクラップの収録記事一覧は [`zenn-scraps-index.md`](./zenn-scraps-index.md) を参照してください。分類・生成スクリプトは `restored-html/_scripts/` にあります。
 
 ## 復元パイプライン
 
