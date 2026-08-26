@@ -14,7 +14,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
    — 閉鎖時点のスナップショット。原則として読み取り専用で、編集する理由はほぼありません。`manifest.json` は BackWPup のバックアップメタデータで、元サイトの URL・有効プラグイン一覧・WordPress バージョン（6.4.2）が記録されています。
 2. **記事データと復元パイプライン**
    - `db-sql/wp_posts.sql` — phpMyAdmin 形式の wp_posts テーブルダンプ。記事本文の真実の源。
-   - `restored-html/` — 公開記事（384 本）を単体で閲覧できる静的 HTML に復元したもの。`index.html` が年別の記事一覧。画像リンクは `wp-content/uploads/` へのローカル相対パスに書き換え済み。
+   - `restored-html/` — 公開記事（383 本）を単体で閲覧できる静的 HTML に復元したもの。`index.html` が年別の記事一覧。画像リンクは `wp-content/uploads/` へのローカル相対パスに書き換え済み。
    - `restored-html/_scripts/` — 復元スクリプト（後述）。
 3. **`markdown-blog-contents/`** — 記事を Markdown に変換して蓄積するディレクトリ（変換作業は進行中）。
 
