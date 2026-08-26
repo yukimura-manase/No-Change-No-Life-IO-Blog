@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】Objectのブラケット記法とドット記法の使い方 | Objectの基本も解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】Objectのブラケット記法とドット記法の使い方 | Objectの基本も解説</h1>
+<p class="post-meta">公開: 2022-05-24｜最終更新: 2022-08-14</p>
+<article>
+ <p>どうもフロントエンドエンジニアのまさぴょんです！</p>
+
+<p>今回は、Objectの基本操作と言うことで、「ブラケット記法」と「ドット記法」によるデータ参照やデータの更新について解説していきます。</p>
+
+<p>前回・前々回に紹介した、Object操作のメソッドたちと組み合わせると、できることが広がるので活用してみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./object-entries.html
+</div><figcaption>【JavaScriptのObject操作: entries編】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./object-keys-values.html
+</div></figure>
+
+<p>【JavaScriptのObject操作: keys&amp;values編】</p>
+
+<h2>Objectとは？</h2>
+
+<p>それでは、今回のメインテーマである「ブラケット記法」と「ドット記法」の使い方に入る前に、Objectとは、どんなものかを記述しておきます。</p>
+
+<p>JavaScriptのObjectは、{} (波括弧)で囲まれており、その中に「key名」(プロパティ名)と、それに紐づく「value」(値)を持ちます。</p>
+
+<p>「key名」(プロパティ名)は、その名が示す通りObjectにsetされた「value」(値)を取得(get)したり更新(set)するためのkey(Access-key)です。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Objectの構造</span><pre><code>// 1. Objectは、「key名」(プロパティ名)と、それに紐づく「value」(値)を持ちます。
+const obj = { name: "もも", type: "Cat", age: 5};
+
+
+// 2. valueには、様々な値をSetすることができる。
+const Cat = {
+  name: "もも",
+  type: "Cat",
+  age: 5,
+  hello: ()=> { console.log(`${Cat.name}は、Myaoと鳴いた!`); }, 
+  eat: (&#91;esa1, esa2])=> { console.log(`${esa1}&amp;${esa2}が今日の${Cat.name}のご飯`); },
+};</code></pre></div>
+
+<p>value(値)には、様々な値をsetすることができます。上記のObjectを記述したSampleでは、「hello」と「eat」には、アロー関数をsetしています。</p>
+
+<p>ObjectにMethodを作っているようなものですね。Objectをカスタマイズすると、実装の幅が広がります。</p>
+
+<h2>ObjectのData参照方法: ドット記法</h2>
+
+<p>それでは、Objectのデータを新規作成・更新(set)・取得(get)する方法、その①「ドット記法」を紹介します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const cat = {}; // 空のObjectを作成
+
+// 1.「 Object名.key名 = value 」 で、key名とvalue(データ)を追加 (Data-Set)
+cat.name = &quot;momo&quot;;
+
+// 2. Object名.key名で、value(データ)を取得 (Data-Get)
+cat.hello = ()=&gt; { console.log(`${cat.name}は、Myaoと鳴いた`) };
+
+cat.hello();  // 出力結果：momoは、Myaoと鳴いた</code></pre></div>
+
+<p>ドット記法では、「Object名.key名」で「value」(値)を取得(get)できます。</p>
+
+<p>value(値)を新規作成(create)する場合は、「Object名.key名 = value」でObjectに指定したkey名とvalueを新規作成(create)します。</p>
+
+<p>更新(update)する場合は、「Object名.key名 = value」でObjectの指定したkey名に紐づいているvalueを更新(update)します。</p>
+
+<h2>ObjectのData参照方法: ブラケット記法</h2>
+
+<p>次に、Objectのデータを新規作成・更新(set)・取得(get)する方法、その②ブラケット記法を紹介します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const cat = {}; // 空のObjectを作成
+
+// 1.「 Object名[&quot;key名&quot;] = value 」 で、key名とvalue(データ)を追加 (Data-Set)
+cat[&quot;name&quot;] = &quot;momo&quot;;
+
+// 2. Object名[&quot;key名&quot;] で、value(データ)を取得 (Data-Get)
+cat[&quot;hello&quot;] = ()=&gt; { console.log(`${cat[&quot;name&quot;]}は、Myaoと鳴いた`) };
+
+// 3. ブラケット記法の注意点は、文字列でkey名を表現する必要があること！
+cat[&quot;hello&quot;](); // 出力結果：momoは、Myaoと鳴いた</code></pre></div>
+
+<p>ブラケット記法では、「 Object名["key名"] 」で「value」(値)を取得(get)できます。</p>
+
+<p>value(値)を新規作成(create)する場合は、「 Object名["key名"] = value 」でObjectに指定したkey名とvalueを新規作成(create)します。</p>
+
+<p>更新(update)する場合は、「 Object名["key名"] = value 」でObjectの指定したkey名に紐づいているvalueを更新(update)します。</p>
+
+<h2>ドット記法とブラケット記法の使い分け</h2>
+
+<p>ドット記法とブラケット記法では、ドット記法の方が、ドットを書くだけで済むので扱いやすいです。</p>
+
+<p>なので、基本的にはドット記法を使って、key名に「変数」(動的に変化する値)を使いたい時だけ、ブラケット記法を使用することをお勧めします。</p>
+
+<p>例えば、次のような処理ですね。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const cartFruits = {
+  mikan: 7,
+  apple: 5,
+  grape: 3, 
+  momo: 5
+};
+
+const fruitsKey = Object.keys(cartFruits);
+// const fruitsKey = [&quot;mikan&quot;,&quot;apple&quot;,&quot;grape&quot;,&quot;momo&quot;]; と同様の結果
+
+fruitsKey.forEach(fruits =&gt; console.log( `${fruits}は、${cartFruits[fruits]}個カートに入っています。` ));
+
+// &lt; 出力結果 &gt;
+// mikanは、7個カートに入っています。
+// appleは、5個カートに入っています。
+//  grapeは、3個カートに入っています。
+//  momoは、5個カートに入っています。</code></pre></div>
+
+<h2>サンプルコード</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const cat = {}; // 空のObjectを作成
+
+cat.name = &quot;momo&quot;;
+
+cat.hello = ()=&gt; { console.log(`${cat.name}は、Myaoと鳴いた`) };
+cat.hello(); // 出力結果：momoは、Myaoと鳴いた
+
+cat[&quot;from&quot;] = &quot;東京都&quot;;
+console.log(`${cat[&quot;name&quot;]}の出身は、${cat[&quot;from&quot;]}です`);
+
+const eat = ([esa1, esa2])=&gt; { console.log(`${esa1} & ${esa2}が今日の${cat.name}のご飯`) };
+
+const action = &quot;eatting&quot;;
+cat[action] = eat; // ブラケット記法は、key名に変数を使用することができる！
+
+cat[&quot;eatting&quot;]([&quot;ロボ玉&quot;, &quot;Magoro&quot;]);
+// 出力結果： ロボ玉 & Maguroが今日のmomoのご飯</code></pre></div>
+
+<h2>まとめ</h2>
+
+<ol><li>ドット記法は、.（ドット）を使って、key名にAccess(データ取得)する。</li><li>ブラケット記法は、[ ]（ブラケット）を使ってkey名にAccess(データ取得)する。</li><li>ブラケット記法は、プロパティ名に変数を与えることができる。ドット記法ではできない。</li></ol>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<p> 1. <a href="https://qiita.com/TakanoriOkawa/items/7de0b158afa17ef2dae8">【JavaScript】ドット記法・ブラケット記法について</a></p>
+
+<p> 2.  <a href="https://harakotan.hatenablog.jp/entry/2015/05/17/004707">「JavaScript」ドット記法とブラケット記法</a></p>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】async/await で非同期処理 (async/await使ってPromiseを簡単にする) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】async/await で非同期処理 (async/await使ってPromiseを簡単にする)</h1>
+<p class="post-meta">公開: 2022-11-12｜最終更新: 2023-04-21</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptでasync/await で非同期処理 (async/await使ってPromiseを簡単にする)方法について解説します。</p>
+
+<h2 class="wp-block-heading">async/await で非同期処理(Promise)をより簡単にする</h2>
+
+<p>JavaScriptの非同期処理には、欠かせない Object である <strong>Promise</strong></p>
+
+<p>そんな <strong>Promise</strong>の記述をより簡単に使いやすくするためにできたのが、<strong>async/await</strong> です。</p>
+
+<p>今回は、そんな <strong>async/await</strong> の使い方やポイントについてまとめています。</p>
+
+<p>Promise については、以前の記事でまとめていますので、よかったら参照してみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-promise-async-await.html
+</div></figure>
+
+<h3 class="wp-block-heading">asyncとは、非同期関数 (async関数)を定義するためのKeyWord</h3>
+
+<p><strong>async</strong> とは、<strong>非同期関数 (async関数)</strong>を定義するためのKeyWordです。</p>
+
+<p>ポイントは、<strong>async</strong> を関数の宣言の前に付けると、その関数は実行結果(返り値)として必ず <strong>Promise</strong> を返すようになることです。</p>
+
+<p>MDNの説明がわかりやすく、詳しいので引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>[ 非同期関数 ]</strong></p>
+
+<p>非同期関数は&nbsp;<code>async</code>&nbsp;キーワードで宣言され、その中で&nbsp;<code>await</code>&nbsp;キーワードを使うことができます。&nbsp;</p>
+
+<p><code>async</code>&nbsp;および&nbsp;<code>await</code>&nbsp;キーワードを使用することで、</p>
+
+<p><span class="keiko_red">プロミスベースの非同期の動作を、プロミスチェーンを明示的に構成する必要なく、</span></p>
+
+<p><span class="keiko_red">よりすっきりとした方法で書くことができます。</span></p>
+
+<p><strong>[ 返り値 ]</strong></p>
+
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise"><code>Promise</code></a>&nbsp;で、非同期関数から返される値で解決するか、</p>
+
+<p>または非同期関数内で捕捉されなかった例外で拒否されます。</p>
+
+<p><strong>[ 解説 ]</strong></p>
+
+<p>非同期関数には、&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/await"><code>await</code></a>&nbsp;式を置くことができます。 </p>
+
+<p>await 式は返されたプロミスが履行されるか拒否されるまで実行を中断することで、</p>
+
+<p>プロミスを返す関数をあたかも同期しているかのように動作させます。</p>
+
+<p>プロミスの解決済みの値は、await 式の返値として扱われます。</p>
+
+<p><code>async</code>&nbsp;と&nbsp;<code>await</code>&nbsp;を使用すると、非同期コードに通常の&nbsp;<code>try</code>&nbsp;/&nbsp;<code>catch</code>&nbsp;ブロックを使用することができます。</p>
+
+<p></p>
+
+<p><strong>メモ:</strong>&nbsp;<code>async</code>/<code>await</code>&nbsp;の目的は、プロミスベースの API を利用するのに必要な構文を簡素化することです。&nbsp;</p>
+
+<p></p>
+
+<p>非同期関数は常にプロミスを返します。</p>
+
+<p>非同期関数の返値が明示的にプロミスでない場合は、暗黙的にプロミスでラップされます。</p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/async_function">MDN: 非同期関数</a></cite></blockquote>
+
+<p>上記の説明にもあるとおり、</p>
+
+<p><code>async</code> 文と、この後説明する<code>await</code> 文の目的は、Promise ベースの API を利用するのに必要な構文をより簡単に記述できるようにすることです。</p>
+
+<p>非同期関数 (async関数)は、実行結果(返り値)として常に Promise を返します。</p>
+
+<p>また、<span class="keiko_blue">非同期関数 (async関数)の返り値(returnの値)が明示的に Promise でない場合は、暗黙的に Promise でラップされます。</span></p>
+
+<p>つまり、<code>return new Promise((resolve, reject) =&gt; { ・・・} )</code> ではなく、</p>
+
+<p><code>return '非同期-ロボ玉';</code> のように、Promiseではない、普通の返り値を設定した場合は、</p>
+
+<p>その返り値をPromise でラップしてくれるのです。</p>
+
+<p>このような Promiseで自動的にラップしてくれるような機能のおかげで、</p>
+
+<p>Promiseを返すために、いちいち「 new Promise() 」する必要がなくなりCodeがより簡潔になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. async で「非同期関数」を定義する =&gt; 必ずPromiseを返します。
+const AsyncRobotama = async () =&gt; {
+    return &#39;AsyncRobotama&#39;;
+}
+
+// 2. return new Promise((resolve, reject) =&gt; { ・・・} ) を省略できる！
+
+// 3. 非同期関数 (async関数)の実行結果(返り値)は Promise なので、thenメソッドが使える！
+AsyncRobotama()
+    .then( result =&gt; {
+        console.log(result);
+    });
+
+// [ 実行結果 ]
+// AsyncRobotama
+// Promise {&lt;fulfilled&gt;: undefined}
+    // [[Prototype]]: Promise
+    // [[PromiseState]] : &quot;fulfilled&quot;
+    // [[PromiseResult]]: undefined</code></pre></div>
+
+<p>上記のSampleCodeでは、明示的に <strong>Promise</strong> を <code>return</code> していませんが、自動で <strong>Promise</strong> にラップされた返り値になります。</p>
+
+<p>もちろん、async関数で今まで通りの方法で Promise を実行結果(返り値)として返すこともできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// もちろん、async関数で今まで通りの方法でPromiseを返すこともできます。
+
+const AsyncRobotama2 = async () =&gt; {
+    return new Promise((resolve, reject) =&gt; {
+      resolve(&#39;AsyncRobotama2&#39;);
+    });
+  }
+
+AsyncRobotama2().then(result =&gt; {
+    console.log(result);
+});
+
+// [ 実行結果 ]
+// AsyncRobotama2
+// Promise {&lt;fulfilled&gt;: undefined}
+    // [[Prototype]]: Promise
+    // [[PromiseState]] : &quot;fulfilled&quot;
+    // [[PromiseResult]]: undefined</code></pre></div>
+
+<h3 class="wp-block-heading">awaitとは、async関数からPromiseが返ってくるのを待つKeyWord</h3>
+
+<p><strong>await</strong>とは、<span class="keiko_red">async関数からPromiseが返ってくるのを待つ</span>ためのKeyWordであり、<span class="keiko_blue">非同期処理の実行を同期的に扱うための機能</span>です。</p>
+
+<p><strong>await</strong>は、Promiseオブジェクトを返す関数の実行中に使用され、Promiseが解決(resolve)されるまで、その関数の実行を一時停止し、Promiseが決定されるのを待ちます。</p>
+
+<p><strong>await</strong> を使用する際のポイントは、<span class="keiko_blue">await は必ず、async関数の内部で使用することです。</span></p>
+
+<p><strong>async</strong>関数内で<strong>await</strong>を使うことで、非同期処理を同期処理のように扱えます。</p>
+
+<p><strong>async関数</strong>の中だけで省略Keywordである<strong>await</strong>は使えるので<strong>「async/await」</strong>はセットで考えられるものなのです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. async で「非同期関数」を定義する =&gt; 必ずPromiseを返します。
+const AsyncRobotama3 = async () =&gt; {
+    return &#39;AsyncRobotama3&#39;;
+}
+
+const DevlopRobotama = async () =&gt; {
+
+    // 2. await は必ず、async関数の内部で使います！
+    const result = await AsyncRobotama3();
+    console.log(result);
+}
+
+DevlopRobotama();
+
+// [ 実行結果 ]
+// AsyncRobotama3
+// Promise {&lt;fulfilled&gt;: undefined}
+    // [[Prototype]]: Promise
+    // [[PromiseState]] : &quot;fulfilled&quot;
+    // [[PromiseResult]]: undefined</code></pre></div>
+
+<p>こちらもMDNの説明がわかりやすく、詳しいので引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>[ await ]</strong></p>
+
+<p><code>await</code>&nbsp;演算子はプロミス (<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise"><code>Promise</code></a>) を待つために使用します。</p>
+
+<p>通常の JavaScript コードで、&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/async_function"><code>async function</code></a>&nbsp;の内部でのみ使用することができます。</p>
+
+<p><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/async_function"><code>async function</code></a>によって<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise"><code>Promise</code></a>&nbsp;が返されるのを待機するために使用します。</p>
+
+<p><strong>[ 解説 ]</strong></p>
+
+<p><code>await</code>&nbsp;式は&nbsp;<code>async</code>&nbsp;関数の実行を一時停止し、&nbsp;</p>
+
+<p><code>Promise</code>&nbsp;が<span class="keiko_blue">決定される（すなわち履行または拒否される）まで待ち、</span></p>
+
+<p><span class="keiko_red">履行された後に</span>&nbsp;<code>async</code>&nbsp;<span class="keiko_red">関数の実行を再開します。</span></p>
+
+<p>最下位時に、&nbsp;<code>await</code>&nbsp;式の値は履行された&nbsp;<code>Promise</code>&nbsp;の値になります。</p>
+
+<p><code>Promise</code>&nbsp;が拒否された場合、<code>await</code>&nbsp;式は拒否された値で例外を発生させます。</p>
+
+<p><code>await</code>&nbsp;演算子に続く<em>式</em>の値が&nbsp;<code>Promise</code>&nbsp;ではなかった場合、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/resolve">解決された Promise</a>&nbsp;に変換されます。</p>
+
+<p></p>
+
+<p><strong>[ Promiseの履行を待つ ]</strong></p>
+
+<p><code>Promise</code>&nbsp;が&nbsp;<code>await</code>&nbsp;式に渡された場合、&nbsp;<code>Promise</code>&nbsp;が履行されて履行値を返すのを待ちます。</p>
+
+<p></p>
+
+<p><strong>[ Promiseへの変換 ]</strong></p>
+
+<p>値が&nbsp;<code>Promise</code>&nbsp;でない場合は、値を解決済みの&nbsp;<code>Promise</code>&nbsp;に変換して待ちます。</p>
+
+<p></p>
+
+<p><strong>[ Promiseの拒否 ]</strong></p>
+
+<p><code>Promise</code>&nbsp;が拒否された場合、拒否された値で例外が発生します。</p>
+
+<p></p>
+
+<p><strong>[ 拒否されたPromiseの処理 ]</strong></p>
+
+<p>拒否された&nbsp;<code>Promise</code>&nbsp;は&nbsp;<code>try</code>&nbsp;ブロックなしで処理することができます。</p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/await">MDN: await</a></cite></blockquote>
+
+<p>上記にあるように、<strong>await</strong>は、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/async_function"><code>async function</code></a>によって<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise"><code>Promise</code></a>&nbsp;が返されるのを待機するために使用します。</p>
+
+<p><span class="keiko_blue">Promise が履行か拒否かのどちらかの状態 (PromiseStatus)になったとき(Promiseの返却時)に、async関数の実行を再開</span>します。</p>
+
+<p><strong>await</strong>は<code>then()</code> を続けて値を取り出す <strong>Promiseチェーン</strong>を省略した記法です。</p>
+
+<p>つまり、<code>Promise.then( result =&gt; { ... } )</code> を省略したものということです。</p>
+
+<p>次のSampleCodeを見ると、<strong>await</strong> の効果がわかりやすいと思います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. 非同期処理をする関数
+const PromiseCalc = (num) =&gt; {
+    return new Promise((resolve) =&gt; {
+
+        setTimeout(()=&gt; { resolve(num * num) }, 2000);
+    });
+};
+
+
+// 2. 従来のthen() メソッドチェーン
+PromiseCalc(10)
+.then((data)=&gt; {
+ 
+    console.log(data);
+    return PromiseCalc(100);
+})
+.then((data)=&gt; {
+ 
+    console.log(data);
+    return PromiseCalc(1000);
+})
+.then((data)=&gt; {
+    console.log(data);
+});
+
+
+// 3. async/await による thenメソッドチェーンの省略
+const AsyncAll = async () =&gt; {
+  
+    console.log(await PromiseCalc(10));
+    console.log(await PromiseCalc(100));
+    console.log(await PromiseCalc(1000));
+}
+ 
+AsyncAll();
+
+
+// [ 実行結果 ]
+// Promise {&lt;fulfilled&gt;: undefined}
+    // [[Prototype]]: Promise
+    // [[PromiseState]] : &quot;fulfilled&quot;
+    // [[PromiseResult]]: undefined
+// 100
+// 100
+// 10000
+// 10000
+// 1000000
+// 1000000</code></pre></div>
+
+<p>複数のPromiseを並列で走らせるときに、awaitは使いやすいです。</p>
+
+<p>await を使わないと <code>then() </code>でデータを取り出してネストが深くなり、処理が複雑になりがちです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 複数のPromiseを並列で走らせるときに、awaitは使いやすい
+
+// 1. 非同期処理をする関数
+const LateSeconds = (x) =&gt; {
+    return new Promise(resolve =&gt; {
+        setTimeout(() =&gt; {
+        resolve(x);
+        }, x * 1000);
+    });
+}
+
+// 2-1. async関数 Ver.1
+const LateCompany = async () =&gt; {
+    let a = LateSeconds(1); // ここで1秒待つ
+    let b = LateSeconds(2); // ここで2秒待つ
+    return `${await a + await b}秒会社に遅刻しました！`; // 1秒待つのと2秒待つのが並行で行われる
+}
+
+// 2-2. then() でも取り出せます
+LateCompany().then(v =&gt; {
+    console.log(v);
+});
+
+// [ 実行結果 ]
+// 3秒会社に遅刻しました！
+
+
+// 3-1. async関数 Ver.2
+const LateCompany2 = async (x) =&gt; {
+    let a = await LateSeconds(2); // ここで2秒待つ
+    let b = await LateSeconds(3); // さらに3秒待つ
+    return `${await a + await b}秒会社に遅刻しました！`; // 2秒待つのと3秒待つのが並行で行われる
+}
+
+// 3-2. await でも取り出せます
+console.log(await LateCompany2());
+
+// [ 実行結果 ]
+// 5秒会社に遅刻しました！</code></pre></div>
+
+<h3 class="wp-block-heading">Promise.all() と async/await を使った並列処理の比較</h3>
+
+<p>Promise.all() と async/await を使った並列処理の比較をしてみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. 非同期処理をする関数
+const PromiseCalc = (num) =&gt; {
+    return new Promise((resolve) =&gt; {
+
+        setTimeout(()=&gt; { resolve(num * num) }, 2000);
+    });
+};
+
+// [ Promise.all() と async/await を使った並列処理の比較 ]
+
+// 2. Promise.all() を使った並列処理
+
+// 2-1. Promise.all() では、PromiseCalc() の引数違いを3つ同時に実行しています。
+Promise.all([
+    PromiseCalc(10),
+    PromiseCalc(100),
+    PromiseCalc(1000)
+])
+.then((data) =&gt; {
+    // 2-2. 最後に「then」で実行結果を配列として出力します。
+    console.log(data);
+});
+
+// [ 実行結果 ]
+// (3) [100, 10000, 1000000]
+
+
+// 3. async/await を使った並列処理
+const AsyncAllFunc = async () =&gt; {
+    
+    // 3-1. まず最初に、実行予定のPromise処理をすべて起動させて変数に格納します。
+    const promise1 = PromiseCalc(10);
+    const promise2 = PromiseCalc(100);
+    const promise3 = PromiseCalc(1000);
+ 
+    // 3-2.「await」を付与することですべてのPromise処理を並列に動かして結果を取得できる。
+    console.log([await promise1, await promise2, await promise3 ]);
+};
+ 
+AsyncAllFunc();
+
+// [ 実行結果 ]
+// (3) [100, 10000, 1000000]</code></pre></div>
+
+<h2 class="wp-block-heading">関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-promise-async-await.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./typescript-promise-type.html
+</div></figure>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/niusounds/items/37c1f9b021b62194e077">async await の使い方</a></li>
+
+<li><a href="https://www.sejuku.net/blog/69618">【JavaScript入門】5分で理解！async / awaitの使い方と非同期処理の書き方</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Statements/async_function">MDN: 非同期関数</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/await">MDN: await</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

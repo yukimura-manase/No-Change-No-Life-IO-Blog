@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】forEachの実行回数を制御する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】forEachの実行回数を制御する方法</h1>
+<p class="post-meta">公開: 2022-07-30｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptのArrayメソッドの代表格、forEachで実行回数を制御する方法について解説します。</p>
+
+<p>以前に、forEachの最後に特定の処理をしたい場合の実装方法も紹介しました。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./foreach-last.html
+</div><figcaption>【 forEachの最後に特定の処理をしたい場合 】</figcaption></figure>
+
+<p>上記の記事では、<span class="keiko_blue">事前にループをcountする変数を用意して、forEachする配列のlengthとcounterが一致したら処理を実行する条件文で最後に特定の処理</span>をしています。</p>
+
+<p>今回、紹介する方法では、counterを用意する必要はなく、forEach()の第二引数として扱える index-番号を活用します。</p>
+
+<h2>forEachの実行回数を制御する方法</h2>
+
+<p>Array.prototype.forEach()は、呼び出したArrayの中身をすべて取り出して処理をする前提の Array-Methodなので、ループ構文(Loop-Syntax)のように、break-文や continue-文は使えません。</p>
+
+<p>回数によって何か処理をしたい場合(実行回数・制御)は、for-文, for-in-文, for-of-文 などの ループ構文(Loop-Syntax)を使うのが本来はBestです。</p>
+
+<p>ただ、<span class="keiko_red">どうしても forEach() で回数を制御したい場合は、counter を別途用意するか、内部のindex を使って制御</span>しましょう！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; forEach の回数制御 &gt;
+
+// forEach は、break, continue 文を使えない！ =&gt; すべて処理する前提の Array-Method
+
+// ただ、どうしても forEach() で回数を制御したい場合は、counter を別途用意するか、
+// 内部のindex を使って制御しましょう！
+
+const devRobotama = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. indexで回数を制御するPattern
+devRobotama.forEach( (robotama, index) =&gt; {
+
+    // 最初の2回だけ、value が必要な場合
+    if (1 &gt;= index) console.log(robotama);
+    else return;
+});</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

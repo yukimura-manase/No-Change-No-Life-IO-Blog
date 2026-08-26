@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【SQL】1回のINSERTで、複数行のレコードを一括挿入・一括追加する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【SQL】1回のINSERTで、複数行のレコードを一括挿入・一括追加する方法</h1>
+<p class="post-meta">公開: 2024-01-17｜最終更新: 2024-01-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、1回のINSERTで、複数行のレコードを一括挿入・一括追加する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">1回のINSERTで、複数行のレコードを一括挿入・一括追加する方法</h2>
+
+<p>DBにテストデータを一括挿入・一括追加したい時のinsert のSQLは、次のように書きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- 一括 insert SQL
+INSERT INTO `brand_relation_statistics` (`id`, `brand_id`, `brand_post_count`, `whole_post_count`, `brand_post_ratio`, `deleted`) VALUES 
+(&#39;1534264577&#39;, 2, 17, 67, 0.25, 0),
+(&#39;7729387562&#39;, 2, 28, 154, 0.18, 0),
+(&#39;388052213&#39;, 2, 42, 66, 0.64, 0),
+(&#39;1534320852&#39;, 2, 27, 50, 0.54, 0),
+(&#39;6129873968&#39;, 2, 41, 150, 0.27, 0),
+(&#39;6066443546&#39;, 2, 49, 95, 0.52, 0),
+(&#39;14757918063&#39;, 1, 32, 164, 0.2, 0),
+(&#39;236666305&#39;, 2, 21, 102, 0.21, 0),
+(&#39;2089942608&#39;, 1, 8, 61, 0.13, 0),
+(&#39;1534320852&#39;, 1, 42, 107, 0.39, 0),
+(&#39;5762426566&#39;, 1, 20, 184, 0.11, 0),
+(&#39;3667776407&#39;, 1, 15, 87, 0.17, 0);</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

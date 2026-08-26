@@ -1,0 +1,84 @@
+
+/* 元ブログは白背景前提のインライン色 (#333 等) を含むため、ライトテーマ固定で復元する */
+:root {
+  --bg: #ffffff; --fg: #2b3440; --muted: #6b7684; --accent: #0f7c8c;
+  --border: #e3e8ee; --code-bg: #f5f7f9; --pre-bg: #22303c; --pre-fg: #e6edf3;
+  --quote-bg: #f6f9fa;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.9; font-size: 16px;
+}
+.site-header {
+  border-bottom: 1px solid var(--border); padding: 14px 20px;
+  font-size: 14px; color: var(--muted);
+}
+.site-header a { color: var(--accent); text-decoration: none; }
+main { max-width: 780px; margin: 0 auto; padding: 32px 20px 80px; }
+h1.post-title { font-size: 1.7em; line-height: 1.5; margin: 0 0 8px; }
+.post-meta { color: var(--muted); font-size: 13px; margin-bottom: 40px; }
+article h2 {
+  font-size: 1.35em; margin: 2.2em 0 0.8em; padding: 0.4em 0.6em;
+  background: var(--quote-bg); border-left: 4px solid var(--accent); border-radius: 4px;
+}
+article h3 {
+  font-size: 1.15em; margin: 2em 0 0.7em; padding-bottom: 0.3em;
+  border-bottom: 2px solid var(--border);
+}
+article h4 { font-size: 1.05em; margin: 1.8em 0 0.6em; }
+article img { max-width: 100%; height: auto; border-radius: 6px; }
+article a { color: var(--accent); }
+article table {
+  border-collapse: collapse; width: 100%; margin: 1em 0; display: block; overflow-x: auto;
+}
+article th, article td { border: 1px solid var(--border); padding: 8px 12px; }
+article th { background: var(--quote-bg); }
+article blockquote {
+  margin: 1.2em 0; padding: 0.8em 1.2em; background: var(--quote-bg);
+  border-left: 4px solid var(--border); border-radius: 4px; color: var(--muted);
+}
+article code {
+  background: var(--code-bg); padding: 0.15em 0.4em; border-radius: 4px;
+  font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em;
+}
+article pre {
+  background: var(--pre-bg); color: var(--pre-fg); padding: 16px 18px;
+  border-radius: 8px; overflow-x: auto; line-height: 1.6;
+}
+article pre code { background: none; padding: 0; color: inherit; font-size: 0.85em; }
+.hcb_wrap pre[data-lang]::before {
+  content: attr(data-lang); display: block; font-size: 11px; color: #8b98a5;
+  margin-bottom: 8px; font-family: sans-serif;
+}
+.wp-block-sgb-codebox { margin: 1.2em 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.wp-block-sgb-codebox > span {
+  display: block; padding: 6px 14px; font-size: 13px; background: var(--quote-bg);
+  border-bottom: 1px solid var(--border);
+}
+.wp-block-sgb-codebox pre { margin: 0; border-radius: 0; }
+/* SANGO テーマの蛍光マーカー */
+.keiko_blue { background: linear-gradient(transparent 55%, #b3e3fb 55%); }
+.keiko_red { background: linear-gradient(transparent 55%, #ffc9c9 55%); }
+.keiko_yellow { background: linear-gradient(transparent 55%, #fff3a3 55%); }
+.keiko_green { background: linear-gradient(transparent 55%, #c8f4c8 55%); }
+/* FontAwesome の代替 (フォント無しでも記号を表示) */
+i.fa { font-style: normal; }
+i.fa-check::before { content: "✔"; margin-right: 6px; }
+i.fa-code::before { content: "C/E"; margin-right: 6px; font-family: monospace; }
+.sgb-heading .sgb-heading__inner { display: inline-block; }
+figure { margin: 1.2em 0; }
+figcaption { font-size: 13px; color: var(--muted); text-align: center; margin-top: 6px; }
+.wp-block-embed__wrapper { padding: 10px 14px; border: 1px solid var(--border); border-radius: 8px; word-break: break-all; }
+.header-image { padding: 40px 20px; border-radius: 8px; background-size: cover; background-position: center; color: #fff; text-align: center; }
+.header-image__headline { font-size: 1.4em; font-weight: bold; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.header-image__descr { text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+/* index */
+.year-heading { font-size: 1.2em; margin: 2em 0 0.6em; color: var(--accent); }
+ul.post-list { list-style: none; padding: 0; margin: 0; }
+ul.post-list li { border-bottom: 1px solid var(--border); padding: 10px 4px; display: flex; gap: 16px; }
+ul.post-list time { color: var(--muted); font-size: 13px; white-space: nowrap; padding-top: 3px; }
+ul.post-list a { color: var(--fg); text-decoration: none; }
+ul.post-list a:hover { color: var(--accent); }

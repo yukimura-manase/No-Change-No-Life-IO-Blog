@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【SQL初級編】SELECT文の基本を SQL問題集サイト『SQLab』の初級編で実践しながら理解する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【SQL初級編】SELECT文の基本を SQL問題集サイト『SQLab』の初級編で実践しながら理解する</h1>
+<p class="post-meta">公開: 2022-10-13｜最終更新: 2022-10-16</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回はSQLの基本を SQL問題集サイト『SQLab』の「初級編」で実践しながら理解する方法について解説します。</p>
+
+<h2>『SQLab』とは？</h2>
+
+<p>Qiitaの<a href="https://qiita.com/paolo_takechi/items/6b69767d8efbd013bf64">『SQLの練習ができる学習サービス「SQLab」を作ってみた』</a>と言う記事を拝見して『SQLab』の存在を知りました。</p>
+
+<p>簡単に言うと、<strong>SQLの問題集</strong>ですね。</p>
+
+<p>何がいいって、手軽に実行ができて、無料でSQLを訓練できるところですね。</p>
+
+<p>先述のQiitaにも次のように記載されています。</p>
+
+<blockquote class="wp-block-quote"><p>・無料でバリエーション豊かな多くの練習問題に取り組める</p><p>・環境構築不要でブラウザ上ですぐに実践できる</p><p>・シンプルで使いやすいUI</p><p>・ER図やデータベース値を参考にしながら自力でクエリを組み立てる必要がある</p><p>上記の条件を揃えた学習サービスがなかったので作ることにしました。</p><cite>引用元: <a href="https://qiita.com/paolo_takechi/items/6b69767d8efbd013bf64">SQLの練習ができる学習サービス「SQLab」を作ってみた</a></cite></blockquote>
+
+<p>ちなみに、まさにょんのSQLスキルは、プロゲートのSQL講座や実務でSQLを使って、初歩的な理解はできている程度の実力です。</p>
+
+<h2>【初級編】SELECT文の基本理解&amp;実践</h2>
+
+<p>DBをある程度、さわるようになってくると<span class="keiko_blue">SELECTの速さが重要である(Slow Query問題)</span>ことに気づきます。</p>
+
+<p>それもあってか、SQLab初級編の問題内容は、すべてSELECT文でした。</p>
+
+<p>そこで、まずSELECT文の基本を確認してから問題集である『SQLab』に移行していきましょう。</p>
+
+<p><strong>SELECT文</strong>は、<span class="keiko_red">DatabaseのDataを操作するSQLの中でも取得系・GET系の役割</span>を持ったSQL文です。</p>
+
+<p>詳細の説明は、引用文を記載しておきます。</p>
+
+<blockquote class="wp-block-quote"><p>SELECT文とは、リレーショナルデータベース（RDB）を操作する言語である</p><p>SQL（Structured Query Language）に用意された構文の一つで、</p><p><strong>テーブルから条件に従って行（レコード）を抽出するもの</strong>。</p><p></p><p><span class="keiko_blue">基本的な構文は「SELECT 列名 FROM 表名 WHERE 条件」</span>で、</p><p>表名で指定したテーブルの中から指定した条件に一致する行を探し出し、</p><p>列名で指定した<a href="https://e-words.jp/w/%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%89.html">フィールド</a>を列挙したデータを返す。</p><p></p><p>列名に「*」を指定すると行全体を返し、<a href="https://e-words.jp/w/WHERE%E5%8F%A5.html">WHERE句</a>を省略するとすべての行を返す。</p><p></p><p>オプションで<span class="keiko_red">「ORDER BY 列名 ASC」</span>を追加すると</p><p>指定された列の値が小さい順（<a href="https://e-words.jp/w/%E6%98%87%E9%A0%86.html">昇順</a>）に行を<a href="https://e-words.jp/w/%E3%82%BD%E3%83%BC%E3%83%88.html">整列</a>（ソート）したものを返し、</p><p>ASCの代わりに「DESC」を指定すると列の値が大きい順（<a href="https://e-words.jp/w/%E9%99%8D%E9%A0%86.html">降順</a>）に整列したものを返す。</p><p></p><p><a href="https://e-words.jp/w/FROM%E5%8F%A5.html">FROM句</a>は「FROM（SELECT ～）」のようにSQL文を<a href="https://e-words.jp/w/%E3%83%8D%E3%82%B9%E3%83%88.html">入れ子</a>に指定することもでき、</p><p>内部のSQL文（<a href="https://e-words.jp/w/%E3%82%B5%E3%83%96%E3%82%AF%E3%82%A8%E3%83%AA.html">サブクエリ</a>、副問い合わせ）が返すテーブルを対象に抽出を行う。</p><p><a href="https://e-words.jp/w/DBMS.html">DBMS</a>によってはSELECT文で計算式や<a href="https://e-words.jp/w/%E7%B5%84%E3%81%BF%E8%BE%BC%E3%81%BF%E9%96%A2%E6%95%B0.html">組み込み関数</a>の実行を行うこともでき、</p><p>FROM句の省略が可能な場合もある。</p><cite>引用元: <a href="https://e-words.jp/w/SELECT%E6%96%87.html#:~:text=SELECT%E6%96%87%E3%81%A8%E3%81%AF%E3%80%81%E3%83%AA%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%8A%E3%83%AB,%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%EF%BC%89%E3%82%92%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E3%82%82%E3%81%AE%E3%80%82">SELECT文とは - 意味をわかりやすく - IT用語辞典 e-Words</a></cite></blockquote>
+
+<p>上記にあるように、<span class="keiko_blue">さまざまな条件を指定して、DBからデータを取得できるのがSELECT文</span>です。</p>
+
+<p>SELECTの基本的な構文をまとめると次のようになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>SELECTの基本的な構文</span><pre><code># 基本の形
+SELECT カラム指定 FROM テーブル指定 WHERE 条件指定</code></pre></div>
+
+<h2>SQLab初級編を解いていく！</h2>
+
+<p>実際に、SQLabの問題を解きながら、SQLに対する理解を深めていきます。</p>
+
+<p>また、SQLabで問題を解きながらわからない箇所は、その都度調べることをお勧めします。</p>
+
+<p>時にQiitaの<a href="https://qiita.com/tatsuya4150/items/69c2c9d318e5b93e6ccd">【これだけ覚えてたらOK！】SQL構文まとめ</a> が特に役立ちました！</p>
+
+<h3>指定テーブルのレコードをすべて取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍一覧を取得してください。
+
+-- 指定テーブルのレコードをすべて取得する
+select * from books;</code></pre></div>
+
+<h3>指定テーブルから、指定したカラム名のみを取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍名一覧を取得してください。出力項目はname(書籍名)です。
+
+-- 指定テーブルから、指定したカラム名のみを取得する
+select name from books;</code></pre></div>
+
+<h3>指定テーブルから、指定したカラム名のみを取得する Ver. 複数</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍名と発行年一覧を取得してください。
+-- 出力項目はname(書籍名)とrelease_year(発行年)です。
+
+-- 指定テーブルから、指定したカラム名のみを取得する Ver. 複数
+select name, release_year from books;</code></pre></div>
+
+<h3>取得したデータの重複を削除する「DISTINCT」</h3>
+
+<p><strong>「DISTINCT」</strong>とは、SQLで使用されるコマンドの一つで、</p>
+
+<p>SELECT文を実行した際の出力結果の<span class="keiko_blue">重複レコード（データ行）を1つにまとめる</span>ための構文です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍の発行年一覧を重複行を削除して取得してください。
+-- 出力項目はrelease_year(発行年)です。
+
+-- 取得したデータの重複を削除する
+select distinct release_year from books;</code></pre></div>
+
+<h3>カラム名に別名をつけて、取得する「AS」句</h3>
+
+<p><strong>「AS」</strong>句とは、<span class="keiko_red">カラムやテーブルに別名</span>をつけられる句です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>-- [問題文] 書籍名と総ページ数の一覧を取得してください。
+-- 出力項目は書籍名(name)と総ページ数(total_page)です。
+
+-- カラム名に別名をつけて、取得する
+select name as &quot;書籍名&quot;, total_page as &quot;総ページ数&quot; from books;</code></pre></div>
+
+<h3>検索条件を指定して、絞り込む・制限するWhere句</h3>
+
+<p><strong>WHERE句</strong>とは、<span class="keiko_blue">テーブルデータの検索条件を指定するためのSQL構文</span>です。</p>
+
+<p>WHERE句を使う目的は、<span class="keiko_blue">データの検索対象をしぼりこむためにSELECT文</span>と組み合わせたり、</p>
+
+<p><span class="keiko_red">データの更新対象・削除対象を指定するためにUPDATE文・DELETEと組み合わせ</span>て使います。</p>
+
+<p>データを操作する命令と一緒に使用することで、<strong>操作の対象を限定することができる</strong>ことが特徴です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 発行年が2020年の書籍一覧を取得してください。
+
+-- whereで、検索条件を指定して、絞り込む・制限する
+select * from books where release_year = 2020;</code></pre></div>
+
+<h3>SQLのシングルクォーテーションとダブルクォーテーションの意味</h3>
+
+<p>SQLでは、文字列を<strong>シングルクォーテーション</strong>で囲んだ場合と<strong>ダブルクォーテーション</strong>で囲んだ場合とでは、</p>
+
+<p>その意味が違います。</p>
+
+<p>SQLの文字列は、<strong>シングルクォーテーション</strong>で囲むのが基本です。</p>
+
+<p><span class="keiko_blue">S</span><span class="keiko_blue">QLで使われるデータベース名や列名の識別子は、大文字と小文字を区別しません。</span></p>
+
+<p>DB側で勝手に大文字に変換されます。</p>
+
+<p>データベース名を大文字で書いても、小文字で書いても同じデータベースが参照されます。</p>
+
+<p>小文字として認識してもらいたい場合は、<strong>ダブルクォーテーション</strong>を使用する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 発行年が2020年の書籍一覧を取得してください。
+
+select * from books where name = &#39;宇宙の歴史&#39;;</code></pre></div>
+
+<h3>LIKEで「曖昧検索」する</h3>
+
+<p><strong>「LIKE」</strong>は<strong>「曖昧検索」</strong>を行うための仕組みです。</p>
+
+<p><span class="keiko_blue">ワイルドカード文字を使用して、指定したキーワードを含んだ文字列を探す</span>といった操作ができます。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>パターン文字</th><th>意味</th></tr></thead><tbody><tr><td>%</td><td>任意の0文字以上の文字列</td></tr><tr><td>_(アンダースコア)</td><td>任意の１文字</td></tr></tbody></table></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文]「マンガ」というキーワードを含む書籍一覧を取得してください。
+
+-- Like句で曖昧検索 =&gt; 柔軟な検索
+select * from books where name LIKE &#39;%マンガ%&#39;;</code></pre></div>
+
+<h3>LIMIT句で、取得数を絞り込む・制限する</h3>
+
+<p><strong>LIMIT</strong>は、問い合せ結果の行数を制限します。</p>
+
+<p><strong>LIMIT</strong>句は、問い合せ結果で取得する行数を制限するときに使用します。</p>
+
+<p>このとき、<span class="keiko_blue">取得する開始位置を OFFSET（オフセット）</span>といい、</p>
+
+<p>問い合せ結果の先頭から（0 からカウント）の位置付けを指定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 男性の著者を先頭から3名取得してください。
+
+-- LIMIT句で、取得数を絞り込む・制限する
+select * from authors where gender = &#39;男性&#39; limit 3;</code></pre></div>
+
+<h3>Nullを除外する条件文「 is not Null 」</h3>
+
+<p><span class="keiko_blue">Nullを除外する条件文は「 is not Null 」と記述</span>します。</p>
+
+<p>「 <strong>is not null </strong>」は「Null ではない」でそのままの意味です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 発行年が明記されている書籍一覧を取得してください。
+
+-- is not null =&gt; Null ではない
+select * from books where release_year is not null;</code></pre></div>
+
+<h3>BETWEEN演算で、ある範囲内に値が収まっているかの判定をする</h3>
+
+<p><strong>BETWEEN演算</strong>で、ある範囲内に値が収まっているかの判定をすることができます。</p>
+
+<p>[ between 100 and 200 ] とすれば、100から200の範囲内という意味の条件文になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 総ページ数が300~400ページの書籍一覧を取得してください。
+
+select * from books where total_page between 300 and 400;</code></pre></div>
+
+<h3>IN演算子で、指定のカラムの値が指定の値と一致するものだけ抽出する</h3>
+
+<p><strong>IN演算子</strong>で、<span class="keiko_blue">指定のカラムの値が、指定の値と一致するものだけ抽出する</span>ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 発行年が2004, 2008, 2018年の書籍一覧を取得してください。
+
+-- in演算子: 指定のカラムの値が、指定の値と一致するものだけ抽出する
+select * from books where release_year in (2004, 2008, 2018);</code></pre></div>
+
+<h3>取得する時に計算処理をする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍の税込価格一覧を取得してください。消費税率は10%です。
+-- 出力項目はbook_id(書籍ID)とtax_included_price(税込価格)
+
+
+-- 取得するときに簡単な計算をさせている & 新しいカラム名で表示している。
+select book_id, price * 1.1  as tax_included_price from book_sales;</code></pre></div>
+
+<h3>比較演算子を使って、条件を設定する</h3>
+
+<p>SQLでは、<span class="keiko_red">比較演算子を使って、条件を設定することもできます。</span></p>
+
+<p><strong>比較演算子</strong>の一覧は、次のとおりです。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>比較演算子</th><th>意味</th></tr></thead><tbody><tr><td>=</td><td>左右の値が等しい</td></tr><tr><td>&lt;</td><td>左辺は右辺より小さい</td></tr><tr><td>&gt;</td><td>左辺は右辺より大きい</td></tr><tr><td>&lt;=</td><td>左辺は右辺の値以下</td></tr><tr><td>&gt;=</td><td>左辺は右辺の値以上</td></tr><tr><td>&lt;&gt;</td><td>左右の値が等しくない<br>(ノットイコール)</td></tr></tbody></table></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 総ページ数が100ページ未満の書籍一覧を取得してください。
+
+select * from books where total_page &lt; 100;</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 定休日が月曜日ではない店舗一覧を取得してください。
+
+select * from stores where holiday &lt;&gt; &#39;月曜日&#39;;</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 発行年が2000年以上で総ページ数が200ページ以下の書籍一覧を取得してください。
+
+select * from books where release_year &gt;= 2000 and total_page &lt;= 200;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>DB・SQL関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798144452&amp;linkId=85e57f114583a4133fb10c3342d003a6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295013390&amp;linkId=1277e824333609c061fd0e4c25b22c37"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774173010&amp;linkId=9f58ac7c30242135d4810ebc9bba3883"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839961263&amp;linkId=c8be689b3e49f0805f6983836c550cf7"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://aiacademy.jp/media/?p=1265">【初心者向け】データベースとは何か？５分で概要を理解しよう！</a></li><li><a href="https://e-words.jp/w/SELECT%E6%96%87.html#:~:text=SELECT%E6%96%87%E3%81%A8%E3%81%AF%E3%80%81%E3%83%AA%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%8A%E3%83%AB,%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89%EF%BC%89%E3%82%92%E6%8A%BD%E5%87%BA%E3%81%99%E3%82%8B%E3%82%82%E3%81%AE%E3%80%82">SELECT文とは - 意味をわかりやすく - IT用語辞典 e-Words</a></li><li><a href="https://qiita.com/paolo_takechi/items/6b69767d8efbd013bf64">SQLの練習ができる学習サービス「SQLab」を作ってみた</a></li><li><a href="https://sqlab.net/">SQLab</a></li><li><a href="https://sqlab.net/works/basic/">SQLab: SQL初級編</a></li><li><a href="https://qiita.com/tatsuya4150/items/69c2c9d318e5b93e6ccd">【これだけ覚えてたらOK！】SQL構文まとめ</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

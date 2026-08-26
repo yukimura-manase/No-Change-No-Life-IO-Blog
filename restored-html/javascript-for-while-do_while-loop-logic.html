@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptのfor文・while文とdo_while文、繰り返し処理を理解する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptのfor文・while文とdo_while文、繰り返し処理を理解する</h1>
+<p class="post-meta">公開: 2023-03-11｜最終更新: 2023-03-11</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptのfor文・while文とdo_while文、繰り返し処理について解説していきます。</p>
+
+<h2>JavaScriptのfor文・while文とdo_while文、繰り返し処理を理解する</h2>
+
+<h3>繰り返し処理の基本的な考え方とポイント</h3>
+
+<ol><li>条件文が、trueの間はブロック内の処理が実行され続ける(Loop処理)</li>
+
+<li>条件文が、falseになると処理は終了する(Loopから抜ける)</li>
+
+<li>処理ブロックなどに、条件文をfalseにするロジックがないと無限ループになる。</li>
+
+<li>break(処理を強制終了)や continue(処理のスキップ) を Loop-処理中に使用できる。</li>
+</ol>
+
+<h3>for文</h3>
+
+<p>for文は、<code>for (初期値; 繰り返し条件; 増減設定) { 繰り返し、実行する処理 }</code> という形で定義します。</p>
+
+<p>1番のポイントは、繰り返し条件が<strong>true</strong>の間は、<code>{}</code> 内の処理は実行され続ける(Loop処理する)点です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// ポイント①: 繰り返し条件が、trueの間は、実行され続ける！
+// ポイント②: break や continue を、Loop-処理中に使用できる！
+
+for (初期値; 繰り返し条件; 増減設定) { 
+  繰り返し、実行する処理 
+}</code></pre></div>
+
+<p>次のfor文は、配列の要素数から、Indexの配列を作成するLoop処理です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const itemList = [&#39;りんご&#39;, &#39;ぶどう&#39;, &#39;もも&#39;, &#39;パイナップル&#39;, &#39;みかん&#39;, &#39;マスカット&#39;, &#39;梨&#39;];
+
+// 配列の要素数から、Indexの配列を作成する
+let idxList = [];
+for (let i = 0; i &lt; itemList.length; i++ ) {
+  idxList.push(i);
+}
+console.log(&#39;idxList&#39;, idxList);
+// idxList (7) [0, 1, 2, 3, 4, 5, 6]</code></pre></div>
+
+<p>for文の中で、for文やforEachのような繰り返し処理を実行することもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const itemList = [&#39;りんご&#39;, &#39;ぶどう&#39;, &#39;もも&#39;, &#39;パイナップル&#39;, &#39;みかん&#39;, &#39;マスカット&#39;, &#39;梨&#39;];
+
+// 好きな商品List
+const likeList = [&#39;みかん&#39;, &#39;マスカット&#39;];
+
+for (let i = 0; i &lt; itemList.length; i++ ) {
+  likeList.forEach(like =&gt; {
+    if (itemList[i] === like) {
+      console.log(`${like}は、好きなフルーツ！`);
+    }
+  });
+}
+// みかんは、好きなフルーツ！
+// マスカットは、好きなフルーツ！</code></pre></div>
+
+<p>break(処理を強制終了)や continue(処理のスキップ) を Loop-処理中に使用できるのも、for文やwhile分のポイントです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const itemList = [&#39;りんご&#39;, &#39;ぶどう&#39;, &#39;もも&#39;, &#39;パイナップル&#39;, &#39;みかん&#39;, &#39;マスカット&#39;, &#39;梨&#39;];
+
+// 探している商品
+let discoverItem = &#39;もも&#39;;
+let discoverFlag = false;
+
+for (let i = 0; i &lt; itemList.length; i++ ) {
+  if (discoverFlag) break; // 発見してあったら、Loop-処理終了
+  if (itemList[i] === discoverItem) {
+    console.log(`探していた商品は、${itemList[i]}です！`);
+    discoverFlag = true;
+  }
+}
+// 探していた商品は、ももです！</code></pre></div>
+
+<h3>while文</h3>
+
+<p>while文は、<code>while(条件文) { 繰り返し、実行する処理 }</code> という形のシンプルなLoop処理機構です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const itemList = [&#39;りんご&#39;, &#39;ぶどう&#39;, &#39;もも&#39;, &#39;パイナップル&#39;, &#39;みかん&#39;, &#39;マスカット&#39;, &#39;梨&#39;];
+
+let idxList2 = [];
+let counter = 0
+while (counter &lt; itemList.length) {
+  idxList2.push(counter);
+  counter ++;
+}
+console.log(&#39;idxList2&#39;, idxList2);
+// idxList2 (7) [0, 1, 2, 3, 4, 5, 6]</code></pre></div>
+
+<h3>do_while文</h3>
+
+<p>do_while文は、<code>do { 繰り返し、実行する処理 } while(条件文)</code> という形で定義します。</p>
+
+<p>do_while文のwhile文との違いは、処理が必ず1回は実行される点です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>let int = 5;
+let loopFlag = true;
+
+// 1. doブロックに、実行したい処理を記述する。
+do {
+  if (int % 5 === 0) {
+    loopFlag = false;
+  } else {
+    int++;
+    console.log(int);
+  }
+// 2. while(条件文)がtrueの間は、doブロックの処理が繰り返し実行される。 
+} while (loopFlag);
+console.log(int);</code></pre></div>
+
+<h2>関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./forin-forof.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./foreach-map.html
+</div></figure>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

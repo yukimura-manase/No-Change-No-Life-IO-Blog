@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macで環境構築する際のPathの通し方や環境変数・Shellに関するコマンドまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Macで環境構築する際のPathの通し方や環境変数・Shellに関するコマンドまとめ</h1>
+<p class="post-meta">公開: 2023-03-10｜最終更新: 2023-03-21</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Macで環境構築する際のPathの通し方や環境変数・Shellに関するコマンドについてまとめて解説していきます。</p>
+
+<h2>Macで環境構築する際のPathの通し方</h2>
+
+<p>まずは、Macで環境構築する際のPathの通し方について解説していきます。</p>
+
+<h3>MacのShell確認をする： echo $SHELL</h3>
+
+<p><code>echo $SHELL</code>で、MacのShellを確認することができます。</p>
+
+<p>通常は、zsh か bash かのどちらかになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code># MacのShellの確認
+echo $SHELL
+/bin/zsh</code></pre></div>
+
+<h3>Shellの設定ファイルを作成する</h3>
+
+<p>Shellがzshかbashかどうかで、作成する設定ファイル名が変わってきます。</p>
+
+<ol><li>zshの場合：<strong>.zshrc</strong> ファイル</li>
+
+<li>bashの場合：<strong>.bash_profile</strong> ファイル</li>
+</ol>
+
+<p>今の環境に設定ファイルはあるかどうか、確認してみます。</p>
+
+<p>設定ファイルは、Userのホームディレクトリにあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>cd ~
+Robotama@Gunmar~ % </code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>ls -al</code></pre></div>
+
+<p>なかった場合は、<strong>touch</strong>でファイルを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>touch .zshrc</code></pre></div>
+
+<p>bashの場合は<strong>touch .bash_profile</strong>で作成します。</p>
+
+<h3>.zshrc と .bash_profile とは？</h3>
+
+<p>exportコマンドでは環境変数の値を永続的に保持することができません。</p>
+
+<p>そのため、 <strong>.zshrc</strong> または <strong>.bash_profile</strong> という設定ファイルを使用して、環境変数PATHの値を保持させます。</p>
+
+<p>この設定ファイルは、ユーザがターミナルを新規で開いた場合に読み込まれるファイルです。</p>
+
+<p>このファイルに設定を加えれば、ターミナルを開いた時にその中に記述した設定を反映することができます。</p>
+
+<h3>設定ファイルにPATHを追加する</h3>
+
+<p>環境変数の追加方法には、いくつかあります。</p>
+
+<p>直接、openコマンドで設定ファイルを開いて追記したり、vimで追記したり、echoコマンドを使用して追記するなどなど・・・</p>
+
+<p>ここでは、いったんopenコマンドで設定ファイルを開いて追記するパターンを試してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>open ~/.zshrc</code></pre></div>
+
+<p>設定ファイルを開いたら、環境変数であるPATHに追加したいPathを記述します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>export PATH=通したいパス:$PATH
+
+# または、、、
+export PATH=$PATH:通したいパス</code></pre></div>
+
+<p>上記は、最初に新しいPathを追加するか、最後に新しいPathを追加するかのどちらかなので、どちらでもOKです。</p>
+
+<h3>echoコマンドを使用してPATHを追記する</h3>
+
+<p>echoコマンドを使用してPATHを追記するには、</p>
+
+<p>次のように <span class="keiko_blue">exportコマンドでPATHを追加する文字列</span> と「<strong> &gt;&gt; </strong>」を使用して、環境変数を追記します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>echo &#39;export PATH=$HOME/.nodebrew/current/bin:$PATH&#39; &gt;&gt; ~/.zshrc</code></pre></div>
+
+<h3>設定ファイルの更新</h3>
+
+<p>ターミナルを開き直すか、sourceコマンドで更新しないと、追加した環境変数の設定は、反映されません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>source ~/.zshrc</code></pre></div>
+
+<h2>環境変数・Shellに関するコマンドまとめ</h2>
+
+<h3>コマンドのPathを調べる： whichコマンド</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code># /bin/ls が、lsコマンドのPath
+which ls
+/bin/ls
+
+# cdコマンドは、ビルドイン・コマンド
+which cd
+cd: shell built-in command
+
+# brewコマンドは、Pathが通っていない・・・
+which brew
+brew not found</code></pre></div>
+
+<h3>ファイルやディレクトリを検索する: locateコマンド</h3>
+
+<p>locateコマンドでは、あらかじめ検索しておいたファイルやディレクトリのリストのデータベースを検索することで、高速な検索を行うことができます。</p>
+
+<p>オプションなど詳細な使い方については、次の記事にまとまっています。</p>
+
+<p><a href="https://eng-entrance.com/linux-command-locate">locateコマンドについて詳しくまとめました 【Linuxコマンド集】</a></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>locate psql
+
+# [ 実行結果 ]
+/opt/homebrew/Cellar/libpq/15.2/bin/psql
+/opt/homebrew/Cellar/libpq/15.2/include/postgresql/server/fe_utils/psqlscan.h
+/opt/homebrew/Cellar/libpq/15.2/include/postgresql/server/fe_utils/psqlscan_int.h
+/opt/homebrew/Cellar/libpq/15.2/share/doc/postgresql/html/app-psql.html
+/opt/homebrew/Cellar/libpq/15.2/share/doc/postgresql/html/textsearch-psql.html
+/opt/homebrew/Cellar/libpq/15.2/share/man/man1/psql.1
+/opt/homebrew/Cellar/libpq/15.2/share/postgresql/psqlrc.sample
+/opt/homebrew/Cellar/postgresql@12/12.14/bin/psql
+/opt/homebrew/Cellar/postgresql@12/12.14/include/postgresql/server/fe_utils/psqlscan.h
+/opt/homebrew/Cellar/postgresql@12/12.14/include/postgresql/server/fe_utils/psqlscan_int.h
+/opt/homebrew/Cellar/postgresql@12/12.14/share/doc/postgresql@12/html/app-psql.html
+/opt/homebrew/Cellar/postgresql@12/12.14/share/doc/postgresql@12/html/textsearch-psql.html
+/opt/homebrew/Cellar/postgresql@12/12.14/share/man/man1/psql.1
+/opt/homebrew/Cellar/postgresql@12/12.14/share/postgresql@12/psqlrc.sample
+</code></pre></div>
+
+<h3>環境変数を確認する： envコマンド or printenvコマンド</h3>
+
+<p>envコマンド or printenvコマンドを実行すると、PATHを含め、設定されている環境変数すべてを表示できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>env
+
+# [ 実行結果 ] 
+__CFBundleIdentifier=com.apple.Terminal
+TMPDIR=/var/folders/hj/lfj96yj94c37nmf21pbp3gd80000gn/T/
+XPC_FLAGS=0x0
+LaunchInstanceID=C2FF5849-B6DC-4248-8183-7C2F8B2CF19B
+TERM=xterm-256color
+SSH_AUTH_SOCK=/private/tmp/com.apple.launchd.rwyLXVMkxU/Listeners
+SECURITYSESSIONID=186a4
+XPC_SERVICE_NAME=0
+TERM_PROGRAM=Apple_Terminal
+TERM_PROGRAM_VERSION=447
+TERM_SESSION_ID=48EE2046-B478-41CD-8DF4-5833EC9ACAC4
+SHELL=/bin/zsh
+HOME=/Users/Robotama
+LOGNAME=Robotama
+USER=Robotama
+PATH=/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin
+SHLVL=1
+PWD=/Users/Robotama
+OLDPWD=/Users/Robotama
+LANG=ja_JP.UTF-8
+_=/usr/bin/env</code></pre></div>
+
+<h3>echoコマンドによるPATHの確認： echo $PATH</h3>
+
+<p>echo $PATH コマンドを実行することで、環境変数PATHの設定を確認することができます。</p>
+
+<p>つまり、Pathが通っているかどうかが確認できます。</p>
+
+<p>ちなみに、「 : 」はPATHの区切りになっています。</p>
+
+<p>最初のセットアップ中のM1 Macでは、次のような初期設定でした。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>echo $PATH
+/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin</code></pre></div>
+
+<h3>exportコマンドで、PATHを通す</h3>
+
+<p>exportコマンドを利用して環境変数のPATHに対して、新たなPATHを追加することができます。</p>
+
+<p>$PATHには、現在設定されているPATHの情報が含まれています。</p>
+
+<p>PATHを追加したい場合は:(コロン)に続けて、追加したいパスを指定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>export PATH=$PATH:通したいPATH</code></pre></div>
+
+<p>次のPathは、PATH環境変数に、M1 Macのセットアップ時に最初に追加したPathになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>export PATH=&quot;/opt/homebrew/bin:$PATH&quot;</code></pre></div>
+
+<p>ただし、exportコマンドで実行した設定は一時的なもので、別のターミナルを起動するとその設定は解除されてしまいます。</p>
+
+<p>そこで、先述の設定ファイルである <strong>.zshrc</strong> または <strong>.bash_profile</strong> が活躍するわけです。</p>
+
+<p>ちなみに、PATHに限らず、環境変数を設定する場合の基本的な構造は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>export 環境変数名=環境変数の値</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://reffect.co.jp/windows/full_understanding_mac">読めばわかるMACでのPATH設定を完全理解</a></li>
+
+<li><a href="https://qiita.com/nbkn/items/01a11392921119fa0153">MacでPATHを通す</a></li>
+
+<li><a href="https://amateur-engineer.com/mac-path-zsh/">zshのmacでPATHを通す方法（設定ファイルに環境変数を加える）</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

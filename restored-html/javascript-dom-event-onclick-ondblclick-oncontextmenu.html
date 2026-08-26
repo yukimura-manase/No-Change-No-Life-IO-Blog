@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】DOMで取得した要素にイベントハンドラを登録する方法(onclick, ondblclick, oncontextmenu) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】DOMで取得した要素にイベントハンドラを登録する方法(onclick, ondblclick, oncontextmenu)</h1>
+<p class="post-meta">公開: 2022-10-12｜最終更新: 2022-10-12</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptのDOM操作で取得した要素にイベントハンドラを登録する方法について解説します。</p>
+
+<h2>DOMで取得したHTML要素にイベントハンドラを登録する方法</h2>
+
+<p>JavaScriptで動的に<span class="keiko_blue">イベントハンドラを登録するには、DOMで取得したHTML要素のイベントプロパティに、処理の関数を登録</span>します。</p>
+
+<h3>onclickプロパティでクリック・イベントを登録する</h3>
+
+<p>JavaScriptで動的に<strong>クリック・イベント</strong>を実装したいときは、</p>
+
+<p>DOMで取得したHTML要素の<strong>onclickプロパティ</strong>に、処理の関数を登録します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;p&gt;Clickで動作するボタン&lt;/p&gt;
+
+&lt;input type=&quot;button&quot; value=&quot;Click-Robotama&quot; id=&quot;robotama&quot;&gt;
+
+&lt;script&gt;
+    const button = document.getElementById(&#39;robotama&#39;);
+
+    // 1. onclickプロパティに、処理の関数を登録 =&gt; ClickEvent
+    button.onclick = () =&gt; { console.log(&#39;Click-Robotama&#39;) };
+
+&lt;/script&gt;
+</code></pre></div>
+
+<h3>ondblclickプロパティでダブルクリック・イベントを登録する</h3>
+
+<p>JavaScriptで動的に<strong>ダブルクリック・イベント</strong>を実装したいときは、</p>
+
+<p>DOMで取得したHTML要素の<strong>ondblclickプロパティ</strong>に、処理の関数を登録します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;p&gt;DobuleClickで動作するボタン&lt;/p&gt;
+
+&lt;input type=&quot;button&quot; value=&quot;DoubleClick-Robotama&quot; id=&quot;robotama2&quot;&gt;
+
+&lt;script&gt;
+
+    const button2 = document.getElementById(&#39;robotama2&#39;);
+
+    // 1. ondblclickプロパティに、処理の関数を登録 =&gt; DobuleClickEvent
+    button2.ondblclick = () =&gt; { console.log(&#39;DoubleClick-Robotama&#39;) };
+
+&lt;/script&gt;
+</code></pre></div>
+
+<h3>oncontextmenuプロパティで右Clickイベントを登録する</h3>
+
+<p>JavaScriptで動的に<strong>右Clickイベント</strong>を実装したいときは、</p>
+
+<p>DOMで取得したHTML要素の<strong>oncontextmenuプロパティ</strong>に、処理の関数を登録します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;p&gt;RightClickで動作するボタン&lt;/p&gt;
+
+&lt;button type=&quot;button&quot; id=&quot;robotama3&quot;&gt;RightClick-Robotama&lt;/button&gt;
+
+&lt;script&gt;
+
+    const button3 = document.getElementById(&#39;robotama3&#39;);
+
+    // 1. oncontextmenuプロパティに、処理の関数を登録 =&gt; RightClickEvent
+    button3.oncontextmenu = () =&gt; { console.log(&#39;RightClick-Robotama&#39;) };
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>イベントハンドラの一覧</h3>
+
+<p>イベントハンドラには、たくさんの種類があります。</p>
+
+<p>今回は、よく使う3つのイベントハンドラを紹介しましたが、</p>
+
+<p>実装する時の要件に応じて、イベントハンドラを上手に使ってきましょう。</p>
+
+<p>イベントハンドラの種類に関しては、<a href="https://www.javadrive.jp/javascript/event/index4.html#section3">『 HTML要素の属性としてイベントハンドラを登録する 』</a></p>
+
+<p>よりイベントハンドラの種類とその内容の一覧表を引用します。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><th>属性値</th><th>イベントの種類</th></tr><tr><td>onclick</td><td>マウスのボタンが要素の上でクリックされたとき</td></tr><tr><td>oncontextmenu</td><td>マウスが右クリックされたとき</td></tr><tr><td>ondblclick</td><td>マウスのボタンが要素の上でダブルクリックされたとき</td></tr><tr><td>onmousedown</td><td>マウスが要素の上で押されているとき</td></tr><tr><td>onmouseup</td><td>マウスのボタンが要素の上で離されたとき</td></tr><tr><td>onmousemove</td><td>マウスが要素の上を移動しているとき</td></tr><tr><td>onmouseover</td><td>マウスがリスナーが接続されている要素または子要素に移動したとき</td></tr><tr><td>onmouseout</td><td>マウスがリスナーが接続されている要素または子要素から外れたとき</td></tr><tr><td>onselect</td><td>テキストが選択されているとき</td></tr><tr><td>onwheel</td><td>マウスホイールが回転しているとき</td></tr><tr><td>onauxclick</td><td>マウスのメイン以外のボタン(中央のボタンなど)が要素の上でクリックされたとき</td></tr><tr><td>onkeydown</td><td>いずれかのキーが押されたとき</td></tr><tr><td>onkeyup</td><td>いずれかのキーが離されたとき</td></tr><tr><td>onkeypress</td><td>いずれかのキーが押された状態にあるとき</td></tr><tr><td>onblur</td><td>要素がフォーカスを失ったとき(バブリングなし)</td></tr><tr><td>onfocus</td><td>要素がフォーカスを受け取ったとき(バブリングなし)</td></tr><tr><td>onchange</td><td>要素の値の変更が確定したとき(&lt;input&gt;, &lt;select&gt;, &lt;textarea&gt;)</td></tr><tr><td>oninput</td><td>要素の値が変更したとき(&lt;input&gt;, &lt;select&gt;, &lt;textarea&gt;)</td></tr><tr><td>onsubmit</td><td>サブミットボタンが押されたとき</td></tr><tr><td>onreset</td><td>リセットボタンが押されたとき</td></tr><tr><td>onload</td><td>ページ全体がスタイルシートや画像などのすべて読み込まれたとき</td></tr><tr><td>onabort</td><td>エラー以外の原因で読み込みが中止されたとき</td></tr><tr><td>onerror</td><td>エラーが発生して読み込みが失敗したとき</td></tr></tbody></table><figcaption>【 イベントハンドラの一覧 】</figcaption></figure>
+
+<h3>SampleCode全文とHTML実行イメージ</h3>
+
+<p>SampleCode全文を掲載します。HTMLを実行すると、次のような画面がレンダリングされます。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/10/Add-Event.png" alt="" class="wp-image-1421"/><figcaption>【 HTML実行イメージ 】</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;p&gt;Clickで動作するボタン&lt;/p&gt;
+
+&lt;input type=&quot;button&quot; value=&quot;Click-Robotama&quot; id=&quot;robotama&quot;&gt;
+
+&lt;p&gt;DobuleClickで動作するボタン&lt;/p&gt;
+
+&lt;input type=&quot;button&quot; value=&quot;DoubleClick-Robotama&quot; id=&quot;robotama2&quot;&gt;
+
+&lt;p&gt;RightClickで動作するボタン&lt;/p&gt;
+
+&lt;button type=&quot;button&quot; id=&quot;robotama3&quot;&gt;RightClick-Robotama&lt;/button&gt;
+
+&lt;script&gt;
+    const button = document.getElementById(&#39;robotama&#39;);
+
+    // 1. ClickEventを登録する！
+    button.onclick = () =&gt; { console.log(&#39;Click-Robotama&#39;) };
+
+    const button2 = document.getElementById(&#39;robotama2&#39;);
+
+    // 2. DobuleClickEventを登録する！
+    button2.ondblclick = () =&gt; { console.log(&#39;DoubleClick-Robotama&#39;) };
+
+    const button3 = document.getElementById(&#39;robotama3&#39;);
+
+    // 3. RightClickEventを登録する！
+    button3.oncontextmenu = () =&gt; { console.log(&#39;RightClick-Robotama&#39;) };
+
+&lt;/script&gt;
+</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.javadrive.jp/javascript/event/index5.html#section1">DOMで取得した要素のプロパティにイベントハンドラを登録する</a></li><li><a href="https://www.javadrive.jp/javascript/event/index4.html#section3">HTML要素の属性としてイベントハンドラを登録する</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

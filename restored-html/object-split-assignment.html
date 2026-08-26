@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】 オブジェクトの分割代入 | Objectから一部の要素(key&amp;value)を抽出・取り出す方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】 オブジェクトの分割代入 | Objectから一部の要素(key&amp;value)を抽出・取り出す方法</h1>
+<p class="post-meta">公開: 2022-07-30｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptでObjectから一部の要素(key&amp;valu)を抽出・取り出す「Objectの分割代入」について解説します。</p>
+
+<p>配列(Array)の分割代入については、こちらの記事で解説しています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./array-split-assignment.html
+</div><figcaption>【 Arrayの分割代入 】</figcaption></figure>
+
+<h2>Object(オブジェクト)の分割代入</h2>
+
+<p><span class="keiko_blue">Objectの分割代入とは、Object から「key: value」を一部だけ取り出して変数に代入すること</span>を言います。</p>
+
+<p>Objectの分割代入の基本の形は、「 { key } = Object; 」です。</p>
+
+<p>基本的な使い方をまとめると、次のようになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Objectの分割代入の基本的な使い方</span><pre><code>const object { key1: value1, key2: value2 , key3: value3};
+
+// 1. key名を指定して、objectから取り出して代入する！
+const { key1} = object;
+// key1 と それに紐づく value だけ、object から取り出しています。
+
+// 2. 既存のkey名とは別の変数名(key名)を新しく設定してvalueを代入する！
+const { key2: new_key } = object;
+// key2 に紐づく vallue を new_key と言う別の変数名に代入しています。
+
+// 3. 残り部分をすべて代入する！
+const { key1, ...all_other_data } = object;
+// 「 ... 」を利用すると、指定されなかった残り部分をすべて格納できます。
+
+// 4. default-値の指定
+const { key1, key4=default-value } = object;
+// TargetとなるObjectに同じkey名があれば、default値はupdateされる！
+
+&lt; 考え方のPoint >
+1. 左側は「 key:value 」の1つのSetであり、右側には「 New-KeyName 」を設定することができる！
+2. 省略した場合は、元のkey名がそのまま使われて代入される！</code></pre></div>
+
+<p>考え方のPointは、<span class="keiko_red">左側は「 key:value 」の1つのSetであり、右側には「 New-KeyName 」を設定することができる</span>点と、<span class="keiko_blue">省略した場合は、元のkey名がそのまま使われて代入される</span>点の2点です。</p>
+
+<p>この2点を押さえておけば、Objectの分割代入は使えます。</p>
+
+<p>それでは実際にSample-Codeを見ていきましょう！</p>
+
+<h2>key名を指定して取得するPattern</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Objectの分割代入 &gt;
+
+// Objectの分割代入とは、Object から「key: value」を一部だけ取り出すこと！
+
+// 左側は「 key:value 」のSet, 右側は「 New-KeyName 」
+// =&gt; 省略した場合は、元のkey名がそのまま使われる！ 
+
+const robotamaInstance = {
+    id: 1, 
+    value: &#39;ロボ玉&#39;,
+    like: &#39;ひまたね&#39;,
+    from: &#39;グンマー帝国&#39;,
+    cute: 100,
+    robotamaFlag: true,
+};
+
+// &lt; Objectの分割代入の形 &gt;
+// 左辺が、取り出す一部の「key: value」で、右辺が「 key&value 」を取り出すTargetとなるObject
+
+// 1. key を指定して取得する！
+const {value, from, robotama} = robotamaInstance;
+// const { key-value } = Object; と言う形
+
+console.log({value});    // {value: &#39;ロボ玉&#39;}
+console.log({from});     // {from: &#39;グンマー帝国&#39;}
+console.log({robotama}); // {robotama: undefined}</code></pre></div>
+
+<h2>既存のkey名とは別の変数名(key名)を新しく設定するPattern</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 2. 既存のkey名とは別の変数名(key名)を新しく設定する-Pattern
+
+const robotamaInstance2 = {
+    id: 1, 
+    value: &#39;ロボ玉&#39;,
+    like: &#39;ひまたね&#39;,
+    from: &#39;グンマー帝国&#39;,
+    cute: 100,
+    robotamaFlag: true,
+};
+
+const {id: robotamaId, like: himatane, robotamaFlag: hamFlag} = robotamaInstance2;
+
+console.log({robotamaId}); // {robotamaId: 1}
+console.log({himatane});   // {himatane: &#39;ひまたね&#39;}
+console.log({hamFlag});    // {hamFlag: true}
+
+const new_robotama = {
+    robotamaId,
+    himatane,
+    hamFlag
+};
+
+console.log({new_robotama});
+// new_robotama: {robotamaId: 1, himatane: &#39;ひまたね&#39;, hamFlag: true}</code></pre></div>
+
+<h2>残り部分をまとめて分割代入するPattern</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 3. 残り部分をすべて格納する！
+// 「 ... 」を利用すると、指定されなかった残り部分をすべて格納できます。
+const robotamaInstance3 = {
+    id: 1, 
+    value: &#39;ロボ玉&#39;,
+    like: &#39;ひまたね&#39;,
+    from: &#39;グンマー帝国&#39;,
+    cute: 100,
+    robotamaFlag: true,
+};
+
+const {id, ...params} = robotamaInstance3;
+
+console.log({id}); // {id: 1}
+console.log({params});
+// params: {value: &#39;ロボ玉&#39;, like: &#39;ひまたね&#39;, from: &#39;グンマー帝国&#39;, cute: 100, robotamaFlag: true}</code></pre></div>
+
+<h2>default-値を設定するPattern</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 4. default-値の指定
+const robotamaInstance4 = {
+    id: 1, 
+    value: &#39;ロボ玉&#39;,
+    likeFood: &#39;ひまたね&#39;,
+    fromData: &#39;グンマー帝国&#39;,
+    cute: 100,
+    robotamaFlag: true,
+};
+
+const {cute, likeFood=&#39;たこ焼き&#39;, fromData=&#39;埼玉&#39;} = robotamaInstance4;
+
+console.log({cute});     // {cute: 100}
+console.log({likeFood}); // {likeFood: &#39;ひまたね&#39;}
+console.log({fromData}); // {fromData: &#39;グンマー帝国&#39;}</code></pre></div>
+
+<h2>多次元のObjectからvalueを取り出すPattern</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 5. 多次元の場合
+const robotamaInstance5 = {
+    id: 2, 
+    robotama1: &#39;ロボ玉試作1号機&#39;,
+    status: {
+        power: 1200,
+        defense: 1200,
+        speed: 1200,
+    }
+};
+
+const {robotama1, status: {power: robotama_power} } = robotamaInstance5;
+
+console.log({robotama1});
+// {robotama1: &#39;ロボ玉試作1号機&#39;}
+
+console.log({robotama_power});
+// {robotama_power: 1200}</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.wakuwakubank.com/posts/461-javascript-destructuring-assignment/">分割代入の使い方(配列, オブジェクト)</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSSでコンテンツがはみ出た場合に、スクロールするようにする方法(スクロールボックスの実装方法) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">CSSでコンテンツがはみ出た場合に、スクロールするようにする方法(スクロールボックスの実装方法)</h1>
+<p class="post-meta">公開: 2022-12-08｜最終更新: 2023-12-12</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、CSSでコンテンツがはみ出た場合に、スクロールするようにする方法(スクロールボックスの実装方法)について解説します。</p>
+
+<h2 class="wp-block-heading">CSSでコンテンツがはみ出た場合に、スクロールするようにする方法</h2>
+
+<p>CSSでコンテンツがはみ出た場合に、スクロールするようにするには、次のようにします。</p>
+
+<ol><li>基準となる高さ(y軸)または、横幅(x軸)を指定する。</li>
+
+<li>高さの場合は<code>overflow-y: auto;</code> , 幅の場合は<code>overflow-x: auto;</code> を指定する。</li>
+</ol>
+
+<p>上記のように設定するだけで、<span class="keiko_blue">指定の高さ、または指定の幅を超過した場合は、スクロールするようになります。</span></p>
+
+<p>スクロールボックスは、次のようにページの中に埋め込まれたスクロールできるコンテンツのことです。</p>
+
+<p>よく利用規約のコンテンツ表示などで使われているのを見かけますね。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/12/scroll_box-1024x382.jpg" alt="" class="wp-image-3334"/></figure>
+
+<p>それでは、スクロールボックスのSampleCode(HTML)実行イメージを観ていきましょう。</p>
+
+<p>SampleCodeは、次のような内容になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;Scroll-Box-Test🔥&lt;/title&gt;
+    &lt;style&gt;
+      .container {
+        display: flex;
+        justify-content: center;
+      }
+
+      /* Scroll-Box-Style */
+      .robotama-info-scroll-box {
+        width: 50%;
+        text-align: center;
+        border: 1px solid;
+        /* 1. 高さ(y軸)を指定する */
+        height: 500px;
+        /* 2. 500px の高さ(y軸)を超えた場合は、スクロールする  */
+        overflow-y: auto;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1 style=&quot;text-align: center&quot;&gt;
+      CSSでコンテンツがはみ出た場合に、スクロールするようにする方法
+    &lt;/h1&gt;
+
+    &lt;div class=&quot;container&quot;&gt;
+      &lt;div class=&quot;robotama-info-scroll-box&quot;&gt;
+        &lt;h2&gt;ロボ玉 (Robotama)とは？&lt;/h2&gt;
+        &lt;p&gt;
+          説明しよう！！！
+          &lt;br /&gt;
+          ロボ玉
+          (Robotama)は、神聖グンマー帝国が開発した最新型のぷるぷるハムスターである！
+          &lt;br /&gt;
+          世界最小・世界最弱のアニマル！
+          とりえは、ただひたすらに可愛いこと！！！
+          &lt;br /&gt;
+          そして、当ブログ『No Change No Life
+          I/O』のマスコットキャラクターなのです。
+          &lt;br /&gt;
+          簡単なロボ玉 (Robotama)のプロフィールは、次のとおり。
+        &lt;/p&gt;
+        &lt;div&gt;
+          &lt;img
+            src=&quot;../wp-content/uploads/2022/11/robotama-2-1024x768.jpg&quot;
+            alt=&quot;ぷるぷるロボ玉&quot;
+            width=&quot;300px&quot;
+            height=&quot;220px&quot;
+          /&gt;
+        &lt;/div&gt;
+        &lt;ol style=&quot;text-align: left&quot;&gt;
+          &lt;li&gt;神聖グンマー帝国出身のロボロフスキー・ハムスター&lt;/li&gt;
+          &lt;li&gt;ひまわりの種とハムチュールが好き&lt;/li&gt;
+          &lt;li&gt;世界最小・世界最弱のアニマル&lt;/li&gt;
+          &lt;li&gt;可愛いことだけが、存在価値&lt;/li&gt;
+          &lt;li&gt;いつもぷるぷるしている・・・&lt;/li&gt;
+          &lt;li&gt;飼い主に心を開くことはない・・・&lt;/li&gt;
+          &lt;li&gt;
+            「神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！」と信じている。
+          &lt;/li&gt;
+          &lt;li&gt;『No Change No Life I/O』のマスコットキャラクター&lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+
+<h2 class="wp-block-heading">おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

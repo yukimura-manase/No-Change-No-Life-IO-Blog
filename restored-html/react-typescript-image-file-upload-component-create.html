@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React・TypeScriptでImageFile(画像ファイル)をUploadするComponentを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">React・TypeScriptでImageFile(画像ファイル)をUploadするComponentを作成する方法</h1>
+<p class="post-meta">公開: 2023-05-14｜最終更新: 2023-05-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、React・TypeScriptでImageFile(画像ファイル)をUploadするComponentを作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">React・TypeScriptでImageFile(画像ファイル)をUploadするComponentを作成する方法</h2>
+
+<h3 class="wp-block-heading">ImageFile(画像ファイル)をUploadするComponentの導入イメージ</h3>
+
+<p>ImageFile(画像ファイル)をUploadする前の状態は、次のような画像アップロードアイコンと枠線が表示されている状態です。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/05/before_Image_set-1024x664.png" alt="" class="wp-image-2764" width="516" height="334"/></figure>
+
+<p>ImageFile(画像ファイル)をUploadすると、次のように枠線の中にUploadしたImageが表示されます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/05/after_image_set-1024x643.jpg" alt="" class="wp-image-2765" width="562" height="353"/></figure>
+
+<p>SetされているImageにhoverすると、次のように背景が黒い半透明状態 &amp; 画像Uploadアイコンが表示されます。</p>
+
+<p>ちなみに、Clickすると新しい画像を選択して置き換えることができます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/05/hover_image-1024x652.jpg" alt="" class="wp-image-2766" width="593" height="377"/></figure>
+
+<h3 class="wp-block-heading">SampleCode と 実装ポイント</h3>
+
+<p>React・TypeScriptでImageFile(画像ファイル)をUploadするComponentを作成する上でのポイントをまとめると次のとおりです。</p>
+
+<ol><li>Button(IconButton)によるファイル選択には、ReactのDOMを参照できるuseRefを使用する。</li>
+
+<li>ClickによるImageファイルの選択のEvent型は<code>React.ChangeEvent</code>  になる。</li>
+
+<li>Drag &amp; DropによるImageファイルをSetする際のEvent型は、<code>React.DragEvent</code> になる。</li>
+
+<li>FileInputの<code>id</code>は、一意のkeyにしないと<code>htmlFor</code>が<code>input</code>を特定できないので注意 <ul><li>Componentを再利用して、同じページで複数Componentを使い回す場合</li>
+</ul>
+</li>
+
+<li>MUIと、Styled-Componentsを使用しているので、そこは注意が必要です。</li>
+</ol>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="ImageFileUpload.tsx" data-lang="TypeScript"><code>import { useState, useRef, Dispatch, SetStateAction } from &quot;react&quot;;
+import styled from &quot;styled-components&quot;;
+// IconButton関係
+import IconButton from &quot;@mui/material/IconButton&quot;;
+import AddPhotoAlternateIcon from &quot;@mui/icons-material/AddPhotoAlternate&quot;;
+// Propsの型定義
+interface PropsType {
+  id: number;
+}
+
+// ImageFile(画像ファイル)をUploadするComponent
+const ImageFileUpload = (props: PropsType) =&gt; {
+  // 識別のためのID: 複数_ImageFileUpload_Componentを使用するときに識別するため。
+  const id = props.id;
+  // ImageFile: 画像
+  const [imageFile, setImageFile] = useState&lt;Blob | MediaSource | string&gt;();
+
+  // ImageFileのSetter
+  const imageUpload = (
+    e: React.ChangeEvent&lt;HTMLInputElement&gt;,
+    setter: Dispatch&lt;SetStateAction&lt;Blob | MediaSource | string | undefined&gt;&gt;
+  ) =&gt; {
+    if (e.target.files) {
+      setter(e.target.files[0]);
+    }
+  };
+
+  // SetされたFileの参照情報を確認するための ref_Data: Reference_Data
+  const fileInputRef = useRef&lt;HTMLInputElement | null&gt;(null);
+
+  // Image_Icon をClick
+  const imageIconClick = () =&gt; {
+    fileInputRef.current?.click();
+  };
+
+  // Drag & Dropの処理
+  const imageDrop = (
+    e: React.DragEvent&lt;HTMLDivElement&gt;,
+    setter: Dispatch&lt;SetStateAction&lt;Blob | MediaSource | string | undefined&gt;&gt;
+  ) =&gt; {
+    if (e.dataTransfer.files) {
+      e.preventDefault();
+      setter(e.dataTransfer.files[0]);
+    }
+  };
+  const imageDragOver = (e: React.DragEvent&lt;HTMLDivElement&gt;) =&gt; {
+    e.preventDefault();
+  };
+
+  return (
+    &lt;ImageFileUploadWrapper&gt;
+      {/* 画像をUpload-Block */}
+      &lt;div className=&quot;common_input_block&quot;&gt;
+        {imageFile ? (
+          // ファイルをSetしたら表示する
+          &lt;div className=&quot;input_wrapper image_upload_wrapper image_set_state&quot;&gt;
+            {/* eslint-disable-next-line jsx-a11y/img-redundant-alt */}
+            &lt;img
+              src={
+                typeof imageFile === String.name.toLocaleLowerCase()
+                  ? (imageFile as string)
+                  : URL.createObjectURL(imageFile as Blob)
+              }
+              alt=&quot;Top Image file&quot;
+              width=&quot;380&quot;
+              height=&quot;230&quot;
+              className=&quot;cover_image&quot;
+            /&gt;
+
+            {/* Setした画像に、hoverしたら表示される */}
+            &lt;div
+              className=&quot;text_overlay&quot;
+              onDrop={(e) =&gt; imageDrop(e, setImageFile)}
+              onDragOver={(e) =&gt; imageDragOver(e)}
+            &gt;
+              &lt;label
+                // FileInputのIdは、一意のkeyにしないと、特定ができないので注意 =&gt; 複数ある場合
+                htmlFor={`image_file_input${id}`}
+                className=&quot;input_wrapper text_overlay_image_upload_wrapper&quot;
+              &gt;
+                &lt;div&gt;
+                  &lt;IconButton
+                    className=&quot;image_upload_icon&quot;
+                    sx={{
+                      padding: 0.5,
+                    }}
+                    onClick={() =&gt; imageIconClick()}
+                  &gt;
+                    &lt;AddPhotoAlternateIcon
+                      sx={{
+                        fontSize: &quot;58px&quot;,
+                        color: &quot;#fff&quot;,
+                      }}
+                    /&gt;
+                  &lt;/IconButton&gt;
+                &lt;/div&gt;
+                &lt;input
+                  // FileInputのIdは、一意のkeyにしないと、特定ができないので注意 =&gt; 複数ある場合
+                  id={`image_file_input${id}`}
+                  type=&quot;file&quot;
+                  accept=&quot;image/*&quot;
+                  className=&quot;custom_file_input&quot;
+                  ref={fileInputRef}
+                  onChange={(e) =&gt; imageUpload(e, setImageFile)}
+                /&gt;
+                &lt;p
+                  style={{
+                    textAlign: &quot;center&quot;,
+                    color: &quot;#fff&quot;,
+                    fontWeight: &quot;bold&quot;,
+                    fontSize: &quot;1rem&quot;,
+                  }}
+                &gt;
+                  画像アップロード
+                &lt;/p&gt;
+              &lt;/label&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        ) : (
+          // ファイルを表示するため
+          &lt;div
+            onDrop={(e) =&gt; imageDrop(e, setImageFile)}
+            onDragOver={(e) =&gt; imageDragOver(e)}
+          &gt;
+            &lt;label
+              htmlFor={`image_file_input${id}`}
+              className=&quot;input_wrapper image_upload_wrapper&quot;
+            &gt;
+              &lt;div&gt;
+                &lt;IconButton
+                  className=&quot;image_upload_icon&quot;
+                  sx={{
+                    padding: 0.5,
+                    &quot;&:hover&quot;: {
+                      backgroundColor: &quot;#fff&quot;,
+                    },
+                  }}
+                  onClick={() =&gt; imageIconClick()}
+                &gt;
+                  &lt;AddPhotoAlternateIcon
+                    sx={{
+                      fontSize: &quot;58px&quot;,
+                      color: &quot;#ccc&quot;,
+                      &quot;&:hover&quot;: {
+                        backgroundColor: &quot;#fff&quot;,
+                      },
+                    }}
+                  /&gt;
+                &lt;/IconButton&gt;
+              &lt;/div&gt;
+              &lt;input
+                id={`image_file_input${id}`}
+                type=&quot;file&quot;
+                accept=&quot;image/*&quot;
+                className=&quot;custom_file_input&quot;
+                ref={fileInputRef}
+                onChange={(e) =&gt; imageUpload(e, setImageFile)}
+              /&gt;
+              &lt;p
+                style={{
+                  textAlign: &quot;center&quot;,
+                  color: &quot;#ccc&quot;,
+                  fontWeight: &quot;bold&quot;,
+                  fontSize: &quot;1rem&quot;,
+                }}
+              &gt;
+                画像アップロード
+              &lt;/p&gt;
+            &lt;/label&gt;
+          &lt;/div&gt;
+        )}
+        &lt;div className=&quot;image_support_msg&quot;&gt;
+          画像をドロップしてアップロードするか,クリックして選択してください。
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/ImageFileUploadWrapper&gt;
+  );
+};
+
+const ImageFileUploadWrapper = styled.div`
+  /* Image画像をUploadする入力フォームの Btnを非表示にする */
+  input[type=&quot;file&quot;] {
+    display: none;
+  }
+
+  /* 入力フォーム-Wrapper */
+  .input_wrapper {
+    margin-bottom: 25px;
+  }
+
+  /* Image画像をUploadする入力フォームのWrapper: ここで、画像サイズを設定 */
+  .image_upload_wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #ccc;
+    width: 380px;
+    height: 230px;
+    background-color: #fff;
+  }
+
+  /* Image画像が、Setされている時の追加-Wrapper  */
+  .image_set_state {
+    position: relative;
+  }
+
+  /* Image画像が、Setされている状態で、hover: 黒い半透明 */
+  .image_set_state:hover {
+    filter: brightness(60%);
+  }
+
+  /* hover時に、画像の上に要素を追加して、表示させる */
+  .text_overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  /* Image画像が、Setされている状態で、hover: 画像-Upload-Iconを表示する */
+  .image_set_state:hover .text_overlay {
+    opacity: 1;
+  }
+
+  .text_overlay_image_upload_wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed #ccc;
+    width: 380px;
+    height: 230px;
+  }
+
+  /* Uploadする画像の表示 */
+  .cover_image {
+    object-fit: cover;
+  }
+
+  /* 画像をドロップしてアップロードするか,クリックして選択してください。MSG-Style */
+  .image_support_msg {
+    margin-top: 7px;
+    font-size: 14px;
+    color: #707070;
+  }
+
+  /* Icon_BtnのBaseStyle */
+  .icon_btn {
+    border-radius: 25px;
+  }
+`;
+
+export default ImageFileUpload;</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

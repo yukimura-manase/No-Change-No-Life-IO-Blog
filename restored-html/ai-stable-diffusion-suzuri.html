@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【画像生成AI 『Stable Diffusion』】画像生成AIを使って、オリジナル商品をSUZURIで販売してみた！ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【画像生成AI 『Stable Diffusion』】画像生成AIを使って、オリジナル商品をSUZURIで販売してみた！</h1>
+<p class="post-meta">公開: 2022-09-25｜最終更新: 2022-09-25</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、話題の画像生成AIである『Stable Diffusion』を使って、一般人でもAI画像生成を使って、オリジナル商品を販売する方法について解説していきます。</p>
+
+<h2>『Stable Diffusion』のデモサイトでAI画像生成を試してみよう！</h2>
+
+<p>まずは<strong><a href="https://huggingface.co/spaces/stabilityai/stable-diffusion">『Stable Diffusion Demo』</a></strong>のデモサイトでAI画像を生成してみましょう。</p>
+
+<p><span class="keiko_blue">Stable Diffusionへの指示(プロンプト)は英語でなければならない</span>ので、英語が苦手な方はGoogle翻訳を使って、指示文を作りましょう。</p>
+
+<p>試しに「apple floating in space」と指示したら、次のような画像が生成されました。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/apple-in-space-1024x994.jpg" alt="" class="wp-image-1196"/></figure>
+
+<p>画像生成AIが同じものをもう一度作ってくれるとは限りません！</p>
+
+<p>お気に入りの画像は、忘れずにDownloadしておきましょう。</p>
+
+<p>そして、お気に入りの画像の中から「オリジナル商品」を作るためのイラストを決めていきます！</p>
+
+<p>今回は、次の5つを<a href="https://suzuri.jp/">SUZURI</a>という<span class="keiko_blue">オリジナル商品を作ることができるプラットフォーム</span>で商品化してみます。</p>
+
+<h3>商品候補①『宇宙飛行士ハムスター』</h3>
+
+<p>インパクトのある「宇宙飛行士」×「ハムスター」</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/09/ham-astro-1.jpg" alt="" class="wp-image-1198"/></figure>
+
+<h3>商品候補② 『スター・ウォーズ風なハムスター』</h3>
+
+<p>スターウォーズ風なハムスターも商品化の候補です！</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/09/star-wars-ham.jpg" alt="" class="wp-image-1199"/></figure>
+
+<h3>商品候補③『スター・ウォーズ風なCAT WARS』</h3>
+
+<p>ダースベーダーのような黒猫が作れました！</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/09/star-wars-cat-1.jpg" alt="" class="wp-image-1209"/></figure>
+
+<p>このイラストは惜しい部分が、いくつかあったので少し手を加えて次のようにしました。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/09/star-wars-cat.jpg" alt="" class="wp-image-1202"/></figure>
+
+<h3>商品候補④『スペース・ブロッコリー』</h3>
+
+<p>宇宙空間を漂うスペースブロッコリーです！美味しそうですね！</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/09/space-yasai.jpg" alt="" class="wp-image-1200"/></figure>
+
+<h3>商品候補⑤『スペース・アップル』</h3>
+
+<p>宇宙の赤い光とりんごの赤い輝きが素敵です！</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/09/space-apple.jpg" alt="" class="wp-image-1201"/></figure>
+
+<h2>オリジナル商品を販売することができるSUZURIで商品を販売しよう！</h2>
+
+<h3>SUZURIとは？</h3>
+
+<p>SUZURIとは、画像をUploadするだけで簡単にオリジナルアイテムが作れてしまうという、画像生成AIと相性のいいサービスです！</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Suzuri-1024x926.jpg" alt="" class="wp-image-1207"/><figcaption>引用元: <a href="https://suzuri.jp/">SUZURI</a></figcaption></figure>
+
+<p>アカウント登録をしたら、あとは画像をUploadして、すぐにオリジナルアイテムが作れちゃいます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2022/09/Suzuri-2-1024x992.jpg" alt="" class="wp-image-1208" width="840" height="813"/><figcaption>引用元: <a href="https://suzuri.jp/">SUZURI</a></figcaption></figure>
+
+<p>収益の設定もシンプルでいいですが、あまり欲張りすぎると、販売価格が高くなってしまいます。</p>
+
+<p></p>
+
+<p></p>
+
+<h3>SUZURIで実際に商品を作る手順</h3>
+
+<p>まずは画像をUploadします。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/image-upload-1024x406.jpg" alt="" class="wp-image-1203"/></figure>
+
+<p>続いて、販売したい商品にチェックを入れます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/item-select-1024x599.jpg" alt="" class="wp-image-1204"/></figure>
+
+<p>画像のサイズや位置は、右端のペンマークから編集できます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/item-size-1024x601.jpg" alt="" class="wp-image-1205"/></figure>
+
+<p>最後に、オリジナルアイテムの商品名と説明文、価格を決めて「アイテムを販売する」ボタンをクリック！</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/item-discription-792x1024.png" alt="" class="wp-image-1206"/></figure>
+
+<h2>画像生成AI『Stable Diffusion』で作った商品紹介</h2>
+
+<h3>宇宙飛行士ハムスター『ロボ玉』🐹</h3>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/sapce-ham2-1024x520.jpg" alt="" class="wp-image-1215"/></figure>
+
+<p>販売ページはこちら <strong><a href="https://suzuri.jp/Robotama-PruPru/designs/12253714">宇宙飛行士ハムスター『ロボ玉』🐹</a></strong></p>
+
+<h3>スター・ウォーズ風なハムスター🐹</h3>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/star-wars-ham-item-1024x596.jpg" alt="" class="wp-image-1216"/></figure>
+
+<p>販売ページはこちら <a href="https://suzuri.jp/Robotama-PruPru/designs/12253415"><strong>スター・ウォーズ風なハムスター🐹</strong></a></p>
+
+<h3>スター・ウォーズ風な『CAT WARS』</h3>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/cat-wars-1024x545.jpg" alt="" class="wp-image-1212"/></figure>
+
+<p>販売ページはこちら <strong><a href="https://suzuri.jp/Robotama-PruPru/designs/12256530">スター・ウォーズ風な『CAT WARS』</a></strong></p>
+
+<h3>スペース・ブロッコリー🥦</h3>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/space-brock-1024x587.jpg" alt="" class="wp-image-1213"/></figure>
+
+<p>販売ページはこちら <a href="https://suzuri.jp/Robotama-PruPru/designs/12256617"><strong>スペース・ブロッコリー</strong></a>🥦</p>
+
+<h3>スペース・アップル🍎</h3>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/space-apple-item-1024x588.jpg" alt="" class="wp-image-1214"/></figure>
+
+<p>販売ページはこちら <strong><a href="https://suzuri.jp/Robotama-PruPru/designs/12256670">スペース・アップル🍎</a></strong></p>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://huggingface.co/spaces/stabilityai/stable-diffusion">Stable Diffusion Demo</a></li><li><a href="https://suzuri.jp/">SUZURI</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Leaflet入門】世界地図にMarkerをまとめて生成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Leaflet入門】世界地図にMarkerをまとめて生成する方法</h1>
+<p class="post-meta">公開: 2022-10-02｜最終更新: 2022-10-02</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Leafletで世界地図にMarkerをまとめて生成する方法について解説していきます。</p>
+
+<h2>世界地図にMarkerをまとめて生成するSampleCode</h2>
+
+<p>世界地図にMarkerをまとめて生成するSampleCodeを用意しました。</p>
+
+<p>ポイントは、<span class="keiko_blue">追加したいマーカーの座標データ(緯度・経度)や処理に使いたいデータを1つのObjectとして用意</span>して、</p>
+
+<p>それを配列にまとめ、for文でMarkerを作成している点です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>
+&lt;html style=&quot;height: 100%; margin: 0;&quot;&gt;
+    &lt;head&gt;
+        &lt;title&gt;Leaflet&lt;/title&gt;
+        &lt;meta charset=&quot;utf-8&quot;&gt;
+        &lt;link rel=&quot;stylesheet&quot; href=&quot;./node_modules/leaflet/dist/leaflet.css&quot; /&gt;
+        &lt;script src=&quot;./node_modules/leaflet/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+    &lt;/head&gt;
+    
+    &lt;body style=&quot;height: 100%; margin: 0; overflow: hidden;&quot;&gt;
+        &lt;div id=&quot;map&quot; style=&quot;height: 100%; width: 100%;&quot;&gt;&lt;/div&gt;
+    &lt;/body&gt;
+  
+
+    &lt;script&gt;
+
+        // [ 世界地図にMarkerをまとめて生成するSampleCode ]
+
+        // worldCopyJump =&gt; // 世界地図を移動してもMarkerが継承される
+        const map = L.map(&quot;map&quot;, {worldCopyJump: true, scrollWheelZoom:false});
+        const markers = [];
+
+
+        console.log({screen});
+
+        let defaultCenter = [11.759904021299954, 29.48264020837478];
+
+        // Screen-Size によって、Default の中心表示座標を変える
+        if(screen.width &lt; 768) {
+            defaultCenter = [35.3622222, 138.7313889];
+        }
+
+        // Mapのtileを選択
+        map.options.maxZoom = 4;
+        map.options.minZoom = 2;
+        L.tileLayer(&quot;https://cyberjapandata.gsi.go.jp/xyz/english/{z}/{x}/{y}.png&quot;, {
+            attribution:
+            &quot;&lt;a href=&#39;https://maps.gsi.go.jp/development/ichiran.html&#39; target=&#39;_blank&#39;&gt;地理院タイル&lt;/a&gt;&quot;,
+        }).addTo(map);
+
+        map.setView(defaultCenter, 3);
+
+        // マーカーの座標データ(緯度・経度)とクリックイベントで渡したいデータをセット
+        const countries = [
+            {id: 1, pos:[35.689444,139.69167]},
+            {id: 2, pos:[30.0444196,31.2357116]},
+            {id: 3, pos:[-34.6036844,-58.3815591]},
+            {id: 4, pos:[-35.308129,149.124402]},
+            {id: 5, pos:[4.9030522,114.939821]},
+            {id: 6, pos:[45.4215296,-75.6971931]},
+            {id: 7, pos:[-21.2129007,-159.7823059]},
+            {id: 8, pos:[6.8867616,79.9187142]},
+            {id: 9, pos:[52.5200066,13.404954]},
+            {id: 10, pos:[9.0764785,7.398574]},
+            {id: 11, pos:[2.0469343,45.3181623]},
+            {id: 12, pos:[-15.794392,-47.882004]},
+            {id: 13, pos:[48.856614,2.3522219]},
+            {id: 14, pos:[41.7151377,44.827096]},
+            {id: 15, pos:[37.9838096,23.7275388]},
+            {id: 16, pos:[-13.8506958,-171.7513551]},
+            {id: 17, pos:[-9.4438004,147.1802671]},
+            {id: 18, pos:[28.6139391,77.2090212]},
+            {id: 19, pos:[33.6844202,73.0478848]},
+            {id: 20, pos:[41.9027835,12.4963655]},
+            {id: 21, pos:[26.2285161,50.5860497]},
+            {id: 22, pos:[50.8503463,4.3517211]},
+            {id: 23, pos:[11.5563738,104.9282099]},
+            {id: 24, pos:[55.6760968,12.5683372]},
+            {id: 25, pos:[59.9138688,10.7522454]},
+            {id: 26, pos:[24.7135517,46.6752957]},
+            {id: 27, pos:[40.4167754,-3.7037902]},
+            {id: 28, pos:[13.7563309,100.5017651]},
+            {id: 29, pos:[-21.1393418,-175.204947]},
+            {id: 30, pos:[3.139003,101.686855]},
+            {id: 31, pos:[-41.2864603,174.776236]},
+            {id: 32, pos:[-19.0553711,-169.9178709]},
+            {id: 33, pos:[36.753768,3.0587561]},
+            {id: 34, pos:[23.810332,90.4125181]},
+            {id: 35, pos:[39.9041999,116.4073963]},
+            {id: 36, pos:[39.9041999,116.4073963]},
+            {id: 37, pos:[38.7222524,-9.1393366]},
+            {id: 38, pos:[40.4092617,49.8670924]},
+            {id: 39, pos:[-33.4488897,-70.6692655]},
+            {id: 40, pos:[9.9280694,-84.0907246]},
+            {id: 41, pos:[11.5720765,43.1456475]},
+            {id: 42, pos:[13.6929403,-89.2181911]},
+            {id: 43, pos:[59.4369608,24.7535747]},
+            {id: 44, pos:[-18.1248086,178.4500789]},
+            {id: 45, pos:[60.1698557,24.9383791]},
+            {id: 46, pos:[5.6037168,-0.1869644]},
+            {id: 47, pos:[18.594395,-72.3074326]},
+            {id: 48, pos:[64.1265206,-21.8174392]},
+            {id: 49, pos:[-6.2087634,106.845599]},
+            {id: 50, pos:[-1.2920659,36.8219462]},
+            {id: 51, pos:[1.4518171,172.9716617]},
+            {id: 52, pos:[37.552361,126.991432]},
+            {id: 53, pos:[-18.8791902,47.5079055]},
+            {id: 54, pos:[4.1754959,73.5093474]},
+            {id: 55, pos:[35.8989085,14.5145528]},
+            {id: 56, pos:[-20.1608912,57.5012222]},
+            {id: 57, pos:[-0.5466857,166.9210913]},
+            {id: 58, pos:[7.4951158,134.6336896]},
+            {id: 59, pos:[-12.0463731,-77.042754]},
+            {id: 60, pos:[52.2296756,21.0122287]},
+            {id: 61, pos:[14.716677,-17.4676861]},
+            {id: 62, pos:[-4.619143,55.4513149]},
+            {id: 63, pos:[8.4656765,-13.2317225]},
+            {id: 64, pos:[1.355429,103.867722]},
+            {id: 65, pos:[-25.7478676,28.2292712]},
+            {id: 66, pos:[7.1164214,171.1857736]},
+            {id: 67, pos:[14.5995124,120.9842195]},
+            {id: 68, pos:[19.7633057,96.0785104]},
+            {id: 69, pos:[10.6549013,-61.5019256]},
+            {id: 70, pos:[39.9333635,32.8597419]},
+        ];
+
+        for(var i = 0; i&lt; countries.length; i++) {
+
+            // Marker作成
+            markers[i] = L.marker(countries[i].pos)
+            .addTo(map)
+            .on(&quot;click&quot;, function (e) {
+                onClickMarker(e);
+            });
+
+            markers[i].country_id = countries[i].id;
+        }
+
+        // クリックイベントで発火する関数
+        function onClickMarker(e) {
+            console.log(e);
+        }
+    &lt;/script&gt;
+        
+    &lt;/script&gt;
+    &lt;/html&gt;</code></pre></div>
+
+<p>HTMLファイルを実行すると次のような世界地図が表示されます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/Marker-Point-1024x593.jpg" alt="" class="wp-image-1321"/></figure>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

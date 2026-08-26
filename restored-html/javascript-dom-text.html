@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】DOM操作でテキストの取得・変更・削除をする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】DOM操作でテキストの取得・変更・削除をする方法</h1>
+<p class="post-meta">公開: 2022-09-08｜最終更新: 2022-09-08</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptのDOM操作でテキストの取得・変更・削除をする方法を解説していきます。</p>
+
+<h2>HTML要素のテキストの操作(取得・変更, 追記・削除)をする</h2>
+
+<h3>テキストの取得</h3>
+
+<p>HTML要素(HTML-Element)のtextContentプロパティを使ってテキストの取得ができます。</p>
+
+<p><span class="keiko_blue">構文:let text = element.textContent;</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h3 class=&quot;robotama&quot;&gt;ただのロボ玉🔥&lt;/h3&gt;
+
+
+&lt;script&gt;
+
+// 1. HTML-Elementを取得する
+const robotama = document.querySelector(&#39;.robotama&#39;);
+
+// 2. テキストの取得 =&gt; element.textContent;
+const roboText = robotama.textContent;
+console.log({roboText});
+    // {roboText: &#39;ただのロボ玉🔥&#39;}
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>テキストの変更</h3>
+
+<p>テキストの変更をしたい場合は、textContentに値を代入します。</p>
+
+<p><span class="keiko_red">構文: element.textContent = ' New-Text';</span></p>
+
+<p>代入するので、既存のテキストは上書きされます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h3 class=&quot;robotama-type&quot;&gt;ロボ玉&lt;/h3&gt;
+
+&lt;script&gt;
+
+// 1. HTML-Elementを取得する
+const robotamaType = document.querySelector(&#39;.robotama-type&#39;);
+
+// 2. テキストの変更 =&gt; element.textContent = &#39;New-Text&#39;;
+robotamaType.textContent = &#39;可愛いロボ玉&#39;;
+
+console.log({kawaiiRobotama: robotamaType.textContent});
+    // {kawaiiRobotama: &#39;可愛いロボ玉&#39;}
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>テキストの追記</h3>
+
+<p>テキストの追記は、既存のテキストに追加したいテキストをプラスします。</p>
+
+<p><span class="keiko_blue">構文: element.textContent += 'Add-Text';</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h3 class=&quot;robotama-type&quot;&gt;ロボ玉&lt;/h3&gt;
+
+&lt;script&gt;
+
+// 1. HTML-Elementを取得する
+const robotamaType = document.querySelector(&#39;.robotama-type&#39;);
+
+
+robotamaType.textContent = &#39;可愛いロボ玉&#39;;
+
+console.log({kawaiiRobotama: robotamaType.textContent});
+    // {kawaiiRobotama: &#39;可愛いロボ玉&#39;}
+
+// 2. テキストの追記 =&gt; element.textContent += &#39;Add-Text&#39;;
+robotamaType.textContent += &#39;試作1号機🔥&#39;
+
+console.log({robotamaType: robotamaType.textContent});
+    // {robotamaType: &#39;可愛いロボ玉試作1号機🔥&#39;}
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>テキストの削除</h3>
+
+<p>テキストの削除は空文字をtextContentに代入することで実装できます。</p>
+
+<p><span class="keiko_red">構文: element.textContent = '';</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h3 class=&quot;saitama&quot;&gt;飛んで埼玉！&lt;/h3&gt;
+
+&lt;button id=&quot;flyaway-saitama&quot; type=&quot;button&quot; onclick=&quot;FlyAwaySaitama()&quot;&gt;
+  これを押しては、いけません・・・
+&lt;/button&gt;
+
+&lt;script&gt;
+
+// 1. HTML-Elementを取得する
+const flyawayButton = document.querySelector(&#39;#flyaway-saitama&#39;);
+
+function FlyAwaySaitama (){    
+
+    // 2. テキストの削除　=&gt; element.textContent = &#39;&#39;;
+    saitama.textContent = &#39;&#39;;
+}
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>Sample-Code-全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;DOM-Text-操作🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;DOM-Text-操作するロボ玉🔥&lt;/h1&gt;
+
+    &lt;p&gt;取得した要素内のテキストの操作(取得・変更, 追記・削除)をしていきます。&lt;/p&gt;
+
+    &lt;h2&gt;1. テキストの取得&lt;/h2&gt;
+    &lt;p&gt;構文: let text = element.textContent;&lt;/p&gt;
+    &lt;p&gt;textContentプロパティを使ってテキストの取得ができます。&lt;/p&gt;
+
+    &lt;h2&gt;2. テキストの変更&lt;/h2&gt;
+    &lt;p&gt;構文: element.textContent = &#39;Hello&#39;;&lt;/p&gt;
+    &lt;p&gt;テキストの変更はtextContentに値を代入するだけです。&lt;/p&gt;
+    &lt;p&gt;既存のテキストは上書きされるので、注意です。&lt;/p&gt;
+
+    &lt;h2&gt;3. テキストの追記&lt;/h2&gt;
+    &lt;p&gt;構文: element.textContent += &#39;追加テキスト&#39;;&lt;/p&gt;
+    &lt;p&gt;既存のテキストに追加したいテキストをプラスします。&lt;/p&gt;
+
+    &lt;h2&gt;4. テキストの削除&lt;/h2&gt;
+    &lt;p&gt;構文: element.textContent = &#39;&#39;;&lt;/p&gt;
+    &lt;p&gt;textContentに空文字を代入することでテキストを削除することができます。&lt;/p&gt;
+    &lt;p&gt;テキストを削除することは、テキストを空文字に変更すると言うことですね。&lt;/p&gt;
+
+    &lt;h2&gt;Text-DOM-操作🔥&lt;/h2&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;ただのロボ玉🔥&lt;/h3&gt;
+
+    &lt;h3 class=&quot;robotama-type&quot;&gt;ロボ玉&lt;/h3&gt;
+
+    &lt;h3 class=&quot;gunma&quot;&gt;神聖グンマー帝国&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;Gunma()&quot;&gt;万歳🔥&lt;/button&gt;
+
+    &lt;h3 class=&quot;saitama&quot;&gt;飛んで埼玉！&lt;/h3&gt;
+    &lt;button id=&quot;flyaway-saitama&quot; type=&quot;button&quot; onclick=&quot;FlyAwaySaitama()&quot;&gt;これを押しては、いけません・・・&lt;/button&gt;
+
+    &lt;button id=&quot;alive-saitama&quot; type=&quot;button&quot; onclick=&quot;AliveSaitama()&quot; hidden&gt;復活の埼玉🔥&lt;/button&gt;
+
+    &lt;script&gt;
+
+        const robotama = document.querySelector(&#39;.robotama&#39;);
+        
+        // 1. テキストの取得 =&gt; element.textContent;
+        const roboText = robotama.textContent;
+        console.log({roboText});
+            // 
+
+
+        const robotamaType = document.querySelector(&#39;.robotama-type&#39;);
+        
+        robotamaType.textContent += &#39;試作1号機🔥&#39;
+
+        console.log({robotamaType: robotamaType.textContent});
+
+
+        let banzaiFlag = false;
+
+        function Gunma (){
+            if (!banzaiFlag) {
+                const gunma = document.querySelector(&#39;.gunma&#39;);
+                gunma.textContent += &#39;、万歳🔥&#39;;
+                banzaiFlag = true;
+            } else {
+                const gunma = document.querySelector(&#39;.gunma&#39;);
+                gunma.textContent = &#39;神聖グンマー帝国&#39;;
+                banzaiFlag = false;
+            }
+        }
+
+        const saitama = document.querySelector(&#39;.saitama&#39;);
+        const flyawayButton = document.querySelector(&#39;#flyaway-saitama&#39;);
+        const aliveButton = document.querySelector(&#39;#alive-saitama&#39;);
+
+        function FlyAwaySaitama (){    
+            saitama.textContent = &#39;&#39;;
+
+            flyawayButton.hidden = true;
+            aliveButton.hidden = false;
+        }
+
+        function AliveSaitama (){
+            saitama.textContent = &#39;飛んで埼玉🔥&#39;;
+
+            flyawayButton.hidden = false;
+            aliveButton.hidden = true;
+        }
+
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/ankouh/books/javascript-dom/viewer/b412c1">JavaScriptによるDOM操作入門: 要素の取得</a></li></ol>
+
+<h2>【おすすめ関連記事】</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-get.html
+</div><figcaption>【 DOM操作でHTML要素を取得する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-create.html
+</div><figcaption>【 DOM操作でHTML要素を作成して追加する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-delete.html
+</div><figcaption>【 DOM操作で要素の削除をする方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-attribute.html
+</div><figcaption>【 DOM操作でHTMLタグの属性を操作する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-style-css.html
+</div><figcaption>【 DOM操作でCSSを変更する方法 】</figcaption></figure>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

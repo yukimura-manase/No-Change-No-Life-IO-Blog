@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML入門】HTMLタグでのページ移動方法 | a,input,buttonタグ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML入門】HTMLタグでのページ移動方法 | a,input,buttonタグ</h1>
+<p class="post-meta">公開: 2022-08-28｜最終更新: 2022-08-28</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、HTMLタグでのページ移動・画面遷移方法について解説します。</p>
+
+<p>結論から言うと、HTMLタグでのページ移動はaタグ, inputタグ, buttonタグの3つのタグでそれぞれ実装できます。</p>
+
+<h2>aタグでのページ移動</h2>
+
+<p>aタグでのページ移動は、<span class="keiko_blue">href属性にURL-Pathを記述す</span>れば完了です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h3&gt;a-Tagでの画面遷移&lt;/h3&gt;
+&lt;a href=&quot;https://masanyon.com/&quot; target=&quot;_blank&quot;&gt;No Change No Life I/O🔥&lt;/a&gt;</code></pre></div>
+
+<h2>inputタグでのページ移動</h2>
+
+<p>inputタグでのページ移動は、onclickイベントを使います。</p>
+
+<p><span class="keiko_red">構文: onclick="location.href='URL-Path'"</span></p>
+
+<p>上記のように、onclickイベントに location.href='URL-Path' を記述します。</p>
+
+<p>また、前のページに戻る際には、history.back() で戻るボタンを実装できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h3&gt;input-Tagでの画面遷移&lt;/h3&gt;
+&lt;p&gt;input-Tag に onclick-Event で Page遷移するように記述する。&lt;/p&gt;
+&lt;p&gt;構文: onclick=&quot;location.href=&#39;URL-Path&#39;&quot;&lt;/p&gt;
+&lt;input type=&quot;button&quot; onclick=&quot;location.href=&#39;https://masanyon.com/&#39;&quot; value=&quot;Robotama-Home&quot; &gt;
+
+&lt;h4&gt;直前のPageに戻る場合&lt;/h4&gt;
+&lt;p&gt;構文: onclick=&quot;history.back()&quot;&lt;/p&gt;
+&lt;input type=&quot;button&quot; onclick=&quot;history.back()&quot; value=&quot;戻る&quot; &gt;</code></pre></div>
+
+<h2>buttonタグでのページ移動</h2>
+
+<p>buttonタグでのページ移動も、onclickイベントに location.href='URL-Path' を記述します。</p>
+
+<p><span class="keiko_red">構文: onclick="location.href='URL-Path'"</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>h3&gt;buttonタグでの画面遷移&lt;/h3&gt;
+&lt;p&gt;button-Tag に onclick-Event で Page遷移するように記述する。&lt;/p&gt;
+&lt;p&gt;構文: onclick=&quot;location.href=&#39;URL-Path&#39;&quot;&lt;/p&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;location.href=&#39;https://masanyon.com/&#39;&quot;&gt;グンマー帝国-Home&lt;/button&gt;
+
+&lt;h4&gt;直前のPageに戻る場合&lt;/h4&gt;
+&lt;p&gt;構文: onclick=&quot;history.back()&quot;&lt;/p&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;history.back()&quot;&gt;戻る&lt;/button&gt;</code></pre></div>
+
+<h2>Sample-Code-全文</h2>
+
+<p>Sample-Codeの全文を掲載するので活用してみてください。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/08/Page-Move-902x1024.jpg" alt="" class="wp-image-893"/><figcaption>【 Sample-Code実行 】</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Page-Moving-Test🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Page-Moving-Robotama🔥&lt;/h1&gt;
+
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;h3&gt;a-Tagでの画面遷移&lt;/h3&gt;
+            &lt;a href=&quot;https://masanyon.com/&quot; target=&quot;_blank&quot;&gt;No Change No Life I/O🔥&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;h3&gt;input-Tagでの画面遷移&lt;/h3&gt;
+            &lt;p&gt;input-Tag に onclick-Event で Page遷移するように記述する。&lt;/p&gt;
+            &lt;p&gt;構文: onclick=&quot;location.href=&#39;URL-Path&#39;&quot;&lt;/p&gt;
+            &lt;input type=&quot;button&quot; onclick=&quot;location.href=&#39;https://masanyon.com/&#39;&quot; value=&quot;Robotama-Home&quot; &gt;
+
+            &lt;h4&gt;直前のPageに戻る場合&lt;/h4&gt;
+            &lt;p&gt;構文: onclick=&quot;history.back()&quot;&lt;/p&gt;
+            &lt;input type=&quot;button&quot; onclick=&quot;history.back()&quot; value=&quot;戻る&quot; &gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;h3&gt;buttonタグでの画面遷移&lt;/h3&gt;
+            &lt;p&gt;button-Tag に onclick-Event で Page遷移するように記述する。&lt;/p&gt;
+            &lt;p&gt;構文: onclick=&quot;location.href=&#39;URL-Path&#39;&quot;&lt;/p&gt;
+            &lt;button type=&quot;button&quot; onclick=&quot;location.href=&#39;https://masanyon.com/&#39;&quot;&gt;グンマー帝国-Home&lt;/button&gt;
+
+            &lt;h4&gt;直前のPageに戻る場合&lt;/h4&gt;
+            &lt;p&gt;構文: onclick=&quot;history.back()&quot;&lt;/p&gt;
+            &lt;button type=&quot;button&quot; onclick=&quot;history.back()&quot;&gt;戻る&lt;/button&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;h3&gt;参考・引用&lt;/h3&gt;
+            &lt;a href=&quot;https://qiita.com/SUGISHIA/items/d4d8b48be48767c17815&quot;&gt;
+                inputタグ、buttonタグでの画面遷移の記述について
+            &lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/SUGISHIA/items/d4d8b48be48767c17815">inputタグ、buttonタグでの画面遷移の記述について</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

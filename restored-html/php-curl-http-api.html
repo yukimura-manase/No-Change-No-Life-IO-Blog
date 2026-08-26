@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPでAPIとHTTP通信 | curlの使い方(GET・POST・PUT・DELETE・JSON) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPでAPIとHTTP通信 | curlの使い方(GET・POST・PUT・DELETE・JSON)</h1>
+<p class="post-meta">公開: 2022-10-02｜最終更新: 2022-11-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPのcurlの使い方(GET・POST・PUT・DELETE・JSONの扱いなど)について解説します。</p>
+
+<p>実際に、APIとHTTP通信をするSampleCode付きなので、実践でも使いやすいはずです。</p>
+
+<h2>PHPのcurlでAPIとのHTTP通信を実装する</h2>
+
+<h3>curlの使い方 GET通信</h3>
+
+<p>PHPの curlの基本的な使い方のフローは次のとおりです。</p>
+
+<ol><li>curl_init関数で、curlの処理を始めるためのコネクションを開く。</li><li>HTTP通信のRequest-設定情報をSetする。</li><li>curl_exec関数で、curl(HTTP通信)を実行する。</li><li>curl_close関数で、curlのコネクションを閉じる。</li></ol>
+
+<p>上記が基本的なフローです。</p>
+
+<p><span class="keiko_blue">HTTPステータスコードなどの通信結果となるレスポンスヘッダー情報がほしい場合は、curl_getinfo関数で情報を取得</span>することができます。</p>
+
+<p>それでは、まずREST-APIとのGET通信を実施してみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// &lt; GET通信編 &gt;
+
+// 1. curlの処理を始めるためのコネクションを開く
+$get_curl = curl_init();
+
+$get_http_url = &#39;https://jsonplaceholder.typicode.com/todos/1&#39;;
+
+// 2. HTTP通信のRequest-設定情報をSetする
+curl_setopt($get_curl, CURLOPT_URL, $get_http_url); // url-setting
+curl_setopt($get_curl, CURLOPT_CUSTOMREQUEST, &quot;GET&quot;); // メソッド指定 Ver. GET
+curl_setopt($get_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;)); // HTTP-HeaderをSetting
+curl_setopt($get_curl, CURLOPT_SSL_VERIFYPEER, false); // サーバ証明書の検証は行わない。
+curl_setopt($get_curl, CURLOPT_SSL_VERIFYHOST, false);  
+curl_setopt($get_curl, CURLOPT_RETURNTRANSFER, true); // レスポンスを文字列で受け取る
+
+// 3. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$get_response = curl_exec($get_curl);
+
+// 4. HTTP通信の情報を得る
+$get_http_info = curl_getinfo($get_curl);
+
+// 5. curlの処理を終了 =&gt; コネクションを切断
+curl_close($get_curl);
+
+// 6. レスポンスを出力する
+var_export($get_response);
+// &lt; 出力結果 &gt;
+
+// &#39;{
+//     &quot;userId&quot;: 1,
+//     &quot;id&quot;: 1,
+//     &quot;title&quot;: &quot;delectus aut autem&quot;,
+//     &quot;completed&quot;: false
+//   }&#39;   
+</code></pre></div>
+
+<h3>curlの使い方 POST通信</h3>
+
+<p>REST-APIとのPOST通信を実施してみます。</p>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>
+// &lt; POST通信編 &gt;
+
+// 1. POSTしたいParameterを用意する
+$post_params = [
+    &quot;robotama&quot;=&gt; &quot;Kawaii&quot;, 
+    &quot;from&quot;=&gt; &quot;Gunma&quot;,
+];
+
+// 2. JSON形式で、Postするためにencoding
+$post_params_json = json_encode($post_params);
+
+$post_url = &quot;http://httpbin.org/post&quot;;
+
+// 3. curlの処理を始めるためのコネクションを開く =&gt; ここで URL をセットすることもできる！
+$post_curl = curl_init($post_url);
+
+// 4. HTTP通信のRequest-設定情報をSetする
+curl_setopt($post_curl, CURLOPT_CUSTOMREQUEST, &quot;POST&quot;); // メソッド指定 Ver. POST
+
+// JSONデータを送信するので、Content-type: application/json設定をset！
+curl_setopt($post_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;));
+curl_setopt($post_curl, CURLOPT_POSTFIELDS, $post_params_json); // パラメータをセット 
+curl_setopt($post_curl, CURLOPT_SSL_VERIFYPEER, false); // 証明書の検証を行わない
+curl_setopt($post_curl, CURLOPT_SSL_VERIFYHOST, false);
+curl_setopt($post_curl, CURLOPT_RETURNTRANSFER, true); // レスポンスを文字列で受け取る
+
+// 5. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$post_response = curl_exec($post_curl);
+
+$post_http_info = curl_getinfo($post_curl);
+
+// 6. curlの処理を終了 =&gt; コネクションを切断
+curl_close($post_curl);
+
+// 7. レスポンスを出力する
+var_export($post_response);
+// &lt; 出力結果 &gt;
+// &#39;{
+//     &quot;args&quot;: {}, 
+//     &quot;data&quot;: &quot;{\\&quot;robotama\\&quot;:\\&quot;Kawaii\\&quot;,\\&quot;from\\&quot;:\\&quot;Gunma\\&quot;}&quot;, 
+//     &quot;files&quot;: {}, 
+//     &quot;form&quot;: {}, 
+//     &quot;headers&quot;: {
+//       &quot;Accept&quot;: &quot;*/*&quot;, 
+//       &quot;Content-Length&quot;: &quot;36&quot;, 
+//       &quot;Content-Type&quot;: &quot;application/json&quot;, 
+//       &quot;Host&quot;: &quot;httpbin.org&quot;, 
+//       &quot;X-Amzn-Trace-Id&quot;: &quot;Root=1-63390244-1bc0b2dd316c135336fa04a5&quot;
+//     }, 
+//     &quot;json&quot;: {
+//       &quot;from&quot;: &quot;Gunma&quot;, 
+//       &quot;robotama&quot;: &quot;Kawaii&quot;
+//     }, 
+//     &quot;origin&quot;: &quot;126.247.62.196&quot;, 
+//     &quot;url&quot;: &quot;http://httpbin.org/post&quot;
+//   }&#39;</code></pre></div>
+
+<h3>curlの使い方 PUT通信</h3>
+
+<p>REST-APIとのPUT通信を実施してみます。</p>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>
+// &lt; PUT通信編 &gt;
+
+$put_params = [
+    &quot;robotama&quot;=&gt; &quot;Kawaii&quot;, 
+    &quot;purupuru&quot;=&gt; &quot;true&quot;,
+];
+
+// JSON形式で、Postするためにencoding
+$put_params_json = json_encode($put_params);
+
+$put_url = &quot;http://httpbin.org/put&quot;;
+
+// 1. curlの処理を始めるためのコネクションを開く =&gt; ここで URL をセットすることもできる！
+$put_curl = curl_init($put_url);
+
+// 2. HTTP通信のRequest-設定情報をSetする
+curl_setopt($put_curl, CURLOPT_CUSTOMREQUEST, &quot;PUT&quot;); // メソッド指定
+curl_setopt($put_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;));
+curl_setopt($put_curl, CURLOPT_POSTFIELDS, $put_params_json);
+curl_setopt($put_curl, CURLOPT_SSL_VERIFYPEER, false);  // サーバ証明書の検証は行わない。
+curl_setopt($put_curl, CURLOPT_SSL_VERIFYHOST, false); 
+curl_setopt($put_curl, CURLOPT_RETURNTRANSFER, true);   // レスポンスを文字列で受け取る
+
+// 3. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$put_response = curl_exec($put_curl);
+
+$put_http_info = curl_getinfo($put_curl);
+
+// 4. curlの処理を終了 =&gt; コネクションを切断
+curl_close($put_curl);
+
+
+// 5. レスポンスを出力する
+var_export($put_response);
+// &lt; 出力結果 &gt;
+// &#39;{
+//   &quot;args&quot;: {}, 
+//   &quot;data&quot;: &quot;{\\&quot;robotama\\&quot;:\\&quot;Kawaii\\&quot;,\\&quot;purupuru\\&quot;:\\&quot;true\\&quot;}&quot;, 
+//   &quot;files&quot;: {}, 
+//   &quot;form&quot;: {}, 
+//   &quot;headers&quot;: {
+//     &quot;Accept&quot;: &quot;*/*&quot;, 
+//     &quot;Content-Length&quot;: &quot;39&quot;, 
+//     &quot;Content-Type&quot;: &quot;application/json&quot;, 
+//     &quot;Host&quot;: &quot;httpbin.org&quot;, 
+//     &quot;X-Amzn-Trace-Id&quot;: &quot;Root=1-63390327-723b23de4f5cf4ed252d51ae&quot;
+//   }, 
+//   &quot;json&quot;: {
+//     &quot;purupuru&quot;: &quot;true&quot;, 
+//     &quot;robotama&quot;: &quot;Kawaii&quot;
+//   }, 
+//   &quot;origin&quot;: &quot;126.247.62.196&quot;, 
+//   &quot;url&quot;: &quot;http://httpbin.org/put&quot;
+// }&#39;                          
+
+</code></pre></div>
+
+<h3>curlの使い方 DELETE通信</h3>
+
+<p>REST-APIとのDELETE通信を実施してみます。</p>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>
+// &lt; DELETE通信編 &gt;
+
+$delete_params = [
+    &quot;robotama&quot;=&gt; &quot;purupuru&quot;, 
+    &quot;gunma&quot;=&gt; &quot;teikoku&quot;,
+];
+
+// JSON形式で、Postするためにencoding
+$delete_params_json = json_encode($delete_params);
+
+$delete_url = &quot;http://httpbin.org/delete&quot;;
+
+// 1. curlの処理を始めるためのコネクションを開く =&gt; ここで URL をセットすることもできる！
+$delete_curl = curl_init($delete_url);
+
+// 2. HTTP通信のRequest-設定情報をSetする
+curl_setopt($delete_curl, CURLOPT_CUSTOMREQUEST, &quot;DELETE&quot;);   // メソッド指定
+curl_setopt($delete_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;));  // HTTP-HeaderをSetting
+curl_setopt($delete_curl, CURLOPT_POSTFIELDS, $delete_params_json); // PUT-method =&gt; PostFieleds =&gt; Request-Params: json_encode(value);
+curl_setopt($delete_curl, CURLOPT_SSL_VERIFYPEER, false);  // サーバ証明書の検証は行わない。
+curl_setopt($delete_curl, CURLOPT_SSL_VERIFYHOST, false); 
+curl_setopt($delete_curl, CURLOPT_RETURNTRANSFER, true);   // レスポンスを文字列で受け取る
+
+// 3. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$delete_response = curl_exec($delete_curl);
+
+$delete_http_info = curl_getinfo($delete_curl);
+
+// 4. curlの処理を終了 =&gt; コネクションを切断
+curl_close($delete_curl);
+
+// 5. レスポンスを出力する
+var_export($delete_response);
+// &lt; 出力結果 &gt;
+// &#39;{
+//     &quot;args&quot;: {}, 
+//     &quot;data&quot;: &quot;{\\&quot;robotama\\&quot;:\\&quot;purupuru\\&quot;,\\&quot;gunma\\&quot;:\\&quot;teikoku\\&quot;}&quot;, 
+//     &quot;files&quot;: {}, 
+//     &quot;form&quot;: {}, 
+//     &quot;headers&quot;: {
+//       &quot;Accept&quot;: &quot;*/*&quot;, 
+//       &quot;Content-Length&quot;: &quot;41&quot;, 
+//       &quot;Content-Type&quot;: &quot;application/json&quot;, 
+//       &quot;Host&quot;: &quot;httpbin.org&quot;, 
+//       &quot;X-Amzn-Trace-Id&quot;: &quot;Root=1-633904f0-4cee1c065b2fd13c7c4ca92b&quot;
+//     }, 
+//     &quot;json&quot;: {
+//       &quot;gunma&quot;: &quot;teikoku&quot;, 
+//       &quot;robotama&quot;: &quot;purupuru&quot;
+//     }, 
+//     &quot;origin&quot;: &quot;126.247.62.196&quot;, 
+//     &quot;url&quot;: &quot;http://httpbin.org/delete&quot;
+//   }&#39;              </code></pre></div>
+
+<h2>SampleCode全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// &lt; PHPでREST-APIとHTTP通信をする | PHPのcurlの使い方(GET・POST・PUT・DELETE・JSON) &gt;
+
+// &lt; GET通信編 &gt;
+
+// 1. curlの処理を始めるためのコネクションを開く
+$get_curl = curl_init();
+
+$get_http_url = &#39;https://jsonplaceholder.typicode.com/todos/1&#39;;
+
+// 2. HTTP通信のRequest-設定情報をSetする
+curl_setopt($get_curl, CURLOPT_URL, $get_http_url); // url-setting
+curl_setopt($get_curl, CURLOPT_CUSTOMREQUEST, &quot;GET&quot;); // メソッド指定 Ver. GET
+curl_setopt($get_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;)); // HTTP-HeaderをSetting
+curl_setopt($get_curl, CURLOPT_SSL_VERIFYPEER, false); // サーバ証明書の検証は行わない。
+curl_setopt($get_curl, CURLOPT_SSL_VERIFYHOST, false);  
+curl_setopt($get_curl, CURLOPT_RETURNTRANSFER, true); // レスポンスを文字列で受け取る
+
+// 3. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$get_response = curl_exec($get_curl);
+
+// 4. HTTP通信の情報を得る
+$get_http_info = curl_getinfo($get_curl);
+
+// 5. curlの処理を終了 =&gt; コネクションを切断
+curl_close($get_curl);
+
+// 6. レスポンスを出力する
+var_export($get_response);
+// &lt; 出力結果 &gt;
+
+// &#39;{
+//     &quot;userId&quot;: 1,
+//     &quot;id&quot;: 1,
+//     &quot;title&quot;: &quot;delectus aut autem&quot;,
+//     &quot;completed&quot;: false
+//   }&#39;   
+
+echo &#39;--------------------------------------------------------&#39;.&quot;\n&quot;;
+
+// 7. HTTP通信の情報を確認する
+var_export($get_http_info);
+// &lt; 出力結果 &gt;
+
+// &#39;array (
+//     &#39;url&#39; =&gt; &#39;https://jsonplaceholder.typicode.com/todos/1&#39;,
+//     &#39;content_type&#39; =&gt; &#39;application/json; charset=utf-8&#39;,
+//     &#39;http_code&#39; =&gt; 200,
+//     &#39;header_size&#39; =&gt; 974,
+//     &#39;request_size&#39; =&gt; 104,
+//     &#39;filetime&#39; =&gt; -1,
+//     &#39;ssl_verify_result&#39; =&gt; 20,
+//     &#39;redirect_count&#39; =&gt; 0,
+//     &#39;total_time&#39; =&gt; 0.288889,
+//     &#39;namelookup_time&#39; =&gt; 0.012099,
+//     &#39;connect_time&#39; =&gt; 0.057042,
+//     &#39;pretransfer_time&#39; =&gt; 0.227764,
+//     &#39;size_upload&#39; =&gt; 0.0,
+//     &#39;size_download&#39; =&gt; 83.0,
+//     &#39;speed_download&#39; =&gt; 287.0,
+//     &#39;speed_upload&#39; =&gt; 0.0,
+//     &#39;download_content_length&#39; =&gt; 83.0,
+//     &#39;upload_content_length&#39; =&gt; 0.0,
+//     &#39;starttransfer_time&#39; =&gt; 0.288787,
+//     &#39;redirect_time&#39; =&gt; 0.0,
+//     &#39;redirect_url&#39; =&gt; &#39;&#39;,
+//     &#39;primary_ip&#39; =&gt; &#39;2606:4700:3033::6815:3a1e&#39;,
+//     &#39;certinfo&#39; =&gt; 
+//     array (
+//     ),
+//     &#39;primary_port&#39; =&gt; 443,
+//     &#39;local_ip&#39; =&gt; &#39;2400:2200:83:8fa5:cdfa:fb52:20d2:647e&#39;,
+//     &#39;local_port&#39; =&gt; 58760,
+//     &#39;http_version&#39; =&gt; 3,
+//     &#39;protocol&#39; =&gt; 2,
+//     &#39;ssl_verifyresult&#39; =&gt; 0,
+//     &#39;scheme&#39; =&gt; &#39;HTTPS&#39;,
+//     &#39;appconnect_time_us&#39; =&gt; 227449,
+//     &#39;connect_time_us&#39; =&gt; 57042,
+//     &#39;namelookup_time_us&#39; =&gt; 12099,
+//     &#39;pretransfer_time_us&#39; =&gt; 227764,
+//     &#39;redirect_time_us&#39; =&gt; 0,
+//     &#39;starttransfer_time_us&#39; =&gt; 288787,
+//     &#39;total_time_us&#39; =&gt; 288889,
+//   )&#39;
+
+echo &#39;--------------------------------------------------------&#39;.&quot;\n&quot;;
+
+// &lt; POST通信編 &gt;
+
+// 1. POSTしたいParameterを用意する
+$post_params = [
+    &quot;robotama&quot;=&gt; &quot;Kawaii&quot;, 
+    &quot;from&quot;=&gt; &quot;Gunma&quot;,
+];
+
+// 2. JSON形式で、Postするためにencoding
+$post_params_json = json_encode($post_params);
+
+$post_url = &quot;http://httpbin.org/post&quot;;
+
+// 3. curlの処理を始めるためのコネクションを開く =&gt; ここで URL をセットすることもできる！
+$post_curl = curl_init($post_url);
+
+// 4. HTTP通信のRequest-設定情報をSetする
+curl_setopt($post_curl, CURLOPT_CUSTOMREQUEST, &quot;POST&quot;); // メソッド指定 Ver. POST
+
+// JSONデータを送信するので、Content-type: application/json設定をset！
+curl_setopt($post_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;));
+curl_setopt($post_curl, CURLOPT_POSTFIELDS, $post_params_json); // パラメータをセット 
+curl_setopt($post_curl, CURLOPT_SSL_VERIFYPEER, false); // 証明書の検証を行わない
+curl_setopt($post_curl, CURLOPT_SSL_VERIFYHOST, false);
+curl_setopt($post_curl, CURLOPT_RETURNTRANSFER, true); // レスポンスを文字列で受け取る
+
+// 5. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$post_response = curl_exec($post_curl);
+
+$post_http_info = curl_getinfo($post_curl);
+
+// 6. curlの処理を終了 =&gt; コネクションを切断
+curl_close($post_curl);
+
+// 7. レスポンスを出力する
+var_export($post_response);
+// &lt; 出力結果 &gt;
+// &#39;{
+//     &quot;args&quot;: {}, 
+//     &quot;data&quot;: &quot;{\\&quot;robotama\\&quot;:\\&quot;Kawaii\\&quot;,\\&quot;from\\&quot;:\\&quot;Gunma\\&quot;}&quot;, 
+//     &quot;files&quot;: {}, 
+//     &quot;form&quot;: {}, 
+//     &quot;headers&quot;: {
+//       &quot;Accept&quot;: &quot;*/*&quot;, 
+//       &quot;Content-Length&quot;: &quot;36&quot;, 
+//       &quot;Content-Type&quot;: &quot;application/json&quot;, 
+//       &quot;Host&quot;: &quot;httpbin.org&quot;, 
+//       &quot;X-Amzn-Trace-Id&quot;: &quot;Root=1-63390244-1bc0b2dd316c135336fa04a5&quot;
+//     }, 
+//     &quot;json&quot;: {
+//       &quot;from&quot;: &quot;Gunma&quot;, 
+//       &quot;robotama&quot;: &quot;Kawaii&quot;
+//     }, 
+//     &quot;origin&quot;: &quot;126.247.62.196&quot;, 
+//     &quot;url&quot;: &quot;http://httpbin.org/post&quot;
+//   }&#39;
+
+echo &#39;--------------------------------------------------------&#39;.&quot;\n&quot;;
+
+// &lt; PUT通信編 &gt;
+
+$put_params = [
+    &quot;robotama&quot;=&gt; &quot;Kawaii&quot;, 
+    &quot;purupuru&quot;=&gt; &quot;true&quot;,
+];
+
+// JSON形式で、Postするためにencoding
+$put_params_json = json_encode($put_params);
+
+$put_url = &quot;http://httpbin.org/put&quot;;
+
+// 1. curlの処理を始めるためのコネクションを開く =&gt; ここで URL をセットすることもできる！
+$put_curl = curl_init($put_url);
+
+// 2. HTTP通信のRequest-設定情報をSetする
+curl_setopt($put_curl, CURLOPT_CUSTOMREQUEST, &quot;PUT&quot;); // メソッド指定
+curl_setopt($put_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;));
+curl_setopt($put_curl, CURLOPT_POSTFIELDS, $put_params_json);
+curl_setopt($put_curl, CURLOPT_SSL_VERIFYPEER, false);  // サーバ証明書の検証は行わない。
+curl_setopt($put_curl, CURLOPT_SSL_VERIFYHOST, false); 
+curl_setopt($put_curl, CURLOPT_RETURNTRANSFER, true);   // レスポンスを文字列で受け取る
+
+// 3. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$put_response = curl_exec($put_curl);
+
+$put_http_info = curl_getinfo($put_curl);
+
+// 4. curlの処理を終了 =&gt; コネクションを切断
+curl_close($put_curl);
+
+
+// 5. レスポンスを出力する
+var_export($put_response);
+// &lt; 出力結果 &gt;
+// &#39;{
+//   &quot;args&quot;: {}, 
+//   &quot;data&quot;: &quot;{\\&quot;robotama\\&quot;:\\&quot;Kawaii\\&quot;,\\&quot;purupuru\\&quot;:\\&quot;true\\&quot;}&quot;, 
+//   &quot;files&quot;: {}, 
+//   &quot;form&quot;: {}, 
+//   &quot;headers&quot;: {
+//     &quot;Accept&quot;: &quot;*/*&quot;, 
+//     &quot;Content-Length&quot;: &quot;39&quot;, 
+//     &quot;Content-Type&quot;: &quot;application/json&quot;, 
+//     &quot;Host&quot;: &quot;httpbin.org&quot;, 
+//     &quot;X-Amzn-Trace-Id&quot;: &quot;Root=1-63390327-723b23de4f5cf4ed252d51ae&quot;
+//   }, 
+//   &quot;json&quot;: {
+//     &quot;purupuru&quot;: &quot;true&quot;, 
+//     &quot;robotama&quot;: &quot;Kawaii&quot;
+//   }, 
+//   &quot;origin&quot;: &quot;126.247.62.196&quot;, 
+//   &quot;url&quot;: &quot;http://httpbin.org/put&quot;
+// }&#39;                          
+
+echo &#39;--------------------------------------------------------&#39;.&quot;\n&quot;;
+
+// &lt; DELETE通信編 &gt;
+
+$delete_params = [
+    &quot;robotama&quot;=&gt; &quot;purupuru&quot;, 
+    &quot;gunma&quot;=&gt; &quot;teikoku&quot;,
+];
+
+// JSON形式で、Postするためにencoding
+$delete_params_json = json_encode($delete_params);
+
+$delete_url = &quot;http://httpbin.org/delete&quot;;
+
+// 1. curlの処理を始めるためのコネクションを開く =&gt; ここで URL をセットすることもできる！
+$delete_curl = curl_init($delete_url);
+
+// 2. HTTP通信のRequest-設定情報をSetする
+curl_setopt($delete_curl, CURLOPT_CUSTOMREQUEST, &quot;DELETE&quot;);   // メソッド指定
+curl_setopt($delete_curl, CURLOPT_HTTPHEADER, array(&quot;Content-type: application/json&quot;));  // HTTP-HeaderをSetting
+curl_setopt($delete_curl, CURLOPT_POSTFIELDS, $delete_params_json); // PUT-method =&gt; PostFieleds =&gt; Request-Params: json_encode(value);
+curl_setopt($delete_curl, CURLOPT_SSL_VERIFYPEER, false);  // サーバ証明書の検証は行わない。
+curl_setopt($delete_curl, CURLOPT_SSL_VERIFYHOST, false); 
+curl_setopt($delete_curl, CURLOPT_RETURNTRANSFER, true);   // レスポンスを文字列で受け取る
+
+// 3. curl(HTTP通信)を実行する =&gt; レスポンスを変数に入れる
+$delete_response = curl_exec($delete_curl);
+
+$delete_http_info = curl_getinfo($delete_curl);
+
+// 4. curlの処理を終了 =&gt; コネクションを切断
+curl_close($delete_curl);
+
+// 5. レスポンスを出力する
+var_export($delete_response);
+// &lt; 出力結果 &gt;
+// &#39;{
+//     &quot;args&quot;: {}, 
+//     &quot;data&quot;: &quot;{\\&quot;robotama\\&quot;:\\&quot;purupuru\\&quot;,\\&quot;gunma\\&quot;:\\&quot;teikoku\\&quot;}&quot;, 
+//     &quot;files&quot;: {}, 
+//     &quot;form&quot;: {}, 
+//     &quot;headers&quot;: {
+//       &quot;Accept&quot;: &quot;*/*&quot;, 
+//       &quot;Content-Length&quot;: &quot;41&quot;, 
+//       &quot;Content-Type&quot;: &quot;application/json&quot;, 
+//       &quot;Host&quot;: &quot;httpbin.org&quot;, 
+//       &quot;X-Amzn-Trace-Id&quot;: &quot;Root=1-633904f0-4cee1c065b2fd13c7c4ca92b&quot;
+//     }, 
+//     &quot;json&quot;: {
+//       &quot;gunma&quot;: &quot;teikoku&quot;, 
+//       &quot;robotama&quot;: &quot;purupuru&quot;
+//     }, 
+//     &quot;origin&quot;: &quot;126.247.62.196&quot;, 
+//     &quot;url&quot;: &quot;http://httpbin.org/delete&quot;
+//   }&#39;              
+</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li>PHP：foreachのループを抜ける方法、又はスキップ</li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

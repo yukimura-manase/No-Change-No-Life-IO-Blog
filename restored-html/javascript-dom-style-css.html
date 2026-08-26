@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】DOM操作でCSS(スタイル)を変更する方法 | element.style | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】DOM操作でCSS(スタイル)を変更する方法 | element.style</h1>
+<p class="post-meta">公開: 2022-09-04｜最終更新: 2022-09-04</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptのDOM操作でCSS(スタイル)を変更する方法を見ていきます。</p>
+
+<h2>DOMでCSS(スタイル)を変更する方法とルール</h2>
+
+<h3>「element.style.style属性名 = "styleの値";」の形でStyleを操作できる</h3>
+
+<p><span class="keiko_red">DOMでCSS(スタイル)を変更する際は、指定したHTML要素の「style」プロパティを通して操作</span>します。</p>
+
+<p><span class="keiko_blue">構文: element.style.style属性名 = "styleの値";</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const robotama = document.querySelector(&#39;.robotama&#39;);
+
+// 1. DOM操作でStyle操作 =&gt; element.style.style-key = &quot;style-value&quot;;
+robotama.style.color = &quot;blue&quot;;</code></pre></div>
+
+<h3>CSSのプロパティに「 - 」が入る場合「 - 」の部分は大文字にする</h3>
+
+<p><span class="keiko_red">CSSのプロパティに「 - 」が入る場合は、大文字にする</span>というルールがあるので注意してください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const robotamaProject = document.getElementById(&#39;robotama-project&#39;);
+
+// 2. CSSのプロパティに「 - 」が入る場合は、大文字にする
+robotamaProject.style.textDecoration = &quot;underline&quot;;</code></pre></div>
+
+<h3>複数のスタイルを指定する場合は「style.cssText = "key: value; key:value";」の形とする</h3>
+
+<p><span class="keiko_red">DOM操作で複数のStyleを変更したい場合は、「 style.cssText 」を使用する</span>ことで一度に複数のStyleを指定することができます。</p>
+
+<p><span class="keiko_blue">構文: element.style.cssText = "key: value; key: value";</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const gunma = document.getElementById(&#39;gunma&#39;);
+
+// 3. 複数のStyle指定 =&gt; element.style.cssText = &quot;key: value; key: value&quot;;
+gunma.style.cssText = &quot;color: red; font-size: 20px;&quot;;</code></pre></div>
+
+<h2>Sample-Code全文とHTML実行イメージ</h2>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/4947a65252207ddcb56f0b7c231bc45e-1024x592.jpg" alt="" class="wp-image-937"/><figcaption>【 HTML実行イメージ 】 </figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;DOM-Style&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;DOM-操作でStyleを変更するロボ玉🔥&lt;/h1&gt;
+    
+    &lt;h2&gt;CSS(スタイル)を変更する方法とルール&lt;/h2&gt;
+
+    &lt;h2&gt;1. styleプロパティを「.(ドット)」でつなげたものに、スタイルの値を代入する&lt;/h2&gt;
+    &lt;p&gt;Sample: element.style.color=&quot;blue&quot;;&lt;/p&gt;
+
+    &lt;h2&gt;2. CSSのプロパティに「-(ハイフン)」を含む場合,直後のアルファベットを大文字にする&lt;/h2&gt;
+    &lt;p&gt;Sample: element.style.textDecoration =&quot;underline&quot;;&lt;/p&gt;
+
+    &lt;h2&gt;3. 複数のスタイルを指定する場合&lt;/h2&gt;
+    &lt;p&gt;Sample: element.style.cssText=&quot;color:blue; text-decoration:underline;&quot;;&lt;/p&gt;
+
+    &lt;h2&gt;DOM-Style-操作-Test🔥&lt;/h2&gt;
+
+    &lt;h3 class=&quot;robotama&quot;&gt;ただのロボ玉🔥&lt;/h3&gt;
+
+    &lt;div id=&quot;robotama-project&quot;&gt;
+        &lt;h3 class=&quot;project&quot;&gt;ロボ玉開発計画🔥&lt;/h3&gt;
+        &lt;ol&gt;
+            &lt;li&gt;ロボ玉試作1号機🔥&lt;/li&gt;
+            &lt;li&gt;ロボ玉試作2号機🔥&lt;/li&gt;
+            &lt;li&gt;ロボ玉試作3号機🔥&lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;button type=&quot;button&quot;&gt;ロボ玉🔥&lt;/button&gt;
+    &lt;/div&gt;
+    
+    &lt;h3 id=&quot;gunma&quot;&gt;神聖グンマー帝国🔥&lt;/h3&gt;
+
+    &lt;h3&gt;参考・引用&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://qiita.com/iwasaki-hub/items/d1b91f262298735a5d89&quot; target=&quot;_blank&quot;&gt;JavaScript DOM操作でCSS（スタイル）の変更を行う&lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;script&gt;
+
+        const robotama = document.querySelector(&#39;.robotama&#39;);
+
+        // 1. DOM操作でStyle操作 =&gt; element.style.style-key = &quot;style-value&quot;;
+        robotama.style.color = &quot;blue&quot;;
+
+        console.log({RobotamaStyle: robotama.style});
+
+        const robotamaProject = document.getElementById(&#39;robotama-project&#39;);
+
+        // 2. CSSのプロパティに「 - 」が入る場合は、大文字にする
+        robotamaProject.style.textDecoration = &quot;underline&quot;;
+
+        console.log({ProjectStyle: robotamaProject.style});
+
+        const gunma = document.getElementById(&#39;gunma&#39;);
+
+        // 3. 複数のStyle指定 =&gt; element.style.cssText = &quot;style-key: style-value;&quot;;
+        gunma.style.cssText = &quot;color: red; font-size: 20px;&quot;;
+
+        console.log({GunmaStyle: gunma.style});
+
+
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/iwasaki-hub/items/d1b91f262298735a5d89">JavaScript DOM操作でCSS（スタイル）の変更を行う</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】asとは？型アサーションとは？ | 型アノテーションとの違いも解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】asとは？型アサーションとは？ | 型アノテーションとの違いも解説</h1>
+<p class="post-meta">公開: 2022-07-21｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptでの「as」(Type-Assertion)について解説していきます。</p>
+
+<h2>「as」とは何か？なぜ「as」なのか？</h2>
+
+<p>TypeScriptだとでてくる「 as 」とは何なのでしょうか？</p>
+
+<p>迷えるTypeScript使いの指南書『サバイバルTypeScript』から引用します。</p>
+
+<blockquote class="wp-block-quote"><p>TypeScriptには、型推論を上書きする機能があります。</p><p>その機能を型アサーション(type assertion)と言います。</p><p>TypeScriptコンパイラーはコードをヒントに型を推論してくれます。</p><p>その型推論は非常に知的ですが、場合によってはコンパイラーよりもプログラマーがより正確な型を知っている場合があります。</p><p>そのような場合は、型アサーションを用いるとコンパイラーに型を伝えることができます。</p><p>型アサーションはコンパイラに「私を信じて！私のほうが型に詳しいから」と伝えるようなものです。</p><cite>引用元： <a href="https://typescriptbook.jp/reference/values-types-variables/type-assertion-as">型アサーション「as」(type assertion) - サバイバルTypeScript</a></cite></blockquote>
+
+<p>上記に明記されているように、</p>
+
+<p><span class="keiko_blue">「 as 」は「型アサーション」(Type-Assertion) と言うTypeScriptの機能</span>であり、</p>
+
+<p><span class="keiko_red">「型推論」された変数の「型」を宣言的・明示的に「上書きする」ための記法</span>です。</p>
+
+<p>ちなみに「Assertion」は、 主張, 断言, 明言 と言った意味の英単語です。</p>
+
+<p>英語のType-Assertionを直訳すると「型の明言」と言ったところなので、「型」宣言的・明示的に「上書きする」ための機能であることをそのまま表してくれています。</p>
+
+<p>次に、なぜ「 as 」なのか？</p>
+
+<p>これは「 Assertion 」の「 As 」と英単語の「 as 」、両方をかけていると思われます。</p>
+
+<p><span class="keiko_blue">英語の「 as 」は「 = 」のニュアンス(Nuance)を持っています。</span></p>
+
+<p>なので英語ネイティブの感覚からすると「 as 」を使って「型」を宣言するのは、宣言的・明示的に開発者が「 = 」で「型」を後から結びつけている(上書きする)ようなものだと思います。</p>
+
+<h2>「 as 」(Type-Assertion)は、どんなタイミングで必要なのか？</h2>
+
+<p>「 as 」の意味や、なぜ「 as 」なのか理解したところで、実際のところ「 as 」は、どんなタイミングで必要になってくるのか気になりませんか？</p>
+
+<p>「 as 」が必要になるタイミングは、決まっています。</p>
+
+<p>それは<span class="keiko_red">TypeScriptのCompilerによる「型推論」が裏目にでるケース</span>です。</p>
+
+<p>それではCode上で、「型推論」が裏目にでるケースを見ていきましょう！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Error-Pattern &gt;
+
+// 1. TypeScriptのCompilerが「 {} 」(空-Object)と判定をする!
+const robo = {};
+
+// 2. 「key & value」を追加しようとすると「型-Error」が発生する！
+robo.robotama = &#39;ロボ玉&#39;;</code></pre></div>
+
+<p>上記のような<span class="keiko_blue">Compilerによる「型推論」(初期の型定義)から上書きしたい場合に「 as 」を使います！</span></p>
+
+<p>具体的には、次のように記述します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Success-Pattern &gt;
+
+// 1. 事前にkey & value を定義する =&gt; Data-Fetchなどで後から追加される値を定義する！
+interface Robotama {
+    robotama: string;
+}
+
+// 2. 「 as 」を使って「型推論」を上書きする！
+const robo = {} as Robotama;
+
+// 3. Success！
+robo.robotama = &#39;ロボ玉&#39;; </code></pre></div>
+
+<p>上記の処理を日本語でまとめると、次のようになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Success-Pattern-処理-言語化</span><pre><code>1. TypeScriptのCompilerが「 {} 」(空-Object)と判定をする => 「型推論」であり「初期の型定義」
+2. しかし、このObjectには、後からDataが追加される予定である。
+3. そこで、Data-Fetchなどで後から追加されるであろう値を定義した「型」を用意する。
+4. 「 as 」で「型推論」を上書きする！
+5. 「 as 」上書きされた「宣言的・明示的な型」によって、Success！</code></pre></div>
+
+<h2>ダブル・アサーション(Double-Assertion)</h2>
+
+<p>「 as 」は、二重がけすることができます。</p>
+
+<p><span class="keiko_blue">「any」や「unknown」を通すことで、型を自由にAssertionできます。</span></p>
+
+<p>ただ、この技はErrorの温床に可能性が高いので、基本的に使用しない方がいいと思います。</p>
+
+<p>TypeScriptで型-Checkしている意味がなくなるわけですから・・・</p>
+
+<p>ただし、場合によっては有効な場合もあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; Double-Assertion &gt;
+
+const numValue = 123;
+
+// 1.「any」を通した「Double-Assertion」で型-Check-Through！
+const strValue = numValue as any as string; 
+
+// 2.「unknown」を通した「Double-Assertion」で型-Check-Through！
+const booleanValue = numValue as unknown as boolean;
+
+// 3. 基本的にErrorの温床になるので使用しない！
+// TypeScriptを使用する意味がなくなる・・・
+
+// 4. 場合によっては、有効な場合も、、、
+
+// 5. anyを間に挟むことで「Event」を「HTMLElement」として扱える！
+const eventHandler = (event: Event) =&gt; {
+    let element = event as any as HTMLElement;
+}</code></pre></div>
+
+<h2>型-アサーションとキャストは違います！</h2>
+
+<p>Type-Assertion(型-アサーション)とCast(キャスト)は違います！</p>
+
+<blockquote class="wp-block-quote"><p>型アサーションは、他の言語のキャストに似ています。</p><p>キャストとは、実行時にある値の型を別の型に変換することです。</p><p>型アサーションは、実行時に影響しません。</p><p>値の型変換はしないのです。</p><p>あくまでコンパイル時にコンパイラーに型を伝えるだけです。</p><p>コンパイラーはその情報を手がかりに、コードをチェックします。</p><p>型アサーションはキャストではないため、TypeScriptでは型アサーションをキャストとは呼ばないことになっています。</p><p>実行時に型変換をするには、そのためのロジックを書く必要があります。</p><cite>引用元： <a href="https://typescriptbook.jp/reference/values-types-variables/type-assertion-as">型アサーション「as」(type assertion) - サバイバルTypeScript</a></cite></blockquote>
+
+<p>今までの説明や、上記の引用に記述のあるとおり、</p>
+
+<p><span class="keiko_red">Type-Assertionは「型の宣言的・明示的な上書き」であり、Castは「実行時の型を変換する」こと</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; Cast(型変換) &gt;
+
+// 1. Number() でCast(型変換)している！
+const num: number = Number(&#39;123&#39;);
+
+console.log(typeof num); // number
+
+console.log({num}); // {num: 123}</code></pre></div>
+
+<h2>型アサーションと型アノテーションは違います！</h2>
+
+<p>Type-Assertion(型-アサーション)とType-Annotation(型-アノテーション)は名前が似ていますが、違います！</p>
+
+<blockquote class="wp-block-quote"><p>型アサーションと型アノテーション(type annotation)は名前が似ているためかしばしば混同されます。</p><p>本書では型アノテーションを「型注釈」と表記しています。</p><p>この2つはTypeScriptの異なる機能です。</p><p>型注釈は、コンパイラーに「この変数に代入できるのはこの型だよ」と伝えるものです。</p><p>コンパイラーは型注釈をヒントに、その型に値が代入可能かどうかをチェックし、代入できないことが分かり次第報告してきます。</p><p>一方、型アサーションはコンパイラーに「君はこの型だと思ってるかもしれないけど、本当はこの型だよ」と型推論の不正確さを伝えるものです。</p><cite>引用元： <a href="https://typescriptbook.jp/reference/values-types-variables/type-assertion-as">型アサーション「as」(type assertion) - サバイバルTypeScript</a></cite></blockquote>
+
+<p>今までの説明や、上記の引用に記述のあるとおり、</p>
+
+<p><span class="keiko_red">Type-Assertionは「型の宣言的・明示的な上書き」であり、Type-Annotationは「型を伝える」こと</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; 型推論-型注釈-TypeAssertion-比較 &gt;
+
+// 1. 型推論: Compilerは、stringと型推論する！
+const robotamaString = &#39;ロボ玉&#39;;
+
+// 2. 型注釈: あらかじめ「型」を定義する =&gt; 型に注釈(説明)を付けて、Compilerに伝える！
+let robotamaFlag: boolean;
+
+// 3. TypeAssertion: 型推論で「 never[] 」と推測されていたが「 as 」で上書きする！
+const robotamaStrArray = [] as string[] ;
+
+robotamaStrArray.push(&#39;ロボ玉&#39;);</code></pre></div>
+
+<p>ちなみに<span class="keiko_blue">「Annotation」は、注釈, 注記 という意味の英単語</span>です。</p>
+
+<h2>まとめ</h2>
+
+<ol><li>「 as 」は「型アサーション」(Type-Assertion) と言うTypeScriptの機能</li><li>「 as 」を使うと「型推論」された変数の「型」を宣言的・明示的に「上書きする」ことができる</li><li>英語の「 as 」は「 = 」のニュアンス(Nuance)を持っている</li><li>「 as 」が必要になるタイミングは、TypeScriptのCompilerによる「型推論」が裏目にでる時</li><li>「型推論」という「初期の型定義」を上書きしたい場合に「 as 」を使用する</li></ol>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://typescriptbook.jp/reference/values-types-variables/type-assertion-as">型アサーション「as」(type assertion) - サバイバルTypeScript</a></li><li><a href="https://www.google.com/search?q=typescirpt+as%E3%81%A8%E3%81%AF&amp;rlz=1C5CHFA_enJP960JP960&amp;oq=typescirpt+as%E3%81%A8%E3%81%AF&amp;aqs=chrome..69i57j0i13l3j0i13i30.5463j0j15&amp;sourceid=chrome&amp;ie=UTF-8">TypeScriptの as って何です？(型アサーションについて) - Qiita</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

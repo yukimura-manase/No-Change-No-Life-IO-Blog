@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP入門】型の確認方法・型をチェックする方法 | gettype と is_*関数 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP入門】型の確認方法・型をチェックする方法 | gettype と is_*関数</h1>
+<p class="post-meta">公開: 2022-08-14｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの型の確認方法・型をチェックする方法について解説していきます。</p>
+
+<h2>型を確認する gettype() と 型の真偽をチェックする is_*関数</h2>
+
+<p>PHPで値の型を確認するには、gettype()やis_*() を使います。</p>
+
+<p>gettype&nbsp;は引数の値の型を文字列で取得するメソッドです。</p>
+
+<p><span class="keiko_blue">文字列を渡せば「string」, 真偽値を渡せば「boolean」と言うように、型の判定結果を文字列を返却</span>してくれます。</p>
+
+<p>is_*関数 は引数の値が、該当の型かどうかをチェックするメソッドです。</p>
+
+<p><span class="keiko_red">文字列のチェックメソッドは「is_string()」, 真偽値のチェックメソッドは「is_bool()」と型ごとに型の真偽判断メソッドがあります。</span></p>
+
+<p>この2パターンを型の確認方法・真偽判定方法を理解しておけば、PHPの基本的な型チェックは問題なく実施できると思います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+// &lt; PHPの型-Check gettype() と is_*関数 &gt;
+
+// 1. gettype() は、値の型を文字列で返してくれるメソッド
+
+// 2. is_*()は、値の型をチェックして該当のものだったら「true」を返してくれるメソッド
+
+echo gettype(&#39;ロボ玉&#39;) . &quot;\n&quot;;
+echo is_string(&#39;ロボ玉&#39;) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+echo gettype(12) . &quot;\n&quot;;
+echo is_integer(12) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+echo gettype(1.234) . &quot;\n&quot;;
+echo is_double(1.234) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+echo gettype(true) . &quot;\n&quot;;
+echo is_bool(true) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+echo gettype(null) . &quot;\n&quot;;
+echo is_null(null) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+
+// [ 配列 ]
+$array = [ &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39; ];
+
+echo json_encode($array, JSON_UNESCAPED_UNICODE), &quot; の型は、&quot;, gettype($array) . &quot;\n&quot;;
+
+echo is_array($array) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+// ちなみに「JSON_UNESCAPED_UNICODE」は、
+// =&gt; UniCode文字列に変換するのを回避するOption(日本語のまま表示するために使用)
+
+
+// [ 連想配列 ]
+$associative_array = [
+    &#39;name&#39; =&gt; &#39;ロボ玉&#39;,
+    &#39;from&#39; =&gt; &#39;グンマー帝国&#39;,
+    &#39;like&#39; =&gt; &#39;ひま種&#39;,
+];
+
+echo json_encode($associative_array, JSON_UNESCAPED_UNICODE), &quot; の型は、&quot;, gettype($associative_array) . &quot;\n&quot;;
+
+echo is_array($associative_array) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+// [ stdClass ]
+echo gettype(new stdClass()) . &quot;\n&quot;;
+echo is_object(new stdClass()) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+echo &#39;-----------------------------------&#39; . &quot;\n&quot;;
+
+
+// [ Object ]
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+$robotamaInstance = new Robotama;
+
+echo json_encode($robotamaInstance, JSON_UNESCAPED_UNICODE), &quot; の型は、&quot;, gettype($robotamaInstance) . &quot;\n&quot;;
+
+echo is_object($robotamaInstance) ? &#39;true&#39; . &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;;
+
+
+?&gt;</code></pre></div>
+
+<p>コマンドラインでの実行結果は、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>コマンドライン・実行結果</span><pre><code>string
+true
+-----------------------------------
+integer
+true
+-----------------------------------
+double
+true
+-----------------------------------
+boolean
+true
+-----------------------------------
+NULL
+true
+-----------------------------------
+&#91;"ロボ玉試作1号機","ロボ玉試作2号機","ロボ玉試作3号機"] の型は、array
+true
+-----------------------------------
+{"name":"ロボ玉","from":"グンマー帝国","like":"ひま種"} の型は、array
+true
+-----------------------------------
+object
+true
+-----------------------------------
+{"name":"ロボ玉","robotama_flag":true} の型は、object
+true</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.gettype.php">gettype - Manual - PHP</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

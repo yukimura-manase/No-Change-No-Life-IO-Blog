@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacでIPアドレスをコマンドやWebサイトで確認する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">MacでIPアドレスをコマンドやWebサイトで確認する方法</h1>
+<p class="post-meta">公開: 2023-03-18｜最終更新: 2023-04-05</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、MacでIPアドレスをコマンドやWebサイトで確認する方法についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">MacでIPアドレスをコマンドやWebサイトで確認する方法</h2>
+
+<h3 class="wp-block-heading">ローカルIPアドレス（プライベートIPアドレス）の確認方法</h3>
+
+<p>ifconfig コマンドで、ローカルIPアドレス（プライベートIPアドレス）を確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ifconfig</code></pre></div>
+
+<p>表示された情報の中から、<code>inet</code>&nbsp;or&nbsp;<code>192.</code> を検索すると、</p>
+
+<p><code>192.168.XXX.XXX</code> のような形でローカルIPアドレスを確認することができます。</p>
+
+<h3 class="wp-block-heading">グローバルIPアドレスの確認方法</h3>
+
+<p>グローバルIPアドレスは、次のコマンドでわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>curl ipecho.net/plain; echo
+
+# または、、、
+
+curl inet-ip.info</code></pre></div>
+
+<h3 class="wp-block-heading">グローバルIPアドレス確認Webサイトを使用する</h3>
+
+<p>グローバルIPアドレスを確認できるWebサイトも存在します。</p>
+
+<p><a href="https://www.cman.jp/network/support/go_access.cgi">CMAN</a> や <a href="https://ipecho.net/">ipecho.net</a> , <a href="http://inet-ip.info/">inet-ip</a> は、グローバルIPアドレスを確認することができます。</p>
+
+<p>ちなみに、 <a href="https://ipecho.net/">ipecho.net</a> や <a href="http://inet-ip.info/">inet-ip</a> は、先述の curlコマンドでアクセスしているWebサイトでもあります。</p>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/yoriblog/items/6bd310cbe919eba9504b">macでIPアドレスをコマンドで確認する方法</a></li>
+
+<li><a href="https://www.cman.jp/network/support/go_access.cgi">CMAN</a></li>
+
+<li><a href="https://ipecho.net/">ipecho.net</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

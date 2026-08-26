@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerで MySQL環境を構築する方法(ハンズオン) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Dockerで MySQL環境を構築する方法(ハンズオン)</h1>
+<p class="post-meta">公開: 2023-06-28｜最終更新: 2023-06-28</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerで MySQL環境を構築する方法について、ハンズオンで解説していきます。</p>
+
+<h2 class="wp-block-heading">Dockerで MySQL環境を構築する方法(ハンズオン)</h2>
+
+<p>以前に、Dockerで PostgreSQL環境を構築したことがありますが、</p>
+
+<p>今回は Dockerで MySQL環境を構築する方法をハンズオンで、解説していきたいと思います。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-postgresql-db-sql.html
+</div></figure>
+
+<h3 class="wp-block-heading"> 今回、作成する MySQL環境のディレクトリ構造</h3>
+
+<p>今回、作成する MySQL環境のディレクトリ構造を<code>tree -a</code>で確認すると次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>MySQL_Test % tree -a
+.
+├── .env
+├── conf
+│   └── my.cnf
+└── docker-compose.yml
+
+2 directories, 3 files</code></pre></div>
+
+<h3 class="wp-block-heading">MySQL を構築するディレクトリを作成する</h3>
+
+<p>次のコマンドで、MySQLを構築するディレクトリを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir MySQL_Test && cd MySQL_Test</code></pre></div>
+
+<h3 class="wp-block-heading">環境変数を管理する .env ファイルを作成する</h3>
+
+<p>MySQLの環境変数を管理する .env ファイルを作成するために、次のコマンドを実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch .env && open .env</code></pre></div>
+
+<p>開いた .env ファイル には、次のような Root User の情報や Port番号, TimeZone など DBの情報を設定していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file=".env" data-lang="Bash"><code>ROOT_PASS=root
+DB_NAME=robotama-db
+DB_USER=user
+DB_PASS=robotama_pass
+DB_PORT=3306
+TZ=Asia/Tokyo</code></pre></div>
+
+<h3 class="wp-block-heading">MySQL の設定ファイルである my.cnf を作成する</h3>
+
+<p>MariaDB・MySQL に関する設定を行うファイルをオプションファイルと呼び、</p>
+
+<p>Linux 系の OS では<strong>&nbsp;my.cnf&nbsp;</strong>、 Windows では&nbsp;<strong>my.ini&nbsp;</strong>というファイルが使用されます。</p>
+
+<p>Docker 上は基本的には、Linux環境なので、<strong>my.cnf </strong>ファイルを作成すればOKです。</p>
+
+<p>まずは、my.cnfを格納する confディレクトリを次のコマンドで作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir conf && cd conf</code></pre></div>
+
+<p>次のコマンドで、my.cnfファイルを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch my.cnf</code></pre></div>
+
+<p>my.cnfには、文字コードやログ出力などのMySQLの設定をしていきます。</p>
+
+<p>この内容は、プロジェクトによって、内容を変えてください。</p>
+
+<p>今回は、最低限の文字コードの設定だけしておきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="my.cnf" data-lang="Bash"><code>[mysqld]
+
+# 文字コード
+character-set-server=utf8mb4
+collation-server=utf8mb4_bin
+
+
+[client]
+default-character-set=utf8mb4</code></pre></div>
+
+<p>MySQLや、MariaDBのパフォーマンス・チューニング周りの話は、以前の記事にまとめています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./mariadb-mysql-logging-performance-tuning-windows.html
+</div></figure>
+
+<h3 class="wp-block-heading"><strong>docker-compose.yml</strong> を作成する</h3>
+
+<p>ハンズオン通りにやっている場合、今は、confディレクトリにいるはずなので、ディレクトリの Root階層に戻ります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>cd ../</code></pre></div>
+
+<p>次のコマンドで、プロジェクトのRoot に<code>docker-compose.yml</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch docker-compose.yml && open docker-compose.yml</code></pre></div>
+
+<p>openした<code>docker-compose.yml</code>の内容は、次の内容をコピペしてください。</p>
+
+<p>YAMLファイルは、JSONと違いコメントができるので、コメントを記載していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="docker-compose.yml" data-lang="Bash"><code>version: &quot;3&quot;
+
+services:
+  # MySQL_DB_Container
+  mysql-db:
+    image: mysql:8
+    container_name: mysql
+    restart: always
+    # MySQL の環境変数： .envファイルで設定した環境変数が、ここに展開される
+    environment:
+      MYSQL_ROOT_PASSWORD: ${ROOT_PASS}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASS}
+      TZ: ${TZ}
+    ports:
+      - ${DB_PORT}:3306
+    # Dataを永続化するために、Volume_Mountする
+    volumes:
+      - mysql-db-store:/var/lib/mysql
+      - ./conf/my.cnf:/etc/mysql/conf.d/my.cnf
+    # .env ファイルを読み込むように設定する
+    env_file:
+      - .env
+volumes:
+  mysql-db-store:
+</code></pre></div>
+
+<h3 class="wp-block-heading">Docker Container を立ち上げる</h3>
+
+<p>次のコマンドで、定義したサービス ( Docker Container )をバックグラウンドで立ち上げます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code> docker-compose up -d</code></pre></div>
+
+<p>続いて<code>docker container ps</code> コマンドで、Docker Container の起動状況を確認します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>MySQL_Test % docker container ps 
+CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS                               NAMES
+e23e67bacf36   mysql:8   &quot;docker-entrypoint.s…&quot;   58 seconds ago   Up 57 seconds   0.0.0.0:3306-&gt;3306/tcp, 33060/tcp   mysql</code></pre></div>
+
+<p>設定した 3306 Portでポートフォワードしていることがわかります。</p>
+
+<p>また、Container名は、<code>mysql</code>になります。</p>
+
+<h3 class="wp-block-heading">MySQL に Loginする</h3>
+
+<p>それでは、最後に Docker Container の MySQL に Loginします。</p>
+
+<p>次のコマンドで、MySQL Docker Container の<code>bash</code>に入ります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container exec -it mysql /bin/bash </code></pre></div>
+
+<p>無事に、bashに入ったことを確認したら、次のコマンドを実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql -u user -p</code></pre></div>
+
+<p>上記コマンドを実行すると、パスワードの入力を求められるので、設定した DBのパスワードを入力して Loginします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>Enter password: </code></pre></div>
+
+<p>ちなみに、入力していても パスワードは画面には表示されないようになっているので、注意です。</p>
+
+<p>MySQLに無事に Loginできれば、次のような mysql 表示になるので、これで 環境構築から DB・Loginまでができました。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt;</code></pre></div>
+
+<p>試しに、Databaseの一覧を表示してみると次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| performance_schema |
+| robotama-db        |
++--------------------+
+3 rows in set (0.02 sec)</code></pre></div>
+
+<p>MySQLの操作コマンドについては、以前の記事にまとまっているので、ぜひ参考にしてみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./mysql-mariadb-sql-command.html
+</div></figure>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/re24_1986/articles/153cdc5db96dc0">【Docker】MySQLを簡単に構築</a></li>
+
+<li><a href="https://www.kagoya.jp/howto/cloud/container/dockermysql/">【入門】DockerでMySQL環境を構築する方法とデータの永続化手順まとめ</a></li>
+
+<li><a href="https://zenn.dev/yuyaamano23/articles/b1033e0c04ffba">Docker環境のDB(MySQL)コンテナに接続する方法</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】DOM操作でHTML要素を取得する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】DOM操作でHTML要素を取得する方法</h1>
+<p class="post-meta">公開: 2022-09-07｜最終更新: 2022-09-07</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptのDOM操作でHTML要素を取得する方法を解説していきます。</p>
+
+<h2>DOM操作のPoint</h2>
+
+<p>DOM操作における操作対象は、3つに分けられます。</p>
+
+<ol><li>要素: HTMLタグ</li><li>テキスト: HTMLタグに囲まれた文字列</li><li>属性: HTMLタグに設定された「 key:value 」のこと</li></ol>
+
+<p><span class="keiko_blue">DOM操作とはこれらに対して、作成・取得（読み取り）・更新・削除を行うことです。</span></p>
+
+<p>いわゆる「CRUD処理」です。</p>
+
+<h2>HTML要素の取得をするメソッド</h2>
+
+<p>JavaScriptにはHTML要素の取得をするためのメソッドがあり、それを使ってHTML要素(HTML-Element)を取得していきます。</p>
+
+<p>今回説明するのは、次の3つです。</p>
+
+<ol><li>document.getElementById()</li><li>document.querySelector()</li><li>document.querySelectorAll()</li></ol>
+
+<h3>document.getElementById()</h3>
+
+<p>getElementByIdは引数で指定したIDを持つ要素を取得します。</p>
+
+<p><span class="keiko_red">構文: const element = document.getElementById(id);</span></p>
+
+<p>引数idには、取得したいHTML要素のidを文字列で指定します。</p>
+
+<p>戻り値の型はHTMLElementとなります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>&lt;h2 id=&quot;robotama&quot;&gt;document.getElementById() でHTMLタグを取得するロボ玉🔥&lt;/h2&gt;
+
+&lt;script&gt;
+// 1. document.getElementById(&#39;id&#39;) =&gt; 指定したidの HTML-Elementを取得する
+
+// 2. id=&#39;robotama&#39; の要素を取得している
+const robotama = document.getElementById(&#39;robotama&#39;);
+
+console.log({robotama});
+    // {robotama: h2#robotama}
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>document.querySelector()</h3>
+
+<p>IDだけでなく他の条件を指定して要素を取得することができるのが、querySelectorです。</p>
+
+<p><span class="keiko_blue">構文: const element = document.querySelector(selector);</span></p>
+
+<p>引数selectorにはCSSのセレクタを指定します。</p>
+
+<p>idはもちろん、クラス名やタグ名、属性値などを指定できるので、様々な状況に対応することができます。</p>
+
+<p><span class="keiko_red">ただし、querySelectorでは、該当要素が複数存在する場合、最初の要素を返すという仕様になっているので注意が必要</span>です。</p>
+
+<p>ここで言う最初とは、HTMLの中でより上部に記述されている要素が優先されるということです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h2 id=&quot;hakutou&quot;&gt;document.querySelector() でHTMLタグを取得する白桃🔥&lt;/h2&gt;
+
+&lt;script&gt;
+// 1. document.querySelector(&#39;Selector&#39;) 
+// =&gt; 「Selectorの記法」(CSSのStyle-Selector)で指定したHTML-Elementの最初に発見した要素を取得する
+
+// 2. CSSのSelector と同じ記述で、id=&#39;hakutou&#39; の要素を取得する
+const hakutou = document.querySelector(&#39;#hakutou&#39;);
+console.log({hakutou});
+    // {hakutou: h2#hakutou}
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>document.querySelectorAll()</h3>
+
+<p>querySelectorAll()は、指定したSelectorに該当するすべての要素を取得することができます。</p>
+
+<p><span class="keiko_blue">構文: const nodeList = document.querySelectorAll(selector);</span></p>
+
+<p>引数にはquerySelectorと同様にCSSのセレクタ記法を使います。</p>
+
+<p>戻り値は、NodeListと言うHTMLElementが集まった配列のようなものです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;div class=&quot;robotama-project&quot; &gt;
+    &lt;ol&gt;
+        &lt;li&gt;ロボ玉試作1号機🔥&lt;/li&gt;
+        &lt;li&gt;ロボ玉試作3号機🔥&lt;/li&gt;
+        &lt;li&gt;ロボ玉試作4号機🔥&lt;/li&gt;
+    &lt;/ol&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+// 1. document.querySelectorAll()
+// =&gt; 「Selectorの記法」(CSSのStyle-Selector)で指定した、すべてのHTML-Elementの要素を取得する
+
+// 2. robotama-projectクラスの li をすべて取得している
+const robotamaProjectList = document.querySelectorAll(&#39;div.robotama-project li&#39;);
+console.log({robotamaProjectList});
+    // robotamaProjectList: NodeList(3) [li, li, li]
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>Sample-Code-全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;DOM-Element-Get🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;DOM-Element-Getだぜロボ玉🔥&lt;/h1&gt;
+
+    &lt;h2&gt;DOM操作のPoint&lt;/h2&gt;
+    &lt;h3&gt;DOM操作における主要な操作対象は以下の3つに分類することができます。&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;要素: HTMLタグ&lt;/li&gt;
+        &lt;li&gt;テキスト: HTMLタグに囲まれた文字列&lt;/li&gt;
+        &lt;li&gt;属性: HTMLタグに設定された「 key:value 」のこと&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h3&gt;DOM操作とはこれらに対して何らかの操作を行うことです。
+        &lt;br&gt;
+        操作とは主に、取得（読み取り）、更新、作成、削除となります。
+    &lt;/h3&gt;
+
+    &lt;h2&gt;JavaScriptには要素の取得をするための関数があります。&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;document.getElementById()&lt;/li&gt;
+        &lt;li&gt;document.querySelector()&lt;/li&gt;
+        &lt;li&gt;document.querySelectorAll()&lt;/li&gt;
+    &lt;/ol&gt;
+
+   
+    &lt;h2&gt;document.getElementById()&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;getElementByIdは引数で指定したIDを持つ要素を取得します。&lt;/li&gt;
+        &lt;li&gt;構文: let element = document.getElementById(id);&lt;/li&gt;
+        &lt;li&gt;引数idには取得した要素のidを文字列で指定します。戻り値の型はHTMLElementとなります。&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;document.querySelector()&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;IDだけでなく他の条件を指定して要素を取得することができるのが、querySelectorです。&lt;/li&gt;
+        &lt;li&gt;構文: let element = document.querySelector(selector);&lt;/li&gt;
+        &lt;li&gt;引数selectorにはCSSのセレクタを指定します。
+            &lt;br&gt;
+            IDはもちろん、クラス名やタグ名、属性値などを指定できるので、様々な状況に対応することができます。
+        &lt;/li&gt;
+        &lt;li&gt;querySelectorでは、該当要素が複数存在する場合、最初の要素を返すという仕様になっているので注意が必要です。
+            &lt;br&gt;
+            最初というのはHTMLの中でより上部に記述されている要素が優先されるということです。
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;document.querySelectorAll()&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;querySelectorAll()は、該当するすべての要素を取得することができます。&lt;/li&gt;
+        &lt;li&gt;構文: let nodeList = document.querySelectorAll(selector);&lt;/li&gt;
+        &lt;li&gt;
+            引数にはquerySelectorと同様にCSSセレクタを使います。
+            &lt;br&gt;
+            戻り値はNodeListオブジェクトでHTMLElementを複数集めたモノと思ってください。条件に該当する全ての要素の情報が入っています。
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2 id=&quot;robotama&quot;&gt;document.getElementById() でHTMLタグを取得するロボ玉🔥&lt;/h2&gt;
+
+    &lt;h2 id=&quot;hakutou&quot;&gt;document.querySelector() でHTMLタグを取得する白桃🔥&lt;/h2&gt;
+
+    &lt;div class=&quot;robotama-project&quot; &gt;
+        
+        &lt;h2&gt;document.querySelectorAll() でロボ玉開発計画のProject-Listをすべて取得する🔥&lt;/h2&gt;
+
+        &lt;ol&gt;
+            &lt;li&gt;ロボ玉試作1号機🔥&lt;/li&gt;
+            &lt;li&gt;ロボ玉試作3号機🔥&lt;/li&gt;
+            &lt;li&gt;ロボ玉試作4号機🔥&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // 1. document.getElementById(&#39;id&#39;)
+        // =&gt; 指定したidの HTML-Elementを取得する
+        const robotama = document.getElementById(&#39;robotama&#39;); // id=&#39;robotama&#39; の要素を取得している
+        console.log({robotama});
+            // {robotama: h2#robotama}
+
+
+        // 2. document.querySelector(&#39;Selector&#39;) 
+        // =&gt; 「Selectorの記法」(CSSのStyle-Selector)で指定したHTML-Elementの最初に発見した要素を取得する
+
+        // CSSのSelector と同じ記述で、id=&#39;hakutou&#39; の要素を取得する
+        const hakutou = document.querySelector(&#39;#hakutou&#39;);
+        console.log({hakutou});
+            // {hakutou: h2#hakutou}
+
+
+        // 3. document.querySelectorAll()
+        // =&gt; 「Selectorの記法」(CSSのStyle-Selector)で指定した、すべてのHTML-Elementの要素を取得する
+
+        const robotamaProjectList = document.querySelectorAll(&#39;div.robotama-project li&#39;);
+        console.log({robotamaProjectList});
+            // robotamaProjectList: NodeList(3) [li, li, li]
+
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/ankouh/books/javascript-dom/viewer/b412c1">JavaScriptによるDOM操作入門: 要素の取得</a></li></ol>
+
+<h2>【おすすめ関連記事】</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-create.html
+</div><figcaption>【 DOM操作でHTML要素を作成して追加する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-delete.html
+</div><figcaption>【 DOM操作で要素の削除をする方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-attribute.html
+</div><figcaption>【 DOM操作でHTMLタグの属性を操作する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-style-css.html
+</div><figcaption>【 DOM操作でCSSを変更する方法 】</figcaption></figure>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

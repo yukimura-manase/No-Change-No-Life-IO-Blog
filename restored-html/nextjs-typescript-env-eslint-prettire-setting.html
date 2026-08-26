@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js・TypeScript 環境のESLintとPrettierの設定方法まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Next.js・TypeScript 環境のESLintとPrettierの設定方法まとめ</h1>
+<p class="post-meta">公開: 2023-05-28｜最終更新: 2023-05-28</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Next.js・TypeScript 環境のESLintとPrettierの設定方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Next.js・TypeScript 環境のESLintとPrettierの設定方法まとめ</h2>
+
+<p>以前に、Next.js・TypeScript 環境をDockerで構築する方法を記事にしているので、</p>
+
+<p>そのプロジェクトにESLintとPrettierの設定を追加していきます。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./next-js-typescript-storybook-mui-recoil-docker-compose-create-env.html
+</div></figure>
+
+<h3 class="wp-block-heading">ESLint の設定をする</h3>
+
+<p>Next.jsのプロジェクトを作成する際には、<code>create-next-app</code>を使用すると、デフォルトでESLintの設定が済んだNext.jsプロジェクトが作成されます。</p>
+
+<p>なので、その設定をカスタマイズしていきます。</p>
+
+<p>ちなみに、Next.jsの設定ファイルである<code>next.config.js</code>を使用することで、特定のディレクトリに対してESLintを適用することも可能です。</p>
+
+<p>Next.jsにはESLintプラグインである<code>eslint-plugin-next</code>が用意されており、</p>
+
+<p>Next.jsアプリケーションの一般的な問題や課題を簡単に検出することができるので、今回は、それも追加します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>### ESLint導入 Ver. Next.js & TypeScript
+
+# TypeScript
+yarn add -D @typescript-eslint/eslint-plugin @typescript-eslint/parser
+
+# React & React-Hooks
+yarn add -D eslint-plugin-react eslint-plugin-react-hooks
+
+# Next.js
+yarn add -D eslint-config-next
+
+# npm の場合は、次のようになります。
+npm i --save-dev @typescript-eslint/eslint-plugin @typescript-eslint/parser
+
+npm i --save-dev eslint-plugin-react eslint-plugin-react-hooks
+
+npm i -D eslint-config-next</code></pre></div>
+
+<p>installが完了したら「&nbsp;<strong>.eslintrc.yml&nbsp;</strong>」を&nbsp;Next.jsプロジェクトのルードディレクトリに作成します。</p>
+
+<p>今回の場合は、<code>app</code>ディレクトリ直下に作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file=".eslintrc.yml" data-lang="Bash"><code>root: true
+parser: &quot;@typescript-eslint/parser&quot;
+plugins:
+  - &quot;@typescript-eslint&quot;
+extends:
+  - eslint:recommended
+  - next
+  - plugin:@typescript-eslint/eslint-recommended
+  - plugin:@typescript-eslint/recommended
+  - plugin:react/recommended
+  - plugin:react-hooks/recommended
+  - prettier
+rules: {
+  # [ &#39;React&#39; must be in scope when using JSX ] Error対応
+  # https://zenn.dev/ryuu/scraps/583dad79532879
+  react/react-in-jsx-scope: &#39;off&#39;
+}</code></pre></div>
+
+<h3 class="wp-block-heading">Prettier の設定をする</h3>
+
+<p>まず、Prettierとその関連パッケージをインストールします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>yarn add --dev prettier eslint-config-prettier eslint-plugin-prettier
+
+# または、、、
+
+npm i --save-dev eslint-config-prettier eslint-plugin-prettier</code></pre></div>
+
+<p>続いて、「&nbsp;<strong>.prettierrc.js&nbsp;</strong>」を&nbsp;Next.jsプロジェクトのルードディレクトリに作成します。</p>
+
+<p>今回の場合は、<code>app</code>ディレクトリ直下に作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file=".prettierrc.js" data-lang="JavaScript"><code>module.exports = {
+  printWidth: 120, // 折り返す行の長さを指定
+  tabWidth: 2, // インデントのスペースの数を指定
+  semi: false, // ステートメントの最後にセミコロンを追加
+  parser: &quot;typescript&quot;, // 使用するパーサーを指定
+  arrowParens: &quot;avoid&quot;, // アロー関数の()が省略可能でも常に書く =&gt; 省略可能なときは()を書かない(デフォルト)
+  trailingComma: &quot;es5&quot;, // 末尾のカンマの設定
+};</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-11">Next.js のpackage.json を確認する</h3>
+
+<p>Next.js の<code>package.json</code> を確認すると、次のような内容になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="package.json" data-lang="JSON"><code>{
+  &quot;name&quot;: &quot;app&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;private&quot;: true,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;next dev&quot;,
+    &quot;build&quot;: &quot;next build&quot;,
+    &quot;start&quot;: &quot;next start&quot;,
+    &quot;lint&quot;: &quot;next lint&quot;,
+    &quot;storybook&quot;: &quot;storybook dev -p 6006&quot;,
+    &quot;build-storybook&quot;: &quot;storybook build&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@emotion/react&quot;: &quot;^11.11.0&quot;,
+    &quot;@emotion/styled&quot;: &quot;^11.11.0&quot;,
+    &quot;@fontsource/roboto&quot;: &quot;^5.0.1&quot;,
+    &quot;@mui/icons-material&quot;: &quot;^5.11.16&quot;,
+    &quot;@mui/material&quot;: &quot;^5.13.2&quot;,
+    &quot;@mui/styled-engine-sc&quot;: &quot;^5.12.0&quot;,
+    &quot;@types/node&quot;: &quot;20.2.3&quot;,
+    &quot;@types/react&quot;: &quot;18.2.6&quot;,
+    &quot;@types/react-dom&quot;: &quot;18.2.4&quot;,
+    &quot;autoprefixer&quot;: &quot;10.4.14&quot;,
+    &quot;eslint&quot;: &quot;8.41.0&quot;,
+    &quot;eslint-config-next&quot;: &quot;^13.4.4&quot;,
+    &quot;next&quot;: &quot;13.4.3&quot;,
+    &quot;postcss&quot;: &quot;8.4.23&quot;,
+    &quot;react&quot;: &quot;18.2.0&quot;,
+    &quot;react-dom&quot;: &quot;18.2.0&quot;,
+    &quot;recoil&quot;: &quot;^0.7.7&quot;,
+    &quot;styled-components&quot;: &quot;^5.3.11&quot;,
+    &quot;tailwindcss&quot;: &quot;3.3.2&quot;,
+    &quot;typescript&quot;: &quot;5.0.4&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@storybook/addon-essentials&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/addon-interactions&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/addon-links&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/blocks&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/nextjs&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/react&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/testing-library&quot;: &quot;^0.0.14-next.2&quot;,
+    &quot;@types/recoil&quot;: &quot;^0.0.9&quot;,
+    &quot;@types/styled-components&quot;: &quot;^5.1.26&quot;,
+    &quot;@typescript-eslint/eslint-plugin&quot;: &quot;^5.59.7&quot;,
+    &quot;@typescript-eslint/parser&quot;: &quot;^5.59.7&quot;,
+    &quot;eslint-config-prettier&quot;: &quot;^8.8.0&quot;,
+    &quot;eslint-plugin-prettier&quot;: &quot;^4.2.1&quot;,
+    &quot;eslint-plugin-react&quot;: &quot;^7.32.2&quot;,
+    &quot;eslint-plugin-react-hooks&quot;: &quot;^4.6.0&quot;,
+    &quot;eslint-plugin-storybook&quot;: &quot;^0.6.12&quot;,
+    &quot;prettier&quot;: &quot;^2.8.8&quot;,
+    &quot;storybook&quot;: &quot;^7.0.17&quot;
+  }
+}</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【React】create-react-app を使ってReact-TypeScriptの環境を構築する (Redux, ESLint, Prettier)も導入する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【React】create-react-app を使ってReact-TypeScriptの環境を構築する (Redux, ESLint, Prettier)も導入する</h1>
+<p class="post-meta">公開: 2022-10-27｜最終更新: 2022-11-24</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、create-react-app を使ってReact-TypeScriptの環境を構築する (Redux, ESLint, Prettier)も導入する方法を解説していきます。</p>
+
+<h2>React-TypeScript-Appの環境を構築する</h2>
+
+<h3>Node.jsの確認</h3>
+
+<p>まずは、<strong>Node.jsがインストールされているかどうか確認します。</strong></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># Node.jsがインストールされているか確認
+node -v
+
+# [ 実行結果 ]
+v14.17.3</code></pre></div>
+
+<h3>Node.jsのインストール</h3>
+
+<p>Windowsユーザーは、<a href="https://nodejs.org/ja/download/">Node.jsのインストーラー</a>を使って、Downloadしましょう。</p>
+
+<p>MacやLinuxOSのユーザーは、<strong>macOS（またはLinux）用パッケージマネージャー</strong>である<a href="https://brew.sh/">Homebrew</a> を使って、Node.jsをインストールしていきましょう。</p>
+
+<p>もちろん、Macでも<a href="https://nodejs.org/ja/download/">Node.jsのインストーラー</a>を使って、インストールすることができます。</p>
+
+<p>次のコマンドで、<strong>Homebrew</strong>をインストールできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</code></pre></div>
+
+<p><strong>brew -v</strong> でインスールができたか確認します。</p>
+
+<p>Homebrewのバージョン情報が出現したら完了です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>brew -v
+
+# [ 実行結果 ]
+Homebrew 3.3.10
+Homebrew/homebrew-core (git revision 7389c7f0442; last commit 2022-01-17)
+Homebrew/homebrew-cask (git revision 45f3dadfa8; last commit 2022-01-17)</code></pre></div>
+
+<p>Homebrewを使って、Node.jsをインストールします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>brew install node</code></pre></div>
+
+<h3>yarnの確認</h3>
+
+<p>次に <strong>yarn</strong><strong>がインストールされているかどうかの確認もします。</strong></p>
+
+<p><span class="keiko_blue">yarnは、npmと同様にNode.jsのパッケージ・マネージャー</span>です。</p>
+
+<p>最近は、<strong>yarn</strong>と<strong>npm</strong>の性能的な差が縮まっているので、<strong>npm</strong>をそのまま使用するのでも問題ないです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code># yarn(パッケージ・マネージャー)がインストールされているか確認
+yarn -v
+
+# [ 実行結果 ]
+1.22.19</code></pre></div>
+
+<h3>yarnのインストール</h3>
+
+<p><strong>yarn</strong>がインストールされていない場合は、次のコマンドでインストールできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># yarnのインストール
+npm install -g yarn</code></pre></div>
+
+<h3>React-TypeScript-Appの基本環境を構築する</h3>
+
+<p><strong>node.js</strong> および <strong>npm</strong> か <strong>yarn</strong> どちらかのパッケージ・マネージャーの準備ができたら、</p>
+
+<p>お待ちかねのReact-TypeScriptのアプリを作っていきます。</p>
+
+<p>次のコマンド1つで、React-TypeScriptの環境を作成することができます。</p>
+
+<p>sample-app の部分は、<span class="keiko_blue">作成するプロジェクトファイル名なので、好きに決めてOK</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npx create-react-app sample-app --template typescript</code></pre></div>
+
+<h3>Reactアプリを立ち上げる</h3>
+
+<p>React-TypeScriptのプロジェクトができあがったら、ディレクトリに移動します。</p>
+
+<p>そして、Reactアプリを立ち上げてみましょう。</p>
+
+<p><strong>yarn start</strong> や、<strong>npm run start</strong> 、<strong>npm start</strong> のいずれかのコマンドで起動することができます。</p>
+
+<p>yarn start は、yarn を導入している時だけなので注意です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>cd sample-app
+
+yarn start
+# または、、、
+npm run start
+# または、、、
+npm start</code></pre></div>
+
+<p>上記のReactアプリの起動コマンドを実行すると、通常は http://localhost:3000/ </p>
+
+<p>でReactアプリが立ち上がります。</p>
+
+<p>初期表示は、ReactのLogoが回転している次のような画面です。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/React-Dev-1024x908.png" alt="" class="wp-image-1549"/></figure>
+
+<p>停止するときは「<strong> control + C</strong> 」(Key同時押し) で停止します。</p>
+
+<h3>package.json の状況を確認する Ver. React-TypeScript導入初期</h3>
+
+<p>react・typescriptは、もちろんのこと、型定義の設定ファイル「 @types 」系が最初から入っています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="package.json" data-lang="JSON"><code>{
+  &quot;name&quot;: &quot;pandas-output-app&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;private&quot;: true,
+  &quot;dependencies&quot;: {
+    &quot;@testing-library/jest-dom&quot;: &quot;^5.16.5&quot;,
+    &quot;@testing-library/react&quot;: &quot;^13.4.0&quot;,
+    &quot;@testing-library/user-event&quot;: &quot;^13.5.0&quot;,
+    &quot;@types/jest&quot;: &quot;^27.5.2&quot;,
+    &quot;@types/node&quot;: &quot;^16.18.2&quot;,
+    &quot;@types/react&quot;: &quot;^18.0.24&quot;,
+    &quot;@types/react-dom&quot;: &quot;^18.0.8&quot;,
+    &quot;react&quot;: &quot;^18.2.0&quot;,
+    &quot;react-dom&quot;: &quot;^18.2.0&quot;,
+    &quot;react-scripts&quot;: &quot;5.0.1&quot;,
+    &quot;typescript&quot;: &quot;^4.8.4&quot;,
+    &quot;web-vitals&quot;: &quot;^2.1.4&quot;
+  },
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;react-scripts start&quot;,
+    &quot;build&quot;: &quot;react-scripts build&quot;,
+    &quot;test&quot;: &quot;react-scripts test&quot;,
+    &quot;eject&quot;: &quot;react-scripts eject&quot;
+  },
+  &quot;eslintConfig&quot;: {
+    &quot;extends&quot;: [
+      &quot;react-app&quot;,
+      &quot;react-app/jest&quot;
+    ]
+  },
+  &quot;browserslist&quot;: {
+    &quot;production&quot;: [
+      &quot;&gt;0.2%&quot;,
+      &quot;not dead&quot;,
+      &quot;not op_mini all&quot;
+    ],
+    &quot;development&quot;: [
+      &quot;last 1 chrome version&quot;,
+      &quot;last 1 firefox version&quot;,
+      &quot;last 1 safari version&quot;
+    ]
+  }
+}
+</code></pre></div>
+
+<h3>Reduxを導入する</h3>
+
+<p>「 <strong>control + C </strong>」(Key同時押し)  で、Reactアプリを停止します。</p>
+
+<p>停止したら、Reactの状態管理ライブラリである<strong>Redux</strong>を導入します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>yarn add redux
+
+yarn add react-redux
+
+# または、、、
+
+npm install redux
+
+npm install react-redux</code></pre></div>
+
+<h3>ESLint(構文チェック・ツール)を導入する</h3>
+
+<p><a href="https://eslint.org/" target="_blank" rel="noreferrer noopener">ESLint</a>は構文チェックのためのライブラリです。</p>
+
+<p>導入は、次のコマンドで実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>### ESLint導入 Ver. TypeScript
+
+yarn add -D eslint @typescript-eslint/eslint-plugin @typescript-eslint/parser
+
+yarn add -D eslint eslint-plugin-react eslint-plugin-react-hooks
+
+# または、、、
+
+npm i --save-dev @typescript-eslint/eslint-plugin @typescript-eslint/parser
+
+npm i --save-dev eslint-plugin-react eslint-plugin-react-hooks</code></pre></div>
+
+<h3>「 .eslintrc.yml 」でESLintの構文チェック・ルールを設定する</h3>
+
+<p>「 <strong>.eslintrc.yml </strong>」を<span class="keiko_blue"> srcディレクトリや、publicディレクトリと同じ最上位の階層に作成</span>します。</p>
+
+<p>ファイルの設定内容は、次のSampleCodeを使ってください。</p>
+
+<p>ESLintの設定内容については、また別の記事にまとめます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file=".eslintrc.yml"><code>root: true
+parser: &quot;@typescript-eslint/parser&quot;
+plugins:
+  - &quot;@typescript-eslint&quot;
+extends:
+  - eslint:recommended
+  - plugin:@typescript-eslint/eslint-recommended
+  - plugin:@typescript-eslint/recommended
+  - plugin:react/recommended
+  - plugin:react-hooks/recommended
+  - prettier
+rules: {
+  # [ &#39;React&#39; must be in scope when using JSX ] Error対応
+  # https://zenn.dev/ryuu/scraps/583dad79532879
+  react/react-in-jsx-scope: &#39;off&#39;
+}</code></pre></div>
+
+<h3>Prettier(コード整形・ツール)を導入する</h3>
+
+<p><a href="https://prettier.io/" target="_blank" rel="noreferrer noopener">Prettier</a>は、コード整形のためのライブラリです。</p>
+
+<p>導入は、次のコマンドで実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>
+yarn add -D prettier eslint-config-prettier eslint-plugin-prettier
+
+# または、、、
+
+npm i --save-dev eslint-config-prettier eslint-plugin-prettier</code></pre></div>
+
+<h3>「 .prettierrc.js 」でコード整形の設定をする</h3>
+
+<p>「 <strong>.prettierrc.js </strong>」を<span class="keiko_blue"> srcディレクトリや、publicディレクトリと同じ最上位の階層に作成</span>します。</p>
+
+<p>ファイルの設定内容は、次のSampleCodeを使ってください。</p>
+
+<p>Prettierの設定ファイルやコマンドについては、別の記事にまとめます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>module.exports = {
+  printWidth: 120, // 折り返す行の長さを指定
+  tabWidth: 2, // インデントのスペースの数を指定
+  semi: false, // ステートメントの最後にセミコロンを追加
+  parser: &quot;typescript&quot;, // 使用するパーサーを指定
+  arrowParens: &quot;avoid&quot;, // アロー関数の()が省略可能でも常に書く =&gt; 省略可能なときは()を書かない(デフォルト)
+  trailingComma: &quot;es5&quot;, // 末尾のカンマの設定
+};</code></pre></div>
+
+<h3>package.json の状況を確認する Ver.  Redux, ESLint, Prettierも導入</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="package.json" data-lang="JSON"><code>{
+  &quot;name&quot;: &quot;pandas-output-app&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;private&quot;: true,
+  &quot;dependencies&quot;: {
+    &quot;@testing-library/jest-dom&quot;: &quot;^5.16.5&quot;,
+    &quot;@testing-library/react&quot;: &quot;^13.4.0&quot;,
+    &quot;@testing-library/user-event&quot;: &quot;^13.5.0&quot;,
+    &quot;@types/jest&quot;: &quot;^27.5.2&quot;,
+    &quot;@types/node&quot;: &quot;^16.18.2&quot;,
+    &quot;@types/react&quot;: &quot;^18.0.24&quot;,
+    &quot;@types/react-dom&quot;: &quot;^18.0.8&quot;,
+    &quot;react&quot;: &quot;^18.2.0&quot;,
+    &quot;react-dom&quot;: &quot;^18.2.0&quot;,
+    &quot;react-redux&quot;: &quot;^8.0.4&quot;,
+    &quot;react-scripts&quot;: &quot;5.0.1&quot;,
+    &quot;redux&quot;: &quot;^4.2.0&quot;,
+    &quot;typescript&quot;: &quot;^4.8.4&quot;,
+    &quot;web-vitals&quot;: &quot;^2.1.4&quot;
+  },
+  &quot;scripts&quot;: {
+    &quot;start&quot;: &quot;react-scripts start&quot;,
+    &quot;build&quot;: &quot;react-scripts build&quot;,
+    &quot;test&quot;: &quot;react-scripts test&quot;,
+    &quot;eject&quot;: &quot;react-scripts eject&quot;
+  },
+  &quot;eslintConfig&quot;: {
+    &quot;extends&quot;: [
+      &quot;react-app&quot;,
+      &quot;react-app/jest&quot;
+    ]
+  },
+  &quot;browserslist&quot;: {
+    &quot;production&quot;: [
+      &quot;&gt;0.2%&quot;,
+      &quot;not dead&quot;,
+      &quot;not op_mini all&quot;
+    ],
+    &quot;development&quot;: [
+      &quot;last 1 chrome version&quot;,
+      &quot;last 1 firefox version&quot;,
+      &quot;last 1 safari version&quot;
+    ]
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@typescript-eslint/eslint-plugin&quot;: &quot;^5.41.0&quot;,
+    &quot;@typescript-eslint/parser&quot;: &quot;^5.41.0&quot;,
+    &quot;eslint&quot;: &quot;^8.26.0&quot;,
+    &quot;eslint-config-prettier&quot;: &quot;^8.5.0&quot;,
+    &quot;eslint-plugin-prettier&quot;: &quot;^4.2.1&quot;,
+    &quot;eslint-plugin-react&quot;: &quot;^7.31.10&quot;,
+    &quot;eslint-plugin-react-hooks&quot;: &quot;^4.6.0&quot;,
+    &quot;prettier&quot;: &quot;^2.7.1&quot;
+  }
+}</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>TechAcademy</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>techgym</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://mo-gu-mo-gu.com/create-react-app-typescript/">【入門】create-react-appでReactとTypeScript環境を構築</a></li>
+
+<li><a href="https://brew.sh/">Homebrew</a></li>
+
+<li><a href="https://nodejs.org/ja/download/">Node.js: Download</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

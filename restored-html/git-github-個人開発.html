@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Git・GitHub】個人開発でのGit・GitHubの使い方 | 基本的なバージョン管理の流を初心者向けに解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Git・GitHub】個人開発でのGit・GitHubの使い方 | 基本的なバージョン管理の流を初心者向けに解説</h1>
+<p class="post-meta">公開: 2022-10-16｜最終更新: 2022-12-04</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、個人開発でのGit・GitHubを使い方と、基本的なバージョン管理の流について初心者向けに解説します。</p>
+
+<h2>個人開発でのGit・GitHubの使い方と、基本的なバージョン管理の流</h2>
+
+<p>今回の記事では、ローカルPC内の個人開発プロジェクトを <strong>Git</strong>の管理対象にして、</p>
+
+<p>Remoteにある自分の <strong>GitHub</strong> にPushして、</p>
+
+<p>Localのプロジェクトを削除(クリーンアップ)するまでを順にやってみましょう。</p>
+
+<h3>前提条件</h3>
+
+<p>次の2つの条件だけクリアしていれば、すぐに実践できるはずです。</p>
+
+<ol><li>LocalのPCにGitがインストールされていること。</li>
+
+<li>GitHubにアカウントを作成していること。</li>
+</ol>
+
+<h3>git status や git log などで Gitの管理対象となっているかを確認する</h3>
+
+<p>まずは、<strong>GitHub</strong>にPushして管理したい個人開発のプロジェクトが、Gitの管理対象となっているかを確認します。</p>
+
+<p>つまり、<span class="keiko_blue">ローカルリポジトリがあるかどうかの確認</span>が必要です。</p>
+
+<p><strong>git status</strong> や <strong>git log</strong> 、 <strong>ls -al </strong>などで Gitの管理対象となっているかをCheckすることができます。</p>
+
+<p>今回は、<strong>git status</strong> でGitの管理対象かどうかの確認をしてみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git status
+
+[ 実行結果 ]
+fatal: not a git repository (or any of the parent directories): .git
+
+[ 翻訳 ]
+致命的: git リポジトリ (または親ディレクトリのいずれか) ではありません: .git</code></pre></div>
+
+<h3>git init でローカルリポジトリを生成する</h3>
+
+<p><strong>git init</strong> で<strong>ローカルリポジトリ</strong>を作成することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git init
+
+[ 実行結果 ]
+Initialized empty Git repository in /Users/Robotama/Desktop/Leaflet/.git/
+
+[ 翻訳 ]
+/Users/Robotama/Desktop/Leaflet/.git/ で空の Git リポジトリを初期化しました</code></pre></div>
+
+<h3>ls -al , git status , git logでGitの管理状況を確認してみる</h3>
+
+<p>まずは、ファイルを確認するコマンドである ls -al をしてみます。</p>
+
+<p>「 .git 」(ローカルリポジトリ・Gitの管理対象)があることが確認できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>ls -al
+
+[ 実行結果 ]
+    total 296
+    drwxr-xr-x@ 19 yukimuramanase  staff    608 10 15 14:36 .
+    drwx------@ 25 yukimuramanase  staff    800 10 15 14:38 ..
+    -rw-r--r--@  1 yukimuramanase  staff   8196 10  1 08:17 .DS_Store
+
+    ### 「 .git 」がいる =&gt; ローカルリポジトリ・Gitの管理対象 ###
+    drwxr-xr-x@ 13 yukimuramanase  staff    416 10 15 14:36 .git
+    -rw-r--r--   1 yukimuramanase  staff    718  9 19 16:30 Leaflet-Info.txt
+    -rw-r--r--   1 yukimuramanase  staff   5594 10  2 11:11 Marker-Create.html
+    -rw-r--r--   1 yukimuramanase  staff   2482 10  1 10:29 Marker-Icon-Change.html
+    -rw-r--r--   1 yukimuramanase  staff   2165 10  1 08:20 WorldMapCopy.html
+    drwxr-xr-x@  5 yukimuramanase  staff    160  8 11 12:23 asti-datr0406wc
+    -rw-r--r--@  1 yukimuramanase  staff  22087  8 11 12:22 asti-datr0406wc.zip
+    -rw-r--r--   1 yukimuramanase  staff   2661 10  1 13:23 display-limit-map.html
+    -rw-r--r--   1 yukimuramanase  staff   2848  9 16 20:03 leaflet.html
+    -rw-r--r--   1 yukimuramanase  staff   2827  9 16 11:03 map-option.html
+    -rw-r--r--   1 yukimuramanase  staff   3044  9 18 08:24 map-tile.html
+    -rw-r--r--   1 yukimuramanase  staff   2896  9 18 08:41 marker.html
+    drwxr-xr-x@  4 yukimuramanase  staff    128  8 11 12:15 node_modules
+    -rw-r--r--   1 yukimuramanase  staff    358  8 11 12:13 package-lock.json
+    -rw-r--r--   1 yukimuramanase  staff    253  8 11 12:13 package.json
+    -rw-r--r--@  1 yukimuramanase  staff  63883 10  1 08:07 robotama-icon.png</code></pre></div>
+
+<p>次に<strong> git status</strong> をしてみます。</p>
+
+<p><strong>git status</strong> は、<span class="keiko_red">「 .git 」が存在するプロジェクト内のファイルやディレクトリの管理状況</span>を教えてくれます。</p>
+
+<p>コマンドを実行すると、Gitの追跡管理対象となっていないファイルが一覧表示されて、</p>
+
+<p><strong>git add</strong> することをオススメされます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git status
+
+[ 実行結果 ] 
+On branch master
+
+No commits yet
+
+Untracked files:
+    (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+            Leaflet-Info.txt
+            Marker-Create.html
+            Marker-Icon-Change.html
+            WorldMapCopy.html
+            asti-datr0406wc.zip
+            asti-datr0406wc/
+            display-limit-map.html
+            leaflet.html
+            map-option.html
+            map-tile.html
+            marker.html
+            node_modules/
+            package-lock.json
+            package.json
+            robotama-icon.png
+
+    nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+
+[ 翻訳 ]
+追跡されていないファイル:
+     (「git add &lt;file&gt;...」を使用して、コミットされる内容を含めます)
+
+     git add されていない ファイル一覧・・・
+
+     コミットするために何も追加されていませんが、追跡されていないファイルが存在します 
+     (追跡するには「git add」を使用します)</code></pre></div>
+
+<p>それでは、最後に <strong>git log</strong> をしてみましょう。</p>
+
+<p><strong>git log</strong> は、<span class="keiko_blue">コミットのログ(記録)を表示するコマンド</span>です。</p>
+
+<p>コマンドを実行すると、まだコミットが1つもないと言われています。</p>
+
+<p>ローカルリポジトリを作ったばかりなので、あたりまえですね。</p>
+
+<p>コミットがなければ何も表示されません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git log
+
+[ 実行結果 ]
+fatal: your current branch &#39;master&#39; does not have any commits yet
+
+[ 翻訳 ]
+致命的: 現在のブランチ &#39;master&#39; にはまだコミットがありません</code></pre></div>
+
+<h3>ステージングエリアに変更点をすべてAdd(追加)する</h3>
+
+<p>Git の<span class="keiko_blue"><strong>ステージングエリア</strong>(コミット前の待機エリア・管理対象エリア)に変更点をすべてAdd(追加)する</span>には、</p>
+
+<p><strong>git add -A</strong></p>
+
+<p>とします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git add -A</code></pre></div>
+
+<h3>Message付きで、コミット(変更を確定・反映)する</h3>
+
+<p><strong>git commit -m "コメント"</strong></p>
+
+<p>の形で <span class="keiko_red">コメント を付けて、ファイル・ディレクトリをコミット(変更を確定・反映)する</span>ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git commit -m &quot;基本機能完成&quot;</code></pre></div>
+
+<h3>リモートリポジトリとのリンクがあるかどうかの確認</h3>
+
+<p><span class="keiko_blue"><strong>リモートリポジトリ</strong>とのリンクがあるかどうかの確認する</span>には、</p>
+
+<p><strong>git remote -v</strong></p>
+
+<p>を実行します。</p>
+
+<p><strong>git remote -v</strong> をしても何も表示されない場合は、リモートリポジトリとのリンクは存在しません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git remote -v</code></pre></div>
+
+<h3>GitHubでリモートリポジトリを作成する</h3>
+
+<p>それでは、GitHubにアクセスして、リモートリポジトリの準備をしていきましょう。</p>
+
+<p>GitHubの右上のプラスタブの「<strong> New repository </strong>」を選択します。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2022/10/GitHub-1.png" alt="" class="wp-image-1504" width="383" height="327"/></figure>
+
+<p>すると、次のような<span class="keiko_blue">「 Create a new repository 」の画面</span>になります。</p>
+
+<p>好きなプロジェクト名(リポジトリ名)および、プロジェクトのDescriptionを設定したら「<strong> Create repository </strong>」ボタンを押します。</p>
+
+<p>これでGitHub上のリポジトリの完成です。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2022/10/GitHub-2-903x1024.png" alt="" class="wp-image-1505" width="522" height="591"/></figure>
+
+<p>GitHub上のリポジトリの完成すると、最初は次のような画面になっています。</p>
+
+<p>左上に先ほど指定した、プロジェクト名(リポジトリ名)が表示されており、中央にHTTPS・SSHのPathが掲載されています。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/GitHub-3-1024x532.png" alt="" class="wp-image-1506"/></figure>
+
+<p>次のような <strong>「 git@github.com: ユーザー名/リポジトリ名.git 」</strong>が、SSHのPathです。</p>
+
+<p><span class="keiko_blue">このSSHのPathをCopyします。</span></p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/GitHub-4-1024x106.png" alt="" class="wp-image-1507"/></figure>
+
+<h3>ローカルリポジトリにリモートリポジトリをリンクする</h3>
+
+<p><span class="keiko_blue">ローカルリポジトリ(Git管理プロジェクト)</span>に<span class="keiko_red">リモートリポジトリ(GitHub上のプロジェクト)</span>を<strong>リンク(追加)する</strong>には、</p>
+
+<p>次のようなコマンドを実行します。</p>
+
+<p><strong>git remote add origin(ローカルリポジトリ名・好きな名前)  SSHのPath</strong></p>
+
+<p><strong>git remote add</strong> は、git のローカルリポジトリと GitHubなどのリモートリポジトリをLinkさせるものです。</p>
+
+<p>今回は、robotama と言う名前で、ローカルリポジトリとリモートリポジトリをリンク(追加)します。</p>
+
+<p>慣習的には、ローカルリポジトリの名前は<strong>「 origin 」</strong>にすることが普通です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git remote add robotama git@github.com:yukimura-manase/Leaflet-WorldMap.git</code></pre></div>
+
+<h3>リモートリポジトリとのリンクができたか確認</h3>
+
+<p><strong>git remote add</strong> でローカルリポジトリにリモートリポジトリをリンク(追加)したら、</p>
+
+<p><strong>git remote -v</strong></p>
+
+<p>を実行します。</p>
+
+<p>次のような実行結果が表示されれば、リモートリポジトリとのリンクができています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git remote -v
+
+[ 実行結果 ]
+robotama        git@github.com:yukimura-manase/Leaflet-WorldMap.git (fetch)
+robotama        git@github.com:yukimura-manase/Leaflet-WorldMap.git (push)</code></pre></div>
+
+<h3>git log でコミットの記録とローカルリポジトリ・リモートリポジトリの状態を確認する</h3>
+
+<p><strong>git log</strong> でコミットの記録を確認するだけでなく、</p>
+
+<p>確定されているローカルリポジトリと、リモートリポジトリの状態(バージョン情報)を確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain"><code>robotama@Gunma Leaflet % git log
+
+[ 実行結果 ] 
+commit 6d307e96b3fe6e26298c2d965c9c0f3d4ed4e662 (HEAD -&gt; master)
+Author: robotama-gunma &lt;robotama1234@gmail.com&gt;
+Date:   Sat Oct 15 14:25:12 2022 +0900
+
+    Leaflet-Project</code></pre></div>
+
+<h3>リモートリポジトリにローカルリポジトリの変更を反映させる</h3>
+
+<p>リモートリポジトリにローカルリポジトリの変更を反映させるには、</p>
+
+<p>次のようなコマンドを実行します。</p>
+
+<p><strong>git push origin(ローカルリポジトリ名) master (リモートリポジトリ名・好きな名前)</strong></p>
+
+<p>今回は、<strong>ローカルリポジトリ名</strong>を robotama にしているので、次のようなコマンドを実行して、</p>
+
+<p>ローカルの変更をリモートリポジトリに反映させます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git push robotama master
+
+[ 実行結果 ]
+Enumerating objects: 144, done.
+Counting objects: 100% (144/144), done.
+Delta compression using up to 2 threads
+Compressing objects: 100% (143/143), done.
+Writing objects: 100% (144/144), 861.49 KiB | 3.76 MiB/s, done.
+Total 144 (delta 5), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (5/5), done.
+To github.com:yukimura-manase/Leaflet-WorldMap.git
+* [new branch]      master -&gt; master</code></pre></div>
+
+<h3>gitのローカルリポジトリを削除する</h3>
+
+<p>管理する必要がなくなった、ローカルリポジトリは、プロジェクト・ディレクトリに移動して、</p>
+
+<p><strong>rm -rf .git</strong></p>
+
+<p>上記のコマンドを実行して削除しましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>robotama@GunmaLeaflet % rm -rf .git
+
+robotama@Gunma Leaflet % ls -al
+
+[ 実行結果 ]
+total 296
+drwxr-xr-x@ 18 yukimuramanase  staff    576 10 15 14:36 .
+drwx------@ 25 yukimuramanase  staff    800 10 15 14:38 ..
+-rw-r--r--@  1 yukimuramanase  staff   8196 10  1 08:17 .DS_Store
+-rw-r--r--   1 yukimuramanase  staff    718  9 19 16:30 Leaflet-Info.txt
+-rw-r--r--   1 yukimuramanase  staff   5594 10  2 11:11 Marker-Create.html
+-rw-r--r--   1 yukimuramanase  staff   2482 10  1 10:29 Marker-Icon-Change.html
+-rw-r--r--   1 yukimuramanase  staff   2165 10  1 08:20 WorldMapCopy.html
+drwxr-xr-x@  5 yukimuramanase  staff    160  8 11 12:23 asti-datr0406wc
+-rw-r--r--@  1 yukimuramanase  staff  22087  8 11 12:22 asti-datr0406wc.zip
+-rw-r--r--   1 yukimuramanase  staff   2661 10  1 13:23 display-limit-map.html
+-rw-r--r--   1 yukimuramanase  staff   2848  9 16 20:03 leaflet.html
+-rw-r--r--   1 yukimuramanase  staff   2827  9 16 11:03 map-option.html
+-rw-r--r--   1 yukimuramanase  staff   3044  9 18 08:24 map-tile.html
+-rw-r--r--   1 yukimuramanase  staff   2896  9 18 08:41 marker.html
+drwxr-xr-x@  4 yukimuramanase  staff    128  8 11 12:15 node_modules
+-rw-r--r--   1 yukimuramanase  staff    358  8 11 12:13 package-lock.json
+-rw-r--r--   1 yukimuramanase  staff    253  8 11 12:13 package.json
+-rw-r--r--@  1 yukimuramanase  staff  63883 10  1 08:07 robotama-icon.png</code></pre></div>
+
+<h2>Git・GitHub書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=429500524X&amp;linkId=8bf0ea0773b3ae8bac7948379e1284f6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798066338&amp;linkId=6fa65dafc5bbbc0ef768e7e1059a7a47"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295004839&amp;linkId=61aa753a2ca71e97976a068e65f0f602"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4863543433&amp;linkId=de42e03b914193663c54da5029b33883"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

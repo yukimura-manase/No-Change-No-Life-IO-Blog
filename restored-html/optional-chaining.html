@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】「?.」と「??」の使い方 | Optional-ChainingとNull-合体演算子 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】「?.」と「??」の使い方 | Optional-ChainingとNull-合体演算子</h1>
+<p class="post-meta">公開: 2022-06-23｜最終更新: 2022-08-14</p>
+<article>
+ <p>どうもフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScript・TypeScriptを使っていると目にする「?.」と「??」の使い方を解説して行きます。</p>
+
+<h2>「?.」オプショナルチェーン(Optional-Chaining)の使い方</h2>
+
+<blockquote class="wp-block-quote"><p>JavaScriptのOptional-Chaining「 ?. 」は、Objectにkey名が存在しない場合でも、errorを起こさずにkey名を参照できる安全な方法です。</p><cite>引用元： <a href="https://typescriptbook.jp/reference/values-types-variables/object/optional-chaining">オプショナルチェーン (optional chaining)</a></cite></blockquote>
+
+<p>JavaScriptでは、null や undefined のkeyを参照するとエラーが発生します。</p>
+
+<p>そんなkey参照がerrorになる問題 でProgramが動作しなくなることを避けるためにも、「?.」は役立ちます。</p>
+
+<p><span class="keiko_blue">もしも「 ?. 」に「先行する変数」や「後に続くkey」が、null or undefined の時は、そのkey-Accessは実施されず(Error-回避されて) undefined が実行結果(Access結果)として返されます。</span></p>
+
+<p>すなわち、「?.」を使ってKey-Accessすると<span class="keiko_red">「Access元のObjectと、そのObjectのkey が、null or undefined でもErrorが発生しない！」</span>と言うことです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Optional-Chaining-基本構文-考え方</span><pre><code>1. 基本構文 「 object?.key 」
+2. 「 ?. 」で、object の key にAccessする。
+3. 「先行する変数」(object)や「Access先のkey」(key) が null or undefined なら、undefined がAccess結果(参照結果)として返却される。</code></pre></div>
+
+<p>それでは、Sample-Codeで観て行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Optional-Chaining: オプショナルチェーン(?.)の使い方 &gt;
+
+// [ オプショナルチェーン(Optional-Chaining)-構文 ]
+// 「 object?.key 」
+// 「 ?. 」でkeyにAccessする。
+// Access先の key が null or undefined なら、undefined が返却される。
+
+// 1. 存在しないkeyにAccessするとerrorが起きる！
+const book = undefined;
+const title = book.title;
+console.log(title); // TypeError: Cannot read properties of undefined (reading &#39;title&#39;)
+ 
+const author = null;
+const email = author.email;
+console.log(email); // TypeError: Cannot read properties of undefined (reading &#39;email&#39;)
+
+
+// 2. エラーを避けるには、がnullやundefinedでないかチェックする必要があります。
+const book2 = undefined;
+const title2 = book2 === null || book2 === undefined ? undefined : book2.title;
+console.log(title2); // undefined
+ 
+const book3 = { title: &quot;サバイバルTypeScript&quot; };
+const title3 = book3 === null || book3 === undefined ? undefined : book3.title;
+console.log(title3); // &quot;サバイバルTypeScript&quot;
+
+// 3. ネストしたオブジェクトの場合、チェック処理はいっそう複雑になってきます。
+const book4 = { author: { email: &quot;robotama@example.com&quot; } };
+const authorEmail =
+  book4 === null || book4 === undefined
+    ? undefined : book4.author === null || book4.author === undefined
+    ? undefined : book4.author.email;
+
+console.log(authorEmail); // obotama@example.com
+// チェックすればエラーなく動きますが、記述量が多くなるという課題もあります。
+
+
+// 4. オプショナルチェーン(Optional-Chaining) を付けるとerrorを回避できる！
+// オプショナルチェーン(Optional-Chaining)では、keyが存在しない場合は、undefined を返却する。
+// Reference-Errorを回避できる！
+
+const book5 = undefined;
+const title5 = book5?.title;
+console.log(title5); // undefined
+ 
+const author2 = null;
+const email2 = author2?.email;
+console.log(email2); // undefined
+
+
+// 5. keyが「存在する場合/存在しない場合」
+const momo = {name: &#39;ももちゃん&#39;};
+
+// 5-1. keyが存在しない場合
+const like = momo?.like;
+console.log(like); // undefined
+
+const momo2 = {name: &#39;ももちゃん&#39;, like: &#39;まぐろ&#39;};
+
+// 5-2. keyが存在する場合
+const like2 = momo2?.like;
+console.log(like2); // まぐろ
+
+// &lt; まとめ &gt;
+// ?. =&gt; null or undefined =&gt; return undefined
+// 「 ?.key 」=&gt; Accessする値がnull or undefined なら その時点でundefinedを返す。</code></pre></div>
+
+<h2>「??」Nullish-Coalescing-Operator(Null-合体演算子) の使い方</h2>
+
+<p>「??」は、MDNの定義によると次のようなものになります。</p>
+
+<blockquote class="wp-block-quote"><p>Null 合体演算子 (??) は論理演算子の一種です。</p><p>この演算子は左辺が null または undefined の場合に右の値を返し、それ以外の場合に左の値を返します。</p><cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_operator">MDN: Null 合体演算子 (??)</a></cite></blockquote>
+
+<p><span class="keiko_red">「??」こと「Nullish-Coalescing-Operator」(Null 合体演算子)  は、論理演算子の一種で、左辺がnull や undefined の場合に右辺に用意した値を実行することできます。</span></p>
+
+<p>なので、null や undefined の時だけ何か処理をしたい時に役立ちます。</p>
+
+<p><span class="keiko_blue">「 ?. 」(Optional-Chaining) と「 ?? 」(Nullish-Coalescing-Operator)を組み合わせると、<br>null or undefined の際に、通常の処理とは違う、特定の左辺・処理をするという実装が</span><span class="keiko_blue">簡単</span><span class="keiko_blue">かつ</span><span class="keiko_blue">安全</span><span class="keiko_blue">に</span><span class="keiko_blue">できます。</span></p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Nullish-Coalescing-Operator-基本構文-考え方</span><pre><code>1. 「 左辺 ?? 右辺 」の形で、左辺が null や undefined なら 右辺 の処理を実行します。
+2. null や undefined の時だけ何か処理をしたい時に役立つ！
+3. 他のfalsyな値(0や空文字)は、左辺の値をそのまま処理をする。
+4. 「 ?. 」(Optional-Chaining) と「 ?? 」(Nullish-Coalescing-Operator)を組み合わせると、
+    null or undefined の際に、通常の処理とは違う、特定の左辺・処理をするという実装ができる。</code></pre></div>
+
+<p>それでは、Sample-Codeで観て行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Nullish-Coalescing-Operator: Null-合体演算子 (??)の使い方 &gt;
+
+// 1.「 左辺 ?? 右辺 」=&gt; null や undefined なら 右辺 の処理を実行する。
+
+// 2. null や undefined の時だけ、何か特定の処理をしたい時に役立つ！
+
+// 3. 他のfalsyな値(0や空文字)は、左辺の値をそのまま処理をする。
+// false-判定な値 =&gt; false, 0, &#39;&#39;, null, undefined
+
+const robotama = {
+    name: &#39;ロボ玉&#39;,
+    from: &#39;グンマー帝国&#39;,
+    hamFlag: true,
+    power: 1,
+    pilot: null
+}
+
+// like-keyは、存在しない =&gt; 左辺の値を返却。
+const eat = robotama?.like ?? &#39;ひまたねが好き！&#39;;
+console.log(eat); // ひまたねが好き！
+
+// develop-keyは、存在しない =&gt; 左辺の処理が実行される。
+robotama?.develop ?? console.log(&#39;ロボ玉-開発中&#39;); // ロボ玉-開発中
+
+// pilot-keyは存在するが、valueはnullである =&gt; 左辺が実行される。
+// Access先のvalueがnullだと、左辺が実行される。
+const pilot = robotama?.pilot ?? &#39;ももちゃん&#39;;
+console.log({pilot});
+
+// &lt; ?. と ?? を組み合わせる &gt;
+// 「 ?. 」(Optional-Chaining) と「 ?? 」(Nullish-Coalescing-Operator)を組み合わせると、
+// null or undefined の際に、通常の処理とは違う、特定の左辺・処理をするという実装ができる。</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://typescriptbook.jp/reference/values-types-variables/object/optional-chaining">オプショナルチェーン (optional chaining)</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Optional_chaining">MDN: オプショナルチェーン (?.)</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing_operator">MDN: Null 合体演算子 (??)</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+<p></p>
+
+</article>
+</main>
+</body>
+</html>

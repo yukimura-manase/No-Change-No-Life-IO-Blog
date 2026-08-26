@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPで多次元配列から特定の値を取得する・操作するための array_column関数の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPで多次元配列から特定の値を取得する・操作するための array_column関数の使い方</h1>
+<p class="post-meta">公開: 2023-02-05｜最終更新: 2023-02-05</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPで多次元配列から特定の値を取得する・操作するための array_column関数の使い方について解説していきます。</p>
+
+<h2>多次元配列から特定の値を取得する・操作するための array_column関数</h2>
+
+<p>多次元配列から特定の値を取得する操作をする際は、<code>array_column()</code> が役立ちます。</p>
+
+<h3>array_column関数とは？</h3>
+
+<p><code>array_column()</code>は、Setした配列から指定したカラム(key)の値を配列の形で返してくれる関数です。</p>
+
+<p>基本構文は、次のとおりです。</p>
+
+<p><code>array_column(array $array, int|string|null $column_key, int|string|null $index_key = null): array</code></p>
+
+<p><span class="keiko_blue">考え方のポイントは、多次元配列をTable構造と見なして、1つの配列をレコード、1つのフィールド(値・value)のkeyをcolumnと考えている点</span>です。</p>
+
+<p><code>array_column()</code>に渡した配列から、指定したカラム(key)の値で作った新しい配列を返してくれるので、</p>
+
+<p><span class="keiko_red">多次元配列をシンプルな必要なデータだけの配列に加工して操作したい</span>時に使えます。</p>
+
+<h3>多次元配列から array_column で特定の値の新しい配列を作成する</h3>
+
+<p>それでは、実際に多次元配列から<code>array_column()</code>で特定の値の新しい配列を作成するSampleを見ていきます。</p>
+
+<p>index番号(key・column)が「0」(フルーツ名のkey)を指定すると、フルーツ名のデータの配列を新しく生成していることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+// 1. 多次元配列 =&gt; Tableと見なす
+// =&gt; 1つの配列がレコード =&gt; レコード(配列)の中にはkeyとフィールド(value)が複数ある
+$fruits_recodes = [
+	[&#39;apple&#39;,&#39;300&#39;],
+	[&#39;grape&#39;,&#39;400&#39;],
+	[&#39;pine&#39;,&#39;500&#39;]
+];
+
+// 2. index番号(key・column)が「0」(フルーツ名)のデータの配列を新しく生成する！
+$fruits_names = array_column($fruits_recodes, 0);
+
+print_r($fruits_names);
+// [ 出力結果 ]
+// Array
+// (
+//     [0] =&gt; apple
+//     [1] =&gt; grape
+//     [2] =&gt; pine
+// )</code></pre></div>
+
+<h3>連想配列の多次元配列から array_column で特定の値(value)の新しい配列を作成する</h3>
+
+<p>次に、連想配列の多次元配列から<code>array_column()</code>で特定の値の新しい配列を作成するSampleを見ていきます。</p>
+
+<p>次のSampleでは、valueが「type」のデータの新しい配列を作成しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+// 1. 連想配列の多次元配列
+$records = [
+    [
+        &#39;id&#39; =&gt; 1,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+        &#39;from&#39; =&gt; &#39;神聖グンマー帝国&#39;,
+        &#39;cost&#39; =&gt; 2000
+    ],
+    [
+        &#39;id&#39; =&gt; 2,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作2号機&#39;,
+        &#39;from&#39; =&gt; &#39;さいたまー共和国&#39;,
+        &#39;cost&#39; =&gt; 3000
+    ],
+    [
+        &#39;id&#39; =&gt; 3,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作3号機&#39;,
+        &#39;from&#39; =&gt; &#39;Tokyo&#39;,
+        &#39;cost&#39; =&gt; 5000
+    ]
+];
+
+// 2. valueが「type」のデータの配列を新しく生成する！
+$robotamaType = array_column($records, &#39;type&#39;);
+var_export($robotamaType);
+
+// [ 出力結果 ]
+// array (
+//     0 =&gt; &#39;ロボ玉試作1号機&#39;,
+//     1 =&gt; &#39;ロボ玉試作2号機&#39;,
+//     2 =&gt; &#39;ロボ玉試作3号機&#39;,
+// )</code></pre></div>
+
+<h3>連想配列の多次元配列から array_column で特定の key・value の新しい配列を作成する</h3>
+
+<p>連想配列の多次元配列からarray_columnで特定のkey・valueの新しい配列を作成するには、第3引数に設定するkeyとなる値のcolumn(key)を指定します。</p>
+
+<p>次のSampleでは、keyが「from」&amp; valueが「type」のデータの配列を新しく作成しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. 連想配列の多次元配列
+$records = [
+    [
+        &#39;id&#39; =&gt; 1,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+        &#39;from&#39; =&gt; &#39;神聖グンマー帝国&#39;,
+        &#39;cost&#39; =&gt; 2000
+    ],
+    [
+        &#39;id&#39; =&gt; 2,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作2号機&#39;,
+        &#39;from&#39; =&gt; &#39;さいたまー共和国&#39;,
+        &#39;cost&#39; =&gt; 3000
+    ],
+    [
+        &#39;id&#39; =&gt; 3,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作3号機&#39;,
+        &#39;from&#39; =&gt; &#39;Tokyo&#39;,
+        &#39;cost&#39; =&gt; 5000
+    ],
+
+];
+
+// 2. keyが「from」& valueが「type」のデータの配列を新しく生成する！
+$robotamaType = array_column($records, &#39;type&#39;, &#39;from&#39;);
+var_export($robotamaType);
+// [ 出力結果 ]
+// array (
+//     &#39;神聖グンマー帝国&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+//     &#39;さいたまー共和国&#39; =&gt; &#39;ロボ玉試作2号機&#39;,
+//     &#39;Tokyo&#39; =&gt; &#39;ロボ玉試作3号機&#39;,
+// )
+
+
+// 新しく作った配列から値を検索する
+$key = array_search(&#39;ロボ玉試作1号機&#39;, $robotamaType, true);
+
+// keyを出力する
+var_export($key);
+// &#39;神聖グンマー帝国&#39;
+
+// keyからvalueを取得する
+var_export($robotamaType[$key]);
+// &#39;ロボ玉試作1号機&#39;</code></pre></div>
+
+<h3>array_column と array_search を組み合わせて、多次元配列のデータを検索する</h3>
+
+<p>array_column と array_search を組み合わせることで、多次元配列のデータを検索して、その配列だけを取得することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$records = [
+    [
+        &#39;id&#39; =&gt; 1,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+        &#39;from&#39; =&gt; &#39;神聖グンマー帝国&#39;,
+        &#39;cost&#39; =&gt; 2000
+    ],
+    [
+        &#39;id&#39; =&gt; 2,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作2号機&#39;,
+        &#39;from&#39; =&gt; &#39;さいたまー共和国&#39;,
+        &#39;cost&#39; =&gt; 3000
+    ],
+    [
+        &#39;id&#39; =&gt; 3,
+        &#39;type&#39; =&gt; &#39;ロボ玉試作3号機&#39;,
+        &#39;from&#39; =&gt; &#39;Tokyo&#39;,
+        &#39;cost&#39; =&gt; 5000
+    ],
+
+];
+
+$key = array_search(&#39;ロボ玉試作1号機&#39;, array_column($records, &#39;type&#39;), true);
+
+var_export($records[$key]);
+// [ 出力結果 ]
+// array (
+//     &#39;id&#39; =&gt; 1,
+//     &#39;type&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+//     &#39;from&#39; =&gt; &#39;神聖グンマー帝国&#39;,
+//     &#39;cost&#39; =&gt; 2000,
+// )</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

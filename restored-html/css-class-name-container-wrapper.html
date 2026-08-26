@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS の class名で wrapper と container の違いとは？ 使い分け方について | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">CSS の class名で wrapper と container の違いとは？ 使い分け方について</h1>
+<p class="post-meta">公開: 2023-06-17｜最終更新: 2023-06-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、CSS の class名で wrapper と container の違いとは？ 使い分け方について解説していきます。</p>
+
+<h2 class="wp-block-heading">wrapper と container の違いと、使い分け方について</h2>
+
+<h3 class="wp-block-heading">class名で wrapper と container の違いとは？</h3>
+
+<p>まずは、結論から言うと、<code>wrapper</code> と <code>container</code>の使い分け方に明確な答えはありません。</p>
+
+<p>こちらの説明がわかりやすいので、引用します。</p>
+
+<blockquote class="wp-block-quote"><p>明確に決まりがあるわけではなくコーディングをしたその人の流儀によるのでなんともいえないんですが、</p>
+
+<p>一般的には、wrapperはデザインのアウトライン用、</p>
+
+<p>containerはコンテンツ内の共有幅指定用に利用されていることが多いとおもいます。</p>
+
+<p>containerでまとめたものよりさらに外側にあるかたまりをまとめて、</p>
+
+<p>それに名前をつけなければならない場合 wrapperでみたいな感覚です。</p>
+
+<p></p>
+
+<p>最近はヘッダ、フッタが100％になるデザインが多いのですが、</p>
+
+<p>昔はヘッダフッタをふくめた全体をまとめて中央寄せにしておくための divが必要なことがおおくて、</p>
+
+<p>それに wrapperという名前をよく使ってました。</p>
+
+<p></p>
+
+<p>いまはレスポンシブが当たり前になって、containerだけあればなんとかなるデザインも多いですよね。</p>
+<cite>引用元: <a href="https://jp.quora.com/CSS-no-class-de-wrapper-to-container-no-chigai-ha-nande-suka">CSSのclassでwrapperとcontainerの違いはなんですか？</a></cite></blockquote>
+
+<p>上記の説明にあるとおり、<code>wrapper</code> と<code>container</code>の使い分け方に明確な答えはなく、</p>
+
+<p>その人のコーディングスタイルや、Teamのルールによって変わります。</p>
+
+<p>ただ、私の場合は、上記の人が説明するように、</p>
+
+<p>Wrapperが大きな括りで、その中に 1つのBlock単位で、Containerがあるような構造・使い分けにすることが多いです。</p>
+
+<h3 class="wp-block-heading">wrapper と container の使い分け SampleCode</h3>
+
+<p>Wrapperが大きな括りで、その中に 1つのBlock単位で、Containerがあるような構造・使い分けにするとは、</p>
+
+<p>どういうことか、SampleCodeを見ていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;CSS_Class名🔥&lt;/title&gt;
+    &lt;style&gt;
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: &quot;Times New Roman&quot;, Times, serif;
+        font-size: 18px;
+      }
+      .header_area {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        height: 120px;
+        width: 100%;
+        background-color: #5050e1;
+        opacity: 0.7;
+      }
+      .title_wrapper {
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .title {
+        font-size: 45px;
+      }
+      .sub_title {
+        font-family: &quot;Times New Roman&quot;, Times, serif;
+        font-weight: lighter;
+        font-size: 22px;
+      }
+      .main_contents_wrapper {
+        width: 85%;
+        margin: 0 auto;
+      }
+      /* グラビア生写真_Area の Wrapper */
+      .photo_area_wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 20px;
+      }
+      .photo_container {
+        object-fit: cover;
+      }
+      .section_title {
+        font-size: 32px;
+      }
+      .text_overray {
+        position: relative;
+        top: 80px;
+        left: 120px;
+        /* Textが、上部に重ねて見える z-index */
+        z-index: 2;
+      }
+      .footer_area {
+        width: 100%;
+        height: 70px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header class=&quot;header_area&quot;&gt;
+      &lt;!-- Wrapper --&gt;
+      &lt;h1 class=&quot;title_wrapper&quot;&gt;
+        &lt;span class=&quot;title&quot;&gt;Robotama開発計画&lt;/span&gt;
+        &lt;span class=&quot;sub_title&quot;&gt;Robotama is Beautiful🔥&lt;/span&gt;
+      &lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+      &lt;!-- Main Contents の Wrapper --&gt;
+      &lt;div class=&quot;main_contents_wrapper&quot;&gt;
+        &lt;!-- What&#39;s Robotama? Section --&gt;
+        &lt;section&gt;
+          &lt;h2 class=&quot;section_title text_overray&quot;&gt;What&#39;s Robotama?&lt;/h2&gt;
+          &lt;div&gt;
+            &lt;img
+              src=&quot;../wp-content/uploads/2022/11/d86f450b53c3f637a992b2a5433348c7-1024x768.jpg&quot;
+              alt=&quot;Robotama_1&quot;
+              width=&quot;500&quot;
+              height=&quot;350&quot;
+            /&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;section&gt;
+          &lt;h2 class=&quot;section_title&quot;&gt;Robotama gravure photo collection&lt;/h2&gt;
+          &lt;!-- Photo Area Wrapper --&gt;
+          &lt;div class=&quot;photo_area_wrapper&quot;&gt;
+            &lt;!-- Photo Container --&gt;
+            &lt;div class=&quot;photo_container&quot;&gt;
+              &lt;img
+                src=&quot;../wp-content/uploads/2022/11/robotama-kawaii-1024x768.jpg&quot;
+                alt=&quot;Robotama_2&quot;
+                width=&quot;500&quot;
+                height=&quot;350&quot;
+              /&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;photo_container&quot;&gt;
+              &lt;img
+                src=&quot;../wp-content/uploads/2022/11/robotama-2-1024x768.jpg&quot;
+                alt=&quot;Robotama_3&quot;
+                width=&quot;500&quot;
+                height=&quot;350&quot;
+              /&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;photo_container&quot;&gt;
+              &lt;img
+                src=&quot;../wp-content/uploads/2022/11/purupuru-robotama-1024x768.jpg&quot;
+                alt=&quot;Robotama_4&quot;
+                width=&quot;500&quot;
+                height=&quot;350&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;!-- アピール・Section --&gt;
+        &lt;section&gt;
+          &lt;h2 class=&quot;section_title&quot;&gt;Robotama&#39;s appeal point🔥&lt;/h2&gt;
+          &lt;ol&gt;
+            &lt;li&gt;コスパがいい！(養うのにコストがかからない！)&lt;/li&gt;
+            &lt;li&gt;お世話が楽ちんで、手間がかからない！&lt;/li&gt;
+            &lt;li&gt;とにかく可愛い！&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/section&gt;
+        &lt;!-- お値段・Section --&gt;
+        &lt;section&gt;
+          &lt;h2 class=&quot;section_title&quot;&gt;How much Robotama?&lt;/h2&gt;
+          &lt;div&gt;本体価格は、数千円(1~3千円)位で、コスパが超いいです！&lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+    &lt;footer class=&quot;footer_area&quot;&gt;
+      &lt;div&gt;
+        &lt;small&gt;© 2023 ロボ玉先端技術研究所 All rights reserved.&lt;/small&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<p>この中で、例えば、<code>class="photo_area_wrapper"</code>の箇所は、複数の要素を包み込む Wrapperです。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/06/wrapper-1024x268.jpg" alt="" class="wp-image-2969"/></figure>
+
+<p>そして、この中にある1つ1つの要素には、<code>class="photo_container"</code>を付与して、Styleを整えています。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/06/container-1-1024x711.jpg" alt="" class="wp-image-2971"/></figure>
+
+<p>このように、</p>
+
+<ol><li>Wrapperは複数の要素を包み込む大きな枠組みのStyle。</li>
+
+<li>Containerは、1つの要素を包み込むStyle。</li>
+</ol>
+
+<p>と使い分けるのが、個人的には、わかりやすくて、おすすめです。</p>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/manabuyasuda/items/dbb76ed36970bec95470">CSSのクラス名を決めるときに使うリストをつくりました</a></li>
+
+<li><a href="https://evoworx.dev/blog/css-classname/">僕なりのクラス名のつけ方50選</a></li>
+
+<li><a href="https://jp.quora.com/CSS-no-class-de-wrapper-to-container-no-chigai-ha-nande-suka">CSSのclassでwrapperとcontainerの違いはなんですか？</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】インデックス・シグネチャーの使い方を解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】インデックス・シグネチャーの使い方を解説</h1>
+<p class="post-meta">公開: 2022-05-27｜最終更新: 2022-08-14</p>
+<article>
+ <p>どうもフロントエンドエンジニアのまさぴょんです！</p>
+
+<p>今回はTypeScriptのインデックス・シグネチャー(Index-Signature)について解説します。</p>
+
+<h2>インデックス・シグネチャー(Index-Signature)とは？</h2>
+
+<p>TypeScript初学者の強い味方『サバイバルTypeScript』によると次のように説明されています。</p>
+
+<blockquote class="wp-block-quote"><p>TypeScriptで、オブジェクトのフィールド名をあえて指定せず、プロパティのみを指定したい場合があります。</p><p>そのときに使えるのがこのインデックス型(index signature)です。</p><p>たとえば、プロパティがすべて<code>number</code>型であるオブジェクトは次のように型注釈します。</p><p>let obj: { </p><p>     [K: string]: number; </p><p>};</p><p>フィールド名の表現部分が<code>[K: string]</code>です。</p><p>この<code>K</code>の部分は型変数です。</p><p>任意の型変数名にできます。</p><p><code>K</code>や<code>key</code>にするのが一般的です。</p><p><code>string</code>の部分はフィールド名の型を表します。</p><p>インデックス型のフィールド名の型は<code>string</code>、<code>number</code>、<code>symbol</code>のみが指定できます。</p><cite>引用元： 『サバイバルTypeScript』インデックス型 (index signature)</cite></blockquote>
+
+<p>つまり、<span class="keiko_red">Index-Signatureとは、Object型の「key名を変数化」できる記法だと言うことです。</span></p>
+
+<p>let obj { [ key名: string ]: number };</p>
+
+<p>と記述すれば、このobj(Object型)の「key名は変数化」(型変数)されており、string型なら自由に設定することができるようになっています。</p>
+
+<p>このようなkey名を変数化することで、汎用的に使い回すことができます。</p>
+
+<p>Index-Signatureで使える型は、今のところ、string, number, symbol 型のいずれかなので、使用する際はその点に注意する必要があります。</p>
+
+<h2>サンプルコード</h2>
+
+<p>それでは、より実務に近いSample-Codeを掲載したので、「TypeScript Playground」などを使って実行してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; 型定義 &gt; の領域展開 ----------------------------------------------------------------------------------------
+interface ItemInfo { // 1. ItemInfo: 商品の基本情報
+    id: number;
+    name: string;
+    price: number;
+    stock: number;
+    enableBuyFlag: boolean;  // 購入可能Flag
+    stockLimitFlag: boolean; // 在庫が少なくなったら発注するようにSwitchされるFlag
+}
+
+// Index-Signature
+interface CartItemObj { // 2. CartItemObj: カートに入る商品
+    [key: string]: ItemInfo; //  key名は、string型なら何が入ってもOK！
+}
+
+interface CartInfo { // 3. CartInfo: カートの情報
+    userId: number;
+    userName: string;
+    cartItem: CartItemObj[];
+    address: string;
+    telephone: string;
+}
+// -------------------------------------------------------------------------------------------------------------
+
+const cart: CartInfo = { // 1. カート
+    userId: 1,
+    userName: &quot;ロボ玉&quot;,
+    cartItem: [],
+    address: &quot;グンマー帝国&quot;,
+    telephone: &quot;080-1234-5678&quot;
+};
+
+// 2. 商品リスト
+const itemList = [&quot;apple&quot;, &quot;greep&quot;, &quot;mikan&quot;, &quot;orange&quot;, &quot;magoro&quot;, &quot;momo&quot;, &quot;robotama&quot;] as const;
+
+const apple: ItemInfo = { // 3. 商品詳細 Ver.apple
+    id: 1,
+    name: &quot;apple&quot;,
+    price: 100,
+    stock: 12,
+    enableBuyFlag: true,
+    stockLimitFlag: false,
+};
+
+const greep: ItemInfo = { // 4. 商品詳細 Ver.greep
+    id: 2,
+    name: &quot;greep&quot;,
+    price: 200,
+    stock: 7,
+    enableBuyFlag: true,
+    stockLimitFlag: false,
+};
+
+const addCart = (item: ItemInfo): void =&gt; { // 5. カートに追加する関数
+    for(const itemName of itemList){
+        if(itemName == item.name) {
+            console.log(item.name, &quot;: 登録・商品&quot;);
+            const key = item.name;
+            cart.cartItem.push({ [key]: item }); // ブラケット記法でkey名に変数を埋め込む
+        }
+    };
+    
+};
+
+addCart(apple);
+addCart(greep);
+
+console.log(cart);
+
+// &lt; 出力結果 &gt;
+// {
+//   &quot;userId&quot;: 1,
+//   &quot;userName&quot;: &quot;ロボ玉&quot;,
+//   &quot;cartItem&quot;: [
+//     {
+//       &quot;apple&quot;: {
+//         &quot;id&quot;: 1,
+//         &quot;name&quot;: &quot;apple&quot;,
+//         &quot;price&quot;: 100,
+//         &quot;stock&quot;: 12,
+//         &quot;enableBuyFlag&quot;: true,
+//         &quot;stockLimitFlag&quot;: false
+//       }
+//     },
+//     {
+//       &quot;greep&quot;: {
+//         &quot;id&quot;: 2,
+//         &quot;name&quot;: &quot;greep&quot;,
+//         &quot;price&quot;: 200,
+//         &quot;stock&quot;: 7,
+//         &quot;enableBuyFlag&quot;: true,
+//         &quot;stockLimitFlag&quot;: false
+//       }
+//     }
+//   ],
+//   &quot;address&quot;: &quot;グンマー帝国&quot;,
+//   &quot;telephone&quot;: &quot;080-1234-5678&quot;
+// } 
+
+</code></pre></div>
+
+<p>簡単に説明すると、「2. CartItemObj: カートに入る商品」の型定義でIndex-Signatureを使用しており、「3. CartInfo: カートの情報」では「cartItem」というkey名にCartItemObjの配列を定義しています。</p>
+
+<p>そして、実際の処理BlockではitemListの商品名をIndex-Signatureの型変数(key名)に使って、商品情報(ItemInfo)と紐づけています。</p>
+
+<p>このように使っていくと実務でも役立つこと間違いなしなので、活用してみてください。</p>
+
+<h2>まとめ</h2>
+
+<ol><li>Index-Signatureは、key名を変数(型変数)として定義できる。</li></ol>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>参考・引用</h2>
+
+<p>1. <a href="https://typescriptbook.jp/reference/values-types-variables/object/index-signature">インデックス型 (index signature)</a></p>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

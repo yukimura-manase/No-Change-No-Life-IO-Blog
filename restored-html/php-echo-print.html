@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP入門】標準出力echoとprintの違いと使い方について解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP入門】標準出力echoとprintの違いと使い方について解説</h1>
+<p class="post-meta">公開: 2022-08-16｜最終更新: 2022-08-16</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの標準出力の基本 echo と print の違いと使い方について解説していきます。</p>
+
+<h2>echoとは？</h2>
+
+<p>echoは、文字列を出力するPHPの標準出力の機能です。</p>
+
+<p><span class="keiko_blue">echoで出力できるのは、スカラー型(int, string, boolean)のような基本的なデータ型のみ</span>です。</p>
+
+<p>文字列として評価されない値を渡した場合、文字列に強制的に変換される機能がありますが、ArrayやObjectにはそれは適応されない模様です。</p>
+
+<p>ArrayやObjectを出力表示したい場合は、json_encode()を使ってJSON文字列に変換して出力しましょう。</p>
+
+<p>ちなみに後述する <span class="keiko_red">print との主な違いは、echo がリスト形式の引数を受け付け、戻り値を持たない点の2点</span>です。</p>
+
+<blockquote class="wp-block-quote"><p>echo&nbsp;—&nbsp;1 つ以上の文字列を出力する</p><p><strong>echo</strong>(string&nbsp;<code>...$expressions</code>):&nbsp;void</p><p><code>echo</code>&nbsp;は実際には関数ではなく、言語構造です。&nbsp;</p><p><code>echo</code>&nbsp;キーワードの後に続く引数は、 コンマで区切られた(文字列として評価される)式のリストであり、括弧で括る必要はありません。</p><p><code>print</code>&nbsp;との主な違いは、&nbsp;<code>echo</code>&nbsp;がリスト形式の引数を受け付け、戻り値を持たないことです。</p><p>[ パラメータ : expressions ] </p><p>出力したいひとつ以上の文字列として評価される式。 </p><p>コンマで区切ります。 文字列として評価されない値を渡した場合、文字列に強制的に変換されます。</p><cite>引用元： <a href="https://www.php.net/manual/ja/function.echo.php">echo - Manual - PHP</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ echo-基本構文 ] echo(string ...$expressions): void
+
+// Sample-Dataを5つ用意しました。
+$scalar_type1 = 1;
+$scalar_type2 = &#39;ロボ玉&#39;;
+$scalar_type3 = true;
+$scalar_type4 = false;
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+// 1. echoで出力できるのは、スカラー型(int, string, boolean)のような基本的なデータ型のみです。
+// それぞれの出力結果は、右側に記載
+echo $scalar_type1 . &quot;\n&quot;; // 1
+echo $scalar_type2 . &quot;\n&quot;; // ロボ玉
+echo $scalar_type3 . &quot;\n&quot;; // 1 
+echo $scalar_type4 . &quot;\n&quot;; // &#39;&#39; (空文字)
+
+// 2. 真偽値(true/false)は、trueなら1, falseなら&#39;&#39;(空文字)が出力されます。
+echo $scalar_type4 == &#39;&#39; ? &#39;true&#39;. &quot;\n&quot; : &#39;false&#39; . &quot;\n&quot;; // true
+
+// 3. ArrayやObjectなどの複合型は、そのままでは出力できません。
+// echo $array;
+// PHP Warning:  Array to string conversion ([翻訳] PHP 警告: 配列から文字列への変換)
+// =&gt; 文字列に変換しないと出力でいないよ！って注意されてます。
+
+// 4. json_encode()を使ってJSON文字列にすれば、出力できます。
+echo json_encode($array, JSON_UNESCAPED_UNICODE) . &quot;\n&quot;;
+// [&quot;robotama&quot;,&quot;ロボ玉&quot;,&quot;ロボ玉試作1号機&quot;]
+
+// 5. echo は、リスト形式(「 , 」区切り)の引数を受け付ける
+echo $scalar_type1 . &quot;\n&quot;, $scalar_type2 . &quot;\n&quot;, $scalar_type3 . &quot;\n&quot;; // OK
+// 1ロボ玉1</code></pre></div>
+
+<h2>printとは？ echoとの違いは？</h2>
+
+<p>print は、文字列を出力するPHPの標準出力の機能です。</p>
+
+<p>出力の結果の表示などは、echoと一緒です。</p>
+
+<p>echo と print の違いは、、、</p>
+
+<p><span class="keiko_blue">echoが リスト形式の引数を受け付け、戻り値を持たない</span>のに対して、</p>
+
+<p><span class="keiko_red">print は単一の引数のみ受け付け、返り値は 必ず1 を返す</span>ことです。</p>
+
+<blockquote class="wp-block-quote"><p>print&nbsp;—&nbsp;文字列を出力する</p><p><strong>print</strong>(string&nbsp;<code>$expression</code>):&nbsp;int</p><p>printは実際には関数ではなく、 言語構造です。 </p><p>引数は、print の後に文字列として評価される式を指定し、括弧で括る必要はありません。</p><p>echo との主な違いは、 print が単一の引数のみ受け付け、常に 1 を返すことです。</p><p>[ パラメータ : expressions ] </p><p>出力する文字列として評価される式。 </p><p>文字列として評価できない値は、 強制的に文字列に変換されます。</p><cite>引用元： <a href="https://www.php.net/manual/ja/function.print.php">print - Manual - PHP</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ print-基本構文 ] print(string $expression): int 
+
+$scalar_type2 = &#39;ロボ玉&#39;;
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+// 1. echo と出力の形式などは一緒です。
+print $scalar_type2 . &quot;\n&quot;; // ロボ玉
+
+// 2. print もArrayやObjectなどの複合型は、そのままでは出力できません。
+// print $array; 
+// PHP Warning:  Array to string conversion ([翻訳] PHP 警告: 配列から文字列への変換)
+// =&gt; 文字列に変換しないと出力でいないよ！って注意されてます。
+
+// 3. json_encode()を使ってJSON文字列にすれば、出力できます。
+print json_encode($array, JSON_UNESCAPED_UNICODE) . &quot;\n&quot;;
+// [&quot;robotama&quot;,&quot;ロボ玉&quot;,&quot;ロボ玉試作1号機&quot;]
+
+// 4. print は、リスト形式(「 , 」区切り)の引数を受け付けません。
+// print $scalar_type1, $scalar_type2, $scalar_type3 . &quot;\n&quot;; // NG
+
+// 5. print の返り値は、必ず「 1 」です。
+$print_return = print &#39;ロボ玉&#39;. &quot;\n&quot;;
+echo $print_return . &quot;\n&quot;; // 1</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol id="block-dc0ee4d8-6e11-4792-a01b-df7d534d7824"><li><a href="https://www.php.net/manual/ja/function.echo.php">echo - Manual - PHP</a></li><li><a href="https://www.php.net/manual/ja/function.print.php">print - Manual - PHP</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

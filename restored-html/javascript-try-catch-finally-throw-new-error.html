@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptの例外処理 try-catch-finally文とthrow Error の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptの例外処理 try-catch-finally文とthrow Error の使い方</h1>
+<p class="post-meta">公開: 2023-01-05｜最終更新: 2023-01-05</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptの例外処理 try-catch-finally文と<code>throw new Error()</code>の使い方について解説していきます。</p>
+
+<h2>JavaScriptの例外処理 try-catch-finally文の使い方</h2>
+
+<p>JavaScript の例外処理 try-catch-finally文や throw Error の投げ方などは、基本の考え方を理解すれば簡単です。</p>
+
+<p>ポイントは、次のとおりです。</p>
+
+<ol><li>try-ブロックに通常の処理を記述する。<ul><li>try-ブロックの中で、失敗でエラーとして処理したい箇所では<code>throw new Error()</code> を使用する！</li>
+</ul>
+</li>
+
+<li>catch-ブロックに異常系の処理を記述する。</li>
+
+<li>finally-ブロックに 処理の「成功/失敗」(Success/Error)に関わらず、実行する処理を記述する！</li>
+</ol>
+
+<p>try-catch-finally文をCodeで表現すると、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>let robotama = null
+
+// 1. try-ブロック =&gt; 通常の処理を記述する
+try {
+
+    // 1-1. 変数robotamaに、idプロパティは存在しない。
+    let id = robotama.id;
+
+// 2. catch-ブロック =&gt; 異常系の処理インターファイスを記述する
+} catch (error) {
+
+    // Error-Objectから、Error-メッセージだけを出力している
+    console.log(error.message);
+
+    // Error-Level で Error-Objectをそのまま出力している
+    console.error(error);
+
+
+// 3. finally-ブロック =&gt; Success か Error かに関わらず、実行する処理を記述する！
+// finally-ブロックの中に書いたコードは、 try および catch ブロックの後で常に実行されます。
+} finally {
+    console.log(&#39;神聖グンマー帝国、万歳！&#39;);
+}</code></pre></div>
+
+<p>出力結果は、次の画像のようになります。</p>
+
+<p><code>console.log(error.message)</code> では、エラーメッセージをログ出力しており、</p>
+
+<p><code>console.error(error)</code> では、エラーレベルでエラーインスタンスを出力しています。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/01/try-catch-finally-basic.png" alt="" class="wp-image-2075"/></figure>
+
+<h2>throw new Error の使い方</h2>
+
+<p><code>throw new Error()</code>の使い方のSampleCodeは、次のとおりです。</p>
+
+<p>条件文に合致しないものは<code>throw new Error()</code>で意図的に Errorを発生させています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const SaitamaNoSpy = {
+    id: 1,
+    robotama: &#39;ロボ玉&#39;,
+    like: &#39;ひまたね&#39;,
+    yama: &#39;富士山&#39;,
+    from: &#39;さいたまー共和国&#39;,
+}
+
+const Gunmar = {
+    id: 2,
+    robotama: &#39;ジョニー・ジョコビッチ (JoJo)&#39;,
+    like: &#39;焼きまんじゅう&#39;,
+    yama: &#39;赤城山&#39;,
+    from: &#39;神聖グンマー帝国&#39;,
+}
+
+const GunmarCheck = (key, val) =&gt; {
+
+    // 1. try-ブロック =&gt; 通常の処理を記述する
+    try {
+
+
+        // 1-1. グンマーの民かどうかを試すブロック
+        if (key == &#39;from&#39; && val !== &#39;神聖グンマー帝国&#39;) {
+            const error1 = new Error(&#39;お前、グンマーじゃないな・・・&#39;);
+            alert(error1.message);
+
+            throw error1;
+        }
+
+        if (key == &#39;yama&#39; && val !== &#39;赤城山&#39;) {
+            const error2 = new Error(&#39;グンマー帝国の山は、赤城山だ！&#39;);
+            alert(error2.message);
+
+            throw error2;
+        }
+
+        if (key == &#39;like&#39; && val !== &#39;焼きまんじゅう&#39;) {
+
+            const error3 = new Error(&#39;故郷の味は、焼きまんじゅう！&#39;);
+            alert(error3.message);
+
+            throw error3;
+        }
+
+
+        // 1-2. 無事に、グンマーの民、Checkをクリアしたらここまで来れる！
+        
+        // throw new Error で、catch-ブロックに飛ばなければ、ここの console.logが出力される。
+        console.log(key, val);
+
+
+    // 2. catch-ブロック =&gt; 異常系の処理インターファイスを記述する
+    } catch (error) {
+
+        // Error-Objectから、Error-メッセージだけを出力している
+        console.warn(error.message);
+
+        // Error-Level で Error-Objectをそのまま出力している
+        console.error(error);
+    }
+}
+
+
+for (const key in  SaitamaNoSpy) {
+    const val = SaitamaNoSpy[key];
+    GunmarCheck(key, val);
+}
+
+
+for (const key in  Gunmar) {
+    const val = Gunmar[key];
+    GunmarCheck(key, val);
+}</code></pre></div>
+
+<p>出力結果は、次の画像のとおりです。</p>
+
+<p>グンマーの民かどうかを試す try-ブロックで、条件文に引っかかったものは、<code>throw new Error()</code>されており、</p>
+
+<p>catch-ブロックで、Warnレベルや Errorレベルの出力を実行しています。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/01/try-catch.png" alt="" class="wp-image-2076"/></figure>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

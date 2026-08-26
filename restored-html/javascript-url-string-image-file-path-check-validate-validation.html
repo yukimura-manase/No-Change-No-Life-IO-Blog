@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで URL文字列や Imageファイルかどうかをチェックする正規表現バリデーションなどの実装方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで URL文字列や Imageファイルかどうかをチェックする正規表現バリデーションなどの実装方法</h1>
+<p class="post-meta">公開: 2023-07-19｜最終更新: 2023-08-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで URL文字列や Imageファイルかどうかをチェックする正規表現のバリデーションなどを実装する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">URL文字列や Imageファイルかどうかをチェックする正規表現バリデーションなどの実装方法</h2>
+
+<p>文字列がURLであるかどうかの判定や、Imageファイルかどうかの判定などについて、それぞれ紹介していきます。</p>
+
+<h3 class="wp-block-heading">Imageファイルかどうかをチェックする正規表現バリデーション</h3>
+
+<p>Imageファイルかどうかをチェックする正規表現バリデーションは、次のような Imageファイルの拡張子を Checkする正規表現で対応できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/** ImageFile_Check_正規表現_パターン */
+const imageRegex = /\.(gif|jpe?g|tiff?|png|webp|bmp)$/i;</code></pre></div>
+
+<p>この Imageファイルかどうかをチェックする正規表現バリデーションで、関数を作成すると、次のような形になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const gmailAddress = &quot;robotama@gmail.com&quot;;
+
+const imagePath =
+  &quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot;;
+
+/** Image_URL の拡張子で、ImageFileかどうかを判定する_Func */
+function ImageFileChecker(imageFile) {
+  /** ImageFile_Check_正規表現_パターン */
+  const imageRegex = /\.(gif|jpe?g|tiff?|png|webp|bmp)$/i;
+
+  if (imageRegex.test(imageFile)) {
+    console.log(&quot;正常系_URL&quot;);
+    return true;
+  } else {
+    console.log(&quot;Error_URL&quot;);
+    return false;
+  }
+}
+
+ImageFileChecker(gmailAddress); // Error_URL
+ImageFileChecker(imagePath); // 正常系_URL
+</code></pre></div>
+
+<h3 class="wp-block-heading">URL() のコンストラクタを利用して、URLかどうかを判定する</h3>
+
+<p>文字列がURL文字列かどうかを判定する方法として確実なのは、<code>URL()</code>コンストラクタに文字列を渡してURLかどうかを調べる方法です。</p>
+
+<p>URLオブジェクトが正しく生成されれば正しいと判断し、そうでない場合はエラーを返します。</p>
+
+<p>MDNから引用すると次のとおり。</p>
+
+<blockquote class="wp-block-quote"><p><strong><code>URL()</code></strong>&nbsp;コンストラクターは、パラメーターによって定義された URL を表す、</p>
+
+<p>新しく生成された&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/API/URL"><code>URL</code></a>&nbsp;オブジェクトを返します。</p>
+
+<p>与えられたベース URL または結果の URL が有効な URL でない場合、JavaScript の&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/TypeError"><code>TypeError</code></a>&nbsp;例外がスローされます。</p>
+<cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Web/API/URL/URL">MDN-URL()</a></cite></blockquote>
+
+<p><code>URL()</code>コンストラクタでは、URLを渡さないと Errorをスローするので、<code>try-catch</code>を使用して、URLではない場合の判定と処理を記述します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const blobURL =
+  &quot;blob:http://127.0.0.1:8000/e4cff7d4-3367-4579-9e9a-9a44877a122c&quot;;
+
+const blogUrl = &quot;https://masanyon.com/&quot;;
+
+const jpUrl = &quot;https://masanyon.com/ロボたま/purupuru&quot;;
+
+const urlQueryParams =
+  &quot;https://masanyon.com/?robotama=purupuru&hakutou=mofumofu&quot;;
+
+const gmailAddress = &quot;robotama@gmail.com&quot;;
+
+const robotama = &quot;robotama&quot;;
+
+/** URL_Instanseとして成立するかで、URL判定をする */
+function UrlChecker(string) {
+  try {
+    new URL(string);
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+console.log(UrlChecker(blobURL)); // true
+console.log(UrlChecker(blogUrl)); // true
+console.log(UrlChecker(jpUrl)); // true
+console.log(UrlChecker(urlQueryParams)); // true
+console.log(UrlChecker(gmailAddress)); // false
+console.log(UrlChecker(robotama)); // false</code></pre></div>
+
+<h3 class="wp-block-heading">正規表現を利用して、URLかどうかを判定する</h3>
+
+<p>次のような正規表現を搭載した関数で、URLかどうかを判定することもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const blobURL =
+  &quot;blob:http://127.0.0.1:8000/e4cff7d4-3367-4579-9e9a-9a44877a122c&quot;;
+
+const blogUrl = &quot;https://masanyon.com/&quot;;
+
+const jpUrl = &quot;https://masanyon.com/ロボたま/purupuru&quot;;
+
+const urlQueryParams =
+  &quot;https://masanyon.com/?robotama=purupuru&hakutou=mofumofu&quot;;
+
+const gmailAddress = &quot;robotama@gmail.com&quot;;
+
+const robotama = &quot;robotama&quot;;
+
+/** 正規表現で、URLかどうかを Checkする Part2 */
+function UrlChecker_2(str) {
+  /** 英字のみのURL_正規表現_Pattern */
+  const enUrlPattern = /https?:\/\/[-_.!~*\&#39;()a-zA-Z0-9;\/?:\@&=+\$,%#]+/g;
+
+  /** 日本語を含む正規表現_Pattern */
+  const jpUrlPattern =
+    /https?:\/\/[-_.!~*\&#39;()a-zA-Z0-9;\/?:\@&=+\$,%#\u3000-\u30FE\u4E00-\u9FA0\uFF01-\uFFE3]+/g;
+
+  return jpUrlPattern.test(str);
+}
+
+console.log(UrlChecker_2(blobURL)); // true
+console.log(UrlChecker_2(blogUrl)); // true
+console.log(UrlChecker_2(jpUrl)); // true
+console.log(UrlChecker_2(urlQueryParams)); // true
+console.log(UrlChecker_2(gmailAddress)); // false
+console.log(UrlChecker_2(robotama)); // false</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://feeld-uni.com/?p=2119">[javascript入門] URL文字列かどうかをチェックする方法まとめ</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/URL/URL">MDN-URL()</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

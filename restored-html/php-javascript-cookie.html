@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】JavaScriptからPHPにデータを渡す方法 (Cookieを使用) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】JavaScriptからPHPにデータを渡す方法 (Cookieを使用)</h1>
+<p class="post-meta">公開: 2022-11-09｜最終更新: 2022-11-09</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptからCookie経由で、PHPにデータを渡す方法について解説していきます。</p>
+
+<h2>Cookieを使って、JavaScriptからPHPにデータを渡す</h2>
+
+<p>Cookieを使って、JavaScriptからPHPにデータを渡す SampleCodeは、次のとおりです。</p>
+
+<p>まずは、JavaScript から PHP にデータを渡すために、 Cookie に渡したいデータをSetしています。</p>
+
+<p>その次に PHP で Cookie にアクセスして、Cookieから取得しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;script&gt;
+
+    const LoginCheck = true;
+
+    // JavaScript から PHP にデータを渡すために、 Cookie に渡したいデータをSetする
+    document.cookie = `IsLogin=${LoginCheck}`;
+&lt;/script&gt;
+
+&lt;h1&gt;JavaScriptからPHPにデータを渡す方法 Ver. Cookie&lt;/h1&gt;
+
+&lt;?php
+    // PHP で CookieからSetしたデータを取得する
+    $login_check = $_COOKIE[&quot;IsLogin&quot;];
+
+    $is_login = false;
+    if ( $login_check == &#39;true&#39;) $is_login = true;
+?&gt;
+
+
+&lt;?php if ($is_login) { 
+    echo &quot;&lt;h2&gt;Loin済みUserです&lt;/h2&gt;&quot;;
+ } else { 
+    echo &quot;&lt;h2&gt;No-Loin-Userです&lt;/h2&gt;&quot;;
+}
+?&gt;</code></pre></div>
+
+<h2>まとめ</h2>
+
+<p>FrontEnd (Client Side)の JavaScript と BackEnd (Server Side)の PHP でのデータのやり取りをする際は、</p>
+
+<p>通常ではfetch-APIなどのプログラム同士が通信するためのインターフェースを使用する必要がありますが、</p>
+
+<p><span class="keiko_blue">Cookieという FrontEnd と BackEnd の両面で使われるものを経由することで、データのやり取りをする</span>こともできるわけです。</p>
+
+<h2>関連記事</h2>
+
+<p>以前には、fetch-APIを使って、JavaScriptからPHPにデータを渡す方法についても解説しました。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./php-javascript-data-fetch-api.html
+</div><figcaption class="wp-element-caption">【 JavaScriptからPHPにデータを渡す方法 Ver. fetch-API 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./php-javascript-data-post.html
+</div><figcaption class="wp-element-caption">【 PHPからJavaScriptにデータを渡す方法 】</figcaption></figure>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

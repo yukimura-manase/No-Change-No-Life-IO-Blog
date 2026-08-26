@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript everyメソッド】配列からすべて条件に一致するか確認する方法(everyの使い方) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript everyメソッド】配列からすべて条件に一致するか確認する方法(everyの使い方)</h1>
+<p class="post-meta">公開: 2022-05-18｜最終更新: 2022-08-14</p>
+<article>
+ <p>どうもフロントエンドエンジニアのまさぴょんです！</p>
+
+<p>今回は、JavaScriptの配列メソッド連載シリーズ everyメソッド編に入ります。</p>
+
+<p>前回、紹介したsomeメソッドとは、真逆の機能になりますので、興味がある人は、someメソッドも確認してください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./js-array-some.html
+</div><figcaption>【JavaScriptの配列メソッド解説: some編】</figcaption></figure>
+
+<h2>配列メソッド every()とは？</h2>
+
+<blockquote class="wp-block-quote"><p><strong><code>every()</code></strong>&nbsp;メソッドは、列内のすべての要素が指定された関数で実装されたテストに合格するかどうかをテストします。これは論理値を返します。</p><cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/every">MDN: Array.prototype.every()</a></cite></blockquote>
+
+<p>と天下のMDN-Docが言っております。</p>
+
+<p>everyは、「すべての」という意味を持つ英単語ですね。</p>
+
+<p>前回紹介したsomeとは正反対の英単語になります。</p>
+
+<p>その英語の原義からも、メソッド機能の意味を理解することができます。</p>
+
+<p><span class="keiko_red">配列から値を1つずつ取り出し「指定条件」にすべての要素が一致すれば「true」を返してくれるメソッド。それがeveryメソッドです。</span></p>
+
+<p>逆に、1つでも条件に合致しなければ、メソッドの実行結果は「false」が返却されます。</p>
+
+<h2>Array.prototype.every() の構文</h2>
+
+<p>メソッドの基本の形を確認しましょう！</p>
+
+<p><span class="keiko_red">メソッドを理解する時に意識すべきなのは、「引数」(Parameter)と「実行結果」(返り値)です。</span></p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>every()・基本の形</span><pre><code>array.ever( (value, index, array)=> { 条件記述 } )
+
+// 実行結果（返り値）は、Boolean(true/false)
+// すべて「条件」に合致すれば、true</code></pre></div>
+
+<p>everyメソッドの第一引数には、CallBack関数が来ます。</p>
+
+<p>上記では、アロー関数で記述しています。</p>
+
+<p>そして、そのCallBack関数には、3つの引数が設定できます。</p>
+
+<p><span class="keiko_red">必須なのは、第一引数のvalueで第二・第三引数のindexとarrayは、省略できます。</span></p>
+
+<p>value, index, array の意味は、それぞれ次のようになります。</p>
+
+<ul><li>value: 配列から取り出したvalue</li><li>index: 取り出している現在のindex番号</li><li>array: everyメソッドを呼び出している配列そのもの</li></ul>
+
+<p>この上記の特徴を把握すれば、everyメソッドの概要は理解できたと思います。</p>
+
+<h2>everyメソッドを使ってみよう！ Sample-Code①</h2>
+
+<p>それでは次にeveryメソッドを使ってみましょう！</p>
+
+<p>以下のCodeをコピーして、ブラウザのコンソールなどで実行してみましょう！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. everyメソッド: すべて条件に一致するかどうかCheck =&gt; 真偽値を返してくれる！
+let sife = 7000;
+
+const wishList = [1000, 2000, 3000, 4000, 5000];
+
+let BuyAllEnableCheck = wishList.every( (v,i,a) =&gt; sife &gt;= v );
+console.log(BuyAllEnableCheck); // 出力結果: true
+
+BuyAllEnableCheck ? console.log(&quot;すべて所持金で買える金額！&quot;) : console.log(&quot;所持金では買えない商品がある・・・&quot;);
+// 出力結果: すべて所持金で買える金額！</code></pre></div>
+
+<p>上記のコードでは、「sife の所持金が wishList 以上かどうか？」という条件で判定して、欲しいものリストの商品たちが所持金で買える商品であるかどうかCheckしていますね。</p>
+
+<p>このコードのsife変数の金額を変えたり、条件を変えてみたりして、コンソールで遊んでみてください。</p>
+
+<h2>everyメソッドを使ってみよう！ Sample-Code②</h2>
+
+<p>次のコードもコピーして、コンソールなどで実行してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. 会議出席のアンケート・リスト①
+const MeetingJoinListOne = [
+    { joinFlag: true, name: &quot;ロボ玉A&quot;, id: 1},
+    { joinFlag: true, name: &quot;ロボ玉B&quot;, id: 2},
+    { joinFlag: true, name: &quot;ロボ玉C&quot;, id: 3},
+    { joinFlag: true, name: &quot;ロボ玉D&quot;, id: 4},
+    { joinFlag: true, name: &quot;ロボ玉E&quot;, id: 5},
+];
+
+// 2. 会議出席のアンケート・リスト②
+const MeetingJoinListTwo = [
+    { joinFlag: true, name: &quot;ロボ玉F&quot;, id: 1},
+    { joinFlag: true, name: &quot;ロボ玉G&quot;, id: 2},
+    { joinFlag: false, name: &quot;ロボ玉H&quot;, id: 3},
+    { joinFlag: true, name: &quot;ロボ玉I&quot;, id: 4},
+    { joinFlag: true, name: &quot;ロボ玉J&quot;, id: 5},
+];
+
+// 3. みんな会議に参加しないなら、会議は開かない！
+MeetingJoinListOne.every( (value, index, array) =&gt; value.joinFlag ) ? console.log(&quot;会議開催！！&quot;) : console.log(&quot;会議は開かん！！&quot;);
+// 出力結果： 会議開催！！
+
+MeetingJoinListTwo.every( (value, index, array) =&gt; value.joinFlag ) ? console.log(&quot;会議開催！！&quot;) : console.log(&quot;会議は開かん！！&quot;);
+// 出力結果： 会議は開かん！！</code></pre></div>
+
+<h2>まとめ</h2>
+
+<ol><li>基本構文 &amp; 引数： Array.every( ( value, index, array ) =&gt; { 指定条件 } );</li><li>実行結果： すべてtrueなら、実行結果はtrue / どれか1つでもfalseなら、実行結果はfalse</li></ol>
+
+<p>次回は、reduceメソッドについて解説します。</p>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<p>1. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/every">MDN: Array.prototype.every()</a></p>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

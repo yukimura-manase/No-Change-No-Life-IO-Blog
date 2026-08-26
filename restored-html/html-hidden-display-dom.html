@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】HTMLタグの表示/非表示を切り替えるDOM操作 | hidden / display: none; | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】HTMLタグの表示/非表示を切り替えるDOM操作 | hidden / display: none;</h1>
+<p class="post-meta">公開: 2022-08-24｜最終更新: 2022-08-27</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、HTMLタグの非表示方法と表示/非表示を切り替えるDOM操作について解説していきます。</p>
+
+<p>結論から言うと、HTMLタグの非表示はhidden属性か「display: none;」のStyleの適用のどちらかで実装します。</p>
+
+<p>また、表示/非表示の切り替えは、JavaScriptのDOM操作で実施します。</p>
+
+<h2>HTMLタグを非表示にする方法1: HTML-Tag に hidden を追加する</h2>
+
+<p>hidden属性の使い方は、シンプルでHTMLタグに「hidden」属性を追加するだけです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Robotama-Hide🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+    &lt;h2&gt;1. HTML-Tag に hidden を追加する&lt;/h2&gt;
+    &lt;h3 hidden&gt;Ninjya-Robotama🔥&lt;/h3&gt;
+    &lt;p&gt;HTMLタグに「 hidden 」属性を追加するだけで、画面上は非表示になります。&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>HTMLタグを非表示にする方法2: 「display: none;」を適用する</h2>
+
+<p>CSS の Style として「 display: none; 」を設定してあげると、画面上は非表示になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Robotama-Hide🔥&lt;/title&gt;
+    &lt;style&gt;
+        h3.robotama-1 {
+            display: none;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+    &lt;h2&gt;2. display: none を使用する&lt;/h2&gt;
+    &lt;h3 class=&quot;robotama-1&quot; &gt;Display-None-Robotama🔥&lt;/h3&gt;
+    &lt;p&gt;CSS の Style として「 display: none; 」を設定してあげると、画面上は非表示になります。&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>hidden属性の注意点</h2>
+
+<p><span class="keiko_red">hidden属性は「display: block;」や「display: inline-block;」などのStyleが適用されたときに無効化されるという弱点</span>があります。</p>
+
+<p>なので、hidden属性を使用するときは、それらのStyle適用に気をつける必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Robotama-Hide🔥&lt;/title&gt;
+    &lt;style&gt;
+        .appear-robotama {
+            display: block;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+    &lt;h2&gt;3. hidden-属性の注意点&lt;/h2&gt;
+    &lt;h4 class=&quot;appear-robotama&quot; hidden &gt;hidden-属性を追加したのに表示されているだと・・・&lt;/h4&gt;
+    &lt;p&gt;
+        hidden-属性は、とても弱い存在です。
+        &lt;br&gt;
+        要素に強いセレクタを使用して none 以外の値(block, inline-blockなど)を定義すると、簡単に上書きされます。
+    &lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>hidden-属性の「表示/非表示」切り替えDOM操作のSample-Code</h2>
+
+<p><span class="keiko_blue">HTMLElement の hidden プロパティは論理値で、この要素が非表示の場合は true で、それ以外の場合は false</span> です。</p>
+
+<p>「HTMLElement.hidden」の形でhidden属性の真偽値を取得できるので、それを元にDOM操作で表示/非表示の切り替えを実装することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Robotama-Hide🔥&lt;/title&gt;
+    &lt;script&gt;
+        function HiddenSwitch (elem) {
+            console.log(&#39;HiddenSwitch-起動🔥&#39;);
+
+            // 1. id で要素を取得する
+            const element = document.getElementById(elem);
+            console.log({element});
+
+            // 2. HTMLElement の hidden プロパティは論理値で、この要素が非表示の場合は true で、それ以外の場合は false です。 
+            const hiddenFlag = element.hidden;
+            console.log({hiddenFlag});
+
+            if (hiddenFlag) {
+                element.hidden = false;
+            } else {
+                element.hidden = true;
+            }
+        }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+    &lt;h2&gt;4. hidden-属性の「表示/非表示」-Switch-Sample&lt;/h2&gt;
+    &lt;h3 id=&quot;robotama&quot; hidden &gt;ロボ玉なのだ🔥&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;HiddenSwitch(&#39;robotama&#39;)&quot;&gt;ロボ玉-表示/非表示&lt;/button&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>display: none の「表示/非表示」切り替えDOM操作のSample-Code</h2>
+
+<p>「display: none;」を適用して非表示にしている場合もDOM操作で表示/非表示の切り替えができます。</p>
+
+<p>getComputedStyle(HTMLElement) で Styleの適用状況を知ることができるので、</p>
+
+<p><span class="keiko_red">getComputedStyle(element).display で displayの適用状況を確認して、Switch操作</span>をしています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Robotama-Hide🔥&lt;/title&gt;
+    &lt;style&gt;
+        #gunma {
+            display: none;
+        }
+    &lt;/style&gt;
+    &lt;script&gt;
+        function DisplayNoneSwitch (elem) {
+            console.log(&#39;DisplayNoneSwitch-起動🔥&#39;);
+
+            // 1. id で要素を取得する
+            const element = document.getElementById(elem);
+            console.log({element});
+
+            // 2. getComputedStyle() =&gt; Style の適用状況を知ることができる
+            const displayStyle = getComputedStyle(element).display;
+            console.log({displayStyle});
+
+            // 3. Style を Switch するための条件文
+            if (displayStyle == &#39;none&#39;) {
+                
+                // 4. HTML-Tag の Style は「 HTMLElement.style.属性名 = &#39;値&#39; 」の形でupdateできる
+                element.style.display = &#39;block&#39;;
+            } else {
+                element.style.display = &#39;none&#39;;
+            }
+
+        }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  
+    &lt;h2&gt;5. display: none の「表示/非表示」-Switch-Sample&lt;/h2&gt;
+    &lt;h3 id=&quot;gunma&quot; &gt;神聖グンマー帝国、万歳🔥&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;DisplayNoneSwitch(&#39;gunma&#39;)&quot;&gt;神聖グンマー帝国-表示/非表示&lt;/button&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>今回のSample-Code-全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Robotama-Hide🔥&lt;/title&gt;
+    &lt;style&gt;
+        h3.robotama-1 {
+            display: none;
+        }
+        .appear-robotama {
+            display: block;
+        }
+        #gunma {
+            display: none;
+        }
+    &lt;/style&gt;
+    &lt;script&gt;
+        function HiddenSwitch (elem) {
+            console.log(&#39;HiddenSwitch-起動🔥&#39;);
+
+            // 1. id で要素を取得する
+            const element = document.getElementById(elem);
+            console.log({element});
+
+            // 2. HTMLElement の hidden プロパティは論理値で、この要素が非表示の場合は true で、それ以外の場合は false です。 
+            const hiddenFlag = element.hidden;
+            console.log({hiddenFlag});
+
+            if (hiddenFlag) {
+                element.hidden = false;
+            } else {
+                element.hidden = true;
+            }
+
+            // [ 参考・引用 ]
+            // MDN: HTMLElement.hidden
+            // https://developer.mozilla.org/ja/docs/Web/API/HTMLElement/hidden
+
+        }
+
+        function DisplayNoneSwitch (elem) {
+            console.log(&#39;DisplayNoneSwitch-起動🔥&#39;);
+
+            // 1. id で要素を取得する
+            const element = document.getElementById(elem);
+            console.log({element});
+
+            // 2. getComputedStyle() =&gt; Style の適用状況を知ることができる
+            const displayStyle = getComputedStyle(element).display;
+            console.log({displayStyle});
+
+            // 3. Style を Switch するための条件文
+            if (displayStyle == &#39;none&#39;) {
+                
+                // 4. HTML-Tag の Style は「 HTMLElement.style.属性名 = &#39;値&#39; 」の形でupdateできる
+                element.style.display = &#39;block&#39;;
+            } else {
+                element.style.display = &#39;none&#39;;
+            }
+
+        }
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;HTML-Tagを非表示にする方法&lt;/h1&gt;
+
+    &lt;h2&gt;1. HTML-Tag に hidden を追加する&lt;/h2&gt;
+    &lt;h3 hidden&gt;Ninjya-Robotama🔥&lt;/h3&gt;
+    &lt;p&gt;HTMLタグに「 hidden 」属性を追加するだけで、画面上は非表示になります。&lt;/p&gt;
+
+    &lt;h2&gt;2. display: none を使用する&lt;/h2&gt;
+    &lt;h3 class=&quot;robotama-1&quot; &gt;Display-None-Robotama🔥&lt;/h3&gt;
+    &lt;p&gt;CSS の Style として「 display: none; 」を設定してあげると、画面上は非表示になります。&lt;/p&gt;
+
+    &lt;h2&gt;3. hidden-属性の注意点&lt;/h2&gt;
+    &lt;h4 class=&quot;appear-robotama&quot; hidden &gt;hidden-属性を追加したのに表示されているだと・・・&lt;/h4&gt;
+    &lt;p&gt;
+        hidden-属性は、とても弱い存在です。
+        &lt;br&gt;
+        要素に強いセレクタを使用して none 以外の値(block, inline-blockなど)を定義すると、簡単に上書きされます。
+    &lt;/p&gt;
+
+    &lt;h2&gt;4. hidden-属性の「表示/非表示」-Switch-Sample&lt;/h2&gt;
+    &lt;h3 id=&quot;robotama&quot; hidden &gt;ロボ玉なのだ🔥&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;HiddenSwitch(&#39;robotama&#39;)&quot;&gt;ロボ玉-表示/非表示&lt;/button&gt;
+
+    &lt;h2&gt;5. display: none の「表示/非表示」-Switch-Sample&lt;/h2&gt;
+    &lt;h3 id=&quot;gunma&quot; &gt;神聖グンマー帝国、万歳🔥&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;DisplayNoneSwitch(&#39;gunma&#39;)&quot;&gt;神聖グンマー帝国-表示/非表示&lt;/button&gt;
+
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/API/HTMLElement/hidden">MDN: HTMLElement.hidden</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

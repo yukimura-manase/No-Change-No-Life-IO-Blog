@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M1 MacでPythonの環境構築をする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">M1 MacでPythonの環境構築をする方法</h1>
+<p class="post-meta">公開: 2023-04-23｜最終更新: 2023-08-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、M1 MacでPythonの環境構築をする方法について解説します。</p>
+
+<h2 class="wp-block-heading">M1 MacでPythonの環境構築をする方法</h2>
+
+<h3 class="wp-block-heading">Homebrewのinstall確認</h3>
+
+<p>まずは、Homebrewのinstall確認をします。</p>
+
+<p>Homebrewは、Mac専用のパッケージ管理ツールで、Pythonだけでなく、さまざまなパッケージをinstallするのに役立ちます。</p>
+
+<p>次のコマンドを実行して、Version情報が表示されれば、installされています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>brew -v
+
+# 実行結果
+Homebrew 4.0.12</code></pre></div>
+
+<h3 class="wp-block-heading">HomebrewをMacにインストール</h3>
+
+<p>Version情報が表示されず、installされていない場合は、Homebrewをインストールします。</p>
+
+<p>次のコマンドで、Network経由で、Homebrewをインストールします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</code></pre></div>
+
+<h3 class="wp-block-heading">pyenvのinstall確認</h3>
+
+<p><strong>pyenv</strong>とは、Pythonの複数のバージョンを管理するためのツールです。</p>
+
+<p>複数のPythonバージョンを使い分けることができ、開発者が必要に応じて特定のバージョンを使用できるようになります。</p>
+
+<p>また、pyenvは、各Pythonのバージョンに必要なパッケージをまとめてインストールすることができます。</p>
+
+<p>次のコマンドで、pyenvがinstallされているか確認します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>pyenv -v
+
+zsh: command not found: pyenv</code></pre></div>
+
+<h3 class="wp-block-heading">Homebrewでpyenvをinstallする</h3>
+
+<p>Homebrewでpyenvをinstallします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>brew install pyenv</code></pre></div>
+
+<p>installが完了したら、再度、pyenvのinstall確認をしてみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>pyenv -v
+
+pyenv 2.3.17</code></pre></div>
+
+<h3 class="wp-block-heading">pyenv</h3>
+
+<p>次のコマンドで、<code>.zshrc</code>ファイルを開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>open ~/.zshrc</code></pre></div>
+
+<p><code>.zshrc</code>ファイルには、すでにいくつか記載があるかもしれないので、最後の行を改行して、次の環境変数を追加してください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>PYENV_ROOT=$HOME/.pyenv
+PATH=$PYENV_ROOT/bin:$PATH
+eval &quot;$(pyenv init -)&quot;</code></pre></div>
+
+<p>上記を追加して保存したら、ファイルは閉じてOKです。</p>
+
+<h3 class="wp-block-heading">pyenvを使って、Pythonをinstallする</h3>
+
+<p>pyenvでは複数のバージョンのPythonを使用することができます。</p>
+
+<p>次のコマンドで、installできるPythonのバージョンを確認できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>pyenv install --list</code></pre></div>
+
+<p>今回は、最新の安定版<code>3.11.3</code> バージョンを installします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>pyenv install 3.11.3</code></pre></div>
+
+<p>次のコマンドで、pyenvでinstallされたPythonのバージョンを確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>pyenv versions
+* system (set by /Users/Robotama/.pyenv/version)
+  3.11.3</code></pre></div>
+
+<p>特定のPythonを有効化するためには、次のコマンドを実施します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>pyenv global 3.11.3</code></pre></div>
+
+<p>再度、pyenv versions を実施すると先ほどinstallしたPythonが有効化されていることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>pyenv versions
+  system
+* 3.11.3 (set by /Users/Robotama/.pyenv/version)</code></pre></div>
+
+<p>次のpython コマンドで、Pythonのバージョンを確認できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>python --version
+
+Python 3.11.3</code></pre></div>
+
+<h3 class="wp-block-heading">&nbsp;Pythonファイルを実行する</h3>
+
+<p>Pythonの環境構築は完了しました。</p>
+
+<p>それでは、最後にPythonファイルの実行を確認して終わりにします。</p>
+
+<p>次のコマンドで、hello.pyファイルを作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch hello.py && open hello.py</code></pre></div>
+
+<p>hello.pyファイルに次のCodeをコピペしてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="hello.py" data-lang="Python"><code>print(&#39;Hello World!&#39;)</code></pre></div>
+
+<p>再度、ターミナルに戻って、次のpythonコマンドを実行します。</p>
+
+<p><strong>Hello World!</strong> が表示されれば、pythonファイルを実行できています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>python hello.py
+
+Hello World!</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">Python関係書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4046057548&amp;linkId=ff1d35db08b8e93c240d01935d7e9451"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B0B3LQHK1L&amp;linkId=2f450d1906479d6542f84ad812c9f375"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798163643&amp;linkId=afd9c4bd4fe9a8094ff9c5d57cc06084"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295006327&amp;linkId=11484abceeb12a6e9564c46b4ab53353"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119324&amp;linkId=987538643e0634e37811e75b0e5b4d68"></iframe>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

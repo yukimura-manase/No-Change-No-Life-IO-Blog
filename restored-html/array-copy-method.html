@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】配列をCopyする方法 | concat・slice・スプレッド構文 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】配列をCopyする方法 | concat・slice・スプレッド構文</h1>
+<p class="post-meta">公開: 2022-06-30｜最終更新: 2022-07-23</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptで、配列をCopyする方法について解説して行きます。</p>
+
+<h2>参照渡し-Copyの問題点</h2>
+
+<p><span class="keiko_red">配列やObjectをCopyする時に、問題になってくるのが、そのCopyが「参照渡しのCopy」なのか、「値渡しのCopy」なのかと言う点です。</span></p>
+
+<p><span class="keiko_blue">「値渡し」はデータを直接やり取りするのに対して、「参照渡し」はデータの保管場所を共有するやり取り</span>です。</p>
+
+<p>なので、「値渡しのCopy」なら問題ないのですが、「参照渡しのCopy」の場合は、データの保管場所を共有しているので、どちらかを変更すると、もう一方も変更されてしまいます。</p>
+
+<p>これをCode上で確認すると次のようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; 参照渡しの問題点 &gt;
+
+const devRobotama = [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. 「参照渡し」(Pass by reference)のままCopy
+const referenceCopy = devRobotama;
+console.log({referenceCopy});
+// referenceCopy: (4) [&#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+// 2. shift() =&gt; Copyした配列から先頭の値を削除する(破壊的メソッド)
+referenceCopy.shift();
+
+console.log({referenceCopy});
+// referenceCopy: (4) [&#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+// 3. Copy元の配列も値が削除されている！
+console.log({devRobotama});
+// devRobotama: (4) [&#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+// このような思わぬCopy元配列の変更が、参照渡し-Copyの問題点</code></pre></div>
+
+<p>上記のSample-Codeのように、「参照渡し」(参照元の共有)による思わぬ配列の変更が「参照渡し-Copy」の問題点です。</p>
+
+<p>「参照渡し-Copy」の問題点がわかったところで、「値渡し-Copy」の実装方法を確認して行きましょう。</p>
+
+<p>この記事では、配列の「値渡し-Copy」の方法として3つ紹介します。</p>
+
+<ol><li>Array.prototype.concat()で配列を「値渡し-Copy」する。</li><li>Array.prototype.slice()で配列を「値渡し-Copy」する。</li><li>スプレッド構文(Spread-Syntax)で配列をCopyする。</li></ol>
+
+<p>それでは順に見て行きましょう。</p>
+
+<h2>Array.prototype.concat()で配列をCopyする</h2>
+
+<p>concatメソッドは、2つ以上の配列を結合するために使用します。</p>
+
+<p>このメソッドは既存の配列を変更せず、新しい配列を返す非破壊的メソッドです。</p>
+
+<p><span class="keiko_red">引数が省略された場合は、Methodを呼び出した配列のCopyを実行結果として返却します。</span></p>
+
+<p>基本構文をまとめると、次のようになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.concat()-基本構文</span><pre><code>構文： array.concat(mergeArray);
+
+引数:  mergeArray
+ => 新しい配列に連結する配列や値です。
+
+実行結果(返値): 新しい Array インスタンス。</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; concat() を使った 値渡し-Array-Copy &gt;
+
+const robotamaList = [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. concat()で「値渡し-Copy」(Pass by value)
+const copyRobotamaList = robotamaList.concat();
+
+console.log(JSON.stringify(copyRobotamaList));
+// [&quot;ロボ・ボール&quot;,&quot;量産型・ロボ玉&quot;,&quot;ロボ玉試作1号機&quot;,&quot;ロボ玉試作2号機&quot;,&quot;ロボ玉試作3号機&quot;]
+
+// 2. unshift() =&gt; Copyした配列の先頭に要素を追加する(破壊的メソッド)
+copyRobotamaList.unshift(&#39;ロボ玉-Mk2&#39;);
+
+console.log({copyRobotamaList});
+// copyRobotamaList: (6) [&#39;ロボ玉-Mk2&#39;, &#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+// 3.「値渡し-Copy」(Pass by value)なので、元の配列は操作されていない。
+console.log({robotamaList});
+// robotamaList: (5) [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+</code></pre></div>
+
+<h2>Array.prototype.slice()で配列をCopyする</h2>
+
+<p>sliceメソッドは、startNum と endNum&nbsp;で配列の切り取り範囲を指定して、既存の配列からsliceした新しい配列を作成することができます。</p>
+
+<p><span class="keiko_blue">startNum から endNum まで ( endNum は含まれない) で選択された範囲を切り取った(sliceした)新しい配列オブジェクトを実行結果として返却します。</span></p>
+
+<p>また、sliceメソッドは元の配列は変更されない非破壊的メソッドなので、元の配列は変更されません。</p>
+
+<p>注意点として、endNumは、そのindex番号の直前までを切り取るような仕様なので注意が必要です。</p>
+
+<blockquote class="wp-block-quote"><p><code>slice</code>&nbsp;は&nbsp;<code><var>end</var></code>&nbsp;自体は含めず、その直前まで取り出します。</p><p>例えば、<code>slice(1,4)</code>&nbsp;は 2 番目から 4 番目までの要素 (インデックスがそれぞれ 1, 2, 3 番目の要素) を取り出します。</p><cite><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/slice">MDN: Array.prototype.slice()</a></cite></blockquote>
+
+<p>ちなみに、<span class="keiko_red">引数を指定しない場合は、配列すべてをsliceして返却するので結果としてCopyとなります。</span></p>
+
+<p>基本構文をまとめると、次のようになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.slice()-基本構文</span><pre><code>構文： array.slice(startNum, endNum);
+
+引数: startNum, endNum
+1. startNum: 取り出しの開始位置を示す 0 から始まるインデックスです。
+2. endNum: 取り出しを終える直前の位置を示す 0 から始まるインデックスです。
+
+実行結果(返値): 取り出された要素を含む新しい配列です。</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; slice() を使った 値渡し-Array-Copy &gt;
+
+const robotamaArray = [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. slice()で「値渡し-Copy」(Pass by value)
+const copyRobotamaArray = robotamaArray.slice();
+console.log(copyRobotamaArray);
+// [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+// 2. reverse() =&gt; 配列の順序を逆にする(破壊的メソッド)
+copyRobotamaArray.reverse();
+console.log({copyRobotamaArray});
+// copyRobotamaArray: (5) [&#39;ロボ玉試作3号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作1号機&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ・ボール&#39;]
+
+// 3.「値渡し-Copy」(Pass by value)なので、元の配列は操作されていない。
+console.log({robotamaArray});
+// robotamaArray: (5) [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+</code></pre></div>
+
+<h2>スプレッド構文(Spread-Syntax)で配列をCopyする</h2>
+
+<p>「スプレッド構文」(Spread-Syntax)は、ArrayやObjectを展開するのに使える構文です。</p>
+
+<p>「 ... 」の後にArrayやObjectを記述することで、その中身を展開します。</p>
+
+<p><span class="keiko_blue">スプレッド構文は、元のArrayやObjectには変更を加えない非破壊的な記法なので、Copyに使えます。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Spread-Syntax(スプレッド構文)を使った 値渡し-Array-Copy &gt;
+
+const robotamaDev = [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. Spread-Syntaxで「値渡し-Copy」(Pass by value)
+const copyRobotamaDev = [...robotamaDev];
+console.log(copyRobotamaDev); 
+// [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+// 2. push() =&gt; 配列の順序を逆にする(破壊的メソッド)
+copyRobotamaDev.push(&#39;Z-ロボ玉&#39;);
+console.log({copyRobotamaDev}); 
+// copyRobotamaDev: (6) [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;, &#39;Z-ロボ玉&#39;]
+
+// 3.「値渡し-Copy」(Pass by value)なので、元の配列は操作されていない。
+console.log({robotamaDev}); 
+// robotamaDev: (5) [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]</code></pre></div>
+
+<p>以上、3つの配列をCopyする方法、concat(), slice(), スプレッド構文の解説でした。</p>
+
+<p>ぜひ活用してみてください。</p>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/concat">MDN: Array.prototype.concat()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/slice">MDN: Array.prototype.slice()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Spread_syntax">MDN: スプレッド構文</a></li><li><a href="https://qiita.com/Shokorep/items/929e2e66908eaa915286">[JavaScript] Arrayメソッド破壊・非破壊チートシート</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+<p></p>
+
+<p></p>
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React・TypeScript・Material-UI(MUI)で、TableのComponentを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">React・TypeScript・Material-UI(MUI)で、TableのComponentを作成する方法</h1>
+<p class="post-meta">公開: 2023-05-22｜最終更新: 2023-05-23</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、React・TypeScript・Material-UI(MUI)で、TableのComponentを作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Material-UI(MUI)で、TableのComponentを作成する方法</h2>
+
+<p>React・TypeScript環境でのTableのComponent作成に、Material-UI(MUI)の<code>Table, TableHead, TableRow, TableCell, TableBody</code> の5つを利用します。</p>
+
+<h3 class="wp-block-heading">Table Componentの要件定義とComponent導入イメージ</h3>
+
+<p>今回作成する Table Component の要件定義は、次のとおりになります。</p>
+
+<ol><li>1行目は、<code>thead</code>で、カラム名を表示する。</li>
+
+<li>2行目以降は、<code>tbody</code> で、RecodeData (TableData)を表示する。</li>
+</ol>
+
+<p>Component導入イメージは、次のようなSimpleな TableList になります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/05/Table_List-1024x165.png" alt="" class="wp-image-2812"/></figure>
+
+<h3 class="wp-block-heading">Table Component のSampleCode</h3>
+
+<p>Table Component の SampleCode は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="TableList.tsx" data-lang="TypeScript"><code>// import React from &quot;react&quot;;
+import {
+  Table,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableBody,
+} from &quot;@mui/material&quot;;
+
+// 行(Row)のDataType
+export interface RowDataType {
+  [key: string]: any;
+}
+
+// Propsの型定義
+interface PropsType {
+  columnKeyList: string[];
+  rowDataList: RowDataType[];
+}
+
+// TableのComponent =&gt; 縦型(Column_Key)のTableList
+const TableList = (props: PropsType) =&gt; {
+  // props.columnKey
+  console.log(&quot;TableList_Props&quot;, props);
+  const columnKeyList = props.columnKeyList;
+  const rowDataList = props.rowDataList;
+  return (
+    &lt;Table&gt;
+      &lt;TableHead&gt;
+        &lt;TableRow&gt;
+          {columnKeyList.map((key, index) =&gt; {
+            return &lt;TableCell key={index}&gt;{key}&lt;/TableCell&gt;;
+          })}
+        &lt;/TableRow&gt;
+      &lt;/TableHead&gt;
+      &lt;TableBody&gt;
+        {rowDataList.map((recode, index) =&gt; (
+          &lt;TableRow key={index}&gt;
+            {
+              // Recode(Object) の Key と ColumnKey が一致する場合は、それを表示する
+              columnKeyList.map((key, index_2) =&gt; {
+                if (recode.hasOwnProperty(key)) {
+                  return &lt;TableCell key={index_2}&gt;{recode[key]}&lt;/TableCell&gt;;
+                }
+              })
+            }
+          &lt;/TableRow&gt;
+        ))}
+      &lt;/TableBody&gt;
+    &lt;/Table&gt;
+  );
+};
+
+export default TableList;
+</code></pre></div>
+
+<p>親コンポーネントからは、次のようにして、Table Component を使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="Parent.tsx" data-lang="TypeScript"><code>{/* Table_Component */}
+&lt;TableList
+  columnKeyList={[&quot;email&quot;, &quot;id&quot;, &quot;password&quot;]}
+  rowDataList={[
+    { email: &quot;robotama@gmail.com&quot;, id: 1, password: &quot;robotama&quot; },
+    { email: &quot;robotama@gmail.com&quot;, id: 2, password: &quot;robotama2&quot; },
+    { email: &quot;robotama@gmail.com&quot;, id: 3, password: &quot;robotama3&quot; },
+  ]}
+/&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

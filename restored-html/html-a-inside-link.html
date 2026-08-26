@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML】aタグで同じページ内のリンクを実装する | アルファベット順に分けて移動できるようなNavを作る | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML】aタグで同じページ内のリンクを実装する | アルファベット順に分けて移動できるようなNavを作る</h1>
+<p class="post-meta">公開: 2022-10-04｜最終更新: 2022-10-04</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、aタグで同じページ内のリンクを実装する方法について解説します。</p>
+
+<h2>aタグで同じページ内のリンクを実装する</h2>
+
+<p>aタグで同じページ内リンクを実装する時は、</p>
+
+<ol><li>id属性 or name属性に、リンク先（到達点）の設定をする</li><li>href属性に、リンク元（出発点）の設定をする</li></ol>
+
+<p>上記、2点の実装をするだけで完了です。</p>
+
+<p>リンク先（到達点）の設定をするために、固有の識別名を指定する必要があります。</p>
+
+<p>そこで、<span class="keiko_blue">id属性 or name属性をページ内の移動先(リンク先)に設定</span>します。</p>
+
+<p>移動先・リンク先の準備ができたら、aタグを用意して、</p>
+
+<p>その<span class="keiko_red">href属性に「 #id属性値 」or「 #name属性値 」</span><span class="keiko_red">の</span><span class="keiko_red">付与</span><span class="keiko_red">でページ内Linkのaタグ</span>のできあがりです。</p>
+
+<h2>SampleCode全文 &amp; HTML実行イメージ</h2>
+
+<p>SampleCodeを実行すると、次のようなアルファベットのNavとアルフォベット順に並べたListが表示されます。</p>
+
+<p>アルファベットをClickすると、対応するListのアルファベットの欄までページ内移動します。</p>
+
+<p>これらの機能は、国連のWebサイトのSrcCodeから作りました。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/alphabet-Separator-1024x658.png" alt="" class="wp-image-1337"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;style&gt;
+    
+    #memberStatesIndex {
+        border: solid 1px #000;
+        background: #eee;
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 1em;
+    }
+    
+    #memberStatesIndex a {
+        padding: 9px;
+        font-size: 1.25em;
+        font-weight: 700;
+    }
+    
+    .member-state-grouping-letter {
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    
+    .robotama {
+        text-align: center;
+    }
+    
+    &lt;/style&gt;
+    
+    &lt;h1&gt;aタグで同じページ内のリンクを実装する&lt;/h1&gt;
+    
+    &lt;h2&gt;1. リンク先（到達点）の設定をする =&gt; 固有の識別名を指定する必要がある&lt;/h2&gt;
+    
+    &lt;h3&gt;id属性 or name属性に、リンク先（到達点）の設定をする🔥&lt;/h3&gt;
+    
+    &lt;h3 id=&quot;abc&quot;&gt;ここがABCの位置&lt;/h3&gt;
+    
+    &lt;h2&gt;2. リンク元（出発点）の設定 =&gt; リンク先のID名を指定する必要がある&lt;/h2&gt;
+    
+    &lt;h3&gt;href属性に、リンク元（出発点）の設定をする🔥&lt;/h3&gt;
+    
+    &lt;a href=&quot;#abc&quot;&gt;ABCの位置へジャンプ&lt;/a&gt;
+    
+    
+    &lt;h2&gt;参考・引用&lt;/h2&gt;
+    
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://www.tagindex.com/html_tag/link/a_id.html&quot; target=&quot;_blank&quot;&gt;HTMLタグ/リンクタグ/同じページ内にリンクする - TAG index&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://www.un.org/en/about-us/member-states&quot; target=&quot;_blank&quot;&gt;United Nations (国連-WebSite)&lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+    
+    &lt;div&gt;
+        &lt;div id=&quot;memberStatesIndex&quot;&gt;
+            &lt;a href=&quot;#gotoA&quot;&gt;A&lt;/a&gt;
+            &lt;a href=&quot;#gotoB&quot;&gt;B&lt;/a&gt;
+            &lt;a href=&quot;#gotoC&quot;&gt;C&lt;/a&gt;
+            &lt;a href=&quot;#gotoD&quot;&gt;D&lt;/a&gt;
+            &lt;a href=&quot;#gotoE&quot;&gt;E&lt;/a&gt;
+            &lt;a href=&quot;#gotoF&quot;&gt;F&lt;/a&gt;
+            &lt;a href=&quot;#gotoG&quot;&gt;G&lt;/a&gt;
+            &lt;a href=&quot;#gotoH&quot;&gt;H&lt;/a&gt;
+            &lt;a href=&quot;#gotoI&quot;&gt;I&lt;/a&gt;
+            &lt;a href=&quot;#gotoJ&quot;&gt;J&lt;/a&gt;
+            &lt;a href=&quot;#gotoK&quot;&gt;K&lt;/a&gt;
+            &lt;a href=&quot;#gotoL&quot;&gt;L&lt;/a&gt;
+            &lt;a href=&quot;#gotoM&quot;&gt;M&lt;/a&gt;
+            &lt;a href=&quot;#gotoN&quot;&gt;N&lt;/a&gt;
+            &lt;a href=&quot;#gotoO&quot;&gt;O&lt;/a&gt;
+            &lt;a href=&quot;#gotoP&quot;&gt;P&lt;/a&gt;
+            &lt;a href=&quot;#gotoQ&quot;&gt;Q&lt;/a&gt;
+            &lt;a href=&quot;#gotoR&quot;&gt;R&lt;/a&gt;
+            &lt;a href=&quot;#gotoS&quot;&gt;S&lt;/a&gt;
+            &lt;a href=&quot;#gotoT&quot;&gt;T&lt;/a&gt;
+            &lt;a href=&quot;#gotoU&quot;&gt;U&lt;/a&gt;
+            &lt;a href=&quot;#gotoV&quot;&gt;V&lt;/a&gt;
+            &lt;a href=&quot;#gotoY&quot;&gt;Y&lt;/a&gt;
+            &lt;a href=&quot;#gotoZ&quot;&gt;Z&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoA&quot;&gt;A&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-A-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-A-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-A-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoB&quot;&gt;B&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-B-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-B-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-B-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoC&quot;&gt;C&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-C-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-C-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-C-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoD&quot;&gt;D&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-D-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-D-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-D-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoF&quot;&gt;F&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-E-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-E-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-E-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoG&quot;&gt;G&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-G-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-G-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-G-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoH&quot;&gt;H&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoI&quot;&gt;I&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-I-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-I-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-I-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoJ&quot;&gt;J&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-J-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-J-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-J-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoK&quot;&gt;K&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-K-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-K-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-K-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoL&quot;&gt;L&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-L-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-L-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-L-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoM&quot;&gt;M&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-M-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-M-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-M-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoN&quot;&gt;N&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-N-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-N-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-N-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoO&quot;&gt;O&lt;/a&gt;&lt;/p&gt;
+    
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-O-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-O-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-O-3&lt;/h3&gt;
+    
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoP&quot;&gt;P&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-P-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-P-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-P-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoQ&quot;&gt;Q&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Q-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Q-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Q-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoH&quot;&gt;H&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoR&quot;&gt;R&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-R-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-R-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-R-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoS&quot;&gt;S&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-S-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-S-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-S-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoT&quot;&gt;T&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-T-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-T-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-T-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoU&quot;&gt;U&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-U-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-U-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-U-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoV&quot;&gt;V&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-V-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-V-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-V-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoY&quot;&gt;Y&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Y-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Y-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Y-3&lt;/h3&gt;
+    
+    &lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoZ&quot;&gt;Z&lt;/a&gt;&lt;/p&gt;
+    
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Z-1&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Z-2&lt;/h3&gt;
+    &lt;h3 class=&quot;robotama&quot;&gt;Robotama-Z-3&lt;/h3&gt;
+    </code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.tagindex.com/html_tag/link/a_id.html">HTMLタグ/リンクタグ/同じページ内にリンクする - TAG index</a></li><li><a href="https://www.un.org/en/about-us/member-states">United Nations (国連-WebSite)</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript 配列内の特定の値・要素を削除する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScript 配列内の特定の値・要素を削除する方法</h1>
+<p class="post-meta">公開: 2022-05-27｜最終更新: 2022-08-14</p>
+<article>
+ <p>どうもフロントエンドエンジニアのまさぴょんです！</p>
+
+<p>今回は、実務で必要になって活用した配列内の特定のvalue(値・要素)を削除する方法について、解説していきます。</p>
+
+<p>それでは、まず結論から、、、</p>
+
+<h2>結論</h2>
+
+<p><span class="keiko_red">配列から特定の1つのvalue(値)を削除したいのなら、「 indexOf() &amp; splice() 」を利用したvalueの削除がBestです。</span></p>
+
+<p><span class="keiko_blue">配列から複数のvalue(同じvalueの重複も含む)を削除したいのなら、「 fileter() &amp; includes() 」を利用したvalueの削除がBestです。</span></p>
+
+<p>今回は、たくさんのArray系統のメソッドを紹介します。ぜひ実際に使ってみてください。</p>
+
+<h2>配列から特定の1つのvalue(値)を削除する: indexOf() &amp; splice()</h2>
+
+<p><span class="keiko_red">indexOf() は、引数に渡したvalueと同じvalueを最初に発見したindex番号を返します。</span></p>
+
+<p>また、<span class="keiko_blue">splice() は、valueを削除したり、置換したり、追加できるメソッドですが、ここでは単純に指定したindexのvalueを削除するために使っています。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 配列の特定のvalueを削除する方法-その1: indexOf() & splice()
+// 特定の1つの値だけを削除したい時に向いている。
+
+const TondeSaitama = [
+    &quot;robotama&quot;,
+    &quot;momo&quot;,
+    &quot;tama&quot;,
+    &quot;milk&quot;,
+    &quot;apple&quot;,
+    &quot;saitama&quot;
+];
+
+const removeTarget = &quot;saitama&quot;;
+
+// 1. indexOf()で該当のindex番号を取得する。
+const index = TondeSaitama.indexOf(removeTarget);
+
+// 2. 番号を指定して、削除する。
+TondeSaitama.splice(index, 1);
+
+console.log({TondeSaitama});</code></pre></div>
+
+<h2>配列から複数のvalue(同じvalueの重複も含む)を削除する: filter() &amp; includes()</h2>
+
+<p>配列から複数のvalueを削除するなら、filter() と include() を使うのがBestです。</p>
+
+<p><span class="keiko_red">filter() の実行結果(返り値)は、CallBack関数内の条件に合致するtrueのvalueのみの新しい配列です。</span></p>
+
+<p>そして、<span class="keiko_blue">includes() は、引数に渡した値が配列に存在するかどうかをCheckするメソッドで実行結果はBooleanです。</span></p>
+
+<p>この2つのメソッドを次のように組み合わせると、重複も含む複数の値を削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 配列の特定のvalueを削除する方法-その2: filter() & includes()
+// 複数の値を削除したいときに向いている。
+
+let cats = [
+    &quot;robotama&quot;,
+    &quot;momo&quot;,
+    &quot;hakutou&quot;,
+    &quot;tama&quot;,
+    &quot;milk&quot;,
+    &quot;apple&quot;,
+    &quot;saitama&quot;
+];
+
+const noCats = [ &quot;milk&quot;, &quot;apple&quot; ];
+
+// noCatsに含まれるvalueがincludes()によってfalseになる =&gt; filter()で新しく作られる配列は、noCats以外のvalueの配列
+cats = cats.filter( v =&gt; { return ! noCats.includes(v) });
+
+console.log({cats});</code></pre></div>
+
+<h2>番外編：findIndex() &amp; splice() で値の削除</h2>
+
+<p>番外編として、findIndex() と splice() でも特定の値を探して、削除できるのでご紹介します。</p>
+
+<p><span class="keiko_red">findIndex()は、第一引数にCallBack関数を持って、条件に合致するvalueのindex番号を返してくれるメソッドです。</span></p>
+
+<p>使い方としては、indexOf() &amp; splice() の組み合わせと同じく特定の値を削除するときに使えます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const TondeRobotama = [
+    &quot;robotama&quot;,
+    &quot;momo&quot;,
+    &quot;tama&quot;,
+    &quot;milk&quot;,
+    &quot;apple&quot;,
+    &quot;saitama&quot;
+];
+
+const removeRobotama = &quot;robotama&quot;;
+
+// 1. findIndex()で条件にMatchするvalueのindex番号を取得する。
+const indexR = TondeRobotama.findIndex(value =&gt; value === removeRobotama);
+console.log({indexR});
+
+// 2. 番号を指定して、削除する。
+TondeRobotama.splice(indexR, 1);
+
+console.log({TondeRobotama});</code></pre></div>
+
+<h2>まとめ</h2>
+
+<ol><li>配列から単体の値を削除したいなら、「 indexOf() &amp; splice() 」がBest</li><li>配列から複数の値(重複も含む)を削除したいなら、「 fileter() &amp; includes() 」がBest</li></ol>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<p> 1. <a href="https://pisuke-code.com/js-remove-element-by-value/">JavaScriptで配列から値指定で要素削除する2つの方法</a></p>
+
+<p> 2. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf">Array.prototype.indexOf()</a></p>
+
+<p> 3. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/splice">Array.prototype.splice()</a></p>
+
+<p> 4. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/filter">Array.prototype.filter()</a></p>
+
+<p> 5. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/includes">Array.prototype.includes()</a></p>
+
+<p> 6. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex">Array.prototype.findIndex()</a></p>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

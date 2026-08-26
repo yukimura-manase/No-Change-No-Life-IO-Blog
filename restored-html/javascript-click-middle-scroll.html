@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】クリックで指定要素が、画面の真ん中にスクロールするNavを実装する | scrollIntoView | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】クリックで指定要素が、画面の真ん中にスクロールするNavを実装する | scrollIntoView</h1>
+<p class="post-meta">公開: 2022-10-05｜最終更新: 2022-10-05</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、クリックで指定要素が、画面の真ん中にスクロールするNavを実装する方法について解説します。</p>
+
+<h2>scrollIntoView()で、指定要素が真ん中に来るようにスクロールする</h2>
+
+<p><strong>scrollIntoView()</strong>を使用することで、<span class="keiko_blue">指定要素が真ん中に来るようにスクロールする</span>処理を実装することができます。</p>
+
+<p>次のような関数を作成して、あとはそれをonclickプロパティに紐づければ、</p>
+
+<p>クリックすると指定要素が真ん中に来るようにスクロールする機能が実装できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>function ScrollWindow(elem) {
+
+    // 1. document.getElementById() =&gt; idで要素を取得
+    const element = document.getElementById(elem);
+    console.log({element});
+
+    if (element) {
+
+        // 2. 指定要素が画面中央に来るようにスクロールする
+        element.scrollIntoView({behavior: &#39;smooth&#39;, block: &#39;center&#39;});
+    }
+}</code></pre></div>
+
+<h2>SampleCode全文 &amp; HTML実行イメージ</h2>
+
+<p>SampleCodeを実行すると、次のようなアルファベットのNavとアルフォベット順に並べたListが表示されます。</p>
+
+<p>アルファベットをClickすると、対応するListのアルファベットの欄まで、移動します。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/Click-Middle-Scroll-Nav-1024x567.jpg" alt="" class="wp-image-1357"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;style&gt;
+    
+    #memberStatesIndex {
+        border: solid 1px #000;
+        background: #eee;
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 1em;
+    }
+    
+    #memberStatesIndex a {
+        padding: 9px;
+        font-size: 1.25em;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    
+    .member-state-grouping-letter {
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+    }
+    
+    .robotama {
+        text-align: center;
+    }
+    
+    &lt;/style&gt;
+
+&lt;script&gt;
+
+    function ScrollWindow(elem) {
+
+        // 1. document.getElementById() =&gt; idで要素を取得
+        const element = document.getElementById(elem);
+        console.log({element});
+
+        if (element) {
+
+            // 2. 指定要素が画面中央に来るようにスクロールする
+            element.scrollIntoView({behavior: &#39;smooth&#39;, block: &#39;center&#39;});
+        }
+    }
+&lt;/script&gt;
+
+&lt;h1&gt;クリックで指定要素が、画面の真ん中にスクロールするNavを実装する&lt;/h1&gt;
+            
+&lt;div&gt;
+    &lt;div id=&quot;memberStatesIndex&quot;&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoA&#39;)&quot;&gt;A&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoB&#39;)&quot;&gt;B&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoC&#39;)&quot;&gt;C&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoD&#39;)&quot;&gt;D&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoE&#39;)&quot;&gt;E&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoF&#39;)&quot;&gt;F&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoG&#39;)&quot;&gt;G&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoH&#39;)&quot;&gt;H&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoI&#39;)&quot;&gt;I&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoJ&#39;)&quot;&gt;J&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoK&#39;)&quot;&gt;K&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoL&#39;)&quot;&gt;L&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoM&#39;)&quot;&gt;M&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoN&#39;)&quot;&gt;N&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoO&#39;)&quot;&gt;O&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoP&#39;)&quot;&gt;P&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoQ&#39;)&quot;&gt;Q&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoR&#39;)&quot;&gt;R&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoS&#39;)&quot;&gt;S&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoT&#39;)&quot;&gt;T&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoU&#39;)&quot;&gt;U&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoV&#39;)&quot;&gt;V&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoW&#39;)&quot;&gt;W&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoX&#39;)&quot;&gt;X&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoY&#39;)&quot;&gt;Y&lt;/a&gt;
+        &lt;a onclick=&quot;ScrollWindow(&#39;gotoZ&#39;)&quot;&gt;Z&lt;/a&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h3&gt;参考・引用&lt;/h3&gt;
+&lt;ol&gt;
+    &lt;li&gt;
+        &lt;a href=&quot;https://qiita.com/e__ri/items/17c1f3b39eecd97caebc&quot; target=&quot;_blank&quot;&gt;クリックで指定要素が画面中央に来るようにスクロールする&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+        &lt;a href=&quot;https://qiita.com/amamamaou/items/728d571d508347b2bc82&quot; target=&quot;_blank&quot;&gt;あまり知られてなさそうなメソッド element.scrollIntoView()&lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+        &lt;a href=&quot;https://developer.mozilla.org/ja/docs/Web/API/Element/scrollIntoView&quot; target=&quot;_blank&quot;&gt;Element.scrollIntoView()&lt;/a&gt;
+    &lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;/div&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoA&quot;&gt;A&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-A-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-A-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-A-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoB&quot;&gt;B&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-B-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-B-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-B-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoC&quot;&gt;C&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-C-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-C-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-C-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoD&quot;&gt;D&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-D-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-D-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-D-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoF&quot;&gt;F&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-E-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-E-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-E-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoG&quot;&gt;G&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-G-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-G-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-G-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoH&quot;&gt;H&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoI&quot;&gt;I&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-I-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-I-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-I-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoJ&quot;&gt;J&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-J-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-J-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-J-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoK&quot;&gt;K&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-K-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-K-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-K-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoL&quot;&gt;L&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-L-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-L-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-L-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a id=&quot;gotoM&quot;&gt;M&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-M-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-M-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-M-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoN&quot;&gt;N&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-N-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-N-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-N-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoO&quot;&gt;O&lt;/a&gt;&lt;/p&gt;
+
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-O-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-O-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-O-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoP&quot;&gt;P&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-P-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-P-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-P-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoQ&quot;&gt;Q&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Q-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Q-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Q-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoH&quot;&gt;H&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-H-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoR&quot;&gt;R&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-R-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-R-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-R-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoS&quot;&gt;S&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-S-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-S-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-S-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoT&quot;&gt;T&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-T-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-T-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-T-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoU&quot;&gt;U&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-U-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-U-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-U-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoV&quot;&gt;V&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-V-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-V-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-V-3&lt;/h3&gt;
+
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoW&quot;&gt;W&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-W-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-W-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-W-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoY&quot;&gt;Y&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Y-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Y-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Y-3&lt;/h3&gt;
+
+&lt;p class=&quot;member-state-grouping-letter&quot;&gt;&lt;a name=&quot;gotoZ&quot;&gt;Z&lt;/a&gt;&lt;/p&gt;
+
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Z-1&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Z-2&lt;/h3&gt;
+&lt;h3 class=&quot;robotama&quot;&gt;Robotama-Z-3&lt;/h3&gt;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/e__ri/items/17c1f3b39eecd97caebc">クリックで指定要素が画面中央に来るようにスクロールする</a></li><li><a href="https://qiita.com/amamamaou/items/728d571d508347b2bc82">あまり知られてなさそうなメソッド element.scrollIntoView()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/API/Element/scrollIntoView">Element.scrollIntoView()</a></li></ol>
+
+<h2>関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./html-a-inside-link.html
+</div></figure>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

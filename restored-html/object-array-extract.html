@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】 Objectの配列から一部の要素(key&amp;value)を抽出・取り出す方法 | mapメソッドとforEachメソッド | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】 Objectの配列から一部の要素(key&amp;value)を抽出・取り出す方法 | mapメソッドとforEachメソッド</h1>
+<p class="post-meta">公開: 2022-07-23｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptでObjectの配列から一部の要素(key&amp;valu)を抽出・取り出す方法を解説します。</p>
+
+<h2>Objectの配列から一部の要素(key&amp;value)を抽出・取り出す方法</h2>
+
+<p>今回は、3-PatternのObjectの配列から一部の要素(key&amp;valu)を抽出・取り出す方法のSampleを掲載しています。</p>
+
+<p>ぜひConsoleで実行して、Checkしてみてください！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// Object-Array から 一部の key & value のみを抽出した、Object-Array を新規作成する方法
+
+const projectList = [
+    { value: &#39;ロボ玉試作1号機&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39;, age: 1 },
+    { value: &#39;白桃&#39;, group_name: null, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39;, age: 1  },
+    { value: &#39;ロボ玉試作2号機&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39;, age: 1  },
+    { value: &#39;ももちゃん&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39;, age: 1  },
+    { value: &#39;ロボ玉試作3号機&#39;, group_name: null, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39;, age: 1  },
+];
+
+// map で新しい配列を作成する！
+
+// 1. 抽出する key & value の数が少ないのなら、これでいい！
+const extractList = projectList.map(project =&gt; ({ value: project.value, from: project.from }));
+
+console.log({extractList});
+// &lt; 出力結果 &gt;
+// extractList: Array(5)
+    // 0: {value: &#39;ロボ玉試作1号機&#39;, from: &#39;グンマー帝国&#39;}
+    // 1: {value: &#39;白桃&#39;, from: &#39;グンマー帝国&#39;}
+    // 2: {value: &#39;ロボ玉試作2号機&#39;, from: &#39;グンマー帝国&#39;}
+    // 3: {value: &#39;ももちゃん&#39;, from: &#39;グンマー帝国&#39;}
+    // 4: {value: &#39;ロボ玉試作3号機&#39;, from: &#39;グンマー帝国&#39;}
+    // length: 5
+
+
+// 2. 抽出する key & value の数が多い場合、別で Target-Key-Array を作成する Ver. forEach
+
+const extractKeyList = [&#39;value&#39;, &#39;group_name&#39;, &#39;from&#39;];
+
+const extractList2 = [];
+projectList.forEach(project =&gt; {
+    let proj = {}; // Init
+
+    extractKeyList.forEach(key =&gt; {
+        const targetVal = project[key];
+        proj[key] = targetVal;
+    });
+    extractList2.push(proj);
+});
+
+console.log({extractList2});
+// &lt; 出力結果 &gt;
+// extractList2: Array(5)
+    // 0: {value: &#39;ロボ玉試作1号機&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;}
+    // 1: {value: &#39;白桃&#39;, group_name: null, from: &#39;グンマー帝国&#39;}
+    // 2: {value: &#39;ロボ玉試作2号機&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;}
+    // 3: {value: &#39;ももちゃん&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;}
+    // 4: {value: &#39;ロボ玉試作3号機&#39;, group_name: null, from: &#39;グンマー帝国&#39;}
+    // length: 5
+
+
+// 3. 抽出する key & value の数が多い場合、別で Target-Key-Array を作成する Ver. map
+
+const extractKeyArray = [&#39;value&#39;, &#39;group_name&#39;, &#39;from&#39;, &#39;age&#39;];
+
+const extractList3 = projectList.map(project =&gt; {
+    let proj = {}; // Init
+
+    extractKeyList.forEach(key =&gt; {
+        const targetVal = project[key];
+        proj[key] = targetVal;
+    });
+    return proj;
+});
+
+console.log({extractList3});
+// &lt; 出力結果 &gt;
+// extractList3: Array(5)
+    // 0: {value: &#39;ロボ玉試作1号機&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;}
+    // 1: {value: &#39;白桃&#39;, group_name: null, from: &#39;グンマー帝国&#39;}
+    // 2: {value: &#39;ロボ玉試作2号機&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;}
+    // 3: {value: &#39;ももちゃん&#39;, group_name: &#39;ロボ玉組&#39;, from: &#39;グンマー帝国&#39;}
+    // 4: {value: &#39;ロボ玉試作3号機&#39;, group_name: null, from: &#39;グンマー帝国&#39;}
+    // length: 5</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

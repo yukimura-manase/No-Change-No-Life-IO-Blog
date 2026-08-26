@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue で vuex do not mutate vuex store state outside mutation エラーの解決方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Vue で vuex do not mutate vuex store state outside mutation エラーの解決方法</h1>
+<p class="post-meta">公開: 2023-06-17｜最終更新: 2023-06-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Vue で vuex do not mutate vuex store state outside mutation エラーの解決方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">vuex do not mutate vuex store state outside mutation エラーの解決方法</h2>
+
+<h3 class="wp-block-heading">vuex do not mutate vuex store state outside mutation エラーとは？</h3>
+
+<p>このエラーは、<span class="keiko_blue">Vuex の Store で管理している State を Mutaition を使用せずに変更した場合に発生するエラー</span>です。</p>
+
+<p>そして、これは、JavaScriptの Copyや、メモリ管理がわかっていないとハマるエラーになります。</p>
+
+<p>どういうことか、1つずつ順に説明していきます。</p>
+
+<h3 class="wp-block-heading">JavaScriptには、Shallow Copy(浅いコピー)とDeep Copy(深いコピー)がある</h3>
+
+<p>まず、知ってもらいたいことは、JavaScriptには、<span class="keiko_blue">S</span><span class="keiko_blue">hallow Copy(浅いコピー)と Deep Copy(深いコピー)がある</span>ということです。</p>
+
+<p>この2つの Copyの違いは、Copyしている Objectなどの Dataの参照先のメモリにあります。</p>
+
+<p>Shallow Copyの場合は、Copy元とCopy先のDataが、同じメモリを参照 (メモリ共有)しています。</p>
+
+<p>つまり、同じメモリを参照しているので、どちらかを変えると、もう一方も変わってしまう状態になっています。</p>
+
+<p>それに対して、Deep Copyの場合は、Copy元とCopy先のDataの参照先は別になっているので、</p>
+
+<p>どちらかを変えても、もう一方に影響はありません。</p>
+
+<p>以前に、JavaScriptで再帰的にDeep Copyする方法をまとめているので、こちらの記事も見てみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-deep-copy-json-parse-json-stringify.html
+</div></figure>
+
+<h3 class="wp-block-heading">解決方法： Store で Deep Copyした Dataを渡すように getters を設定する</h3>
+
+<p>そして、今回の Vue の Vuex のエラー内容 (vuex do not mutate vuex store state outside mutation) は、</p>
+
+<p>先ほど説明した Shallow Copy(浅いコピー) によるメモリ共有によって、発生するパターンが多いです。</p>
+
+<p>つまり、Vuex の Store の Stateを使用する Vue Component で、</p>
+
+<p> Shallow Copy(浅いコピー) の状態で、Stateを使ったDataを変更しようとすると、</p>
+
+<p>Store の State本体も変更されてしまうため「Mutationを使用せず Stateを変更するな」とエラーになるわけです。</p>
+
+<p>このエラーの対応方法・解決方法として、おすすめなのは、</p>
+
+<p> <span class="keiko_blue">Store で Deep Copyした Dataを渡すように getters を設定する</span>ことです。</p>
+
+<p>getters を通して、Stateを取得するようにルールを統一しておき、その gettersで、Deep Copyの処理をしておけば、このようなエラーは避けられます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="index.js" data-lang="JavaScript"><code>// 1. Store_State で、Globalに管理したい Dataを管理する
+export const state = () =&gt; ({
+  // 1-1. UserData_Object
+  user: {},
+  // 1-2. CartItemList
+  cartItemList: [],
+});
+
+// 2. Gettersから、Vue_Component たちは、Stateを受け取る
+export const getters = {
+  // 2-1. Vue_Component に Dataを渡す、 Getters で、DeepCopyした Dataを渡す
+  // Deep_Copy: JSON.parse(JSON.stringify(states.TargetData))
+  user: (states) =&gt; JSON.parse(JSON.stringify(states.user)),
+  cartItemList: (states) =&gt; JSON.parse(JSON.stringify(states.cartItemList)),
+};
+
+// 3. Mutation で、Store_State を Updateする
+export const mutations = {
+  setUser: (states, user) =&gt; (states.user = user),
+  setCartItemList: (states, itemList) =&gt; (states.cartItemList = itemList),
+};</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

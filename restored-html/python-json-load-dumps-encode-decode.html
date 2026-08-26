@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PythonでJSONデータを読み込む方法(load)と作成する方法(dumps)エンコードとデコード | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PythonでJSONデータを読み込む方法(load)と作成する方法(dumps)エンコードとデコード</h1>
+<p class="post-meta">公開: 2022-12-23｜最終更新: 2022-12-23</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PythonでJSONデータを読み込む方法(load)と作成する方法(dumps)、エンコードとデコードについて解説します。</p>
+
+<h2>PythonでJSONデータを読み込む方法(load)と作成する方法(dumps)</h2>
+
+<h3>テストのためにJSONファイルを作成</h3>
+
+<p>まずは、テストのために読み込むJSONファイルを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="Robotama.json" data-lang="JSON"><code>{
+    &quot;robotama&quot;: &quot;ロボ玉&quot;,
+    &quot;purupuru_flag&quot;: true,
+    &quot;age&quot;: 2,
+    &quot;from&quot;: &quot;神聖グンマー帝国&quot;,
+    &quot;brother_list&quot;: [
+        &quot;ロボ玉試作1号機&quot;,
+        &quot;ロボ玉試作2号機&quot;,
+        &quot;ロボ玉試作3号機&quot;
+    ],
+    &quot;skill&quot;: {
+        &quot;purupuru&quot;: &quot;ぷるんぷるん&quot;,
+        &quot;hamham&quot;: &quot;はむはむ&quot;,
+        &quot;sleep&quot;: &quot;すやー&quot;
+    }
+}</code></pre></div>
+
+<h3>JSONデータを読み込む方法(load)と作成する方法(dumps)</h3>
+
+<p>JSONデータを読み込む(decodeする)場合は<code>json.load()</code>でJSON文字列をパース(decode)して取り扱います。</p>
+
+<p>また、JSONデータを作成する場合は<code>json.dumps()</code> に辞書型などのデータを渡すとJSONデータに変換してくれます。</p>
+
+<p><code>json.dumps()</code> をする際に、引数に <strong>ensure_ascii=False</strong> を設定しておくと、日本語をそのまま表示ができます。</p>
+
+<p>さらに、<strong>indent=2</strong> と引数を設定すると、半角スペース2つ分のインテンドも設定できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="JsonController.py" data-lang="Python"><code>### JSONデータの読み込みと作成方法(load, dumps)、エンコードとデコードの方法 ###
+
+# 1. jsonを取り扱うためのモジュールをimportする
+import json
+
+import pprint
+
+# 2. JSONファイルを読み込む
+jsonFile = open(&#39;./Robotama.json&#39;, &#39;r&#39;, encoding=&quot;utf-8&quot;)
+
+# 3. JSONファイルは、Pythonだと「_io.TextIOWrapper」というClass
+print(type(jsonFile))
+# 出力結果: &lt;class &#39;_io.TextIOWrapper&#39;&gt;
+
+# 4. json.load() でJSON文字列をパース(decode)する =&gt; JSON文字列を読み込む
+parseData = json.load(jsonFile)
+
+# 5. json.load() をすると、JSON文字列は辞書型(dict)になる！
+print(type(parseData))
+# 出力結果: &lt;class &#39;dict&#39;&gt;
+
+# 6. 辞書型(dict)のデータ
+pprint.pprint(parseData)
+# &lt; 出力結果 &gt;
+# {&#39;age&#39;: 2,
+#  &#39;brother_list&#39;: [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;],
+#  &#39;from&#39;: &#39;神聖グンマー帝国&#39;,
+#  &#39;purupuru_flag&#39;: True,
+#  &#39;robotama&#39;: &#39;ロボ玉&#39;,
+#  &#39;skill&#39;: {&#39;hamham&#39;: &#39;はむはむ&#39;, &#39;purupuru&#39;: &#39;ぷるんぷるん&#39;, &#39;sleep&#39;: &#39;すやー&#39;}}
+
+# 7. 辞書型の取り出し方で、データを取り出す
+print(parseData[&#39;robotama&#39;])
+# 出力結果: ロボ玉
+
+print(parseData[&#39;brother_list&#39;][0])
+# 出力結果: ロボ玉試作1号機
+
+print(parseData[&#39;skill&#39;][&#39;purupuru&#39;])
+# 出力結果: ぷるんぷるん
+
+
+# 8. json.dumps() で、辞書型をJSON-文字列に変換する =&gt; JSON-encoding
+jsonEncode = json.dumps(parseData, ensure_ascii=False, indent=2)
+
+# 9. json.dumps の引数
+# ensure_ascii=False を設定しておくと、日本語をそのまま表示できる =&gt; Unicode-Escape をさせない。
+# indent=2 =&gt; インテンドの指定もできる！
+
+# 10. JSON-文字列に、encodingしているので型は str型になる
+print(type(jsonEncode))
+# 出力結果: &lt;class &#39;str&#39;&gt;
+
+print(jsonEncode)
+# &lt; 出力結果 &gt;
+# {
+#     &quot;robotama&quot;: &quot;ロボ玉&quot;,
+#     &quot;purupuru_flag&quot;: true,
+#     &quot;age&quot;: 2,
+#     &quot;from&quot;: &quot;神聖グンマー帝国&quot;,    
+#     &quot;brother_list&quot;: [
+#         &quot;ロボ玉試作1号機&quot;,
+#         &quot;ロボ玉試作2号機&quot;,
+#         &quot;ロボ玉試作3号機&quot;
+#     ],
+#     &quot;skill&quot;: {
+#         &quot;purupuru&quot;: &quot;ぷるんぷるん&quot;,
+#         &quot;hamham&quot;: &quot;はむはむ&quot;,      
+#         &quot;sleep&quot;: &quot;すやー&quot;
+#     }
+# }
+</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>Python関係書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4046057548&amp;linkId=ff1d35db08b8e93c240d01935d7e9451"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B0B3LQHK1L&amp;linkId=2f450d1906479d6542f84ad812c9f375"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798163643&amp;linkId=afd9c4bd4fe9a8094ff9c5d57cc06084"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295006327&amp;linkId=11484abceeb12a6e9564c46b4ab53353"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119324&amp;linkId=987538643e0634e37811e75b0e5b4d68"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/r-wakatsuki/items/105ef1b4ad843eb0e095">Pythonでファイルに書き込まれたJSON文字列をパースする</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

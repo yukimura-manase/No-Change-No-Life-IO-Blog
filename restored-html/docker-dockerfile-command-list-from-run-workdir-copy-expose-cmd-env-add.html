@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerfileの作り方と命令文(コマンド)の一覧・意味まとめ(FROM, RUN, WORKDIRなど) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Dockerfileの作り方と命令文(コマンド)の一覧・意味まとめ(FROM, RUN, WORKDIRなど)</h1>
+<p class="post-meta">公開: 2023-04-18｜最終更新: 2023-04-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerfileの作り方と命令文(コマンド)の一覧・意味(FROM, RUN, WORKDIRなど)についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">Dockerfileの作り方と命令文(コマンド)の一覧・意味まとめ</h2>
+
+<h3 class="wp-block-heading">前提: Dockerでの環境構築のフロー</h3>
+
+<p>Dockerでは、<span class="keiko_blue">Dockerfile =&gt; Docker Image =&gt; Docker Container という順で環境</span>が作られます。</p>
+
+<p>DockerfileをベースにImageが作成されて、ImageをベースにContainerが作成されます。</p>
+
+<h3 class="wp-block-heading">Dockerfileとは？Dockerfileの命令文(コマンド)とは？</h3>
+
+<p><span class="keiko_red">Dockerfile とは、Docker Image を作成するための設定ファイル</span>です。</p>
+
+<p>また、Dockerfileには、命令文(コマンド)と呼ばれるものを記述して、</p>
+
+<p>Dockerfileには、ベースとなるDocker Imageの情報や、実行したいコマンド、作業ディレクトリの設定、Container に含めたいファイル情報等を記載します。</p>
+
+<p>Dockerfileを作成していれば、Dockerfileをbuildするだけで、Docker Imageが作成できます。</p>
+
+<p><span class="keiko_blue">Docker Imageとは、Docker Containerの実行に必要な概念としてのパッケージであり、ファイルやメタ情報の集合体</span>であることがポイントです。</p>
+
+<p>つまり、Dockerfileは、基本的な機能を備えたImageをカスタマイズして、要件にあったContainerを作るためのファイルなのです。</p>
+
+<h3 class="wp-block-heading">Dockerfileの命令文の一覧・意味</h3>
+
+<p>Dockerfileでよく使用される命令文を一覧にしてまとめました。</p>
+
+<p>各、命令文(コマンド)には簡単な説明を付けています。参考にしてください。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>命令文(コマンド)</th><th>説明</th></tr></thead><tbody><tr><td>FROM</td><td>・ベースとなるDocker Imageを指定します。<br>・だいたいは公式にリリースされている Image から引っ張ってくることが多いです。</td></tr><tr><td>RUN</td><td>・Docker ImageをDockerfileからBuild(作成)する際に実行されるコマンドになります。<br>・RUNコマンドは、FROMで指定したベース Image に対して追加で行う処理を表します。</td></tr><tr><td>WORKDIR</td><td>・Container内の作業ディレクトリを指定（存在しない場合は新しく作成）するコマンドです。<br>・<code>RUN</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>COPY</code>, <code>ADD</code>コマンドたちは<code>WORKDIR</code>内で実行されます。<br>・<code>WORKDIR</code>の指定がない場合は、上記のコマンドたちはルートディレクトリで実行されます。</td></tr><tr><td>COPY</td><td>・Host側のファイルを Docker Image側の指定したディレクトリにコピーするコマンドです。</td></tr><tr><td>EXPOSE</td><td>・Container が Listen する Port を指定できます。<br>・Docker Composeと合わせて、Dockerfileを使用することが多いので、あまり出番はない。</td></tr><tr><td>CMD</td><td>・<code>docker run</code> か <code>docker-compose run</code> などで Containerが起動した際に、<br>実行されるコマンドを指定できます。<br>・<code>docker-compose.yml</code> でも、<code>command</code> で同じようにコマンドを指定できます。</td></tr><tr><td>ENV</td><td>・環境変数(env)を設定することができます。<br>・使用するベースImageによって、設定できる環境変数は変わります。</td></tr><tr><td>ADD</td><td>・Host側のファイルを Docker Image側の指定したディレクトリにコピーするコマンドです。<br>・URLからダウンロードしたり、tarファイルを解凍したりすることもできる。</td></tr></tbody></table></figure>
+
+<p>特に重要なコマンドについては、この後、別途解説します。</p>
+
+<h3 class="wp-block-heading">WORKDIRコマンド</h3>
+
+<p>Dockerfileの<code>WORKDIR</code>コマンドは、Docker Container 内で実行される作業ディレクトリを指定するための命令です。</p>
+
+<p>つまり、Docker Image内での作業ディレクトリを指定します。</p>
+
+<p>Dockerfileの中で、<code>WORKDIR</code>命令で作業ディレクトリを指定すると、</p>
+
+<p>その後に実行される<code>RUN</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>COPY</code>, <code>ADD</code>コマンドたちは、<code>WORKDIR</code>で指定されたディレクトリ内で実行されます。</p>
+
+<p>注意点は、 <code>WORKDIR</code>コマンドで指定された作業ディレクトリは、Hostマシンのファイルシステム上のディレクトリとは違い、Containerの中にあるディレクトリである点です。</p>
+
+<p>つまり、<span class="keiko_blue">Docker Containerが実行される際に、<code>WORKDIR</code>で指定されたディレクトリがContainer内に作成されるのであって、Hostマシンに存在するディレクトリではありません。</span></p>
+
+<p>なお、<code>WORKDIR</code>コマンドが指定されていない場合は、Dockerコンテナには作業ディレクトリが存在しないため、</p>
+
+<p><code>RUN</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>COPY</code>, <code>ADD</code>コマンドたちは、Docker Container のルートディレクトリで実行されます。</p>
+
+<h3 class="wp-block-heading">COPYコマンドとADDコマンドの使い分け方について</h3>
+
+<p>Dockerfileには、Docker Imageにファイルをコピーするための2つのコマンド、COPYとADDがあります。</p>
+
+<p>両方とも、Hostマシンのファイルやディレクトリを Docker Container のファイルシステムに新しいファイルをコピーして追加することができます。</p>
+
+<p>ただ、ADDコマンドだけの特徴として、URLやtarファイルを含むさまざまな種類のパスを使用してファイルをコピーすることができます。</p>
+
+<p>つまり、COPY命令は、ファイルシステム上のパスを使用してファイルをコピーするのに対して、</p>
+
+<p><span class="keiko_blue">ADD命令は、新しいファイルをコピーする前に、URLからDownloadしたり、ファイルを解凍したりなどの実行をすることができる</span>わけです。</p>
+
+<p>一般的には、ファイルのコピーだけを行う場合はCOPY命令を使用し、</p>
+
+<p>URLからDownloadしたり、ファイルを解凍したりするなどの追加の実行をしてからファイルをコピーしたい場合はADD命令を使用します。</p>
+
+<h3 class="wp-block-heading">Dockerfileを観て解析するSample: Node環境構築</h3>
+
+<p>実際にProjectを作成するために使ったDockerfileの内容を見ていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="Dockerfile" data-lang="Bash"><code>FROM node:18.16.0-alpine
+WORKDIR /usr/src/app</code></pre></div>
+
+<p>このDockerfileは、Node.jsアプリケーションを実行するためのDockerイメージを作成するためのものであり、</p>
+
+<p>Node.jsのランタイム環境を提供し、<code>/usr/src/app</code>&nbsp;ディレクトリにアプリケーションファイルをコピーするように指定しています。</p>
+
+<ol><li><code>FROM</code>&nbsp;コマンドは、ビルドするDockerイメージのベースとなるイメージを指定しています。</li>
+
+<li><code>WORKDIR</code>&nbsp;コマンドは、コンテナ内で作業するディレクトリを&nbsp;<code>/usr/src/app</code>&nbsp;に設定しています。<ul><li><code>WORKDIR</code>で指定されたPathは、イメージ内でアプリケーションを実行するためのディレクトリとして使用されます。</li>
+
+<li>以降のRUNやCOPYコマンドで指定されたファイルやディレクトリは、このディレクトリ内にコピーされるようになります。</li>
+</ul>
+</li>
+</ol>
+
+<p>上記のNode Containerを構築するためのDockerfileは、React-TypeScriptのAppを開発するために作りました。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-react-typescript-env.html
+</div></figure>
+
+<h3 class="wp-block-heading">Dockerfileを観て解析するSample: Python-Flask環境構築</h3>
+
+<p>続いて、先ほどよりも少し複雑なDockerfileを見ていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="Dockerfile" data-lang="Bash"><code>FROM python:3.8-slim-buster
+
+# Docker Image内で実行される作業ディレクトリ(Path)を指定する: ない場合は作ってくれます。
+WORKDIR /usr/src/app
+
+# Flask環境変数: Dockerコンテナ内で、Flaskがアプリケーションを正しく検出し、起動できるようになります。
+ENV FLASK_APP=app
+
+# Hostマシンのディレクトリ・ファイル を Container側のPathに COPY(追加)する
+COPY ./app ./
+
+# RUNコマンド: Docker Image内で、コマンドを実行する
+# pipを最新バージョンに更新する
+RUN pip install --upgrade pip
+
+# パッケージをキャッシュせずにインストール & -rオプションで、依存パッケージを一括インストール
+RUN pip install --no-cache-dir -r requirements.txt</code></pre></div>
+
+<p>このDockerfileは、Python-FlaskのアプリケーションをDockerで構築するためのものです。</p>
+
+<p>各コマンドでの実行内容は、次のとおりです。</p>
+
+<ol><li><code>FROM</code>コマンドで、Python 3.8を実行するため「python:3.8-slim-buster」をベースとしています。</li>
+
+<li><code>RUN</code> コマンドで、<code>/app</code>という名前のディレクトリを作成します。</li>
+
+<li><code>WORKDIR</code> コマンドで、<code>/app</code>ディレクトリに移動します。<ul><li>以降の命令は、<code>/app</code>ディレクトリ内で実行されます。</li>
+</ul>
+</li>
+
+<li><code>COPY</code>コマンドで、ローカルの<code>requirements.txt</code>ファイルを/appディレクトリにコピーします。</li>
+
+<li><code>RUN</code>コマンドで、pipをアップグレードします。</li>
+
+<li><code>RUN</code>コマンドで、<code>requirements.txt</code>ファイルに記載されたパッケージをインストールします。</li>
+
+<li><code>COPY</code>コマンドで、ローカルのすべてのファイルを<code>/app</code>ディレクトリにコピーします。</li>
+
+<li><code>EXPOSE</code>コマンドで、5000番Portでアプリを公開します。</li>
+
+<li><code>CMD</code>コマンドで、コンテナが起動したときに実行されるデフォルトのコマンドを指定します。<ul><li>この場合<code>python app.py</code> コマンドを実行して、<code>app.py</code>ファイルを実行するように指定されています。</li>
+</ul>
+</li>
+</ol>
+
+<p>上記のPython-Flask-Containerを構築するためのDockerfileは、BackEndのAPIを開発するために作りました。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-python-flask-env-dockerfile-dockercompose.html
+</div></figure>
+
+<h2 class="wp-block-heading">関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-cli-new-old.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-postgresql-db-sql.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-alpine-linux-env.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-react-typescript-env.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-python-flask-env-dockerfile-dockercompose.html
+</div></figure>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://di-acc2.com/system/23152/">【Docker】Dockerfileとは｜書き方・コマンド一覧・イメージ作成手順を徹底解説</a></li>
+
+<li><a href="https://qiita.com/FumiyaShibusawa/items/a0be39d28139a044157d">Dockerfile のコマンド一覧</a></li>
+
+<li><a href="https://datawokagaku.com/dockerfile_commands/">Docker超入門⑦〜よく使うDockerfileコマンド一覧〜【初心者向け】</a></li>
+</ol>
+
+<p></p>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

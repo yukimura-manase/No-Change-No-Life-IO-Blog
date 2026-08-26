@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PythonでAPIとHTTP通信をする(Get・Post) requestsモジュールの使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PythonでAPIとHTTP通信をする(Get・Post) requestsモジュールの使い方</h1>
+<p class="post-meta">公開: 2022-09-28｜最終更新: 2022-12-24</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PythonでHTTP通信(Get・Post)を実装する方法の1つである「requests」モジュールの使い方について解説します。</p>
+
+<p>Sampleでは、実際にPythonでAPIとHTTP通信をします。</p>
+
+<h2>requestsモジュールとは？</h2>
+
+<p>requestsモジュールは、HTTP通信を行うためのPythonのモジュールです。</p>
+
+<p>標準ライブラリである urllibモジュールより使いやすいのが特徴です。</p>
+
+<p>HTTP通信についてわからない場合は、ぜひこちらの記事も見てみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./web-http-status-code.html
+</div></figure>
+
+<h3>requests モジュールをインストールする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># requests モジュールをインストールする
+pip install requests</code></pre></div>
+
+<h2>APIとHTTP通信をする Ver. Get通信</h2>
+
+<p>まずは、APIとのGet通信を見ていきます。</p>
+
+<p>r<span class="keiko_red">equestsモジュールの getメソッドでGETリクエストを送信する</span>ことができます。</p>
+
+<p>今回は、データを確認するために、pprint や vars() で標準出力しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>import requests
+import pprint
+
+# get()メソッドでGETリクエストを送信する =&gt; {JSON}placeholderを利用する
+response = requests.get(&quot;https://jsonplaceholder.typicode.com/todos/1&quot;)
+
+# 結果を出力する =&gt; Response-Object を取得している
+pprint.pprint(response)
+
+### 出力結果 ###
+# &lt;Response [200]&gt;
+
+
+# vars() を利用すると、オブジェクトの中身を見ることができる。
+pprint.pprint(vars(response))
+
+### 出力結果 ###
+
+# {
+#  &#39;_content&#39;: b&#39;{
+#       \n  &quot;userId&quot;: 1,\n  &quot;id&quot;: 1,\n  &quot;title&quot;: &quot;delectus aut autem&quot;,&#39;
+#       b&#39;\n  &quot;completed&quot;: false\n
+#   }&#39;,
+#  &#39;_content_consumed&#39;: True,
+#  &#39;_next&#39;: None,
+#  &#39;connection&#39;: &lt;requests.adapters.HTTPAdapter object at 0x000002A58A35DD20&gt;,
+#  &#39;cookies&#39;: &lt;RequestsCookieJar[]&gt;,
+#  &#39;elapsed&#39;: datetime.timedelta(microseconds=44549),
+#  &#39;encoding&#39;: &#39;utf-8&#39;,
+#  &#39;headers&#39;: {
+#       &#39;Date&#39;: &#39;Thu, 22 Sep 2022 06:23:12 GMT&#39;, &#39;Content-Type&#39;: &#39;application/json; charset=utf-8&#39;, 
+#       &#39;Transfer-Encoding&#39;: &#39;chunked&#39;, &#39;Connection&#39;: &#39;keep-alive&#39;, &#39;X-Powered-By&#39;: &#39;Express&#39;, 
+#       &#39;X-Ratelimit-Limit&#39;: &#39;1000&#39;, &#39;X-Ratelimit-Remaining&#39;: &#39;999&#39;, &#39;X-Ratelimit-Reset&#39;: &#39;1652380831&#39;, 
+#       &#39;Vary&#39;: &#39;Origin, Accept-Encoding&#39;, &#39;Access-Control-Allow-Credentials&#39;: &#39;true&#39;, 
+#       &#39;Cache-Control&#39;: &#39;max-age=43200&#39;, &#39;Pragma&#39;: &#39;no-cache&#39;, &#39;Expires&#39;: &#39;-1&#39;, 
+#       &#39;X-Content-Type-Options&#39;: &#39;nosniff&#39;, &#39;Etag&#39;: &#39;W/&quot;53-hfEnumeNh6YirfjyjaujcOPPT+s&quot;&#39;, 
+#       &#39;Via&#39;: &#39;1.1 vegur&#39;, &#39;CF-Cache-Status&#39;: &#39;HIT&#39;, &#39;Age&#39;: &#39;3971&#39;, 
+#       &#39;Report-To&#39;: &#39;{
+#           &quot;endpoints&quot;:[
+#               {
+#                   &quot;url&quot;:&quot;https:\\/\\/a.nel.cloudflare.com\\/report\\/v3?s=60c%2FbYflPnu9x8vcRkdWAjMaRrahrTdzY21cm84m%2Bmk8aaPbd9p8HASiJ78uBVKSmbZhVfA9pkScB6jugeYiUrbEaEZQ0qqfhFd%2F51V3DKQXotazgWXxE42dcccygcdSzeF7hin4wC0%2Fy5D3JIGK&quot;
+#               }
+#           ],
+#           &quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800
+#       }&#39;, 
+#       &#39;NEL&#39;: &#39;{
+#           &quot;success_fraction&quot;:0,&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800
+#        }&#39;, 
+#       &#39;Server&#39;: &#39;cloudflare&#39;, &#39;CF-RAY&#39;: &#39;74e8f355c99d80a1-NRT&#39;, 
+#       &#39;Content-Encoding&#39;: &#39;gzip&#39;, &#39;alt-svc&#39;: &#39;h3=&quot;:443&quot;; ma=86400, h3-29=&quot;:443&quot;; ma=86400&#39;
+#   },
+#  &#39;history&#39;: [],
+#  &#39;raw&#39;: &lt;urllib3.response.HTTPResponse object at 0x000002A58A3F71C0&gt;,
+#  &#39;reason&#39;: &#39;OK&#39;,
+#  &#39;request&#39;: &lt;PreparedRequest [GET]&gt;,
+#  &#39;status_code&#39;: 200,
+#  &#39;url&#39;: &#39;https://jsonplaceholder.typicode.com/todos/1&#39;
+#  }</code></pre></div>
+
+<h3>レスポンスのオブジェクトから値を取り出す関数</h3>
+
+<p><span class="keiko_blue">Response-Object から値を取り出すためのメソッドやプロパティが、Response-Objectには用意されています。</span></p>
+
+<p>主なメソッドやプロパティと、そこから取得できるデータは次のとおりです。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td><strong>メソッド or プロパティ</strong></td><td><strong>実行結果</strong></td></tr><tr><td>response.json()</td><td>JSON形式でレスポンスボディを取得</td></tr><tr><td>response.status_code</td><td>ステータスコードを取得</td></tr><tr><td>response.headers</td><td>レスポンスヘッダを取得</td></tr><tr><td>response.text</td><td>レスポンスボディを普通に取得</td></tr><tr><td>response.url</td><td>リクエスト時のURLを取得</td></tr></tbody></table></figure>
+
+<p>それでは、実際に各メソッド・プロパティの実行結果をCodeで確認していきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>import requests
+import pprint
+
+# get()メソッドでGETリクエストを送信する
+response = requests.get(&quot;https://jsonplaceholder.typicode.com/todos/1&quot;)
+
+# 結果を出力する =&gt; Response-Object を取得している
+pprint.pprint(response)
+
+### 出力結果 ###
+# &lt;Response [200]&gt;
+
+
+# vars()関数を利用すると、オブジェクトの中身を見ることができる。
+pprint.pprint(vars(response))
+
+
+pprint.pprint(response.json())
+# {&#39;completed&#39;: False, &#39;id&#39;: 1, &#39;title&#39;: &#39;delectus aut autem&#39;, &#39;userId&#39;: 1}
+
+# response.json() で取得したJSON-オブジェクトは、Dict型
+jsonData = response.json()
+
+# Dict型なので、key名で参照する
+id = jsonData[&#39;id&#39;]
+title = jsonData[&#39;title&#39;]
+
+print(&#39;id: &#39;, id)
+print(&#39;title: &#39;, title)
+### 出力結果 ###
+# id:  1
+# title:  delectus aut autem
+
+pprint.pprint(response.status_code)
+# 200
+
+pprint.pprint(response.text)
+# (&#39;{\n&#39;
+#  &#39;  &quot;userId&quot;: 1,\n&#39;
+#  &#39;  &quot;id&quot;: 1,\n&#39;
+#  &#39;  &quot;title&quot;: &quot;delectus aut autem&quot;,\n&#39;
+#  &#39;  &quot;completed&quot;: false\n&#39;
+#  &#39;}&#39;)
+
+pprint.pprint(response.headers)
+# {&#39;Date&#39;: &#39;Thu, 22 Sep 2022 06:30:58 GMT&#39;, &#39;Content-Type&#39;: &#39;application/json; charset=utf-8&#39;, &#39;Transfer-Encoding&#39;: &#39;chunked&#39;, &#39;Connection&#39;: &#39;keep-alive&#39;, &#39;x-powered-by&#39;: &#39;Express&#39;, &#39;x-ratelimit-limit&#39;: &#39;1000&#39;, &#39;x-ratelimit-remaining&#39;: &#39;999&#39;, &#39;x-ratelimit-reset&#39;: &#39;1639535659&#39;, &#39;vary&#39;: 
+# &#39;Origin, Accept-Encoding&#39;, &#39;access-control-allow-credentials&#39;: &#39;true&#39;, &#39;cache-control&#39;: &#39;max-age=43200&#39;, &#39;pragma&#39;: &#39;no-cache&#39;, &#39;expires&#39;: &#39;-1&#39;, &#39;x-content-type-options&#39;: &#39;nosniff&#39;, &#39;etag&#39;: &#39;W/&quot;53-hfEnumeNh6YirfjyjaujcOPPT+s&quot;&#39;, &#39;via&#39;: &#39;1.1 vegur&#39;, &#39;CF-Cache-Status&#39;: &#39;HIT&#39;, &#39;Age&#39;: &#39;28277&#39;, &#39;Report-To&#39;: &#39;{&quot;endpoints&quot;:[{&quot;url&quot;:&quot;https:\\/\\/a.nel.cloudflare.com\\/report\\/v3?s=YRgNgw%2FKEj3tcBmTmq%2FUAyCDf%2BLqQz%2BNn6Mk1LOJywsMXlR82jTeMz1qBVXDZrPHN9SVuvVmGPSDm6zBVQ1kAFPcpfPSGIkCzsB7e0KZV6P4bttrLvTOMMgUMG3Dv78aycPPkk1tdXMOMn05wf1S&quot;}],&quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800}&#39;, &#39;NEL&#39;: &#39;{&quot;success_fraction&quot;:0,&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800}&#39;, &#39;Server&#39;: &#39;cloudflare&#39;, &#39;CF-RAY&#39;: &#39;74e8feb77d61202b-NRT&#39;, &#39;Content-Encoding&#39;: &#39;gzip&#39;, &#39;alt-svc&#39;: &#39;h3=&quot;:443&quot;; ma=86400, h3-29=&quot;:443&quot;; ma=86400&#39;}
+
+pprint.pprint(response.url)
+# &#39;https://jsonplaceholder.typicode.com/todos/1&#39;
+</code></pre></div>
+
+<h2>APIとHTTP通信をする Ver. Post通信</h2>
+
+<p>次にAPIとのPost通信の実装を見ていきましょう。</p>
+
+<p><span class="keiko_blue">requestsモジュールのpostメソッドで、Post通信をする</span>ことができます。</p>
+
+<p>Postの場合、<strong>リクエストヘッダ</strong>や<strong>リクエストボディ</strong>の設定をすることが多いです。</p>
+
+<p>リクエストボディは「json=」で指定します。</p>
+
+<p>また、リクエストヘッダを付与する際は「headers=」で指定できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>import requests
+import pprint
+
+# Post-URL =&gt; {JSON}placeholderを利用する
+POST_URL = &quot;https://jsonplaceholder.typicode.com/posts&quot;
+
+# リクエストボディを定義
+request_body = {&#39;title&#39;: &#39;robotama&#39;, &#39;body&#39;: &#39;purupuru&#39;, &#39;userId&#39;: 1}
+
+# postメソッドで、リクエストボディ付きでPost通信 =&gt; レスポンス・オブジェクトを受け取る
+response = requests.post(POST_URL, json=request_body)
+
+# response.json() で取得したJSON-オブジェクトは、Dict型
+jsonData = response.json()
+
+# JSON形式でレスポンスボディを取得 =&gt; pprintで出力
+pprint.pprint(jsonData)
+
+# 出力結果
+# {&#39;body&#39;: &#39;purupuru&#39;, &#39;id&#39;: 101, &#39;title&#39;: &#39;robotama&#39;, &#39;userId&#39;: 1}
+
+# Dict型なので、key名で参照する
+body = jsonData[&#39;body&#39;]
+title = jsonData[&#39;title&#39;]
+
+print(body, title)
+# purupuru robotama</code></pre></div>
+
+<h2>SampleCode全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>import requests
+import pprint
+
+# PythonでHTTPリクエストを送信する時に利用できるライブラリは２種類ある。
+
+#     1	urllib	標準ライブラリ	やや使いにくい
+#     2	Requests	標準ライブラリではない	使いやすい
+
+# 今回は、Requestsを使ったHTTPリクエストについて解説する。
+
+
+
+# requests をインストールする
+    # pip install requests
+
+
+# get()メソッドでGETリクエストを送信する
+response = requests.get(&quot;https://jsonplaceholder.typicode.com/todos/1&quot;)
+
+# 結果を出力する
+pprint.pprint(response)
+# &lt;Response [200]&gt;
+
+# Response-Objectを取得した🔥
+
+# =&gt; リクエスト結果のオブジェクトが取得できる
+
+# 値を取り出すための様々な関数が用意されている。
+
+
+# オブジェクトの中身をそのまま出力すると
+# どんな値を保持しているのかを確認することができる。
+
+# vars()関数を利用すると、オブジェクトの中身を見ることができる。
+pprint.pprint(vars(response))
+
+# {
+#  &#39;_content&#39;: b&#39;{
+#       \n  &quot;userId&quot;: 1,\n  &quot;id&quot;: 1,\n  &quot;title&quot;: &quot;delectus aut autem&quot;,&#39;
+#       b&#39;\n  &quot;completed&quot;: false\n
+#   }&#39;,
+#  &#39;_content_consumed&#39;: True,
+#  &#39;_next&#39;: None,
+#  &#39;connection&#39;: &lt;requests.adapters.HTTPAdapter object at 0x000002A58A35DD20&gt;,
+#  &#39;cookies&#39;: &lt;RequestsCookieJar[]&gt;,
+#  &#39;elapsed&#39;: datetime.timedelta(microseconds=44549),
+#  &#39;encoding&#39;: &#39;utf-8&#39;,
+#  &#39;headers&#39;: {
+#       &#39;Date&#39;: &#39;Thu, 22 Sep 2022 06:23:12 GMT&#39;, &#39;Content-Type&#39;: &#39;application/json; charset=utf-8&#39;, 
+#       &#39;Transfer-Encoding&#39;: &#39;chunked&#39;, &#39;Connection&#39;: &#39;keep-alive&#39;, &#39;X-Powered-By&#39;: &#39;Express&#39;, 
+#       &#39;X-Ratelimit-Limit&#39;: &#39;1000&#39;, &#39;X-Ratelimit-Remaining&#39;: &#39;999&#39;, &#39;X-Ratelimit-Reset&#39;: &#39;1652380831&#39;, 
+#       &#39;Vary&#39;: &#39;Origin, Accept-Encoding&#39;, &#39;Access-Control-Allow-Credentials&#39;: &#39;true&#39;, 
+#       &#39;Cache-Control&#39;: &#39;max-age=43200&#39;, &#39;Pragma&#39;: &#39;no-cache&#39;, &#39;Expires&#39;: &#39;-1&#39;, 
+#       &#39;X-Content-Type-Options&#39;: &#39;nosniff&#39;, &#39;Etag&#39;: &#39;W/&quot;53-hfEnumeNh6YirfjyjaujcOPPT+s&quot;&#39;, 
+#       &#39;Via&#39;: &#39;1.1 vegur&#39;, &#39;CF-Cache-Status&#39;: &#39;HIT&#39;, &#39;Age&#39;: &#39;3971&#39;, 
+#       &#39;Report-To&#39;: &#39;{
+#           &quot;endpoints&quot;:[
+#               {
+#                   &quot;url&quot;:&quot;https:\\/\\/a.nel.cloudflare.com\\/report\\/v3?s=60c%2FbYflPnu9x8vcRkdWAjMaRrahrTdzY21cm84m%2Bmk8aaPbd9p8HASiJ78uBVKSmbZhVfA9pkScB6jugeYiUrbEaEZQ0qqfhFd%2F51V3DKQXotazgWXxE42dcccygcdSzeF7hin4wC0%2Fy5D3JIGK&quot;
+#               }
+#           ],
+#           &quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800
+#       }&#39;, 
+#       &#39;NEL&#39;: &#39;{
+#           &quot;success_fraction&quot;:0,&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800
+#        }&#39;, 
+#       &#39;Server&#39;: &#39;cloudflare&#39;, &#39;CF-RAY&#39;: &#39;74e8f355c99d80a1-NRT&#39;, 
+#       &#39;Content-Encoding&#39;: &#39;gzip&#39;, &#39;alt-svc&#39;: &#39;h3=&quot;:443&quot;; ma=86400, h3-29=&quot;:443&quot;; ma=86400&#39;
+#   },
+#  &#39;history&#39;: [],
+#  &#39;raw&#39;: &lt;urllib3.response.HTTPResponse object at 0x000002A58A3F71C0&gt;,
+#  &#39;reason&#39;: &#39;OK&#39;,
+#  &#39;request&#39;: &lt;PreparedRequest [GET]&gt;,
+#  &#39;status_code&#39;: 200,
+#  &#39;url&#39;: &#39;https://jsonplaceholder.typicode.com/todos/1&#39;
+#  }
+
+
+# Response-Object から値を取り出すための様々な関数が用意されている。
+
+# 簡単に説明すると
+
+#     response.json()： JSON形式でレスポンスボディを取得
+#     response.status_code： ステータスコードを取得
+#     response.headers： レスポンスヘッダを取得
+#     response.text： レスポンスボディを普通に取得
+#     response.url： リクエスト時のURLを取得
+
+# といった要領で様々なデータを取得することができる。
+
+pprint.pprint(response.json())
+# {&#39;completed&#39;: False, &#39;id&#39;: 1, &#39;title&#39;: &#39;delectus aut autem&#39;, &#39;userId&#39;: 1}
+
+pprint.pprint(response.status_code)
+# 200
+
+pprint.pprint(response.text)
+# (&#39;{\n&#39;
+#  &#39;  &quot;userId&quot;: 1,\n&#39;
+#  &#39;  &quot;id&quot;: 1,\n&#39;
+#  &#39;  &quot;title&quot;: &quot;delectus aut autem&quot;,\n&#39;
+#  &#39;  &quot;completed&quot;: false\n&#39;
+#  &#39;}&#39;)
+
+pprint.pprint(response.headers)
+# {&#39;Date&#39;: &#39;Thu, 22 Sep 2022 06:30:58 GMT&#39;, &#39;Content-Type&#39;: &#39;application/json; charset=utf-8&#39;, &#39;Transfer-Encoding&#39;: &#39;chunked&#39;, &#39;Connection&#39;: &#39;keep-alive&#39;, &#39;x-powered-by&#39;: &#39;Express&#39;, &#39;x-ratelimit-limit&#39;: &#39;1000&#39;, &#39;x-ratelimit-remaining&#39;: &#39;999&#39;, &#39;x-ratelimit-reset&#39;: &#39;1639535659&#39;, &#39;vary&#39;: 
+# &#39;Origin, Accept-Encoding&#39;, &#39;access-control-allow-credentials&#39;: &#39;true&#39;, &#39;cache-control&#39;: &#39;max-age=43200&#39;, &#39;pragma&#39;: &#39;no-cache&#39;, &#39;expires&#39;: &#39;-1&#39;, &#39;x-content-type-options&#39;: &#39;nosniff&#39;, &#39;etag&#39;: &#39;W/&quot;53-hfEnumeNh6YirfjyjaujcOPPT+s&quot;&#39;, &#39;via&#39;: &#39;1.1 vegur&#39;, &#39;CF-Cache-Status&#39;: &#39;HIT&#39;, &#39;Age&#39;: &#39;28277&#39;, &#39;Report-To&#39;: &#39;{&quot;endpoints&quot;:[{&quot;url&quot;:&quot;https:\\/\\/a.nel.cloudflare.com\\/report\\/v3?s=YRgNgw%2FKEj3tcBmTmq%2FUAyCDf%2BLqQz%2BNn6Mk1LOJywsMXlR82jTeMz1qBVXDZrPHN9SVuvVmGPSDm6zBVQ1kAFPcpfPSGIkCzsB7e0KZV6P4bttrLvTOMMgUMG3Dv78aycPPkk1tdXMOMn05wf1S&quot;}],&quot;group&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800}&#39;, &#39;NEL&#39;: &#39;{&quot;success_fraction&quot;:0,&quot;report_to&quot;:&quot;cf-nel&quot;,&quot;max_age&quot;:604800}&#39;, &#39;Server&#39;: &#39;cloudflare&#39;, &#39;CF-RAY&#39;: &#39;74e8feb77d61202b-NRT&#39;, &#39;Content-Encoding&#39;: &#39;gzip&#39;, &#39;alt-svc&#39;: &#39;h3=&quot;:443&quot;; ma=86400, h3-29=&quot;:443&quot;; ma=86400&#39;}
+
+pprint.pprint(response.url)
+# &#39;https://jsonplaceholder.typicode.com/todos/1&#39;
+
+
+# POSTの使い方もGETとほぼ同じである。
+
+# POSTの場合、リクエストヘッダやリクエストボディを設定するケースが多い。
+
+# その場合は、引数に指定するだけでOKである。
+
+# リクエストボディ：json=で指定
+# リクエストヘッダ：headers=で指定
+
+
+POST_URL = &quot;https://jsonplaceholder.typicode.com/posts&quot;
+
+# リクエストボディを定義する
+request_body = {&#39;title&#39;: &#39;robotama&#39;, &#39;body&#39;: &#39;purupuru&#39;, &#39;userId&#39;: 1}
+
+# POSTリクエストを、リクエストボディ付きで送信する
+response = requests.post(POST_URL, json=request_body)
+
+# レスポンスボディを出力する
+pprint.pprint(response.json())
+
+
+# 出力結果
+# {&#39;body&#39;: &#39;purupuru&#39;, &#39;id&#39;: 101, &#39;title&#39;: &#39;robotama&#39;, &#39;userId&#39;: 1}</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>Python関係書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4046057548&amp;linkId=ff1d35db08b8e93c240d01935d7e9451"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B0B3LQHK1L&amp;linkId=2f450d1906479d6542f84ad812c9f375"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798163643&amp;linkId=afd9c4bd4fe9a8094ff9c5d57cc06084"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295006327&amp;linkId=11484abceeb12a6e9564c46b4ab53353"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119324&amp;linkId=987538643e0634e37811e75b0e5b4d68"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developers-book.com/2020/08/14/222/">【Python】HTTPリクエストを送信する（GET/POST）</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptの正規表現内で変数を使用する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptの正規表現内で変数を使用する方法</h1>
+<p class="post-meta">公開: 2023-03-29｜最終更新: 2024-01-27</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptの正規表現内で変数を使用する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptの正規表現内で変数を使用する方法</h2>
+
+<p>JavaScriptの正規表現内で変数を使用する場合は、RegExpのClassを使用します。</p>
+
+<p><code>/正規表現パターン/</code> だと文字列として認識されてしまうので、<code>RegExp()</code> で変数を組み込むわけです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>let prefData =   {id: 18, value: &#39;福井県&#39;};
+
+let serachStr = &#39;福&#39;;
+
+// 部分一致パターン
+let reg = new RegExp(serachStr);
+console.log(&#39;reg&#39;, reg);
+// reg /福/
+
+reg.test(prefData.value) ? console.log(&#39;部分一致&#39;): console.log(&#39;一致しない&#39;);
+// 部分一致
+
+// 完全一致パターン
+let reg2 = new RegExp(`^${serachStr}$`);
+console.log(&#39;reg2&#39;, reg2);
+// reg2 /^福$/
+
+reg2.test(prefData.value) ? console.log(&#39;完全一致&#39;): console.log(&#39;一致しない&#39;);
+// 一致しない</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

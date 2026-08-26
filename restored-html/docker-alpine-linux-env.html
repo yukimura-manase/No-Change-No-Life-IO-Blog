@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockerでAlpine Linuxの環境を構築する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">DockerでAlpine Linuxの環境を構築する方法</h1>
+<p class="post-meta">公開: 2023-04-15｜最終更新: 2023-04-15</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、DockerでAlpine Linuxの環境を構築する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">DockerでAlpine Linuxの環境を構築する方法</h2>
+
+<h3 class="wp-block-heading">Alpineとは？</h3>
+
+<p>Alpineは、軽量なLinuxディストリビューションの1つで、Dockerコンテナなどのコンテナ仮想化環境での使用に適しています。</p>
+
+<p>ちなみに、Alpineの読み方は「アルパイン」が一般的らしいです。</p>
+
+<p>Alpineは、約5MBのイメージサイズで、その軽量性から、Dockerイメージのサイズを最小限に抑えることができます。</p>
+
+<p>そのため、Dockerコンテナでのアプリケーション開発や実行には、Alpineがよく使用されます。</p>
+
+<p>また、Alpineは、BusyBoxユーティリティをベースにしており、システムのメモリ使用量を最小限に抑えるために、バイナリファイルの代わりに多くの機能を単一のバイナリで提供することが特徴です。</p>
+
+<h3 class="wp-block-heading">DockerでAlpine Linuxの環境を構築する</h3>
+
+<p>次のコマンドで、Alpine環境を構築できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker run -it alpine sh</code></pre></div>
+
+<p>上記のコマンドでは<code>alpine</code>イメージを使用して、新しいDockerコンテナを作成し、TTYを有効化してシェルを起動しています。</p>
+
+<p><code>-it</code> オプションにより、標準入力と出力(コマンドライン操作・応答)を有効にしており、これによりユーザーがコンテナ内のシェルを操作できます。</p>
+
+<p><code>sh</code> はシェルを起動するコマンドです。このコマンドで、Shellと対話モードになります。</p>
+
+<p>ちなみに、Macでも<code>sh</code>コマンドは使え、Linux-Shellとの対話モードが使用できます。</p>
+
+<p>また<code>bash</code>コマンドでBashとの対話もできます。</p>
+
+<h3 class="wp-block-heading">Alpineでのパッケージ・インストール</h3>
+
+<p>Alpine Linuxでコマンドをインストールするには、apkパッケージ管理システムを使用します。</p>
+
+<p>apkを使用する際は、まず<code>apk update</code>コマンドを使用して、パッケージリストを最新の状態に更新します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="sh" data-lang="Bash"><code>apk update</code></pre></div>
+
+<p>その後、必要なパッケージをインストールしていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="sh" data-lang="Bash"><code>apk add curl && apk add tree</code></pre></div>
+
+<h3 class="wp-block-heading">Dockerで気軽にLinux環境を試す</h3>
+
+<p>今回、DockerでAlpine Linuxの環境を構築する方法を紹介したのは、Mac や Windowsで、気軽にLinux環境を試すのにDockerでAlpine環境を構築するのは最適だと思ったからです。</p>
+
+<p>Linuxならではの動作確認やコマンドの実行などを気軽に試したい時など、Dockerで試す環境を作ってみてください。</p>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

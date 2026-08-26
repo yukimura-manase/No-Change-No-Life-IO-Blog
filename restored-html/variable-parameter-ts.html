@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】可変長引数の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】可変長引数の使い方</h1>
+<p class="post-meta">公開: 2022-07-19｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptでの可変長引数の使い方ついて解説して行きます。</p>
+
+<p>前回は、JavaScriptでの可変長引数の使い方について解説していきました。</p>
+
+<p>JavaScriptでの可変長引数のPointを振り返りながらTypeScriptでの使い方を見ていきます！</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./variable-parameter.html
+</div><figcaption>【JavaScript入門 可変長引数の使い方】</figcaption></figure>
+
+<h2 id="i-0">基本的な可変長引数の使い方</h2>
+
+<p>可変長引数とは、固定された引数ではなく可変的な引数のことです。</p>
+
+<p><span class="keiko_red">JavaScriptの可変長引数は「 … 」で表現</span>します。</p>
+
+<p>これは「Spread-構文」と同じ記述の仕方ですね。</p>
+
+<p><span class="keiko_blue">可変長引数を受け取る側は、引数たちを「配列」の形で受け取り</span>ます。</p>
+
+<p> <span class="keiko_blue">TypeScriptの場合は、可変長引数を受け取る側が「配列」であることを前提に「引数」に対して型定義をする必要があります。</span></p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>可変長引数の基本的な使い方</span><pre><code>1. 可変長引数は、「...」(Spread-構文)と同じ記述の仕方をします。
+2. 可変長引数を設定すると、受け取る側では「配列」の形で受け取ります。
+3. TypeScriptの場合は、可変長引数を受け取る側が「配列」であることを前提に、「引数」に対して型定義をする！</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; TypeScript-可変長引数 &gt;
+
+// 1. 可変長引数は、「...」(Spread-構文)と同じ記述の仕方をします。
+const robotamaFunc = (...robotamaParams: string[]) =&gt; {
+
+    // 1-1. 可変長引数は、配列の形で受け取る =&gt; 引数は配列で型定義！
+    console.log(robotamaParams);
+
+    // 1-2. 可変長引数は、配列の形式で渡ってくるので、lengthでParameterの数をCheckできます！
+    console.log(robotamaParams.length);
+
+    console.log(robotamaParams[0]);
+    console.log(robotamaParams[1]);
+    console.log(robotamaParams[2]);
+    console.log(robotamaParams[3]);
+};
+
+// 2. 今回は、3つの引数を渡してみる！
+robotamaFunction(&#39;グンマー帝国&#39;, &#39;ロボ玉&#39;, &#39;翔んで埼玉&#39;);
+
+// &lt; 実行結果 &gt;
+// (3) [&#39;グンマー帝国&#39;, &#39;ロボ玉&#39;, &#39;翔んで埼玉&#39;]
+// 3
+// グンマー帝国
+// ロボ玉
+// 翔んで埼玉
+// undefined</code></pre></div>
+
+<h2>配列を可変長引数として渡す方法</h2>
+
+<p>配列を可変長引数-対応のMethodに渡すときは、Spread構文で配列を展開して渡します。</p>
+
+<p>実際にCodeで確認していきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>
+// &lt; TypeScript-可変長引数 Ver. 配列を可変長引数として渡すPattern &gt;
+
+// 1. 可変長引数は、「...」(Spread-構文)と同じ記述の仕方をします。
+const robotamaFunc = (...robotamaParams: string[]) =&gt; {
+
+    // 1-1. 可変長引数は、配列の形で受け取る =&gt; 引数は配列で型定義！
+    console.log(robotamaParams);
+
+    // 1-2. 可変長引数は、配列の形式で渡ってくるので、lengthでParameterの数をCheckできます！
+    console.log(robotamaParams.length);
+
+    console.log(robotamaParams[0]);
+    console.log(robotamaParams[1]);
+    console.log(robotamaParams[2]);
+    console.log(robotamaParams[3]);
+};
+
+// 2. 配列を可変長引数として渡すPattern！
+const robotamaProtoType = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 3. 配列を可変長引数-対応のMethodに渡すときは、Spread構文で配列を展開する！
+robotamaFunction(...robotamaProtoType);
+
+// &lt; 実行結果 &gt;
+// (3) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+//  3
+// ロボ玉試作1号機
+// ロボ玉試作2号機
+// ロボ玉試作3号機
+// undefined
+
+</code></pre></div>
+
+<h2>【おまけ】可変長引数を利用した Method の使い方</h2>
+
+<p>最後に、可変長引数を利用したMethodの使い方を見ていきましょう。</p>
+
+<p><span class="keiko_blue">可変長引数に対応した Array.prototype.push() と Math.max() に対して「 … 」(Spread-構文)で配列の中身をまとめて引数として渡してみます！</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; Array.prototype.push() &gt;
+
+const robotamaDevlopList = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+const robotamatama: string[] = [];
+
+// 1. 配列を展開して、push =&gt; まとめて Push
+robotamatama.push(...robotamaDevlopList);
+
+console.log({robotamatama});
+// robotama: (3) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+
+// &lt; Math.max() &gt;
+
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+// 2. Math.max() に、配列を展開して値を渡す！
+const highest = Math.max(...numbers);
+
+console.log({highest});
+// {highest: 12}</code></pre></div>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://typescriptbook.jp/reference/functions/rest-parameters">残余引数/可変長引数 (rest parameter) - サバイバルTypeScript</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

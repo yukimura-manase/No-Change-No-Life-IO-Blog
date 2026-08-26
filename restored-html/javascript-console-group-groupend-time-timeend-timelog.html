@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptの console.group, groupEnd, groupCollapsed, time, timeEnd, timeLog の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptの console.group, groupEnd, groupCollapsed, time, timeEnd, timeLog の使い方</h1>
+<p class="post-meta">公開: 2023-09-09｜最終更新: 2023-09-09</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptの console.group, groupEnd, groupCollapsed, time, timeEnd, timeLog の使い方について解説していきます。</p>
+
+<h2 class="wp-block-heading">console.group() と console.groupEnd()、console.groupCollapsed() の使い方</h2>
+
+<p><code>console.group()</code>は、console オブジェクトのメソッドの1つで、<code>console.group()</code>実行以降の console出力をグループ化する機能を持っています。</p>
+
+<p>そして、この  console出力のグループ化は、<code>console.groupEnd()</code>が実行されるまで続きます。</p>
+
+<p>ちなみに、<code>console.groupCollapsed()</code>も実行以降の console出力をグループ化する機能を持っています。</p>
+
+<p><code>console.group()</code>と<code>console.groupCollapsed()</code>の違いは、</p>
+
+<p>次のように、console 内の Log 出力が次のように、最初からOpenになっているか、Closeされているかの違いだけです。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/09/console_grouping.png" alt="" class="wp-image-3220"/></figure>
+
+<p>上記の Cosole上の出力は、次の SampleCodeを実行したものです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/**
+ * console.group(), groupEnd(), console.groupCollapsed() の使い方
+ */
+
+const dataSetList = [
+  { order: 1, val: &quot;Robotama&quot; },
+  { order: 2, val: &quot;Saitama&quot; },
+  { order: 3, val: &quot;Tama&quot; },
+  { order: 4, val: &quot;Hakutou&quot; },
+  { order: 5, val: &quot;Momo&quot; },
+];
+
+const targetVal = &quot;Saitama&quot;;
+
+const updateData = { order: 2, val: &quot;Gunmar&quot; };
+
+// 1. console.group() で、Console出力のグループを定義・開始する
+// =&gt; 最初から、Openされている
+console.group(&quot;console.group Test&quot;);
+
+console.log(&quot;group 内の Log&quot;);
+
+const updateTargetIndex = dataSetList.findIndex(
+  (dataSet) =&gt; dataSet.val === targetVal
+);
+console.log(&quot;updateTargetIndex&quot;, updateTargetIndex);
+
+if (updateTargetIndex !== -1) {
+  dataSetList.splice(updateTargetIndex, 1, updateData);
+
+  console.log(&quot;dataSetList&quot;, dataSetList);
+}
+
+// 2. console.groupEnd() で、Console出力のグループ出力を終了させる。
+console.groupEnd();
+
+// 3. console グループ外の Log
+console.log(&quot;group 外の Log&quot;);
+
+// 4. console.groupCollapsed() で、Console出力のグループを定義・開始する
+// =&gt; 最初は、Closeされている
+console.groupCollapsed(&quot;console.groupCollapsed Test&quot;);
+
+console.log(&quot;Open しないと 見れない Log_1&quot;);
+console.log(&quot;Open しないと 見れない Log_2&quot;);
+console.groupEnd();</code></pre></div>
+
+<p><code>console.groupCollapsed()</code>のグループの Logは、<code>console.groupCollapsed()</code>の部分の出力行をクリックすれば、展開してグループ内の Logを確認することができます。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/09/image.png" alt="画像に alt 属性が指定されていません。ファイル名: console_grouping2.png" class="wp-image-3222"/></figure>
+
+<p><code>console.group()</code>と<code>console.groupCollapsed()</code>どちらを採用するかは、その人の好みによるかと思います。</p>
+
+<h2 class="wp-block-heading">console.time() と console.timeEnd()、console.timeLog() の使い方</h2>
+
+<p><code>console.time()</code>は、console オブジェクトのメソッドの1つで、<code>console.time()</code>実行から、<code>console.timeEnd()</code>を実行するまでの処理時間を測定 &amp; 出力する機能を持っています。</p>
+
+<p><span class="keiko_blue">関数などの処理群の時間を測定するに向いている機能</span>です。</p>
+
+<p>また、<code>console.timeLog()</code>を使用することで、次のように処理途中での経過時間を出力することもできます。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/09/timer.png" alt="" class="wp-image-3223"/></figure>
+
+<p>上記の Cosole上の出力は、次の SampleCodeを実行したものです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/**
+ * console.time(), timeEnd(), timeLog() の使い方
+ */
+
+const cardList = [
+  { id: 1, participant: &quot;ロボたま&quot;, affiliation: &quot;ロボ玉開発部&quot; },
+  { id: 2, participant: &quot;まりたま&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 3, participant: &quot;白桃&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 4, participant: &quot;ももちゃん&quot;, affiliation: &quot;人事部&quot; },
+  { id: 5, participant: &quot;まさぴょん&quot;, affiliation: &quot;営業部&quot; },
+  { id: 6, participant: &quot;まりぴょん&quot;, affiliation: &quot;デザイナー&quot; },
+  { id: 7, participant: &quot;ハム太郎&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 8, participant: &quot;ロボ太郎&quot;, affiliation: &quot;ロボ玉開発部&quot; },
+  { id: 9, participant: &quot;まり太郎&quot;, affiliation: &quot;デザイナー&quot; },
+  { id: 10, participant: &quot;ぷる玉&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 11, participant: &quot;ロボ玉試作1号機&quot;, affiliation: &quot;営業部&quot; },
+];
+
+/** 指定した数値ごとに配列を区分け・分割する Function */
+function ArrayGrouping(list, groupingNum) {
+  console.group(&quot;ArrayGrouping_処理時間測定&quot;);
+
+  // 1. timeEnd(&#39;test_timer&#39;) するまでの処理時間の測定を開始する
+  console.time(&quot;test_timer&quot;);
+  let len = list.length;
+  let curentNum = 0;
+  const separateList = [];
+  let tmpList = [];
+
+  console.log(&quot;途中の時間は、console.timeLog() で確認できる&quot;);
+
+  // 2. test_timer の処理途中での経過時間を出力する
+  console.timeLog(&quot;test_timer&quot;);
+
+  list.forEach((item, index) =&gt; {
+    curentNum = index + 1;
+    tmpList.push(item);
+    if (curentNum % groupingNum === 0) {
+      separateList.push(tmpList);
+      tmpList = [];
+    }
+    if (len === curentNum) {
+      if (!tmpList.length) return;
+      else separateList.push(tmpList);
+    }
+  });
+  console.log(&quot;ArrayGrouping_処理完了&quot;);
+  // 3. test_timer の処理時間の測定を終了する
+  console.timeEnd(&quot;test_timer&quot;);
+  console.groupEnd();
+  return separateList;
+}
+
+console.log(ArrayGrouping(cardList, 2));</code></pre></div>
+
+<h2 class="wp-block-heading">console.group() によるグループ化のメリットは、logの可読性の向上</h2>
+
+<p><code>console.group()</code>によるグループ化のメリットは、Debugなどで log出力をする際に、log に所属グループを持たせることによる logの可読性の向上です。</p>
+
+<p>次のように、<span class="keiko_blue">logがグルーピングされていると、すべての logが並列に出力されているよりも可読性が向上します。</span></p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/09/Grouping.png" alt="" class="wp-image-3224"/></figure>
+
+<p>上記の Cosole上の出力は、次の SampleCodeを実行したものです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/**
+ * console.group(), groupEnd(), console.groupCollapsed() の使い方
+ */
+const dataSetList = [
+  { order: 1, val: &quot;Robotama&quot; },
+  { order: 2, val: &quot;Saitama&quot; },
+  { order: 3, val: &quot;Tama&quot; },
+  { order: 4, val: &quot;Hakutou&quot; },
+  { order: 5, val: &quot;Momo&quot; },
+];
+
+const targetVal = &quot;Saitama&quot;;
+
+const updateData = { order: 2, val: &quot;Gunmar&quot; };
+
+// 1. console.group() で、Console出力のグループを定義・開始する
+// =&gt; 最初から、Openされている
+console.group(&quot;console.group Test&quot;);
+
+console.log(&quot;group 内の Log&quot;);
+
+const updateTargetIndex = dataSetList.findIndex(
+  (dataSet) =&gt; dataSet.val === targetVal
+);
+console.log(&quot;updateTargetIndex&quot;, updateTargetIndex);
+
+if (updateTargetIndex !== -1) {
+  dataSetList.splice(updateTargetIndex, 1, updateData);
+
+  console.log(&quot;dataSetList&quot;, dataSetList);
+}
+
+// 2. console.groupEnd() で、Console出力のグループ出力を終了させる。
+console.groupEnd();
+
+// 3. console グループ外の Log
+console.log(&quot;group 外の Log&quot;);
+
+// 4. console.groupCollapsed() で、Console出力のグループを定義・開始する
+// =&gt; 最初は、Closeされている
+console.groupCollapsed(&quot;console.groupCollapsed Test&quot;);
+
+console.log(&quot;Open しないと 見れない Log_1&quot;);
+console.log(&quot;Open しないと 見れない Log_2&quot;);
+console.groupEnd();
+
+/**
+ * console.time(), timeEnd(), timeLog() の使い方
+ */
+
+const cardList = [
+  { id: 1, participant: &quot;ロボたま&quot;, affiliation: &quot;ロボ玉開発部&quot; },
+  { id: 2, participant: &quot;まりたま&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 3, participant: &quot;白桃&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 4, participant: &quot;ももちゃん&quot;, affiliation: &quot;人事部&quot; },
+  { id: 5, participant: &quot;まさぴょん&quot;, affiliation: &quot;営業部&quot; },
+  { id: 6, participant: &quot;まりぴょん&quot;, affiliation: &quot;デザイナー&quot; },
+  { id: 7, participant: &quot;ハム太郎&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 8, participant: &quot;ロボ太郎&quot;, affiliation: &quot;ロボ玉開発部&quot; },
+  { id: 9, participant: &quot;まり太郎&quot;, affiliation: &quot;デザイナー&quot; },
+  { id: 10, participant: &quot;ぷる玉&quot;, affiliation: &quot;エンジニア&quot; },
+  { id: 11, participant: &quot;ロボ玉試作1号機&quot;, affiliation: &quot;営業部&quot; },
+];
+
+/** 指定した数値ごとに配列を区分け・分割する Function */
+function ArrayGrouping(list, groupingNum) {
+  console.group(&quot;ArrayGrouping_処理時間測定&quot;);
+
+  // 1. timeEnd(&#39;test_timer&#39;) するまでの処理時間の測定を開始する
+  console.time(&quot;test_timer&quot;);
+  let len = list.length;
+  let curentNum = 0;
+  const separateList = [];
+  let tmpList = [];
+
+  console.log(&quot;途中の時間は、console.timeLog() で確認できる&quot;);
+
+  // 2. test_timer の処理途中での経過時間を出力する
+  console.timeLog(&quot;test_timer&quot;);
+
+  list.forEach((item, index) =&gt; {
+    curentNum = index + 1;
+    tmpList.push(item);
+    if (curentNum % groupingNum === 0) {
+      separateList.push(tmpList);
+      tmpList = [];
+    }
+    if (len === curentNum) {
+      if (!tmpList.length) return;
+      else separateList.push(tmpList);
+    }
+  });
+  console.log(&quot;ArrayGrouping_処理完了&quot;);
+  // 3. test_timer の処理時間の測定を終了する
+  console.timeEnd(&quot;test_timer&quot;);
+  console.groupEnd();
+  return separateList;
+}
+
+console.log(ArrayGrouping(cardList, 2));
+
+/**
+ * 配列内の特定の値を、設定した値で、置き換える Function
+ */
+function ArrayTargetReplace(array, targetVal, replaceVal) {
+  console.groupCollapsed(&quot;ArrayTargetReplace_Call&quot;);
+
+  console.log(&quot;array&quot;, array);
+  console.log(&quot;targetVal&quot;, targetVal);
+  console.log(&quot;replaceVal&quot;, replaceVal);
+  let objectFlag = false;
+  // 配列ではなく、Objectの場合
+  if (!Array.isArray(targetVal) && typeof targetVal === &quot;object&quot;) {
+    objectFlag = true;
+  }
+  console.log(&quot;objectFlag&quot;, objectFlag);
+
+  let updateTargetIndex = -1;
+  if (objectFlag) {
+    updateTargetIndex = array.findIndex((dataSet) =&gt;
+      Object.is(dataSet, targetVal)
+    );
+  } else {
+    // 3. findIndex()で条件に、Matchするvalueのindex番号を取得する。
+    updateTargetIndex = array.findIndex((dataSet) =&gt; dataSet === targetVal);
+  }
+  console.log(&quot;updateTargetIndex&quot;, updateTargetIndex);
+
+  let copyArray = JSON.parse(JSON.stringify(array));
+
+  if (updateTargetIndex !== -1) {
+    // 5. Array.splice() で、oldValue を削除して、newValueで、置き換える
+    copyArray.splice(updateTargetIndex, 1, replaceVal);
+  }
+  console.log(&quot;copyArray&quot;, copyArray);
+  console.groupEnd();
+  return copyArray;
+}
+
+const targetVal2 = { order: 3, val: &quot;Tama&quot; };
+
+const updateData2 = { order: 3, val: &quot;Maritama&quot; };
+
+const result = ArrayTargetReplace(dataSetList, targetVal2, updateData2);
+
+console.log(&quot;ArrayTargetReplace_result&quot;, result);</code></pre></div>
+
+<h2 class="wp-block-heading">関連記事</h2>
+
+<p>以前の記事では、console.log, dir, tableの違い・デバッグ方法とログレベルの使い分けを紹介しているので、ぜひこちらも参照してみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-console-log-dir-table-debug-log-level.html
+</div></figure>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

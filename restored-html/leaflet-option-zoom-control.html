@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Leaflet入門】Leafletのズームやタップ・ドラッグなどの操作を制限するoptionまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Leaflet入門】Leafletのズームやタップ・ドラッグなどの操作を制限するoptionまとめ</h1>
+<p class="post-meta">公開: 2022-09-17｜最終更新: 2022-12-02</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Leafletのズームやタップ・ドラッグなどの操作を制限するoptionについて解説していきます。</p>
+
+<h2>SampleCode全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot; style=&quot;height: 100%; margin: 0;&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+
+    &lt;!-- LeafletのLibraryをLoadする --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./node_modules/leaflet/dist/leaflet.css&quot; /&gt;
+    &lt;script src=&quot;./node_modules/leaflet/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+
+    &lt;title&gt;Leaflet-Option&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;!-- Leafletを全面表示で設定する --&gt;
+&lt;body style=&quot;height: 100%; margin: 0; overflow: hidden;&quot;&gt;
+    &lt;div id=&quot;map&quot; style=&quot;height: 100%; width:100%;&quot; &gt;&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script&gt;
+
+    // [ Leaflet の Optionまとめ ]
+
+    const map = L.map(&#39;map&#39;, {
+
+        // [ 10個のOption設定 ]
+
+        // 1. Defaultが「true」な optionたちをfalseにして制限をかける！
+
+        zoom:3, // Zoomレベルの設定
+        dragging:true, // マウスまたはタッチのドラッグで、マップを移動するかしないか。
+        touchZoom:true, // クリックまたはタッチで、マップをズームするかしないか。
+        scrollWheelZoom:false, // マウスのホイール操作で 、マップをズームするかしないか。
+        doubleClickZoom:true, // ダブルクリックで、マップをズームするかしないか。
+        boxZoom:true, // シフトキーを押しながらマウスをドラッグすることで、マップの表示範囲をズームするかしないか。
+        tap:true, // タップでマップのズーム操作をするかしないか。
+        keyboard:false, // キーボードの矢印又はプラス・マイナスキーでのマップ操作の可否。
+        zoomControl:true, // ズームコントロールの表示、非表示。
+        closePopupOnClick: false, // マップをクリックしたときに、ポップアップを閉じるか閉じないか。
+    })
+    .setView([51.5, -0.09]);
+    // Zoomレベルの設定は、setView()の第二引数でも設定できる！
+
+    // 2. 地図データの読み込み & 設定値を追加
+    L.tileLayer(&#39;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&#39;, 
+    {
+        attribution: &#39;© &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap&lt;/a&gt; contributors&#39;,
+        maxZoom: 5, // maxZoom: ズームレベルの最大値を指定します。
+        minZoom: 2,  // minZoom: ズームレベルの最小値を指定します。
+    })
+    .addTo(map);
+
+
+    L.marker([51.5, -0.09]).addTo(map).bindPopup(&#39;ロボ玉万歳！！&lt;br&gt; 神聖グンマー帝国、万歳！！&#39;);
+
+    L.marker([41.89, 12.48]).addTo(map).bindPopup(&#39;イタリア共和国-Robotama&#39;);
+
+    L.marker([52.5, 13.4]).addTo(map).bindPopup(&#39;ドイツ連邦共和国-Robotama&#39;);
+
+&lt;/script&gt;
+
+&lt;/html&gt;
+</code></pre></div>
+
+<h2>Mapインスタンス作成時に設定できるOptionたち</h2>
+
+<p>L.map() でMapインスタンスを作成する時に、<span class="keiko_red">第二引数にズームやタップ・ドラッグなどのMapn操作を制限するoption-Objectを設定</span>することができます。</p>
+
+<p>基本的に<span class="keiko_blue">Mapの操作Optionたちは、Default「 true 」でMapの操作に制限はかかっていません。</span></p>
+
+<p>仕様の要件に応じて、操作Optionを「 false 」にして一部のMap操作に制限をかけるといった使い方をします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;script&gt;
+
+// [ Leaflet の Optionまとめ ]
+
+    const map = L.map(&#39;map&#39;, {
+
+        // [ 10個のOption設定 ]
+
+        // 1. Defaultが「true」な optionたちをfalseにして制限をかける！
+
+        // Zoomレベルの設定
+        zoom:3, 
+        
+        // マウスまたはタッチのドラッグで、マップを移動するかしないか。
+        dragging:true, 
+
+        // クリックまたはタッチで、マップをズームするかしないか。
+        touchZoom:true,
+
+        // マウスのホイール操作で 、マップをズームするかしないか。
+        scrollWheelZoom:false, 
+
+        // ダブルクリックで、マップをズームするかしないか。
+        doubleClickZoom:true, 
+
+        // シフトキーを押しながらマウスをドラッグすることで、マップの表示範囲をズームするかしないか。
+        boxZoom:true,
+        
+        // タップでマップのズーム操作をするかしないか。
+        tap:true,
+
+        // キーボードの矢印又はプラス・マイナスキーでのマップ操作の可否。
+        keyboard:false,
+        
+        // ズームコントロールの表示、非表示。
+        zoomControl:true, 
+        
+        // マップをクリックしたときに、ポップアップを閉じるか閉じないか。
+        closePopupOnClick: false, 
+    })
+    .setView([51.5, -0.09]);
+    // Zoomレベルの設定は、setView()の第二引数でも設定できる！
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>ズームレベルの最小値・最大値を設定する(minZoom・maxZoom)</h2>
+
+<p>ズームレベルの最小値と最大値をそれぞれminZoomとmaxZoomで設定することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;script&gt;
+
+// 2. 地図データの読み込み & 設定値を追加
+    L.tileLayer(&#39;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&#39;, 
+    {
+        attribution: &#39;© &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap&lt;/a&gt; contributors&#39;,
+        
+        maxZoom: 5, // maxZoom: ズームレベルの最大値を指定します。
+        minZoom: 2,  // minZoom: ズームレベルの最小値を指定します。
+    })
+    .addTo(map);
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://waq3-travelog.com/how-to-use-leaflet-and-gsi-map-vol2/">Leafletのオプションまとめ【Leaflet導入記その2】</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】Allowed memory size of XXX bytes exhausted エラーの解決方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】Allowed memory size of XXX bytes exhausted エラーの解決方法</h1>
+<p class="post-meta">公開: 2022-11-12｜最終更新: 2022-11-12</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Allowed memory size of XXX bytes exhausted エラーの解決方法について解説していきます。</p>
+
+<h2>Allowed memory size of XXX bytes exhausted (tried to allocate XXX bytes) エラー</h2>
+
+<p>上記のエラーは、日本語に翻訳すると「XXX バイトの許容メモリ サイズを使い果たしました (XXX バイトを割り当てようとしました)」という意味です。</p>
+
+<h3>結論: メモリーが不足している</h3>
+
+<p>PHPで Allowed memory size of XXX bytes exhausted (tried to allocate XXX bytes) エラーがでた場合は、メモリー不足が原因です。</p>
+
+<p>つまり、php.ini (PHPの設定ファイル)で設定しているメモリが全部使われてしまったというエラーです。</p>
+
+<p>これはプログラムだけの問題ではない可能性が高いので、対策をしなければいけません。</p>
+
+<h2>エラーを解決するための方法</h2>
+
+<h3>php.ini のメモリー設定・メモリー上限の設定を拡張する</h3>
+
+<p>まずはPHPの設定ファイルである「 php.ini 」のメモリー割り当ての上限値を確認して、最適な値に拡張しましょう。</p>
+
+<p>「 memory_limit 」という設定値が、メモリー割り当ての上限値を設定できるオプションです。</p>
+
+<p><code>memory_limit = 128M</code></p>
+
+<p>となっている箇所のメモリーを拡張しましょう。</p>
+
+<p>次のSampleではメモリー割り当ての上限値を<code>memory_limit = 1G</code> にまで拡張しています。</p>
+
+<p>「 php.ini 」の設定を変更した後は、忘れずに Web-Server を再起動して設定を反映させてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="php.ini"><code>[PHP]
+
+memory_limit = 1G</code></pre></div>
+
+<p>たいていは、これでエラーを解決できるはずです。</p>
+
+<p>もし、これでエラーが解決できないのなら、無限ループが起きているとかSrcCodeに問題がある可能性が高いです。</p>
+
+<p>そもそもメモリーが枯渇しないような、SrcCodeの最適化をする必要があります。</p>
+
+<h3>ini_set関数を使って、一時的にメモリーの上限を上げる</h3>
+
+<p>ini_set関数で一時的にメモリ上限を上げることができます。</p>
+
+<p>ini_set関数を使用すると「 php.ini 」の設定値を一時的に変更してくれます。</p>
+
+<p>次のSampleでは「 php.ini 」の memory_limit を指定して、3G を割り当てています。</p>
+
+<p>特定のファイルだけ極端に処理が重い時は、これを使用するのもありだと思います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+  ini_set(&quot;memory_limit&quot;, &quot;3G&quot;);
+?&gt;</code></pre></div>
+
+<h3>unsetを使って、明示的にメモリーを解放する</h3>
+
+<p>unset関数は、指定した変数のメモリー割当を解除する・破棄する関数です。</p>
+
+<p>確保されたメモリーが削除処理されなかった場合、</p>
+
+<p>処理が終わっているのに、プログラムがメモリーを使用している「メモリーリーク」という状況になってしまいます。</p>
+
+<p>PHPでは一連の処理が終わると、自動的にメモリーを開放してくれますが、</p>
+
+<p>非常に長い処理や重いループ処理などでは、変数を明示的に初期化してあげたほうがいい場合もあるようです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>unset($data);</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/P2eFR6RU/items/9370011fe6cdb884769f">【PHP】Allowed memory size of *** bytes exhaustedエラーの対処法まとめ</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

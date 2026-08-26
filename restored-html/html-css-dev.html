@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML&amp;CSS入門】HTML&amp;CSSの実行方法・画面プレビューについて解説 | VSCodeでリアルタイムプレビュー | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML&amp;CSS入門】HTML&amp;CSSの実行方法・画面プレビューについて解説 | VSCodeでリアルタイムプレビュー</h1>
+<p class="post-meta">公開: 2022-07-14｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、HTML&amp;CSSの開発環境・実行方法についての解説です。</p>
+
+<p>この記事では、HTMLの実行方法(画面プレビュー方法)として、2つ紹介します。</p>
+
+<p>ぜひ活用してみてください。</p>
+
+<h2>HTML&amp;CSSの開発環境・実行方法（ 画面プレビュー ）</h2>
+
+<p>HTMLの確認をしたい際は、Web-BrowserにファイルのPathをコピペして読み込ませれば確認できます。</p>
+
+<p>ただ、上記の方法だと変更を確認するときはBrowserをReloadしなくてはいけません。</p>
+
+<p>その手間を省いてくれるのが2番目に紹介するVSCodeの拡張機能『Live-Server』です。</p>
+
+<p>VSCode上で保存をすると、Hot-Reload(自動リロード)してくれます。ありがたい！</p>
+
+<ol><li>Web-BrowserにHTMLファイルのFile-Pathをコピペして読み込ませる！</li><li>VSCodeの拡張機能を使用する =&gt; 『Live-Server』</li></ol>
+
+<p>それぞれ解説して行きます。</p>
+
+<h2>Web-BrowserにファイルPathを読み込ませる</h2>
+
+<h3>Step1: HTMLのPathをCopyする</h3>
+
+<p>まずはHTML-File上で右クリックをして、「パスのコピー」(絶対-Path)を選択しましょう！</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/07/Path-1024x694.jpg" alt="" class="wp-image-403"/></figure>
+
+<h3>Step2: Copyした絶対パスをWeb-BrowserのAddress-BarにPasteして実行(Enter)！</h3>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/07/Address-Bar-1024x321.jpg" alt="" class="wp-image-406"/></figure>
+
+<p>Copyした絶対パスをWeb-BrowserのAddress-BarにPasteして実行(Enter)すると、次のようにHTMLが表示されます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/07/Path-Address-1024x223.png" alt="" class="wp-image-408"/></figure>
+
+<p>ただ、この方法だとHTMLを編集した際の変更を確認するとき、BrowserをReloadしなくてはいけません。</p>
+
+<h2>Live-Serverを使ってリアルタイムプレビュー</h2>
+
+<p>それでは次にVSCodeの拡張機能である『Live-Server』を使用する方法を見て行きましょう。</p>
+
+<h3>Step1: 『Live-Server』をInstall</h3>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/07/Live-Server-1024x640.jpg" alt="" class="wp-image-404"/></figure>
+
+<h3>Step2: プレビューしたいHTMLファイルを『Live-Server』で開く！</h3>
+
+<p>プレビューしたいHTML上で右クリックすると、「Open with Live Server」と表示されるので、それをClickします。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/07/Path-1-1024x694.jpg" alt="" class="wp-image-405"/></figure>
+
+<h3>Step3: Port5500番でServerが自動で立ち上がる！</h3>
+
+<p>選択したHTMLファイルが選択されてServerが立ち上がります。</p>
+
+<p><span class="keiko_red">VSCode上で編集をしても保存をすると、Hot-Reload(自動リロード)してくれて、すぐに変更が反映されます。</span></p>
+
+<p>ありがたい！</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/07/Live-Server-Address-1024x206.png" alt="" class="wp-image-407"/></figure>
+
+<p>ちなみに、『Live-Server』を導入するとVSCode右下にこのように「Go Live」と言う表示が出現します。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/07/Go-Live.png" alt="" class="wp-image-409"/></figure>
+
+<p>そして、『Live-Server』の起動中は、この表示が次のようにServerの立ち上がっているPortの表示に切り替わります。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/07/64c7104d23a4c256b6de5f1f0c271e73.png" alt="" class="wp-image-410"/></figure>
+
+<p><span class="keiko_blue">Serverを終了したいときは、この「Port: 5500」をClickすればOK！</span></p>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/ninomiya0530/items/8391d89c208d94fe8842">VSCodeでHTML/CSSファイルを編集しながらリアルタイムでプレビューする方法</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

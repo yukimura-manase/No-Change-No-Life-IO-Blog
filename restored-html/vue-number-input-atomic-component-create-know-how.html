@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vueで数値 (Number) input の Atomic Componentを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Vueで数値 (Number) input の Atomic Componentを作成する方法</h1>
+<p class="post-meta">公開: 2023-06-02｜最終更新: 2023-06-04</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Vueで数値 (Number) input の Atomic Componentを作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Vueで数値(Number)input・Atomic Componentを作成する方法</h2>
+
+<h3 class="wp-block-heading">数値 (Number) input・Component の要件定義</h3>
+
+<p>今回、作成する数値 (Number) input・Component の要件定義をまとめると、次のとおりです。</p>
+
+<ol><li>最小値と最大値をPropsで受け取れるように設定する。</li>
+
+<li>Defaultの最小値は0, 最大値は100にする。</li>
+
+<li>設定された最小値より小さい数値や、最大値より大きい数値は入力できない。</li>
+
+<li>初期値を設定できる。</li>
+
+<li>Inputなので、PropsでDisabled設定もできる。</li>
+
+<li>左右に、プラスボタンとマイナスボタンがあり、それで数値の増減を設定できる。</li>
+</ol>
+
+<h3 class="wp-block-heading">数値 (Number) input・Component の SampleCode</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="NumberInput.vue" data-lang="HTML"><code>&lt;template&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;number_input_wrapper&quot;&gt;
+      &lt;!-- Minus_Icon_Btn --&gt;
+      &lt;button @click=&quot;decrement&quot; class=&quot;icon_btn&quot;&gt;
+        &lt;img src=&quot;~/assets/image/icon/icon_minus.svg&quot; alt=&quot;Minus Button&quot; /&gt;
+      &lt;/button&gt;
+      &lt;input
+        type=&quot;number&quot;
+        id=&quot;number-input&quot;
+        v-model=&quot;inputValue&quot;
+        @input=&quot;handleInput&quot;
+        :min=&quot;minValue&quot;
+        :max=&quot;maxValue&quot;
+        :disabled=&quot;isDisabled&quot;
+        class=&quot;custom-number-input&quot;
+      /&gt;
+      &lt;!-- Plus_Icon_Btn --&gt;
+      &lt;button @click=&quot;increment&quot; class=&quot;icon_btn&quot;&gt;
+        &lt;img src=&quot;~/assets/image/icon/icon_plus.svg&quot; alt=&quot;Plus Button&quot; /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;script&gt;
+export default {
+  name: &quot;NumberInput&quot;,
+  components: {},
+  props: {
+    labelVal: {
+      type: String,
+      default: &quot;数値入力:&quot;,
+    },
+    // 初期値
+    initNumValue: {
+      type: Number,
+      default: 0,
+    },
+    // 最小値: 制約
+    min: {
+      type: Number,
+      default: 0,
+    },
+    // 最大値: 制約
+    max: {
+      type: Number,
+      default: 100,
+    },
+    // 入力フォーム無効化: Disabled
+    disabled: {
+      type: Boolean,
+      default: false,
+    },
+    // Customize_Style
+    numInputStyle: {
+      type: Object,
+      default: () =&gt; {
+        return {};
+      },
+    },
+  },
+  data() {
+    return {
+      inputValue: this.initNumValue,
+      minValue: this.min,
+      maxValue: this.max,
+    };
+  },
+  computed: {
+    isDisabled() {
+      return this.disabled;
+    },
+  },
+  watch: {},
+  methods: {
+    // NumberInputの値が変更された時の処理
+    handleInput(event) {
+      const val = event.target.value;
+      if (this.maxValue &lt; val) {
+        this.inputValue = this.maxValue;
+      } else if (val &lt; this.minValue) {
+        this.inputValue = this.minValue;
+      } else {
+        this.inputValue = val;
+      }
+    },
+    increment() {
+      // 最大値まで
+      if (this.inputValue &lt; this.maxValue) {
+        this.inputValue++;
+      }
+    },
+    decrement() {
+      // 最小値まで
+      if (this.minValue &lt; this.inputValue) {
+        this.inputValue--;
+      }
+    },
+  },
+  created() {},
+  mounted() {},
+};
+&lt;/script&gt;
+&lt;style scoped&gt;
+/* Input_Number のデフォルトのスタイルを無効にするためのスタイル定義 */
+input[type=&quot;number&quot;]::-webkit-outer-spin-button,
+input[type=&quot;number&quot;]::-webkit-inner-spin-button {
+  /* Chrome、Safari対応 */
+  -webkit-appearance: none;
+  /* FireFox対応 */
+  -moz-appearance: textfield;
+  margin: 0;
+}
+/* FlexBox */
+.number_input_wrapper {
+  display: inline-flex;
+  align-items: center;
+  align-content: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+/* NumberInput_Style_Custom */
+.custom-number-input {
+  text-align: center;
+  border: 2px solid #ccc9c9;
+  border-radius: 8px;
+}
+&lt;/style&gt;
+</code></pre></div>
+
+<h3 class="wp-block-heading">SVGのアイコン素材について</h3>
+
+<p>SVGのアイコン素材については、以前の記事で取得する方法などを紹介しています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./svg-data-list-css-web-design.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./web-svg-file-image-check.html
+</div></figure>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

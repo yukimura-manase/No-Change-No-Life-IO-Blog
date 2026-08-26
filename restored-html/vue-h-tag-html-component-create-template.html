@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vueで見出し(hタグ)のComponentを作成する方法・SampleCode | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Vueで見出し(hタグ)のComponentを作成する方法・SampleCode</h1>
+<p class="post-meta">公開: 2023-05-16｜最終更新: 2023-05-23</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Vueで見出し(hタグ)のComponentを作成する方法とそのSampleCodeについて解説していきます。</p>
+
+<h2 class="wp-block-heading">Vueで見出し(hタグ)のComponentを作成する方法</h2>
+
+<h3 class="wp-block-heading">見出し(hタグ)Componentの要件定義</h3>
+
+<p>まずは、今回作成する見出し(hタグ)Componentの要件定義をしていきます。</p>
+
+<ol><li>「見出し: hタグ」(必須) のレベルは、h1〜h6まで選べる。</li>
+
+<li>Mainタイトル(必須) は、動的に決められる。</li>
+
+<li>Subタイトルは、あってもなくてもOKで、動的に決められる。</li>
+
+<li>MainタイトルとSubタイトルのStyleは、カスタマイズできる。</li>
+</ol>
+
+<h3 class="wp-block-heading">見出し(hタグ)ComponentのSampleCode</h3>
+
+<p>それでは、要件定義を満たす「見出し(hタグ)」ComponentのSampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="Heading.vue" data-lang="JavaScript"><code>&lt;!-- 見出し(heading系統)のComponent --&gt;
+&lt;template&gt;
+  &lt;!-- MainTitle --&gt;
+  &lt;div
+    v-if=&quot;!isSubTitle&quot;
+    v-html=&quot;createTittle&quot;
+    :style=&quot;this.titleStyling&quot;
+  &gt;&lt;/div&gt;
+  &lt;!-- MainTitle_And_SubTitle --&gt;
+  &lt;div v-else class=&quot;title_and_sub_block&quot;&gt;
+    &lt;span v-html=&quot;createTittle&quot; :style=&quot;this.titleStyling&quot;&gt;&lt;/span&gt;
+    &lt;span class=&quot;main_sub_border&quot;&gt;|&lt;/span&gt;
+    &lt;span v-text=&quot;this.subTitle&quot; :style=&quot;this.subTitleStyling&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;script&gt;
+export default {
+  name: &quot;Heading&quot;,
+  components: {},
+  props: {
+    // h1~h6に対応するhLevel(必須)
+    hLevel: {
+      type: String,
+      default: &quot;1&quot;,
+      required: true,
+    },
+    // h(見出し)のMainタイトル(必須)
+    mainTitle: {
+      type: String,
+      default: &quot;&quot;,
+      required: true,
+    },
+    // h(見出し)の横に、| を境に表示するSubタイトル
+    subTitle: {
+      type: String,
+      default: &quot;&quot;,
+    },
+    // MainTitleのStyle設定
+    titleStyle: {
+      type: Object,
+      default: () =&gt; {
+        return {};
+      },
+    },
+    subTitleStyle: {
+      type: Object,
+      default: () =&gt; {},
+    },
+  },
+  data() {
+    return {
+      titleStyling: this.titleStyle,
+      subTitleStyling: this.subTitleStyle,
+    };
+  },
+  methods: {},
+  computed: {
+    // SubTitleが、あるかどうか？
+    isSubTitle() {
+      return this.subTitle !== &quot;&quot;;
+    },
+    // 見出しを作成
+    createTittle() {
+      return `&lt;h${this.hLevel}&gt;${this.mainTitle}&lt;/h${this.hLevel}&gt;`;
+    },
+  },
+  created() {
+    console.log(&quot;Created-Hook&quot;);
+    console.log(&quot;this.$props&quot;, this.$props);
+    console.log(&quot;this.$data&quot;, this.$data);
+    console.log(&quot;this.hLevel&quot;, this.hLevel);
+    console.log(&quot;this.mainTitle&quot;, this.mainTitle);
+    console.log(&quot;this.subTitle&quot;, this.subTitle);
+    console.log(&quot;this.titleStyle&quot;, this.titleStyle);
+    console.log(&quot;this.subTitleStyle&quot;, this.subTitleStyle);
+  },
+};
+&lt;/script&gt;
+&lt;style scoped&gt;
+/* MainTitle_And_SubTitle_Block */
+.title_and_sub_block {
+  display: flex;
+  align-items: center;
+  gap: 3%;
+}
+/* MainTitleとSubTitleを分けるBorderのStyle */
+.main_sub_border {
+  font-size: 38px;
+}
+&lt;/style&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

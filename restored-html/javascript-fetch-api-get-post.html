@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptのFetch APIでGET/POST通信をする (Fetchの使い方) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptのFetch APIでGET/POST通信をする (Fetchの使い方)</h1>
+<p class="post-meta">公開: 2022-11-16｜最終更新: 2024-01-28</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptのFetch APIでGET/POST通信をする方法について解説します。</p>
+
+<h2 class="wp-block-heading">Fetch APIとは？</h2>
+
+<p><strong>Fetch API</strong> は JavaScirptの標準使用で、非同期のHTTPリクエストを送信するための APIです。</p>
+
+<p>Fetch APIはブラウザに標準で実装されているので、ライブラリとして別途、installなどしなくても、そのまま使用することができます。</p>
+
+<h2 class="wp-block-heading">Fetch APIでGET通信をする</h2>
+
+<p>まずは1番ベーシックなGET通信を Fetch API で実行してみます。</p>
+
+<p>次のSampleCodeでは、<span class="keiko_red">fetch関数でGETリクエストを送信し、結果（レスポンス）をJSONで取得</span>しています。</p>
+
+<p><strong>fetch通信</strong>の<strong>Response</strong>であるObjectに様々なデータが格納されています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; await 記述Pattern Ver. Get &gt;
+
+// 1. fetch 関数でGETリクエストを送信して、レスポンス(Promise)を変数に格納する。
+const response = await fetch(&#39;https://jsonplaceholder.typicode.com/todos/&#39;);
+
+// 2. fetch通信のResponseであるObjectに様々なデータが格納されています。 
+
+// 3.Response.ok には、レスポンスが成功したか否かを通知する論理値が入ります。
+if(response.ok){
+    console.log(&quot;正常です&quot;);
+}
+
+// 4. Response.json()
+// =&gt; レスポンスの本体のテキストを JSON として解釈した結果で解決するプロミスを返します。
+const jsonData = await response.json();
+console.log(&#39;response.json():&#39;, jsonData);</code></pre></div>
+
+<p>上記のSampleCodeをConsoleで実行すると、次のような結果になります。</p>
+
+<p><code>response.ok</code> が <code>true</code> なので、<span class="keiko_blue">Fetch API の通信が成功したこと</span>と、</p>
+
+<p><strong>Response</strong> を <strong>JSONデータ</strong>として、受信していることがわかります。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2022/11/Fetch-API-1-1024x738.png" alt="" class="wp-image-1698" style="width:768px;height:554px"/></figure>
+
+<h3 class="wp-block-heading">Fetch APIで、thenメソッドを使用する書き方</h3>
+
+<p>Fetch APIで <code>then()</code> によるメソッドチェーンでレスポンスを取り出す際は、注意が必要で、</p>
+
+<p>fetch関数でリクエストを送信する箇所と<code>response.json()</code> などのレスポンス本文を取得する関数で、</p>
+
+<p>それぞれPromissが返ってくるので、<code>then() </code>を２段階で構える必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; then() 記述Pattern Ver. Get &gt;
+
+fetch(&#39;https://jsonplaceholder.typicode.com/todos/&#39;)
+    .then(response =&gt; response.json())
+    .then(json =&gt; console.log(json))
+    .catch(e =&gt; console.error(e.message));</code></pre></div>
+
+<h3 class="wp-block-heading">Fetch APIでは、then-catch記法よりも try-catch-finally記法</h3>
+
+<p><span class="keiko_blue">外部APIとのネットワーク通信では、通信に失敗することも視野に入れて実装</span>する必要があります。</p>
+
+<p>先述の<code>then()</code> によるメソッドチェーンは、ネストが深くなりがちなので<code>try-catch-finally</code> を使用した記法をおすすめします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// Flag
+let isLoading = false;
+let confirmDialog = false;
+let resultMsg = false;
+
+// tryブロック: 処理の正常性をCheckするブロック
+try {
+  // Loading-アニメーション
+  isLoading = true;
+  let res = await fetch(&#39;https://jsonplaceholder.typicode.com/todos/&#39;);
+  if (res.ok) {
+    // 1. 通信処理に成功した場合の対応
+    resultMsg = true;
+    let fetchData = await res.json();
+    console.log(fetchData);
+  }
+
+// catchブロック: エラーハンドリング
+} catch (error) {
+  console.error({ error });
+  // 2. 通信処理に失敗した場合は、エラーメッセージを表示する！
+  resultMsg = false;
+
+// finallyブロック: 成功・失敗に関わらず、必ず実行する処理
+} finally {
+  // 3. await完了後に、Loading処理を終了 =&gt; ダイアログを表示する
+  isLoading = false;
+  confirmDialog = true;
+}
+
+console.log({
+  isLoading,
+  resultMsg,
+  confirmDialog
+});
+// [ 出力結果 ]
+// {isLoading: false, resultMsg: true, confirmDialog: true}</code></pre></div>
+
+<p>JavaScriptの例外処理、try-catch-finally文の使用方法については、こちらの記事にまとめています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-try-catch-finally-throw-new-error.html
+</div></figure>
+
+<h2 class="wp-block-heading">Response Object (Class)を活用する</h2>
+
+<p>Fetch API の通信結果(レスポンス)である <strong>Response Object (Class)</strong>には、様々なデータが格納されています。</p>
+
+<p>MDNの説明を引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>Response</strong></p>
+
+<p><strong><code>Response</code></strong>&nbsp;は<a href="https://developer.mozilla.org/ja/docs/Web/API/Fetch_API">フェッチ API</a>&nbsp;のインターフェイスで、リクエストのレスポンスを表します。</p>
+
+<p><code>Response</code>&nbsp;オブジェクトは&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/API/Response/Response"><code>Response()</code></a>&nbsp;コンストラクターを用いて生成することができますが、</p>
+
+<p>他の API 操作の結果として返される&nbsp;<code>Response</code>&nbsp;オブジェクトに出会う可能性が高いでしょう。</p>
+
+<p>例えば、サービスワーカーの&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/API/FetchEvent/respondWith"><code>FetchEvent.respondWith</code></a>&nbsp;や、単純な&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/API/fetch"><code>fetch()</code></a>&nbsp;などです。</p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/API/Response">Response</a> </cite></blockquote>
+
+<p><strong>Response</strong> <strong>Object (Class)</strong>には、様々なプロパティとメソッドが用意されています。</p>
+
+<p>そのプロパティやメソッドを適切に活用することが、Fetch API を使用する際で重要なポイントの1つです。</p>
+
+<h3 class="wp-block-heading">Response Object (Class)のプロパティを活用する</h3>
+
+<p>Response Object (Class)のプロパティの主なものをみていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Response Object (Class)のプロパティを活用する &gt;
+
+// 1. fetch 関数でGETリクエストを送信して、レスポンス(Promise)を変数に格納する。
+const response = await fetch(&#39;https://jsonplaceholder.typicode.com/todos/&#39;);
+
+
+// 2. instanceof で Response-ClassのObjectかどうかをCheckする！
+if (response instanceof Response) console.log(&#39;Response-Objectです&#39;);
+
+
+console.log(&#39; Response-プロパティ&#39;);
+
+// 3. Response.body =&gt; 本文のコンテンツの ReadableStream です。
+console.log(&#39;response.body:&#39;, response.body);
+// [ 出力 ]
+// response.body: ReadableStream {locked: false}
+
+// 4. Response.headers =&gt; レスポンスに関連した Headers オブジェクトが入ります。
+console.log(&#39;response.headers:&#39;, response.headers);
+// [ 出力 ]
+// response.headers: Headers {}
+
+// 5. Response.ok には、レスポンスが成功したか否かを通知する論理値が入ります。
+console.log(&#39;response.ok:&#39;, response.ok);
+// [ 出力 ]
+// response.ok: true
+
+// 6. Response.redirected =&gt; レスポンスがリダイレクトの結果であるかどうかを示します。
+console.log(&#39;response.redirected:&#39;, response.redirected);
+// [ 出力 ]
+// response.redirected false
+
+// 7. Response.status =&gt; このレスポンスのステータスコードを返します。
+console.log(&#39;response.status&#39;, response.status);
+// [ 出力 ]
+// response.status 200
+
+// 8. Response.type =&gt; レスポンスの種類です (例えば basic, cors)
+console.log(&#39;response.type:&#39;, response.type);
+// [ 出力 ]
+// response.type: cors
+
+// 9. Response.url =&gt; レスポンスの URL を返します。
+console.log(&#39;response.url:&#39;, response.url);
+// [ 出力 ]
+// response.url: https://jsonplaceholder.typicode.com/todos/
+</code></pre></div>
+
+<p>上記のSampleCodeをConsoleで実行すると、次のような結果になります。</p>
+
+<p></p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/11/Fetch-Response.png" alt="" class="wp-image-1702"/></figure>
+
+<h3 class="wp-block-heading">Response Object (Class)のメソッドを活用する</h3>
+
+<p>Response Object (Class)のメソッドを活用することで、JSONデータで取得する以外にも、</p>
+
+<p><span class="keiko_blue">textデータとして取得したり、バイナリーバッファーで取得したり、フォームデータとして取得したりできます。</span></p>
+
+<p>それぞれ使い方を見ていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// Fetch APIの fetch 関数でGETリクエストを送信し、結果（レスポンス）をJSONで取得する例です。
+const response = await fetch(&#39;https://jsonplaceholder.typicode.com/todos/&#39;);
+
+
+// 1. Response.json()
+// =&gt; レスポンスの本体のテキストを JSON として解釈した結果で解決するプロミスを返します。
+
+const jsonData = await response.json(); // JSONで取得
+
+
+// 2. Response.text()
+// =&gt; レスポンスの本体のテキスト表現で解決するプロミスを返します。
+
+const textData =  await response.text(); // テキストデータで取得
+
+
+// 3. Response.arrayBuffer()
+// =&gt; レスポンスの本体を表す ArrayBuffer で解決するプロミスを返します。
+
+const bufferData = await response.arrayBuffer(); // バイナリデータバッファで取得
+
+
+// 4. Response.formData()
+// =&gt; レスポンスの本体を表す FormData で解決するプロミスを返します。
+
+const formData = await response.formData(); // フォームデータで取得
+
+
+// 5. Response.blob()
+// =&gt; レスポンスの本体を表す Blob で解決するプロミスを返します。
+
+const blobData = await response.blob(); // Blobで取得
+</code></pre></div>
+
+<h2 class="wp-block-heading">Fetch APIでPOST通信をする</h2>
+
+<p>ここからは、非同期の <strong>POSTリクエスト</strong>を Fetch APIで送る方法を見てみます。</p>
+
+<p><code>fetch</code>関数は、指定しないとデフォルトで<code>GET</code>&nbsp;リクエストを送信するため、</p>
+
+<p><strong>POSTリクエスト</strong>を送信する場合は、引数のオプションに&nbsp;<code>method: "POST"</code>&nbsp;を指定します。</p>
+
+<h3 class="wp-block-heading">フォーム（multipart/form-data）形式でPOSTする</h3>
+
+<p>フォーム形式の <strong>multipart/form-data</strong> で<strong>POST</strong>する場合は、<span class="keiko_red">FormDataクラスにデータを格納して送信</span>します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. フォーム（multipart/form-data）形式でPOSTする
+
+// 2. FormDataクラスのインスタンスを作成する
+const form = new FormData();
+form.append(&#39;nama&#39;, &#39;Robotama&#39;);
+form.append(&#39;address&#39;, &#39;Saitama&#39;);
+
+// 3. Post通信
+const formResponse = await fetch(&quot;https://httpbin.org/post&quot;, {
+  method: &quot;POST&quot;,   // HTTP-Methodを指定する！
+  body: form        // リクエストボディーにフォームデータを設定
+});
+
+console.log(await formResponse.json());</code></pre></div>
+
+<p>上記のSampleCodeをConsoleで実行すると、次のような結果になります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/11/Post-form-1024x692.png" alt="" class="wp-image-1707"/></figure>
+
+<h3 class="wp-block-heading">application/x-www-form-urlencoded形式でPOSTする</h3>
+
+<p>URLエンコードありのフォーム形式の <strong>application/x-www-form-urlencoded </strong>で<strong>POST</strong>する場合は、</p>
+
+<p><strong>URLSearchParamsクラス</strong>を使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. application/x-www-form-urlencoded形式でPOSTする
+
+// 2. URLSearchParamsクラスのインスタンスを作成する
+const params = new URLSearchParams();
+params.append(&#39;id&#39;, 123);
+params.append(&#39;name&#39;, &#39;Robotama Gunmar&#39;);
+
+// 3. Post通信をする
+const postResponse = await fetch(&quot;https://httpbin.org/post&quot;, {
+  method: &quot;POST&quot;,   // HTTP-Methodを指定する！
+  body: params,     // リクエストボディーにURLSearchParamsを設定
+});
+
+console.log(await postResponse.json());</code></pre></div>
+
+<p>上記のSampleCodeをConsoleで実行すると、次のような結果になります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/11/Post-URL-Encode-1024x652.png" alt="" class="wp-image-1706"/></figure>
+
+<h3 class="wp-block-heading">JSON形式（application/json）でPOSTする</h3>
+
+<p>JSONデータを POSTする場合は、bodyに <code>JSON.stringify()</code> でJSON文字列にしたデータを設定します。</p>
+
+<p>また、通常のテキストデータではなくJSONデータの送信なので、</p>
+
+<p><strong>'Content-Type': 'application/json' </strong>を <strong>headers</strong> に設定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. JSON形式（application/json）でPOSTする
+
+// 2. 送信するParameterを準備する
+const requestBody = {
+    msg: &#39;ロボ玉&#39;,
+    from: &#39;グンマー帝国&#39;
+};
+
+// 3. Post通信をする
+const postRes = await fetch(&quot;https://httpbin.org/post&quot;, {
+  method: &quot;POST&quot;,  // HTTP-Methodを指定する！
+  headers: {
+    &#39;Content-Type&#39;: &#39;application/json&#39;  //
+  },
+  body: JSON.stringify(requestBody),    // リクエストボディーにJSONデータを設定
+});
+
+console.log(await postRes.json());</code></pre></div>
+
+<p>上記のSampleCodeをConsoleで実行すると、次のような結果になります。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2022/11/Post-JSON-1024x653.png" alt="" class="wp-image-1705" style="width:1024px;height:653px"/></figure>
+
+<h2 class="wp-block-heading">関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-promise-async-await-%E9%9D%9E%E5%90%8C%E6%9C%9F%E5%87%A6%E7%90%86.html
+</div></figure>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://www.sukerou.com/2020/10/fetch-apijavascirpthttp.html">Fetch APIの使い方！JavaScriptでGET/POSTを非同期で送信</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/fetch">fetch()</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/Response">Response</a></li>
+</ol>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

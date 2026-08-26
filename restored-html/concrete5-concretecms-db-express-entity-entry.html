@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete5(ConcreteCMS)の組み込みDB・Express(エクスプレス)とは？ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Concrete5(ConcreteCMS)の組み込みDB・Express(エクスプレス)とは？</h1>
+<p class="post-meta">公開: 2023-01-24｜最終更新: 2023-01-24</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Concrete5(ConcreteCMS)の組み込みDB・Expressの基本について解説していきます。</p>
+
+<h2>Concrete5(ConcreteCMS)のExpress(エクスプレス)とは？</h2>
+
+<p>次の説明がわかりやすいので、引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>エクスプレスってそもそも何？</strong></p>
+
+<p>エクスプレスは、ConcreteCMS(concrete5)が提供している簡易DBです。<br>コマンドなどを打たなくても、サイト上でテーブル作成やレコードの登録ができます。<br>あまり複雑なことはできませんが、かんたんなテーブル構造であれば実現することができます。</p>
+
+<p>フロントページに作成したDBを表示したり、検索させたりすることも可能です。</p>
+<cite>引用元: <a href="https://macareux.co.jp/blog/how-to-use-express-database">Concrete CMSで使えるノーコード簡易データベース「エクスプレス」の設定方法</a> </cite></blockquote>
+
+<p>なお、ConcreteCMSでは、通常のDB用語とは違い、次のような呼び方をしています。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th scope="col">データベースの一般用語</th><th scope="col">ConcreteCMSのエクスプレス用語</th></tr></thead><tbody><tr><td>テーブル (Table)</td><td>エンティティ(Entity) or エクスプレス・オブジェクト(ExpressObject)</td></tr><tr><td>カラム (Column)</td><td>属性 (<code>Attribute</code>)</td></tr><tr><td>データ (Recode・実データ)</td><td>エントリー (Entry)</td></tr><tr><td>テーブルID, カラムID (識別ID)</td><td>ハンドル (Handle)</td></tr></tbody></table><figcaption class="wp-element-caption">引用元: <a href="https://macareux.co.jp/blog/how-to-use-express-database">Concrete CMSで使えるノーコード簡易データベース「エクスプレス」の設定方法</a></figcaption></figure>
+
+<p>ちなみに、Entry は「実在物, 実体」という意味の英単語でニュアンス的には、Instance と同様の意味合いで捉えていいと思います。</p>
+
+<h2>エクスプレスをプログラムで操作するためのチートシート(随時更新予定)<br></h2>
+
+<p>まずは <a href="https://macareux.co.jp/blog/how-to-use-express-database">Concrete CMSで使えるノーコード簡易データベース「エクスプレス」の設定方法</a> を参考に簡単なテーブルを作ってみましょう。</p>
+
+<p>テーブルを作成したら、プログラムでエクスプレスを操作してみましょう。</p>
+
+<h3>Express-Entity(Table)の取得</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// Entity = Table
+$entity = Express::getObjectByHandle(&#39;table_name&#39;);
+$entryList = new EntryList($entity);
+$entries = $entryList-&gt;getResults();</code></pre></div>
+
+<h3>Express-Entry(Recode・実データ)をすべて削除する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// Entity = Table
+$entity = Express::getObjectByHandle(&#39;table_name&#39;);
+$entryList = new EntryList($entity);
+$entries = $entryList-&gt;getResults();
+
+// 配列 & 空配列以外ならば、クリーンナップ処理を実行する
+if (is_array($entries) && !($entries == false) ) {
+    
+    foreach ($entries as $entry) {
+        Express::deleteEntry($entry-&gt;getId());
+    }
+}</code></pre></div>
+
+<h3>Express-Entry(Recode・実データ)の作成</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// Entry(Recode・実データ)の作成 =&gt; データを投入する
+$entry_data = Express::buildEntry(&#39;table_name&#39;)
+-&gt;setAttribute(&#39;name&#39;, &#39;ロボ玉&#39;)
+-&gt;setAttribute(&#39;address&#39;, &#39;神聖グンマー帝国&#39;)
+-&gt;setAttribute(&#39;email&#39;, &#39;robotama@gmail.com&#39;)
+-&gt;save();</code></pre></div>
+
+<p></p>
+
+<h3>世界一わかりやすいconcrete5導入とサイト制作の教科書</h3>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774196517&amp;linkId=3bc7c3a57dd4c844e2e2459f93694949"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://macareux.co.jp/blog/how-to-use-express-database">Concrete CMSで使えるノーコード簡易データベース「エクスプレス」の設定方法</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

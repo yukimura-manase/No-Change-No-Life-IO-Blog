@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【chmodコマンド】ファイル・ディレクトリの権限(パーミッション)の確認と変更方法を初心者にもわかるように解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【chmodコマンド】ファイル・ディレクトリの権限(パーミッション)の確認と変更方法を初心者にもわかるように解説</h1>
+<p class="post-meta">公開: 2022-10-10｜最終更新: 2022-10-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Linuxコマンドの1つであるchmodコマンドの使い方(ファイル・ディレクトリの権限の確認と変更)について解説していきます。</p>
+
+<h2>chmodコマンドとは？</h2>
+
+<p><strong>chmod</strong>コマンドとは<strong>「change mode」</strong>の略で、<span class="keiko_blue">ファイルやディレクトリの権限を変更する</span>のに使用されるLinuxコマンドです。</p>
+
+<blockquote class="wp-block-quote"><p><strong>chmod</strong>（change mode、チェンジモード）は、</p><p>UNIXおよびUNIX系オペレーティングシステムにおけるシェル<strong>コマンド</strong>の一種である。 </p><p>ファイルやディレクトリのファイルモード（ファイルパーミッションなど）を変更するのに使われる。</p><p></p><cite>引用元: <a href="https://www.weblio.jp/content/chmod">chmodとは何？ わかりやすく解説 Weblio辞書</a></cite></blockquote>
+
+<p><span class="keiko_red">LinuxOSやMacOSで「permission denied」(アクセス拒否)のエラーが発生する場合</span>は、</p>
+
+<p>ファイルやディレクトリのファイルやディレクトリの読み・書き・実行のいずれかのPermission(パーミッション)を解放することで、パーミッション・エラーを解決できることがほとんどです。</p>
+
+<h2>ファイル・ディレクトリの権限（パーミッション）の確認方法と読み方</h2>
+
+<p>それでは、まずファイル・ディレクトリの権限（パーミッション）の確認方法と読み方について解説します。</p>
+
+<p>ファイルやディレクトリの権限(パーミッション)は「ls」コマンドで確認することができます。</p>
+
+<p>「 ls -l 」または「 ls -al 」で実行すると、次のように情報が表示されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ls -al
+
+# 実行結果
+drwxr-xr-x   7 robotama  staff    224  9  8 00:55 .npm
+drwxr-xr-x   5 robotama  staff    160 12  1  2021 .pyenv
+-rw-r--r--   1 robotama  staff     67  8  3  2021 .gitconfig</code></pre></div>
+
+<p>ファイル・ディレクトリの権限（パーミッション）を確認するときに注目してほしいのは、</p>
+
+<p>この実行結果の「 drwxr-xr-x 」などの先頭の部分です。</p>
+
+<p>この文字列は、必ず10文字で、それぞれ次のような意味を持っています。</p>
+
+<p>最初の１文字目はファイル種別を表しています。</p>
+
+<p>2文字目から4文字目はファイルの所有者に対する権限設定を表し、</p>
+
+<p>5文字目から7文字目はファイルの所有グループに対する権限設定を表し、</p>
+
+<p>8文字目から10文字目はその他に対する権限設定を表しています。</p>
+
+<p>上記のような『文字の場所ごとの意味』を表にすると、次のようになります。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>文字の場所</th><th>意味</th></tr></thead><tbody><tr><td>1文字目</td><td>ファイル種別</td></tr><tr><td>2~4文字目までの3文字</td><td>「所有者」の権限設定</td></tr><tr><td>5~7文字目までの3文字</td><td>「所有グループ」の権限設定</td></tr><tr><td>8~10文字までの3文字</td><td>「その他」に対する権限設定</td></tr></tbody></table><figcaption>【 文字の場所ごとの意味・識別表 】</figcaption></figure>
+
+<p>それぞれこの後、解説していきます。</p>
+
+<h3>最初の１文字目で、ファイル種別の識別をする</h3>
+
+<p>まず最初の1文字目で、ファイルかディレクトリかなどの識別をします。</p>
+
+<p><span class="keiko_blue">1文字目が「 - 」だったらファイル、「 d 」だったらディレクトリ、「 l 」だったらシンボリックリンク</span>を表しています。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>種別</th><th>意味</th></tr></thead><tbody><tr><td>-</td><td>ファイル</td></tr><tr><td>d</td><td>ディレクトリ</td></tr><tr><td>l</td><td>シンボリックリンク</td></tr></tbody></table><figcaption>【 1行目のファイル種別の識別表 】</figcaption></figure>
+
+<h3>2~10文字目の権限(パーミッション)設定を識別する</h3>
+
+<p>2~10文字目までの9文字は、<span class="keiko_blue">「所有者」と「所有グループ」と「その他」に対する権限設定</span>になります。</p>
+
+<p>上記の3つのカテゴリーに対して<strong>「r」(read: 読み取り)</strong>と<strong>「w」(write: 書き込み)</strong>と<strong>「x」(execution: 実行)</strong>について、</p>
+
+<p>それぞれ許可するかどうかを設定することができます。</p>
+
+<p>そして、先述のとおり、2~4文字目は「所有者」、5~7文字目は「所有グループ」、8~10文字目は「その他」に対する権限設定の情報となっています。</p>
+
+<p>また、これらは<span class="keiko_red">「 rwx 」の順に並んでおり、権限が許可されていない場合は、「 - 」で表示される</span>ようになっています。</p>
+
+<p>2~10文字目での「 - 」は、1文字目の「 - 」とは違う意味になるので注意が必要です。</p>
+
+<p>1文字目の「 - 」はファイルを意味します。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>権限の設定項目(mode)</th><th>意味</th></tr></thead><tbody><tr><td>r</td><td>読み取り許可</td></tr><tr><td>w</td><td>書き込み許可</td></tr><tr><td>x</td><td>実行許可</td></tr><tr><td>-</td><td>拒否(権限なし)</td></tr></tbody></table><figcaption>【 権限(パーミッション)設定の識別表 】</figcaption></figure>
+
+<h3>ファイル・ディレクトリの権限情報を実際に読み解く</h3>
+
+<p>これらの基本を理解した上で、最初に説明したファイル・ディレクトリの権限情報を確認していきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ls -al
+
+# 実行結果
+drwxr-xr-x   7 robotama  staff    224  9  8 00:55 .npm
+drwxr-xr-x   5 robotama  staff    160 12  1  2021 .pyenv
+-rw-r--r--   1 robotama  staff     67  8  3  2021 .gitconfig</code></pre></div>
+
+<p>上記の場合、「 drwxr-xr-x 」と「 -rw-r--r-- 」の2つの権限設定の状態を確認できます。</p>
+
+<h4>「 drwxr-xr-x 」の権限設定を読み解く</h4>
+
+<p>1行目は「 d 」なので「ファイル種別」が「ディレクトリ」であり、</p>
+
+<p>2-4行目は「 rwx 」 なので「所有者」には「読み取り」と「書き込み」と「実行」の権限があり、</p>
+
+<p>5-7行目は「 r-x 」なので「所有グループ」には「読み取り」と「実行」の権限があり、</p>
+
+<p>8-10行目は「 r-x 」なので「その他」には「読み取り」と「実行」の権限がある。</p>
+
+<p>と言うことが読み解けます。</p>
+
+<h4>「 -rw-r--r-- 」の権限設定を読み解く</h4>
+
+<p>1行目は「 - 」なので「ファイル種別」が「ファイル」であり、</p>
+
+<p>2-4行目は「 rw- 」なので「所有者」には「読み取り」と「書き込み」の権限があり、</p>
+
+<p>5-7行目は「 r-- 」なので「所有グループ」には「読み取り」の権限だけがあり、</p>
+
+<p>8-10行目は「 r-- 」なので「その他」には「読み取り」の権限だけがある。</p>
+
+<p>と言うことが読み解けます。</p>
+
+<h2>chmodコマンドでファイル・ディレクトリの権限(パーミッション)を変更する</h2>
+
+<p>ファイル・ディレクトリの権限設定の読み方が理解できたところで、</p>
+
+<p>次に<strong>chmod</strong>コマンドによる権限(パーミッション)の変更について見ていきましょう。</p>
+
+<p><span class="keiko_blue">chmodコマンドで権限(パーミッション)を変更するには、数値またはアルファベットのどちらかで変更内容を指定</span>します。</p>
+
+<h3>数値で指定して権限(パーミッション)を変更する</h3>
+
+<p>数値で権限(パーミッション)を指定する場合、数字はどの権限を表すかが決まっているので、</p>
+
+<p>必要な権限分の数値を設定するようにします。</p>
+
+<p>数字と権限設定の関係は、次のとおりです。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>mode(数字)</th><th>mode(アルファベット)</th><th>権限(mode)</th></tr></thead><tbody><tr><td>4</td><td>r</td><td>読み取り</td></tr><tr><td>2</td><td>w</td><td>書き込み</td></tr><tr><td>1</td><td>x</td><td>実行</td></tr></tbody></table><figcaption>【 数字とアルファベットの関係表 】</figcaption></figure>
+
+<p>また<span class="keiko_blue">「所有者」と「所有グループ」と「その他」</span>などの権限設定の対象と、それに対応する桁は決まっています。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>ユーザー・グループ</th><th>何桁目</th></tr></thead><tbody><tr><td>所有者</td><td>1桁目</td></tr><tr><td>所有グループ</td><td>2桁目</td></tr><tr><td>その他</td><td>3桁目</td></tr></tbody></table><figcaption>【 権限設定の対象と対応する桁 】</figcaption></figure>
+
+<p>数値で指定する基本形は、次のような形になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>chmod 数値 対象ファイル名</code></pre></div>
+
+<p>例えば、すべてのユーザー・グループ(対象)に対して権限をすべて解放する場合は、「 chmod 777 fileName.txt 」とします。</p>
+
+<p>他に所有者だけすべての権限を持っており、それ以外はreadonlyにする場合は「 chmod 744 fileName.txt 」とします。</p>
+
+<p>それでは、実際にchmodコマンドの数値指定による権限の解放をCode上で見ていきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ls -al
+
+### 実行結果 ###
+-rw-r--r--    1 robotama  staff   8891 10 10 13:14 chmod.txt
+
+#「w」は所有者にのみ開放されており「x」はどのユーザーにも開放されていない。
+
+# すべてのユーザー・グループに対してすべての権限を解放する
+chmod 777 chmod.txt
+
+ls -al
+
+### 実行結果 ###
+-rwxrwxrwx    1 yukimuramanase  staff   8908 10 10 16:59 chmod.txt
+
+# すべての権限が開放された！</code></pre></div>
+
+<h3>アルファベットで指定して権限(パーミッション)を変更する</h3>
+
+<p>アルファベットで権限(パーミッション)を指定する場合、</p>
+
+<p>「変更を適用するユーザー・グループ」,「変更方法」,「変更する権限の内容」をそれぞれ指定して、</p>
+
+<p>ファイル・ディレクトリの権限を変更します。</p>
+
+<p>「変更を適用するユーザー・グループ」については、次のアルファベットを使って指定します。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>アルファベット</th><th>意味</th></tr></thead><tbody><tr><td>u</td><td>ユーザー</td></tr><tr><td>g</td><td>グループ</td></tr><tr><td>o</td><td>その他</td></tr><tr><td>a</td><td>すべて</td></tr></tbody></table><figcaption>【 変更対象(ユーザー・グループ) 】</figcaption></figure>
+
+<p>「変更方法」については、次のような記号で指定します。</p>
+
+<p>気をつけるべき点は、<strong>「 = 」は既存の権限設定からすべて上書きする</strong>ものであり、<strong>「 + 」は既存の設定に追加する</strong>ものである点です。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>変更方法</th><th>意味</th></tr></thead><tbody><tr><td>=</td><td>指定した権限にする(既存の権限設定からすべて上書きする)</td></tr><tr><td>+</td><td>指定した権限を追加する(既存の設定に追加する)</td></tr><tr><td>-</td><td>指定した権限を削除する(既存の設定から削除する)</td></tr></tbody></table><figcaption>【 権限を変更する方法 】</figcaption></figure>
+
+<p>「変更する権限の内容」については、先述した次の3つになります。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>権限の設定項目(mode)</th><th>意味</th></tr></thead><tbody><tr><td>r</td><td>読み取り許可</td></tr><tr><td>w</td><td>書き込み許可</td></tr><tr><td>x</td><td>実行許可</td></tr></tbody></table><figcaption>【 権限(パーミッション)設定】</figcaption></figure>
+
+<p>そして、アルファベットで指定する基本形は、次のような形になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>chmod 変更対象(ユーザー・グループ) 変更方法 変更する権限内容 対象ファイル・ディレクトリ</code></pre></div>
+
+<p>例えば、所有グループに対してすべての権限を解放する場合は、「 chmod g=rwx chmod.txt 」とします。</p>
+
+<p>それでは、実際にchmodコマンドのアルファベットによる権限の解放をCode上で見ていきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ls -al
+
+### 実行結果 ###
+-rwxrwxrwx    1 robotama  staff   8908 10 10 16:59 chmod.txt
+
+# すべてのユーザー・グループに対して、readOnlyにする
+chmod a=r chmod.txt
+
+ls -al
+
+### 実行結果 ###
+-r--r--r--    1 robotama  staff   8908 10 10 16:59 chmod.txt
+
+# すべてのユーザー・グループがreadOnlyとなった！</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.weblio.jp/content/chmod">chmodとは何？ わかりやすく解説 Weblio辞書</a></li><li><a href="https://qiita.com/shisama/items/5f4c4fa768642aad9e06">Linuxの権限確認と変更(chmod)（超初心者向け）</a></li><li><a href="https://kcfran.com/2021/04/21/linux-command-chmod/">Linuxコマンド chmod（ファイルやディレクトリのアクセス権を変更する）</a></li><li><a href="https://kazmax.zpp.jp/linux_beginner/chmod.html">アクセス権（パーミッション）の変更 - chmod</a></li><li><a href="https://hombre-nuevo.com/linux/linux0024/">超簡単、Linuxの権限設定！ファイルとディレクトリの権限を確認or変更するには？(chmod)</a></li></ol>
+
+<h2>Linux関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09Y49MS88&amp;linkId=8be7cc2c0ae721eadcd2006e6fd8c3ef"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B07SQ67RLG&amp;linkId=26461ec6c75c7983e89d3da1e19c3876"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297122677&amp;linkId=681d39a2064b1be54fd90cd4d46f2d14"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pythonのlogging・loggerの使い方・ログ出力設定の方法まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Pythonのlogging・loggerの使い方・ログ出力設定の方法まとめ</h1>
+<p class="post-meta">公開: 2023-04-23｜最終更新: 2023-04-24</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Pythonのlogging・loggerの使い方・ログ出力設定の方法についてまとめて解説します。</p>
+
+<h2 class="wp-block-heading">Pythonのloggingモジュールを使用したloggerの使い方・ログ出力設定の方法</h2>
+
+<p>実行中のアプリでは、<span class="keiko_red">ログ出力によって、アプリケーションの動作状況(ログ情報)を確認する</span>ことができます。</p>
+
+<p>Pythonでのログ出力には、Pythonの標準ライブラリである<code>logging</code>モジュールを使用します。</p>
+
+<p>Pythonの<code>logging</code>は、<span class="keiko_blue">アプリケーションの実行中に発生するイベントを記録するための機能を提供</span>します。</p>
+
+<p>今回は、Pythonのloggingの設定手順とフローについてまとめてみていきます。</p>
+
+<h3 class="wp-block-heading">ログ・レベルとは何か？</h3>
+
+<p>Pythonでは、ログの重要度に応じて、DEBUG, INFO, WARNING, ERROR, CRITICAL の5つのログ・レベルが定義されています。</p>
+
+<p>次の表は、Python のログレベルの意味を示したものです。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>レベル</th><th>意味</th></tr></thead><tbody><tr><td>CRITICAL</td><td>システムが停止するほどの重大なエラーが発生した場合に使用されます。</td></tr><tr><td>ERROR</td><td>エラーが発生し、処理が続行できない場合に使用されます。</td></tr><tr><td>WARNING</td><td>問題が発生したが、処理は続行可能な場合に使用されます。</td></tr><tr><td>INFO</td><td>処理の進行状況やステータス情報を記録する場合に使用されます。</td></tr><tr><td>DEBUG</td><td>デバッグ用の情報を記録する場合に使用されます。</td></tr></tbody></table></figure>
+
+<p>上記の表を見ると、<span class="keiko_blue">ログの重要度が高い順にレベルが並んでいる</span>ことがわかります。</p>
+
+<p>ログレベルの適切な設定により、必要な情報だけを記録し、不要な情報は記録しないようにできます。</p>
+
+<p>モジュールによって、<span class="keiko_red">ログ出力の際には、指定したログレベル以上の情報が出力される</span>ようになっているため、</p>
+
+<p>ログレベルを設定することで、出力されるログ情報を制御することができます。</p>
+
+<p>つまり、<span class="keiko_blue">WARNINGレベルが設定されている場合には、WARNING, ERROR, CRITICAL レベルのログ情報だけが出力される</span>ようになります。</p>
+
+<p>Pythonのloggingモジュールの基本的な使用手順・フローは、次のとおりです。</p>
+
+<ol><li>ログ・レベルを設定する</li>
+
+<li>loggerインスタンスを作成する</li>
+
+<li>loggerインスタンスをカスタマイズして、ログの出力に関する設定をカスタムする。</li>
+
+<li>logger を使用して、ログ出力をする。</li>
+</ol>
+
+<p>それでは、実際にPythonのloggingモジュールを使用したloggerの使い方・ログ出力設定の手順をSampleCodeで確認していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="log_test.py" data-lang="Python"><code># [ Pythonのlogging の手順 ]
+
+# 1. loggingモジュールをインポートする
+import logging
+
+# 2. ログレベルを設定する
+# =&gt; LogLevel には、DEBUG, INFO, WARNING, ERROR, CRITICAL の5つがあります。
+
+# 今回は、WARNING レベルを設定
+# =&gt; DEBUG, INFO, レベルのログ情報は、出力されない！
+logging.basicConfig(level=logging.WARNING)
+
+# 3. logging.getLogger(&#39;logger名&#39;) で、loggerインスタンスを作成する
+# 引数に文字列を入れることでログの出力名を設定できます
+logger = logging.getLogger(&#39;log_test.py&#39;)
+
+# 4. ログフォーマットを設定する
+# 実行時間(年-月-日 時-分-秒,ミリ秒): ファイル名: 行番号 : ログレベル名 : メッセージ文字列
+formatter = logging.Formatter(&#39;%(asctime)s: %(filename)s: %(lineno)d: %(levelname)s: %(message)s&#39;)
+
+# 5. ログ出力先を設定する。
+
+## 5-1. ファイルに、ログを出力する場合
+
+## FileHandlerのインスタンスを作成する =&gt; FormatをSetする =&gt; loggerにHandlerを追加する
+file_handler = logging.FileHandler(&#39;./logs/test.log&#39;, encoding=&#39;utf-8&#39;)
+file_handler.setFormatter(formatter)
+logger.addHandler(file_handler)
+
+## 5-2. 標準出力に出力する場合
+
+## StreamHandlerのインスタンスを作成する =&gt; FormatをSetする =&gt; loggerにHandlerを追加する
+# sh = logging.StreamHandler()
+# sh.setFormatter(formatter)
+# logger.addHandler(sh)
+
+# 6. ログを出力する。
+print(&#39;---------------------------------------------------&#39;)
+logger.debug(&#39;debug message&#39;)
+logger.info(&#39;info message&#39;)
+logger.warning(&#39;warning message&#39;)
+logger.error(&#39;error message&#39;)
+logger.critical(&#39;critical message&#39;)
+print(&#39;---------------------------------------------------&#39;)
+</code></pre></div>
+
+<p>上記のSampleCodeでは、ログフォーマットと、ファイルにログを出力する設定と、標準出力の設定をカスタムしていることがわかります。</p>
+
+<h3 class="wp-block-heading">test.log に対するファイル出力の結果</h3>
+
+<p>test.log に対するファイル出力の結果は、次のとおりです。</p>
+
+<p>WARNINGレベル以上のフォーマットされたログ情報が記述されています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="test.log"><code>2023-04-23 22:19:12,318: log_test.py: 38: WARNING: warning message
+2023-04-23 22:19:12,319: log_test.py: 39: ERROR: error message
+2023-04-23 22:19:12,319: log_test.py: 40: CRITICAL: critical message</code></pre></div>
+
+<h3 class="wp-block-heading">標準出力・コンソール画面</h3>
+
+<p>こちらは<code>logging.StreamHandler()</code>を有効化していない、通常のコンソールに対する標準出力の内容です。</p>
+
+<p>WARNINGレベル以上のDefaultのログ情報が出力されています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>python log_test.py
+---------------------------------------------------
+WARNING:log_test.py:warning message
+ERROR:log_test.py:error message
+CRITICAL:log_test.py:critical message
+---------------------------------------------------</code></pre></div>
+
+<h3 class="wp-block-heading">標準出力・コンソール画面 (logging.StreamHandler() を有効化)</h3>
+
+<p><code>logging.StreamHandler()</code>を有効化すると、コンソールに対する標準出力にフォーマットされた情報が追加されていることがわかります。</p>
+
+<p>WARNINGレベル以上のDefaultのログ情報と、フォーマットされたログ情報が記述されています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>python log_test.py
+---------------------------------------------------
+2023-04-23 22:18:39,032: log_test.py: 38: WARNING: warning message
+WARNING:log_test.py:warning message
+2023-04-23 22:18:39,032: log_test.py: 39: ERROR: error message
+ERROR:log_test.py:error message
+2023-04-23 22:18:39,032: log_test.py: 40: CRITICAL: critical message
+CRITICAL:log_test.py:critical message
+---------------------------------------------------</code></pre></div>
+
+<h2 class="wp-block-heading">ログ・ローテーションを実現するHandlerを活用する</h2>
+
+<p>Pythonの<code>logging</code>モジュールには、ログファイルのローテーションを実現する<code>TimedRotatingFileHandler</code>があります。</p>
+
+<p>このハンドラを使用することで、指定した時間・日付などの時間間隔ごとにログファイルをローテーションさせることができます。</p>
+
+<p>次のSampleCodeで確認していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>import logging
+
+# 1. TimedRotatingFileHandler モジュールをインポートする
+from logging.handlers import TimedRotatingFileHandler
+
+logging.basicConfig(level=logging.WARNING)
+
+logger = logging.getLogger(&#39;log_test.py&#39;)
+
+# ログフォーマットを設定する
+# 実行時間(年-月-日 時-分-秒,ミリ秒): ファイル名: 行番号 : ログレベル名 : メッセージ文字列
+formatter = logging.Formatter(
+  &#39;%(asctime)s: %(filename)s: %(lineno)d: %(levelname)s: %(message)s&#39;
+)
+
+# 2. TimedRotatingFileHandler =&gt; ファイルに対するログ出力をローテーションできる
+# ログファイルのローテート設定(Ver.日時)
+
+# 2-1. 1日ごとにログファイルがローテーションされ、バックアップファイルは20ファイル(20日分)まで保存されます。
+day_rotaite_handler = TimedRotatingFileHandler(
+  filename=&#39;./logs/day.log&#39;, 
+  when=&#39;D&#39;, 
+  interval=1, 
+  backupCount=20, 
+  encoding=&#39;utf-8&#39;
+)
+
+# 2-2. 作成されるログファイル名には、ローテーション時に年月日が付加されます
+day_rotaite_handler.suffix = &quot;%Y%m%d&quot;
+day_rotaite_handler.setFormatter(formatter)
+logger.addHandler(day_rotaite_handler)
+
+# 標準出力に出力する
+sh = logging.StreamHandler()
+sh.setFormatter(formatter)
+logger.addHandler(sh)
+
+print(&#39;---------------------------------------------------&#39;)
+logger.debug(&#39;debug message&#39;)
+logger.info(&#39;info message&#39;)
+logger.warning(&#39;warning message&#39;)
+logger.error(&#39;error message&#39;)
+logger.critical(&#39;critical message&#39;)
+print(&#39;---------------------------------------------------&#39;)</code></pre></div>
+
+<p><code>TimedRotatingFileHandler</code>の引数は次のとおりです。</p>
+
+<ol><li>filename: ログファイルの名前</li>
+
+<li>when: ローテーションの単位。'S', 'M', 'H', 'D', 'midnight' のいずれかを指定可能。</li>
+
+<li>interval: ローテーションの間隔。</li>
+
+<li>backupCount: 保存するバックアップファイルの数。</li>
+
+<li>encoding: ログ・ファイルの文字エンコーディング</li>
+</ol>
+
+<p>また、上記のSampleCodeでは、<code>suffix="%Y%m%d"</code> としているため、ログファイル名には年月日が付加されます。</p>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">Python関係書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4046057548&amp;linkId=ff1d35db08b8e93c240d01935d7e9451"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B0B3LQHK1L&amp;linkId=2f450d1906479d6542f84ad812c9f375"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798163643&amp;linkId=afd9c4bd4fe9a8094ff9c5d57cc06084"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295006327&amp;linkId=11484abceeb12a6e9564c46b4ab53353"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119324&amp;linkId=987538643e0634e37811e75b0e5b4d68"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

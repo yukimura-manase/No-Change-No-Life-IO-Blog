@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerのhost.docker.internalとは？ 他のContainerと通信をする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Dockerのhost.docker.internalとは？ 他のContainerと通信をする方法</h1>
+<p class="post-meta">公開: 2023-11-27｜最終更新: 2023-11-27</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerのhost.docker.internalと、他のContainerと通信をする方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Dockerのhost.docker.internalとは？</h2>
+
+<p>Dockerの<code>host.docker.internal</code>とは、<span class="keiko_blue">Docker Desktop for xxで利用できる、Containe</span><span class="keiko_blue">r</span><span class="keiko_blue">から参照する場合のhostを指すドメイン</span>です。</p>
+
+<p>つまり、ContainerからHost上のサービスにアクセスする際に、この<code>host.docker.internal</code>は利用できます。</p>
+
+<div class="wp-block-sgb-message"><div class="memo sng-shadow-0" style="border-radius:0px;background-color:#fff9e6;color:#ffb36b"><div class="memo_ttl dfont"><span class="sng-box-msg__icon" style="background:#ffb36b"><i class="fas fa-pencil-alt"></i></span><div class="sng-box-msg__title">注意事項</div></div><div class="sng-box-msg__contents"><p>この<code>host.docker.internal</code>は、MacやWindowsのDocker Desktop環境でしか使用できないことに注意です。</p>
+
+<p>これを使用するのは、開発環境でのみ使用するようにした方がいいです。</p>
+</div></div></div>
+
+<h2 class="wp-block-heading">Docker Container間の通信は、Docker Networkを使用するのがオススメ</h2>
+
+<p><code>host.docker.internal</code>でローカル環境を経由し、他のDocker Containerへアクセスする方法がありますが、</p>
+
+<p>この方法は、Docker Desktop系の一部環境でしか有効でないためオススメできません。</p>
+
+<p>Docker Container間の通信は、Docker Networkを使用するのがオススメです。</p>
+
+<p>以前に、Docker Networkを利用した Container間での通信をする方法について解説しているので、詳細は、こちらをご参照ください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-docker-compose-yml-container-network-share.html
+</div></figure>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://nishinatoshiharu.com/access-container-via-localhost/">ローカル環境の異なるDocker Compose間の通信をhost.docker.internalで解決する</a></li>
+
+<li><a href="https://zenn.dev/collabostyle/articles/1152b59484107b">Docker | host.docker.internal でコンテナからホスト上のサービスにアクセスする</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown とは？Markdown 記法の基本的な使い方の一覧表(チートシート) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Markdown とは？Markdown 記法の基本的な使い方の一覧表(チートシート)</h1>
+<p class="post-meta">公開: 2023-05-05｜最終更新: 2024-01-15</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は「Markdownとは何か？」と、Markdown 記法の基本的な使い方の一覧表(チートシート)についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">Markdown とは？Markdown 記法の基本的な使い方の一覧表(チートシート)</h2>
+
+<h3 class="wp-block-heading">Markdown とは？</h3>
+
+<p>「Markdown とは何か？」については、以前の記事で紹介したので引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>マークアップ言語とマークダウン言語の違いとは？</strong></p>
+
+<p>「マークアップ言語」をより簡単に記述できるようにした「マークダウン言語」というものがあります。</p>
+
+<p>「マークダウン言語」は「マークアップ言語」より記述がシンプルになるように設計されています。</p>
+
+<p>例えば、、、</p>
+
+<ol><li>最初に # を記述すると見出しになる</li>
+
+<li>半角スペースを2個入力で改行する</li>
+</ol>
+
+<p>といったように、マークアップ言語よりシンプルな記述で文章に意味合いを持たせられるようになっているのがポイントです。</p>
+
+<p>ただ「<span class="keiko_blue">マークダウン言語」で記載した言語は構文変換されて、最終的に「マークアップ言語」の記述に変換されて読み込まれています。</span></p>
+
+<p>そのため、マークアップ言語との併用も可能で、必要な部分はマークアップ言語を混ぜて記述を行うといった操作も可能です。</p>
+</blockquote>
+
+<p>つまり、Markdownは、HTMLなどのマークアップ言語をより簡単に記述できるようにしたものであり、</p>
+
+<p><span class="keiko_red">最終的には、Markdownは、HTMLに変換</span>されます。</p>
+
+<p>【 引用記事 】</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./html-hypertext-hyperlink-markup-lang.html
+</div></figure>
+
+<h3 class="wp-block-heading">Markdown 記法の基本的な使い方の一覧表(チートシート)</h3>
+
+<p>Markdown 記法の基本的な使い方を一覧表(チートシート)にしたので、コピペして活用してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="Markdown.md" data-lang="HTML"><code># Markdown 記法のチートシート 🔥
+
+Markdown 記法の基本的な使い方の一覧表(チートシート)になります。
+
+## 前提知識: マークアップ言語とマークダウン言語の違いとは？
+
+&gt; ### マークアップ言語とマークダウン言語の違いとは？
+&gt;
+&gt; **「マークアップ言語」** をより簡単に記述できるようにした **「マークダウン言語」** というものがあります。
+&gt; &lt;br/&gt;
+&gt; 「マークダウン言語」は「マークアップ言語」より記述がシンプルになるように設計されています。
+&gt; &lt;br/&gt;
+&gt; 「マークダウン言語」で記載した言語は構文変換されて、  
+&gt; **_最終的に「マークアップ言語」の記述に変換_**されて読み込まれています。  
+&gt; そのため、マークアップ言語との併用も可能で、必要な部分はマークアップ言語を混ぜて記述を行うといった操作も可能です。
+
+### 【 引用元 】
+
+[【HTML 入門】HTML とは？ハイパーテキストとハイパーリンクの意味とマークアップとマークダウンの違いを解説](https://masanyon.com/html-hypertext-hyperlink-markup-lang/#i-3)
+
+---
+
+## 見出しの表記: h タグ
+
+マークダウンでは、#とスペースで、見出し(h タグ)を表現できる。
+
+## h2 見出し
+
+### h3 見出し
+
+#### h4 見出し
+
+##### h5 見出し
+
+&lt;br/&gt;
+
+---
+
+## リスト: ul & li タグ
+
+- リストのアイテムは、\* もしくは、- を使って、指定する。
+  - 親子関係は、インテンドで表現する。
+
+### 我が家のペットたち List
+
+- ハムたち
+  - ロボ玉 Ver.3.0
+  - まりたま
+
+* 猫たち
+  - 白桃さん
+  - ももちゃん
+
+---
+
+## 番号付きリスト: ol & li タグ
+
+次のようにして、ol & li タグのマークダウン表現ができます。
+
+1. 白桃さん
+
+2. 桃ちゃん
+
+---
+
+## Link: a タグ
+
+[表示文字](URL)でリンクに変換されます。
+
+---
+
+## 画像: img タグ
+
+先頭に、 **!** で画像のと認識されます。  
+画像の大きさなどの指定をする場合は img タグを使用します。
+
+![ロボ玉の画像](../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)
+
+---
+
+## Block 段落
+
+空白行を挟むことで段落となります。
+
+段落なし  
+段落なし
+
+段落あり
+
+段落あり
+
+---
+
+## 改行: br タグ
+
+マークダウンでは、  
+半角スペースを 2 つ記述して、  
+改行すると、  
+Text を改行させることができます。
+
+改行に関しては、可読性を考えると、`&lt;br/&gt;` タグをそのまま使用するのもありです。
+
+---
+
+## 水平線: hr タグ
+
+アンダースコア\_ 、アスタリスク\*、ハイフン-などを 3 つ以上連続して記述します。
+
+---
+
+## 強調表現: em & strong タグ
+
+1.  em タグ(emphasis: 強調)  
+    em 表現をしたい文字列の **「前後にスペース」** と、  
+    アスタリスク `*` もしくは、アンダースコア `_` **1** 個でを文字列を囲みます。  
+    &lt;br/&gt;
+    これは _イタリック Text_ なのです！  
+    &lt;br/&gt;
+
+2.  strong
+
+strong 表現をしたい文字列の **「前後にスペース」** と、  
+ アスタリスク `*` もしくは、アンダースコア `_` **2** 個でを文字列を囲みます。  
+ &lt;br/&gt;
+これは **Strong_Text(太字)** なのです！  
+ &lt;br/&gt;
+
+3.  em + strong
+
+em & strong 表現をしたい文字列の **「前後にスペース」** と、  
+ アスタリスク `*` もしくは、アンダースコア `_` **3** 個でを文字列を囲みます。  
+ &lt;br/&gt;
+これは **_イタリック & Strong_Text(太字)_** なのです！  
+ &lt;br/&gt;
+
+---
+
+## 打ち消し線
+
+打ち消し線を使うには、`~~`で囲みます。  
+~~打ち消し中な Text~~
+
+---
+
+## Code 表現
+
+1. Block_Code  
+   `バッククオート` 3 つ、あるいはダッシュ~３つで囲むことで、Code 埋め込みを表現できます。
+
+```
+echo &#39;ロボ玉&#39;
+```
+
+&lt;br/&gt;
+
+2. インライン Code  
+   `バッククオート` で単語を囲むとインラインコードになります。  
+   カレントのファイル・ディレクトリの一覧をすべて確認するには、`ls -al`を使います。
+
+---
+
+## Blockquotes 引用
+
+&gt; 引用  
+&gt; 引用
+&gt;
+&gt; &gt; 多重引用
+
+---
+
+## 折りたたみ
+
+&lt;details&gt;
+&lt;summary&gt;ぷるぷるロボ玉&lt;/summary&gt;
+プルプルなのだ！
+&lt;br/&gt;
+ロボ玉なのだ！
+&lt;br/&gt;
+ハムなのだ！
+&lt;/details&gt;
+
+---
+
+## 【 参考・引用 】
+
+1. [Markdown 記法 チートシート](https://gist.github.com/mignonstyle/083c9e1651d7734f84c99b8cf49d57fa)
+
+2. [【チートシート】Markdown 記法一覧](https://zenn.dev/yadonn/articles/94f12b3c9dcbc6)
+</code></pre></div>
+
+<h3 class="wp-block-heading">Markdownファイルの確認・プレビュー方法</h3>
+
+<p>Markdownファイルの確認・プレビュー方法ですが、VSCodeで簡単に確認ができるので、その方法を解説します。</p>
+
+<p>先述の『Markdown 記法の基本的な使い方の一覧表(チートシート)』をコピペして、mdファイル(Markdownファイル)を作成してください。</p>
+
+<p>mdファイルだとVSCodeの右上に<strong>「プレビューを横に表示」アイコン(虫眼鏡付き)</strong>が表示されるので、それをClickします。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/05/Markdown_1.png" alt="" class="wp-image-2666"/></figure>
+
+<p><strong>「プレビューを横に表示」アイコン(虫眼鏡付き)</strong>をClickすると、次のようにMarkdownのプレビューができます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/05/Markdown_2-1024x639.jpg" alt="" class="wp-image-2667"/></figure>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://polo-shirt-engineer.com/check-markdown/">【Markdown】.mdファイルを最速で確認する</a></li>
+
+<li><strong><a href="https://zenn.dev/yadonn/articles/94f12b3c9dcbc6">【チートシート】Markdown記法一覧</a></strong></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

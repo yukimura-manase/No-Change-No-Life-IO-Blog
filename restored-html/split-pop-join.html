@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】URLの最後のPath・ディレクトリ名を削除する | split(), pop(), join() | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】URLの最後のPath・ディレクトリ名を削除する | split(), pop(), join()</h1>
+<p class="post-meta">公開: 2022-06-29｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptで、URLの最後のPath・ディレクトリ名を削除する処理について解説して行きます。</p>
+
+<h2>URLの最後のDirectoryを削除する-Sample-Code</h2>
+
+<p>URLの最後のDirectoryNameを削除する場合、String.prototype.split() と Array.prototype.pop() , Array.prototype.join() の 3つのメソッドを使ってURL(文字列)を加工して行きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; URLの加工: URLの最後のDirectoryを削除する &gt;
+
+const url = &#39;https://masanyon.com/generics&#39;;
+const url2 = &#39;https://masanyon.com/generics/&#39;; // URLの最後に「 / 」があるPattern
+
+// 1. String.prototype.split() を使って「 / 」区切りで分解・分裂(split)させる。
+const split_url = url.split(&#39;/&#39;);
+const split_url2 = url2.split(&#39;/&#39;);
+
+console.log(JSON.stringify(split_url)); // [&quot;https:&quot;,&quot;&quot;,&quot;masanyon.com&quot;,&quot;generics&quot;]
+console.log(JSON.stringify(split_url2)); // [&quot;https:&quot;,&quot;&quot;,&quot;masanyon.com&quot;,&quot;generics&quot;,&quot;&quot;]
+
+// 2. Array.prototype.pop() で最後の要素を削除する。
+split_url.pop();
+
+split_url2.pop();
+split_url2.pop();
+
+// 3. Array.prototype.join() で削除後の Path を「 / 」区切りで結合する。
+const origin_url = split_url.join(&#39;/&#39;);
+console.log({origin_url}); // {origin_url: &#39;https://masanyon.com&#39;}
+
+const origin_url2 = split_url2.join(&#39;/&#39;);
+console.log({origin_url2}); // {origin_url2: &#39;https://masanyon.com&#39;}</code></pre></div>
+
+<p>せっかくなので、この後は、String.prototype.split() と Array.prototype.pop() , Array.prototype.join()  の 3つのMethodたちについて解説します。</p>
+
+<h2>String.prototype.split()とは？</h2>
+
+<p><span class="keiko_red">String.prototype.split()メソッドは、 String を指定した区切り文字列で分割することにより、「文字列の配列」( [ String ] )に分割します。</span></p>
+
+<p><span class="keiko_blue">引数であるseparatorは、何を基準に区切るのかを設定します。</span></p>
+
+<p>上記のURLの解析では、URL特有の「 / 」を基準に区切っていました。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>String.prototype.split() - 基本構文</span><pre><code>構文: string.split(separator);
+
+引数: 分割を行うところにある文字列です。文字列または正規表現を指定することができます。
+
+実行結果(返値): 文字列の Array で、指定された文字列で separator が現れるたびに分割されたものです。</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; String.prototype.split() Sample-Test &gt;
+
+const str = &#39;Robotama is the best friend of the people of the Gunma Empire&#39;;
+
+// 1. 空文字を判定して、区切るPattern
+const words = str.split(&#39; &#39;);
+console.log(words); // [&#39;Robotama&#39;, &#39;is&#39;, &#39;the&#39;, &#39;best&#39;, &#39;friend&#39;, &#39;of&#39;, &#39;the&#39;, &#39;people&#39;, &#39;of&#39;, &#39;the&#39;, &#39;Gunma&#39;, &#39;Empire&#39;]
+
+// 2. 空文字を指定すると、1単語ずつでSeparateされる。
+const chars = str.split(&#39;&#39;);
+console.log(chars); 
+
+// &lt; 出力結果 &gt;
+// [&#39;R&#39;, &#39;o&#39;, &#39;b&#39;, &#39;o&#39;, &#39;t&#39;, &#39;a&#39;, &#39;m&#39;, &#39;a&#39;, &#39; &#39;, &#39;i&#39;, &#39;s&#39;, &#39; &#39;, &#39;t&#39;, &#39;h&#39;, &#39;e&#39;, 
+// &#39; &#39;, &#39;b&#39;, &#39;e&#39;, &#39;s&#39;, &#39;t&#39;, &#39; &#39;, &#39;f&#39;, &#39;r&#39;, &#39;i&#39;, &#39;e&#39;, &#39;n&#39;, &#39;d&#39;, &#39; &#39;, &#39;o&#39;, &#39;f&#39;, &#39; &#39;, 
+// &#39;t&#39;, &#39;h&#39;, &#39;e&#39;, &#39; &#39;, &#39;p&#39;, &#39;e&#39;, &#39;o&#39;, &#39;p&#39;, &#39;l&#39;, &#39;e&#39;, &#39; &#39;, &#39;o&#39;, &#39;f&#39;, &#39; &#39;, 
+// &#39;t&#39;, &#39;h&#39;, &#39;e&#39;, &#39; &#39;, &#39;G&#39;, &#39;u&#39;, &#39;n&#39;, &#39;m&#39;, &#39;a&#39;, &#39; &#39;, &#39;E&#39;, &#39;m&#39;, &#39;p&#39;, &#39;i&#39;, &#39;r&#39;, &#39;e&#39;]
+
+// 3. 区切り指定のSeparatorがないから、1つの配列に格納して返却する
+const strCopyArray = str.split();
+console.log(strCopyArray); // [&#39;Robotama is the best friend of the people of the Gunma Empire&#39;]</code></pre></div>
+
+<h2>Array.prototype.pop()とは？</h2>
+
+<p><span class="keiko_green">Array.prototype.pop() メソッドは、配列から最後の要素を取り除き、呼び出し元にその値を返します。</span></p>
+
+<p>このメソッドは配列の長さを変化させる「破壊的-Method」です。</p>
+
+<p>pop は「はじける」と言う意味の英単語で、PopcornのPopをイメージしてもらうとわかりやすいかもしれません。</p>
+
+<p><span class="keiko_red">Array.prototype.shift() は、「配列の最初の要素を取り除き、呼び出し元にその値を返します。」</span></p>
+
+<p>もちろん、こちらも破壊的-Methodです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.pop() - 基本構文</span><pre><code>構文: arrayName.pop();
+
+実行結果(返値): 配列の最後の要素を削除。呼び出し元に配列の最後の要素(popした値)を返す。ただし、配列が空だった場合は、undefined。</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Array.prototype.pop() Sample-Test &gt;
+
+const devRobotama = [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. 返り値は、弾け飛んだ(Popした)ロボ玉試作3号機
+console.log(devRobotama.pop()); // ロボ玉試作3号機
+
+// 2. pop()は、破壊的-Methodなので配列を直接操作してデータを変える。
+console.log(devRobotama); // [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;]
+
+devRobotama.pop();
+console.log(devRobotama); // [&#39;ロボ・ボール&#39;, &#39;量産型・ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;]</code></pre></div>
+
+<h2>Array.prototype.join()とは？</h2>
+
+<p><span class="keiko_blue">Array.prototype.join() メソッドは、配列 (または配列風オブジェクト) の全要素を順に連結した文字列を新たに作成して返します。</span></p>
+
+<p>String.prototype.split() が FromStringToArray だったのに対して、</p>
+
+<p>こちらのArray.prototype.join()は、FromArrayToStringだということがわかります。</p>
+
+<p><span class="keiko_red">引数であるseparatorは、何を基準に文字列を連結するのかを設定します。</span></p>
+
+<p>区切り文字はカンマ、または指定された文字列で、separatorを省略した場合、配列の要素はカンマ (",") で区切られます。 </p>
+
+<p>また、separator に空文字列を渡した場合、すべての要素の間が区切り文字無しで繋がれます。</p>
+
+<p>実行結果は、 配列のすべての要素が連結された1つの文字列です。 </p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.join() - 基本構文</span><pre><code>構文: array.join( separator );
+
+引数: separator
+
+separator には、配列の各要素を区切る文字列を指定します。 separator は、必要であれば文字列に変換されます。
+
+省略した場合、配列の要素はカンマ (",") で区切られます。 
+
+separator に空文字列を渡した場合、すべての要素の間が区切り文字無しで繋がれます。
+
+実行結果(返値): 配列の全要素が連結された文字列です。 
+
+arr.length が 0 だった場合、空の文字列が返されます。
+
+配列のすべての要素を文字列に変換したものが、1 個の文字列に繋がれます。</code></pre></div>
+
+<p>Array.prototype.join() の挙動をconsole.log()で試すと次のようなものになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Array.prototype.join() Sample-Test &gt;
+
+const attribute = [&#39;風&#39;, &#39;水&#39;, &#39;火&#39;];
+
+console.log(attribute.join()); //  風,水,火
+
+console.log(attribute.join(&#39;&#39;)); // 風水火
+
+console.log(attribute.join(&#39;, &#39;)); // 風, 水, 火
+
+console.log(attribute.join(&#39; + &#39;)); // 風 + 水 + 火
+
+console.log(attribute.join(&#39;-&#39;)); // 風-水-火
+
+console.log(attribute.join(&#39; - &#39;)); // 風 - 水 - 火
+
+console.log(attribute.join(12)); // 風12水12火 =&gt; Number型も文字列変換されて結合される。
+
+console.log(attribute.join(true)); // 風true水true火 =&gt; Boolean型も文字列変換されて結合する。
+
+console.log(attribute.join([])); // 風水火 =&gt; 空文字・指定と同じ結果
+
+console.log(attribute.join([&#39;tama&#39;])); // 風tama水tama火
+
+console.log(attribute.join({tama: &#39;tama&#39;})); // 風[object Object]水[object Object]火 =&gt; NG
+</code></pre></div>
+
+<p>以上、JavaScriptでのURLの最後のディレクトリ名削除・加工と、String.prototype.split(), Array.prototype.pop() , Array.prototype.join()  の Methodたちの解説でした。</p>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.web-dev-qa-db-ja.com/ja/javascript/url%E3%81%AE%E6%9C%80%E5%BE%8C%E3%81%AE%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%82%92%E5%89%8A%E9%99%A4/1073498800/">URLの最後のディレクトリを削除</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/split">MDN: String.prototype.split()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/pop">MDN: Array.prototype.pop()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/join">MDN: Array.prototype.join()</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

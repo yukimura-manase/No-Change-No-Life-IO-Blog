@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySQL (MariaDB)の基本的な操作方法・コマンドまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">MySQL (MariaDB)の基本的な操作方法・コマンドまとめ</h1>
+<p class="post-meta">公開: 2023-01-14｜最終更新: 2023-12-20</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、MySQL (MariaDB)の基本的な操作方法・コマンドについてまとめて解説します。</p>
+
+<p><a href="https://qiita.com/CyberMergina/items/f889519e6be19c46f5f4">よく使うMySQLコマンド&amp;構文集</a> さんをメインにしながら、よく使用するコマンドをまとめています。</p>
+
+<h2 class="wp-block-heading">Login/Logout関連の操作</h2>
+
+<h3 class="wp-block-heading">MySQL (MariaDB)にLoginする</h3>
+
+<p>MySQL (MariaDB)を直接操作するために、Loginします。</p>
+
+<p><code>-p</code>オプションを付与すると、Passwordの入力を求められるので、入力してEnterをします。</p>
+
+<p>(<code>-p</code>に続けて、パスワードを設定すると省略できます)</p>
+
+<p><span class="keiko_blue">注意点として、<code>localhost</code>に接続する場合は、<code>127.0.0.1</code>を指定するようにしましょう。</span></p>
+
+<p>環境によっては<code>localhost</code>のままだとErrorが発生してログインできないことがあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># localhost(127.0.0.1)のMySQLサーバに接続する場合
+mysql -u root -p
+
+# DataBase名指定でログインする
+mysql -u root -p RobotamaDB
+
+# Host指定で、接続先を指定する Ver. localhost
+mysql -u Robotama -p -h 127.0.0.1
+
+# rootユーザーで、127.0.0.1 の 3308ポートの RobotamaDB にログインする(パスワード入力済み)
+mysql -u root -ppassword -h 127.0.0.1 -P 3308 RobotamaDB
+
+# 外部MySQLサーバに接続する場合
+$ mysql -u [ユーザー名] -p -h [host名] -P [ポート番号]</code></pre></div>
+
+<h3 class="wp-block-heading">MySQL (MariaDB)からLogoutする</h3>
+
+<p>次の3つのコマンドのいずれかでログアウトできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; \q
+
+mysql&gt; quit
+
+mysql&gt; exit</code></pre></div>
+
+<h2 class="wp-block-heading">ヘルプ</h2>
+
+<p>MySQL (MariaDB)にLoginしている状態で、次のどちらかのコマンドでヘルプの確認ができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; help
+
+mysql&gt; \h</code></pre></div>
+
+<h2 class="wp-block-heading">User情報の操作(rootログイン後)</h2>
+
+<h3 class="wp-block-heading">User情報を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; select user from mysql.user;
++-------------+
+| User        |
++-------------+
+| root        |
+| root        |
+| root        |
+| mariadb.sys |
+| root        |
++-------------+
+5 rows in set (0.001 sec)</code></pre></div>
+
+<h3 class="wp-block-heading">User情報とHost情報を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; select user, host from mysql.user;
++-------------+-----------+
+| User        | Host      |
++-------------+-----------+
+| root        | 127.0.0.1 |
+| root        | ::1       |
+| root        | robotama  |
+| mariadb.sys | localhost |
+| root        | localhost |
++-------------+-----------+
+5 rows in set (0.001 sec)</code></pre></div>
+
+<h3 class="wp-block-heading">User情報とHost情報、Password を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; select user, host, Password from mysql.user;
++-------------+-----------+-------------------------------------------+
+| User        | Host      | Password                                  |
++-------------+-----------+-------------------------------------------+
+| mariadb.sys | localhost |                                           |
+| root        | localhost | *81F5E21E35407D884A6CD4A731AEBFB6AF209E1B |
+| root        | robotama  | *81F5E21E35407D884A6CD4A731AEBFB6AF209E1B |
+| root        | 127.0.0.1 | *81F5E21E35407D884A6CD4A731AEBFB6AF209E1B |
+| root        | ::1       | *9E1AA81F840662856BA1AFA79A5DB9B99140499C |
++-------------+-----------+-------------------------------------------+
+5 rows in set (0.001 sec)</code></pre></div>
+
+<h3 class="wp-block-heading">新しいUserを作成する</h3>
+
+<p>新しくユーザを作成するためには、CREATE USER文を使用します。</p>
+
+<p>ユーザ名、パスワードには、任意の文字列を設定してください。</p>
+
+<p>ホスト名には、MySQLへ接続するホストを指定してください。</p>
+
+<p>ホスト名の代わりにIPアドレスやlocalhostを指定することも可能です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>CREATE USER &#39;ユーザ名&#39;@&#39;ホスト名&#39; IDENTIFIED BY &#39;パスワード&#39;;</code></pre></div>
+
+<p>試しに、Userを作成してみる</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; create user Robotama@localhost identified by &#39;robotama-nanoda&#39;;
+Query OK, 0 rows affected (0.000 sec)
+
+mysql&gt;  select user, host from mysql.user;
++---------------+-----------+
+| user          | host      |
++---------------+-----------+
+| Robotama      | localhost |
+| mysql.session | localhost |
+| mysql.sys     | localhost |
+| root          | localhost |
++---------------+-----------+
+5 rows in set (0.000 sec)</code></pre></div>
+
+<h3 class="wp-block-heading">Userのパスワードを変更する</h3>
+
+<h4 class="wp-block-heading">MySQL内部からパスワードを変更する</h4>
+
+<p>パスワードを文字列として渡すことに注意してください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># SET PASSWORD FOR ユーザ名@ホスト名=password(&#39;新しいパスワード&#39;);
+
+# 現在接続しているユーザーに新しいパスワードを設定する場合
+set password = password(&#39;new-pass&#39;);
+
+# 特定のユーザーのパスワードを設定する場合場合
+set password for Robotama@localhost = password(&#39;new-pass&#39;);</code></pre></div>
+
+<h4 class="wp-block-heading">MySQLにログインせずにパスワードを変更する</h4>
+
+<p>パスワードをクオーテーションで囲む必要はありません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># mysqladmin password 新しいパスワード -u ユーザー名 -p
+
+mysqladmin password new-pass -u Robotama@localhost -p</code></pre></div>
+
+<h3 class="wp-block-heading">User を削除する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>drop user &#39;ユーザー名&#39;@&#39;ホスト&#39;;</code></pre></div>
+
+<h3 class="wp-block-heading">Userの権限の確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>show grants for &#39;ユーザー名&#39;@&#39;ホスト名&#39;;</code></pre></div>
+
+<p>root User の権限確認をしてみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; show grants for root@localhost;
++---------------------------------------------------------------------+
+| Grants for root@localhost                                           |
++---------------------------------------------------------------------+
+| GRANT ALL PRIVILEGES ON *.* TO &#39;root&#39;@&#39;localhost&#39; WITH GRANT OPTION |
+| GRANT PROXY ON &#39;&#39;@&#39;&#39; TO &#39;root&#39;@&#39;localhost&#39; WITH GRANT OPTION        |
++---------------------------------------------------------------------+
+2 rows in set (0.00 sec)</code></pre></div>
+
+<p>作ったばかりの一般ユーザーの権限を確認してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; show grants for &#39;Robotama&#39;@&#39;localhost&#39;;
++----------------------------------------------+
+| Grants for Robotama@localhost                |
++----------------------------------------------+
+| GRANT USAGE ON *.* TO &#39;Robotama&#39;@&#39;localhost&#39; |
++----------------------------------------------+
+1 row in set (0.00 sec)</code></pre></div>
+
+<h3 class="wp-block-heading">権限の付与</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>GRANT 権限 ON データベース名.テーブル名 TO &#39;ユーザー名&#39;;</code></pre></div>
+
+<p>作ったばかりの一般ユーザーにすべての操作権限を与えてみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># すべてのDB・すべてのテーブルに対する権限を付与する場合
+mysql&gt; GRANT ALL PRIVILEGES ON * . * TO Robotama@localhost;
+Query OK, 0 rows affected (0.01 sec)
+
+# 特定のDBのすべてのテーブルに権限を付与する場合
+mysql&gt; grant all on RobotamaDB.* to Robotama@localhost;
+Query OK, 0 rows affected (0.03 sec)
+
+
+mysql&gt; show grants for &#39;Robotama&#39;@&#39;localhost&#39;;
++------------------------------------------------------------------+
+| Grants for Robotama@localhost                                    |
++------------------------------------------------------------------+
+| GRANT ALL PRIVILEGES ON *.* TO &#39;Robotama&#39;@&#39;localhost&#39;            |
+| GRANT ALL PRIVILEGES ON `robotamadb`.* TO &#39;Robotama&#39;@&#39;localhost&#39; |
++------------------------------------------------------------------+
+2 rows in set (0.00 sec)</code></pre></div>
+
+<p>付与した権限設定の反映がされない時は、次のコマンドを実行して、リロードしてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>FLUSH PRIVILEGES;</code></pre></div>
+
+<h2 class="wp-block-heading">データベースの操作系統</h2>
+
+<h3 class="wp-block-heading">データベース一覧の表示・確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| express1           |
+| mysql              |
+| next_ts_ec         |
+| performance_schema |
+| sys                |
+| todo_app           |
+| ts_todo            |
++--------------------+
+8 rows in set (0.00 sec)</code></pre></div>
+
+<h3 class="wp-block-heading">データベースの追加</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; create database RobotamaDB;
+Query OK, 1 row affected (0.01 sec)
+
+mysql&gt; show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| RobotamaDB         |
+| express1           |
+| mysql              |
+| next_ts_ec         |
+| performance_schema |
+| sys                |
+| todo_app           |
+| ts_todo            |
++--------------------+
+9 rows in set (0.01 sec)</code></pre></div>
+
+<h3 class="wp-block-heading">データベースの選択</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; use robotamadb;
+Database changed</code></pre></div>
+
+<h2 class="wp-block-heading">Tableの操作系統</h2>
+
+<h3 class="wp-block-heading">テーブル一覧の表示</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; show tables;</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># テーブルの詳細情報
+mysql &gt; show table status;</code></pre></div>
+
+<h3 class="wp-block-heading">テーブルの作成</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; CREATE TABLE [テーブル名] (
+  [フィールド名] [データ型] [オプション]
+) ENGINE=[InnoDB/MyISAM] DEFAULT CHARSET=[文字コード];</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; CREATE TABLE `m_users` (
+        `id` int NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT &quot;ID&quot;,
+        `user_name` VARCHAR(100) NOT NULL COMMENT &quot;ユーザー名&quot;,
+        `mail_address` VARCHAR(200) NOT NULL COMMENT &quot;メールアドレス&quot;,
+        `password` VARCHAR(100) NOT NULL COMMENT &quot;パスワード&quot;,
+        `created` datetime DEFAULT NULL COMMENT &quot;登録日&quot;,
+        `modified` datetime DEFAULT NULL COMMENT &quot;更新日&quot;
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8;</code></pre></div>
+
+<h3 class="wp-block-heading">テーブルの削除</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; DROP TABLE [テーブル名]</code></pre></div>
+
+<p>TABLEが存在しない時にエラーで止めたくなければ、<br>次のように&nbsp;<code>IF EXISTS</code>&nbsp;を追加することでTABLEが存在する時のみ&nbsp;<code>DROP TABLE</code>&nbsp;文を実行するようにできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; DROP TABLE IF EXISTS [テーブル名]</code></pre></div>
+
+<h3 class="wp-block-heading">テーブル名の変更</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; ALTER TABLE [旧テーブル名] RENAME [新テーブル名]</code></pre></div>
+
+<h3 class="wp-block-heading">テーブルにカラムの追加</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; ALTER TABLE [テーブル名] ADD [追加カラム名] [型] [必要であればオプション等];</code></pre></div>
+
+<h3 class="wp-block-heading">テーブル設計の確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># desc [テーブル名]
+
+mysql&gt; desc users;
++--------------+--------------+------+-----+---------+----------------+
+| Field        | Type         | Null | Key | Default | Extra          |
++--------------+--------------+------+-----+---------+----------------+
+| id           | int(11)      | NO   | PRI | NULL    | auto_increment |
+| user_name    | varchar(100) | NO   |     | NULL    |                |
+| mail_address | varchar(200) | NO   |     | NULL    |                |
+| password     | varchar(100) | NO   |     | NULL    |                |
+| created      | datetime     | YES  |     | NULL    |                |
+| modified     | datetime     | YES  |     | NULL    |                |
++--------------+--------------+------+-----+---------+----------------+
+6 rows in set (0.02 sec)</code></pre></div>
+
+<p>もっと詳細が知りたければ</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># show full columns from [テーブル名];
+
+mysql&gt; show full columns from users;
++--------------+--------------+-----------------+------+-----+---------+----------------+---------------------------------+-----------------------+
+| Field        | Type         | Collation       | Null | Key | Default | Extra          | Privileges                      | Comment               |
++--------------+--------------+-----------------+------+-----+---------+----------------+---------------------------------+-----------------------+
+| id           | int(11)      | NULL            | NO   | PRI | NULL    | auto_increment | select,insert,update,references | ID                    |
+| user_name    | varchar(100) | utf8_general_ci | NO   |     | NULL    |                | select,insert,update,references | ユーザー名              |
+| mail_address | varchar(200) | utf8_general_ci | NO   |     | NULL    |                | select,insert,update,references | メールアドレス           |
+| password     | varchar(100) | utf8_general_ci | NO   |     | NULL    |                | select,insert,update,references | パスワード              |
+| created      | datetime     | NULL            | YES  |     | NULL    |                | select,insert,update,references | 登録日                 |
+| modified     | datetime     | NULL            | YES  |     | NULL    |                | select,insert,update,references | 更新日                 |
++--------------+--------------+-----------------+------+-----+---------+----------------+---------------------------------+-----------------------+
+6 rows in set (0.01 sec)</code></pre></div>
+
+<h2 class="wp-block-heading">レコード操作関連</h2>
+
+<h3 class="wp-block-heading">レコードの追加</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; INSERT INTO [テーブル名] [フィールド名] VALUES [値]</code></pre></div>
+
+<h3 class="wp-block-heading">レコードの更新</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; UPDATE [テーブル名] SET [フィールド名]=[値] WHERE [条件式]</code></pre></div>
+
+<h3 class="wp-block-heading">すべてのレコードを削除する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; DELETE FROM [テーブル名]</code></pre></div>
+
+<h3 class="wp-block-heading">一部レコード削除</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; DELETE FROM [テーブル名] WHERE [条件式]</code></pre></div>
+
+<h2 class="wp-block-heading">DBのダンプを取る (ログイン不要・外部から取れる)</h2>
+
+<p>Database の Dumpファイルを取る際は、MySQL・MariaDBにログインしなくても、ダンプファイルを取れます。</p>
+
+<p>.dump や .sql どちらかの拡張子で Dumpファイルを取ることが多いです。</p>
+
+<h3 class="wp-block-heading">すべてのデータベースを対象とする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysqldump -u [ユーザー名] -p -x --all-databases &gt; [出力ファイル名]</code></pre></div>
+
+<h3 class="wp-block-heading">特定のデータベースを対象とする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># mysqldump -u [ユーザー名] -p -x [DB名] &gt; [出力ファイル名]
+
+mysqldump -u root -p RobotamaCMS &gt; robotama.dump</code></pre></div>
+
+<h3 class="wp-block-heading">test_dbデータベースのusersテーブルを対象とする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysqldump -u [ユーザー名] -p -x test_db users &gt; [出力ファイル名]</code></pre></div>
+
+<h2 class="wp-block-heading">Restoreする</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># mysql -u[ユーザー名] -p new_db &lt; [ダンプファイル名]
+
+mysql -u root -p RobotamaCMS &lt; C:\robotama.dump</code></pre></div>
+
+<h2 class="wp-block-heading">SQL実行結果をファイルに出力する</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># mysql -u ユーザー名 -p -e &quot;SQLの実行文&quot; SQLの対象DB &gt; 出力先のPath
+
+mysql -u root -p -e &quot;select * from users&quot; test_db &gt; /tmp/mysql.txt
+
+mysql -u root -p -e &quot;select * from users&quot; RobotamaDB &gt; C:\Users\Robotama\Desktop\robotama.txt</code></pre></div>
+
+<h2 class="wp-block-heading">MySQL (MariaDB)のポートを確認する</h2>
+
+<p>MariaDBが接続するときに使うポート番号を確認します。デフォルトのままであれば、3306です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql &gt; show variables like &#39;port&#39;;
+
++---------------+-------+
+| Variable_name | Value |
++---------------+-------+
+| port          | 3306  |
++---------------+-------+</code></pre></div>
+
+<h2 class="wp-block-heading">MySQLログイン状態の見え方の変更</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; \R \d(\U) &gt;\_
+PROMPT set to &#39;\d(\U) &gt;\_&#39;
+(none)(root@localhost) &gt; </code></pre></div>
+
+<h2 class="wp-block-heading">MySQL システム変数(DB設定値)を表示する</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># MySQL システム変数の値を表示します。
+SHOW GLOBAL VARIABLES;</code></pre></div>
+
+<p>LIKE文で特定の項目のみに絞れます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># SHOW GLOBAL VARIABLES LIKE &#39;%「検索項目」%&#39;;
+
+mysql&gt; show global variables like &#39;character%&#39;;
++--------------------------+----------------------------------------------------------+
+| Variable_name            | Value                                                    |
++--------------------------+----------------------------------------------------------+
+| character_set_client     | utf8                                                     |
+| character_set_connection | utf8                                                     |
+| character_set_database   | utf8                                                     |
+| character_set_filesystem | binary                                                   |
+| character_set_results    | utf8                                                     |
+| character_set_server     | utf8                                                     |
+| character_set_system     | utf8                                                     |
+| character_sets_dir       | /usr/local/Cellar/mysql@5.7/5.7.36/share/mysql/charsets/ |
++--------------------------+----------------------------------------------------------+
+8 rows in set (0.01 sec)</code></pre></div>
+
+<h2 class="wp-block-heading">ストレージエンジンの種類を確認する</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>SHOW ENGINES;
+
+# データベースのストレージエンジンの種類を確認する
+SHOW TABLE STATUS FROM データベース名;
+
+SHOW TABLE STAUS WHERE NAME = [テーブル名] \G;</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; show engines;
++--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
+| Engine             | Support | Comment                                                        | Transactions | XA   | Savepoints |
++--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
+| InnoDB             | DEFAULT | Supports transactions, row-level locking, and foreign keys     | YES          | YES  | YES        |
+| MRG_MYISAM         | YES     | Collection of identical MyISAM tables                          | NO           | NO   | NO         |
+| MEMORY             | YES     | Hash based, stored in memory, useful for temporary tables      | NO           | NO   | NO         |
+| BLACKHOLE          | YES     | /dev/null storage engine (anything you write to it disappears) | NO           | NO   | NO         |
+| MyISAM             | YES     | MyISAM storage engine                                          | NO           | NO   | NO         |
+| CSV                | YES     | CSV storage engine                                             | NO           | NO   | NO         |
+| ARCHIVE            | YES     | Archive storage engine                                         | NO           | NO   | NO         |
+| PERFORMANCE_SCHEMA | YES     | Performance Schema                                             | NO           | NO   | NO         |
+| FEDERATED          | NO      | Federated MySQL storage engine                                 | NULL         | NULL | NULL       |
++--------------------+---------+----------------------------------------------------------------+--------------+------+------------+
+9 rows in set (0.00 sec)</code></pre></div>
+
+<p>robotamadbの ストレージエンジンがInnoDBであることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mysql&gt; show table status from robotamadb;
++-------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+---------------------+------------+-----------------+----------+----------------+---------+
+| Name  | Engine | Version | Row_format | Rows | Avg_row_length | Data_length | Max_data_length | Index_length | Data_free | Auto_increment | Create_time         | Update_time         | Check_time | Collation       | Checksum | Create_options | Comment |
++-------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+---------------------+------------+-----------------+----------+----------------+---------+
+| users | InnoDB |      10 | Dynamic    |    3 |           5461 |       16384 |               0 |            0 |         0 |              4 | 2022-11-14 10:24:11 | 2022-11-14 10:44:39 | NULL       | utf8_general_ci |     NULL |                |         |
++-------+--------+---------+------------+------+----------------+-------------+-----------------+--------------+-----------+----------------+---------------------+---------------------+------------+-----------------+----------+----------------+---------+
+1 row in set (0.001 sec)</code></pre></div>
+
+<h2 class="wp-block-heading">DB・SQL関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798144452&amp;linkId=85e57f114583a4133fb10c3342d003a6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295013390&amp;linkId=1277e824333609c061fd0e4c25b22c37"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774173010&amp;linkId=9f58ac7c30242135d4810ebc9bba3883"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839961263&amp;linkId=c8be689b3e49f0805f6983836c550cf7"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/CyberMergina/items/f889519e6be19c46f5f4">よく使うMySQLコマンド&amp;構文集</a></li>
+
+<li><a href="https://blog.websandbag.com/entry/2018/06/03/223431">【MariaDB/MySQL】外部接続の設定方法</a></li>
+
+<li><a href="https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql-ja">MySQLで新しいユーザーを作成して権限を付与する方法</a></li>
+
+<li><a href="https://www.sejuku.net/blog/82303">【MySQL入門】ユーザー作成の方法を解説！8.0からの変更点も紹介</a></li>
+
+<li><a href="https://proengineer.internous.co.jp/content/columnfeature/6638">MySQLでユーザを作成し、権限を設定する方法</a></li>
+
+<li><a href="https://uxmilk.jp/12396">MySQLでパスワードを変更する「SET PASSWORD」</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

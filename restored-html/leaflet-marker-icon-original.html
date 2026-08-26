@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Leaflet入門】Markerのアイコンをオリジナルの画像に変える方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Leaflet入門】Markerのアイコンをオリジナルの画像に変える方法</h1>
+<p class="post-meta">公開: 2022-10-01｜最終更新: 2022-10-01</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、LeafletでMarkerのアイコンをオリジナルの画像に変える方法について解説していきます。</p>
+
+<h2>Markerのアイコンをオリジナルの画像に変える</h2>
+
+<p>LeafletでMarkerを作成すると、次のようなピンのアイコンが立つのがDefaultです。</p>
+
+<p>このピンのアイコンをオリジナルの画像に変えていきます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/WorldMap-1-1024x596.jpg" alt="" class="wp-image-1309"/></figure>
+
+<p>Markerのアイコンを変更したい場合は、次のように<strong> icon({iconUrl: [ '画像ファイルパス' ]})</strong> といった形で、</p>
+
+<p><span class="keiko_red">iconインスタンスを作成して、それをMarkerインスタンスにセットする</span>必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ MarkerのIconをオリジナルの画像に変える方法 ]
+
+// 1. Original-Icon-Instance
+const robotamaIcon = L.icon({
+    iconUrl: [&#39;./robotama-icon.png&#39;], // 画像ファイルパス
+    iconSize: [80, 50]  // アイコンサイズ
+});
+
+// [ Markerのアイコンを変更したい場合 ]
+
+    // iconUrl: 画像ファイルパス
+    // iconRetinaUrl: モバイル用画像ファイルパス
+    // iconSize: アイコンのサイズ
+    // iconAnchor: 画像のオフセット位置
+    // popupAnchor: ポップアップの表示位置
+
+
+// 2. Marker-Instance に Original-Icon-Instance をセットする！
+L.marker(
+    [51.5, -0.09], 
+    { icon: robotamaIcon }  // ここで、OriginalアイコンをSetする🔥
+    )
+.addTo(map)
+</code></pre></div>
+
+<h2>SampleCode全文 &amp; HTML実行イメージ</h2>
+
+<p>SampleCodeを実行すると、次のようにIconがこのブログのマスコットキャラクター『ロボ玉』になっています。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/Robotama-World-1-1024x591.jpg" alt="" class="wp-image-1310"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html style=&quot;height: 100%; margin: 0;&quot;&gt;
+&lt;head&gt;
+    &lt;title&gt;Leaflet&lt;/title&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./node_modules/leaflet/dist/leaflet.css&quot; /&gt;
+    &lt;script src=&quot;./node_modules/leaflet/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body style=&quot;height: 100%; margin: 0; overflow: hidden;&quot;&gt;
+    &lt;div id=&quot;map&quot; style=&quot;height: 100%; width: 100%;&quot;&gt;&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script&gt;
+
+    // MarkerのIconをオリジナルの画像に変える方法
+
+    const map = L.map(&#39;map&#39;,{
+        worldCopyJump: true, // 世界地図を移動してもMarkerが自動生成される
+    })
+    .setView([51.5, -0.09], 3);
+
+
+    L.tileLayer(&#39;https://cyberjapandata.gsi.go.jp/xyz/english/{z}/{x}/{y}.png&#39;,
+    {
+        attribution: &#39;Map data &lt;a href=&quot;https://maps.gsi.go.jp/development/ichiran.html&quot; target=&quot;_blank&quot;&gt;国土地理院&lt;/a&gt;&#39;,
+        minZoom:2,
+        maxZoom: 6,    
+    }).addTo(map);
+
+
+    // 1. Original-Icon-Instance
+    const robotamaIcon = L.icon({
+        iconUrl: [&#39;./robotama-icon.png&#39;], // 画像ファイルパス
+        iconSize: [80, 50]  // アイコンサイズ
+    });
+
+    // [ 表示させるアイコンを変更したい場合 ]
+
+        // iconUrl: 画像ファイルパス
+        // iconRetinaUrl: モバイル用画像ファイルパス
+        // iconSize: アイコンのサイズ
+        // iconAnchor: 画像のオフセット位置
+        // popupAnchor: ポップアップの表示位置
+
+    // 2. Marker-Instance に Original-Icon-Instance をセットする！
+    L.marker(
+        [51.5, -0.09], 
+        { icon: robotamaIcon }  // ここで、OriginalアイコンをSetする🔥
+        )
+    .addTo(map)
+    .bindPopup(&#39;ロボ玉万歳！！！.&lt;br&gt; 神聖グンマー帝国、万歳！！.&#39;);
+
+    L.marker([38.9, -77.01], {icon: robotamaIcon}).addTo(map).bindPopup(&#39;アメリカ合衆国-Robotama&#39;);
+
+
+    // openPopup() をすると、Clickしなくても Popupが出現した状態(Open-状態)になる！ =&gt; 1つだけ
+    L.marker([35.68, 139.69], {icon: robotamaIcon}).addTo(map).bindPopup(&#39;日本-Robotama&#39;).openPopup();
+
+    L.marker([-41.289, 174.7], {icon: robotamaIcon}).addTo(map).bindPopup(&#39;ニュージーランド-Robotama&#39;);
+
+
+    // [ 参考・引用 ]
+    // 【JavaScript】LeafLetのマーカーを任意の画像に変換する方法 =&gt; https://cpoint-lab.co.jp/article/201905/9485/
+
+    // Leaflet #010 – マーカーのアイコンを変更 =&gt; https://day-journal.com/memo/leaflet-010/
+
+&lt;/script&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://cpoint-lab.co.jp/article/201905/9485/">【JavaScript】LeafLetのマーカーを任意の画像に変換する方法</a></li><li><a href="https://day-journal.com/memo/leaflet-010/">Leaflet #010 – マーカーのアイコンを変更</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

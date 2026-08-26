@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Linux】 ShellScriptやコマンドで見る &amp;&amp; と || と ; と | それぞれの意味と使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Linux】 ShellScriptやコマンドで見る &amp;&amp; と || と ; と | それぞれの意味と使い方</h1>
+<p class="post-meta">公開: 2023-05-05｜最終更新: 2023-05-05</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、ShellScriptやコマンドで見る、&amp;&amp; と || と ; と | それぞれの意味と使い方についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">&amp;&amp; と || と ; と | それぞれの意味と使い方</h2>
+
+<h3 class="wp-block-heading">「&amp;&amp;」： 複数コマンドをAND演算で実行する</h3>
+
+<p>bashシェルスクリプト上では <code>&amp;&amp;</code> はAND制御演算子です。</p>
+
+<p>指定した左辺のコマンド1が成功したら、右辺のコマンド2を実行してくれます。</p>
+
+<p>次のコマンドでは、Testディレクトリを作成して、Testディレクトリに移動します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir Test && cd Test</code></pre></div>
+
+<h3 class="wp-block-heading">「 ; 」： 成功・失敗に関わらず、コマンドを連続実行する   </h3>
+
+<p><code>&amp;&amp;</code> と <code>;</code>は、コマンドを連続で実行してくれる点では、同じ機能ですが、</p>
+
+<p>&amp;&amp;が成功したら、続くコマンドを実行するのに対して、「 ; 」は成功・失敗に関わらず、コマンドを連続実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ; は成功・失敗に関わらず、コマンドを連続実行する
+mkdi Test; cd Test
+
+# && は成功したら、続くコマンドを実行する
+mkdi Test && cd Test</code></pre></div>
+
+<h3 class="wp-block-heading">「 || 」： 複数コマンドをOR演算で実行する </h3>
+
+<p>bashシェルスクリプト上では<code>||</code>はOR制御演算子です。</p>
+
+<p>指定した左辺のコマンド1が失敗した時に、それに対処する形で右辺のコマンド2を実行できるので、</p>
+
+<p>主にエラー処理を行なう時に使えます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdi Test || echo &#39;ディレクトリ作成失敗&#39;</code></pre></div>
+
+<h3 class="wp-block-heading">「 | 」(パイプ)： コマンドの実行結果を渡して、続く処理を実行する</h3>
+
+<p><code>|</code>(パイプ)とは、Linuxコマンドを使って標準出力された内容(実行結果)を次のコマンドへ橋渡しするために使われるコマンドです。</p>
+
+<p>また、パイプの正式名称は「パイプライン」で、パイプを使った処理のことを「パイプライン処理」と呼ばれます。</p>
+
+<p>次のように、<span class="keiko_blue">左辺のコマンドの出力(実行結果)を右辺のコマンドの入力に渡して、処理をする</span>ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ls -al | tee file.txt && open file.txt</code></pre></div>
+
+<p>teeコマンドは、標準入力からデータを受け取り、それをファイルに書き込みながら同時に標準出力に出力するコマンドです。</p>
+
+<p>上記のSampleCommandでは、次のような処理をしています。</p>
+
+<ol><li><code>ls -al</code>で隠しファイルも含むすべてのディレクトリ・ファイル情報の一覧を出力する。</li>
+
+<li><code>|</code>パイプラインで<code>ls -al</code>の出力結果(実行結果)をteeコマンドに渡す。</li>
+
+<li><code>tee file.txt</code>で、file.txt に保存しながら同時に標準出力をする。</li>
+
+<li>それらの処理が、成功したらfile.txtを開く。</li>
+</ol>
+
+<h3 class="wp-block-heading">&amp;&amp; と || と ; と | の使い方まとめ</h3>
+
+<p>&amp;&amp; と || と ; と | の使い方を表にまとめると次のとおりです。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><th>シンタックス(構文)</th><th>内容</th></tr><tr><td>command1 &amp;&amp; command2</td><td>command1を実行し、返値が0だった場合はcommand2を実行する。</td></tr><tr><td>command1; command2</td><td>command1を実行したあとでcommand2を実行する。</td></tr><tr><td>command1 || command2</td><td>command1を実行し、返値が0ではなかった場合はcommand2を実行する。</td></tr><tr><td>command1 | command2</td><td>| (パイプ)で、command1の実行結果をcommand2に渡す。</td></tr></tbody></table></figure>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/ydah/items/528aefd1a1cab51285c3">【Linux】シェルスクリプトにおける &amp;&amp; と || の違い</a></li>
+
+<li><a href="https://news.mynavi.jp/techplus/article/20181126-728704/">コマンドを組み合わせて実行する方法「;」「&amp;&amp;」「||」</a></li>
+</ol>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">Linux関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09Y49MS88&amp;linkId=8be7cc2c0ae721eadcd2006e6fd8c3ef"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B07SQ67RLG&amp;linkId=26461ec6c75c7983e89d3da1e19c3876"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297122677&amp;linkId=681d39a2064b1be54fd90cd4d46f2d14"></iframe>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

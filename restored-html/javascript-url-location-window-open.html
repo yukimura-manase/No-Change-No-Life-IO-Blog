@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】リンク(URL)を開く3つの方法 | 新規タブや新規ウィンドウでリンクを開く | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】リンク(URL)を開く3つの方法 | 新規タブや新規ウィンドウでリンクを開く</h1>
+<p class="post-meta">公開: 2022-10-12｜最終更新: 2022-10-12</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptでリンク(URL)を開く3つの方法について解説します。</p>
+
+<p>JavaScriptの<strong>windowオブジェクト</strong>を活用すると、</p>
+
+<p>特定の動作の後に違うURLへ遷移させたり、新規タブ・新規ウィンドウでリンクを開くことができます。</p>
+
+<h2>JavaScriptで、リンク(URL)を開く方法（location.hrefとwindow.open()）</h2>
+
+<p>JavaScriptでリンク(URL)を開く実装の際には、<strong>window.location.href</strong>と<strong>window.open() </strong>を使っていきます。</p>
+
+<p>次の3つのような要件の実装をしたいときに役立ちます。</p>
+
+<ol><li>JavaScriptで特定の動作の後に違うURLへ遷移させたい</li><li>JavaScriptで新規タブでリンクを開きたい</li><li>JavaScriptで新規ウィンドウでリンクを開きたい</li></ol>
+
+<h3>window.location.hrefを使って、リンク(URL)を開く</h3>
+
+<p><strong>window.location.href</strong> には、アクセス中のWebページのURLが格納されています。</p>
+
+<p>そんな <strong>window.location.href </strong>に移動したい WebページのURLを代入すれば、ページ遷移ができます。</p>
+
+<p>window.location.href を使って、リンク(URL)を開く実装のSampleは、次のようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h2&gt;location.hrefを使って、リンク(URL)を開く&lt;/h2&gt;
+
+&lt;p&gt;ページ移動・リンクを開くボタン&lt;/p&gt;
+
+&lt;button onClick=&quot;changeLocation()&quot;&gt;遷移する&lt;/button&gt;
+
+&lt;script&gt;
+    // 1. window.location.href には、アクセス中のWebページのURLが格納されている。
+    const url = window.location.href;
+
+    console.log(url);
+
+    // 2. window.location.href に移動したい WebページのURLを代入すれば、ページ遷移できる。
+    function changeLocation() {
+        window.location.href = &quot;https://masanyon.com/&quot;;
+    }
+    
+&lt;/script&gt;</code></pre></div>
+
+<h3>window.open()を使って「新規タブ」でリンクを開く(Webページを開く)</h3>
+
+<p><strong>window.open() </strong>の引数に、開きたいWebページのURLを渡せば、<strong>新規タブでWebページを開く</strong>実装の完了です。</p>
+
+<p>window.open()を使って「新規タブ」でリンクを開く(Webページを開く)実装のSampleは次のようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h2&gt;window.open()を使って「新規タブ」でリンクを開く(Webページを開く)&lt;/h2&gt;
+
+&lt;p&gt;新規タブで、リンクを開く(Webページを開く)ボタン&lt;/p&gt;
+
+&lt;button onClick=&quot;openNewTab()&quot;&gt;New-Tab-Open&lt;/button&gt;
+
+&lt;script&gt;
+    // window.open() の引数に、開きたいWebページのURLを渡せば、新規タブでWebページを開ける。
+    function openNewTab() {
+        window.open(&quot;https://masanyon.com/&quot;);
+    }
+&lt;/script&gt;</code></pre></div>
+
+<h3>window.open()を使って「新規ウィンドウ」でリンクを開く(Webページを開く)</h3>
+
+<p><span class="keiko_blue"><strong>window.open() </strong>の第3引数に「 popup 」を設定すると、新規Windowでリンクを開く</span>ことができます。</p>
+
+<p>window.open()を使って「新規ウィンドウ」でリンクを開く(Webページを開く)実装のSampleは、次のようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h2&gt;window.open()を使って「新規ウィンドウ」でリンクを開く(Webページを開く)&lt;/h2&gt;
+
+&lt;p&gt;新規ウィンドウで、リンクを開く(Webページを開く)ボタン&lt;/p&gt;
+
+&lt;button onClick=&quot;openPopup()&quot;&gt;New-Window-Open&lt;/button&gt;
+
+&lt;script&gt;
+    // window.open() の第3引数に「 popup 」を設定すると、新規Windowでリンクを開くことができます。
+    function openPopup() {
+        window.open(&quot;https://masanyon.com/&quot;,null, &quot;popup&quot;);
+    }
+&lt;/script&gt;</code></pre></div>
+
+<p>また、第3引数の"popup"部分を次のようにすると、新規Windowの幅や高さなどの指定をすることもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h2&gt;window.open()を使って「新規ウィンドウ」でリンクを開く(Webページを開く)&lt;/h2&gt;
+
+&lt;p&gt;新規ウィンドウで、リンクを開く(Webページを開く)ボタン Ver. Width-Height-指定&lt;/p&gt;
+
+&lt;button onClick=&quot;openNewWindow()&quot;&gt;New-Window-Open Ver. Width-Height-指定&lt;/button&gt;
+
+&lt;script&gt;
+    
+    // 新規Windowの幅や高さなどの指定をすることもできます。
+    function openNewWindow() {
+        window.open(&quot;https://masanyon.com/&quot;, null, &quot;top=300, left=500, width=800, height=800&quot;);
+    }
+&lt;/script&gt;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://hataworakuni.net/how-to-open-url-in-javascript">【Javascript】リンク(URL)を開く方法（location.hrefとwindow.open()）</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/API/Window/open">Window.open()</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP入門】define と defined の違いと使い方 | 定数の宣言と確認 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP入門】define と defined の違いと使い方 | 定数の宣言と確認</h1>
+<p class="post-meta">公開: 2022-08-23｜最終更新: 2022-08-23</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの define と defined の違いと使い方について解説して行きます。</p>
+
+<p>ちなみに先に結論から言うと、<span class="keiko_red">define()は定数を宣言するためのメソッド</span>で、<span class="keiko_blue">defined()は定数の存在をCheckするメソッド</span>です。</p>
+
+<h2>define()で定数を定義する</h2>
+
+<p>phpでは、const構文とdefine()のどちらかで定数を定義することができます。</p>
+
+<p>今回は、define()を使った定数の定義と、defined()を使った確認についてみて行きます。</p>
+
+<blockquote class="wp-block-quote"><p>define — 名前を指定して定数を定義する</p><p><strong>define</strong>(string <code>$constant_name</code>, <a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a> <code>$value</code>, bool <code>$case_insensitive</code> = <strong><code>false</code></strong>): bool</p><p>実行時に、名前を指定して定数を定義します。</p><p>[ パラメータ ]</p><p>1. <strong>constant_name</strong></p><p>定数の名前</p><p>2. <strong>value</strong></p><p>定数の値です。</p><p>PHP 5 では、<code>value</code> は スカラー値 (int、 float、string、bool あるいは <strong><code>null</code></strong>) でなければいけません。</p><p>PHP 7 では配列を使うこともできます。</p><p>3. <strong>case_insensitive</strong></p><p><strong><code>true</code></strong> を指定すると、定数は大文字小文字を区別しないようになります。</p><p> デフォルトでは大文字小文字を区別します。</p><p>つまり <code>CONSTANT</code> と <code>Constant</code> は別の値を表すわけです。</p><p>大文字小文字を区別しない定数を定義するのは、 PHP 7.3.0 以降では推奨されなくなりました。 </p><p>PHP 8.0.0 以降では、<code>false</code> のみを受け入れます。 <code>true</code> を渡すと、警告が発生します。</p><p>定数の名前</p><p>[ 戻り値 ]</p><p>成功した場合に <strong><code>true</code></strong> を、失敗した場合に <strong><code>false</code></strong> を返します。</p><p></p><cite><a href="https://www.php.net/manual/ja/function.define">PHP-Manual: define</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 定数の定義方法 define編 ]
+
+// 1. 基本構文は、define(定数名, Setする値) です。
+define(&#39;CONST_NAME&#39;, &#39;定数&#39;);
+// 定数名は、文字列として定義します。
+
+// 2. 定数を参照する際は、「$」やクオーテーションで囲まず、そのまま定数名を記述する。
+echo CONST_NAME;
+// &lt; 出力結果 &gt; 
+// 定数</code></pre></div>
+
+<h2>defined()で定数が宣言されているのかを確認する</h2>
+
+<p>defined(定数名) で定数の存在を確認できます。返り値は真偽値です。</p>
+
+<blockquote class="wp-block-quote"><p>defined — 指定した名前の定数が存在するかどうかを調べる</p><p><strong>defined</strong>(string <code>$constant_name</code>): bool</p><p>指定した定数が存在し、定義されているかどうかを調べます。</p><p>[ パラメータ ]</p><p><strong>constant_name</strong></p><p>定数名</p><p>[ 戻り値 ]</p><p><code>constant_name</code> で指定した名前の定数が定義されている 場合に <strong><code>true</code></strong>、その他の場合に<strong><code>false</code></strong>を返します。</p><cite>引用元:  <a href="https://www.php.net/manual/ja/function.defined">PHP-Manual: defined</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ defined()で定数の存在を確認 ]
+
+define(&#39;ROBOTAMA&#39;, &#39;ロボ玉&#39;);
+
+// 1. defined(定数名) で定数の存在を確認できる。返り値は真偽値。
+$define_check = defined(&#39;ROBOTAMA&#39;);
+
+// 2. PHPの真偽値は、出力すると「 1 / &#39;&#39; 」になるので、三項演算子で「 true / false 」に変換。
+echo $define_check ? &#39;true&#39; : &#39;false&#39;;
+echo &quot;\n&quot;;
+// &lt; 出力結果 &gt; 
+// true</code></pre></div>
+
+<h2>配列の定数を定義する</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 配列の定数を定義する ]
+
+define(&#39;ROBOTAMA_PRPTOTYPE&#39;, [
+    &#39;ロボ玉試作1号機&#39;,
+    &#39;ロボ玉試作2号機&#39;,
+    &#39;ロボ玉試作3号機&#39;
+]);
+
+echo &#39;最初に開発されたロボ玉は、&#39; . ROBOTAMA_PRPTOTYPE[0] . &#39;です&#39;. &quot;\n&quot;;
+// &lt; 出力結果 &gt; 
+// 最初に開発されたロボ玉は、ロボ玉試作1号機です
+
+define(&#39;ROBOTAMA_PRPTOTYPE_PRICE&#39;, [
+    &#39;ロボ玉試作1号機&#39; =&gt; 1000,
+    &#39;ロボ玉試作2号機&#39; =&gt; 2000,
+    &#39;ロボ玉試作3号機&#39; =&gt; 3000
+]);
+
+foreach (ROBOTAMA_PRPTOTYPE_PRICE as $key =&gt; $value){
+    echo &quot;{$key}のお値段は、{$value}円です！今がお買い得！&quot;. &quot;\n&quot;;
+}
+// &lt; 出力結果 &gt; 
+// ロボ玉試作1号機のお値段は、1000円です！今がお買い得！
+// ロボ玉試作2号機のお値段は、2000円です！今がお買い得！
+// ロボ玉試作3号機のお値段は、3000円です！今がお買い得！</code></pre></div>
+
+<h2>定数の「定義/未定義」を確認する関数を作成</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 定数の「定義/未定義」を確認する関数を作成 ]
+
+define(&#39;ROBOTAMA&#39;, &#39;ロボ玉&#39;);
+
+define(&#39;FROM&#39;, &#39;グンマー帝国&#39;);
+
+// 定数の「定義/未定義」Check-Function
+function DefineCheck (string $val) {
+    if (defined($val)){
+        echo &#39;定義済み&#39; . &quot;\n&quot;;
+    } else {
+        echo &#39;未定義&#39; . &quot;\n&quot;;
+    }
+}
+
+$const_key_check_list = [
+    &#39;ROBOTAMA&#39;,
+    &#39;HAKUTOU&#39;,
+    &#39;FROM&#39;,
+    &#39;MOMO&#39;
+];
+
+foreach ($const_key_check_list as $val) {
+    DefineCheck($val);
+}
+
+// &lt; 出力結果 &gt; 
+// 定義済み
+// 未定義
+// 定義済み
+// 未定義</code></pre></div>
+
+<h2>Sample-Code-全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 定数の定義方法 define編 ]
+
+// 1. 基本構文は、define(定数名, Setする値) です。
+define(&#39;CONST_NAME&#39;, &#39;定数&#39;);
+// 定数名は、文字列として定義します。
+
+// 2. 定数を参照する際は、「$」やクオーテーションで囲まず、そのまま定数名を記述する。
+echo CONST_NAME;
+// 定数
+
+define(&#39;FROM&#39;, &#39;グンマー帝国&#39;);
+
+$robotama = &#39;ロボ玉&#39;;
+
+echo &quot;{$robotama}の出身地は、&quot; . FROM . &quot;\n&quot;;
+// ロボ玉の出身地は、グンマー帝国
+
+
+// [ defined()で定数の存在を確認 ]
+
+define(&#39;ROBOTAMA&#39;, &#39;ロボ玉&#39;);
+
+$define_check = defined(&#39;ROBOTAMA&#39;);
+
+echo $define_check ? &#39;true&#39; : &#39;false&#39;;
+echo &quot;\n&quot;;
+// true
+
+
+// [ 配列の定数を定義する ]
+
+define(&#39;ROBOTAMA_PRPTOTYPE&#39;, [
+    &#39;ロボ玉試作1号機&#39;,
+    &#39;ロボ玉試作2号機&#39;,
+    &#39;ロボ玉試作3号機&#39;
+]);
+
+echo &#39;最初に開発されたロボ玉は、&#39; . ROBOTAMA_PRPTOTYPE[0] . &#39;です&#39;. &quot;\n&quot;;
+// 最初に開発されたロボ玉は、ロボ玉試作1号機です
+
+define(&#39;ROBOTAMA_PRPTOTYPE_PRICE&#39;, [
+    &#39;ロボ玉試作1号機&#39; =&gt; 1000,
+    &#39;ロボ玉試作2号機&#39; =&gt; 2000,
+    &#39;ロボ玉試作3号機&#39; =&gt; 3000
+]);
+
+foreach (ROBOTAMA_PRPTOTYPE_PRICE as $key =&gt; $value){
+    echo &quot;{$key}のお値段は、{$value}円です！今がお買い得！&quot;. &quot;\n&quot;;
+}
+// ロボ玉試作1号機のお値段は、1000円です！今がお買い得！
+// ロボ玉試作2号機のお値段は、2000円です！今がお買い得！
+// ロボ玉試作3号機のお値段は、3000円です！今がお買い得！
+
+
+// [ 定数の「定義/未定義」を確認する関数を作成 ]
+
+// 定数の「定義/未定義」Check-Function
+function DefineCheck (string $val) {
+    if (defined($val)){
+        echo &#39;定義済み&#39; . &quot;\n&quot;;
+    } else {
+        echo &#39;未定義&#39; . &quot;\n&quot;;
+    }
+}
+
+$const_key_check_list = [
+    &#39;ROBOTAMA&#39;,
+    &#39;HAKUTOU&#39;,
+    &#39;FROM&#39;,
+    &#39;MOMO&#39;
+];
+
+foreach ($const_key_check_list as $val) {
+    DefineCheck($val);
+}
+
+// 定義済み
+// 未定義
+// 定義済み
+// 未定義</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.define">PHP-Manual: define</a></li><li><a href="https://www.php.net/manual/ja/function.defined">PHP-Manual: defined</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

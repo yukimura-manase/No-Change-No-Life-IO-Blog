@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】インターセクション型 (intersection型・交差型)を理解する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】インターセクション型 (intersection型・交差型)を理解する</h1>
+<p class="post-meta">公開: 2022-10-26｜最終更新: 2022-10-26</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptのintersection型(交差型)について解説していきます。</p>
+
+<h2>インターセクション型 (intersection type)とは？</h2>
+
+<p>インターセクション型 (intersection type)は、指定した2つのデータの構造をすべて満たす型を作成します。</p>
+
+<p>intersection は「交差点, 交差」と言う意味の英単語です。</p>
+
+<p>以下の説明がわかりやすいです。</p>
+
+<blockquote class="wp-block-quote"><p>考え方はユニオン型と相対するものです。</p><p>ユニオン型が<strong>どれか</strong>を意味するならインターセクション型は<strong>どれも</strong>です。</p><p><span class="keiko_red">言い換えるとオブジェクトの定義を合成させること</span>を指します。</p><p>インターセクション型を作るためには<strong>合成したいオブジェクト同士を&amp;で列挙</strong>します。</p><cite>引用元： <a href="https://typescriptbook.jp/reference/values-types-variables/intersection">『<strong>サバイバルTypeScript</strong>』: インターセクション型 (intersection type)</a></cite></blockquote>
+
+<p>上記にある通り、簡単に言えば<strong>「型の合成」(Merge)</strong>とも言えます。</p>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// [ 交差型 =&gt; intersection型 ]
+
+type RobotamaNanoda = {
+    name: string;
+    purupuruFlag: boolean;
+};
+
+type Weapon = {
+    power: number;
+    skill: string;
+};
+
+// 1. 両方を兼ね備えた型を作成する =&gt; intersection型
+type SuperRobotama = RobotamaNanoda & Weapon;
+
+
+const robotama: RobotamaNanoda = {
+    name: &#39;ロボ玉&#39;,
+    purupuruFlag: true,
+}
+
+const machineGun: Weapon = {
+    power: 20000,
+    skill: &#39;マルチロックオン&#39;,
+}
+
+// 2. 2つのObjectの「key: value」(型指定)を保有するObject
+const ArmedRobotama: SuperRobotama = {
+    name: &#39;ロボ玉&#39;,
+    purupuruFlag: false,
+    power: 20000,
+    skill: &#39;マルチロックオン&#39;,
+}</code></pre></div>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://typescriptbook.jp/reference/values-types-variables/intersection">『<strong>サバイバルTypeScript</strong>』: インターセクション型 (intersection type)</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

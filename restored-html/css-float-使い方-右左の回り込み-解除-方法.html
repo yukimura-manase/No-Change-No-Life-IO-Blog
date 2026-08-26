@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【CSS入門】floatの使い方を理解する | 右・左の回り込みとfloatを解除する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【CSS入門】floatの使い方を理解する | 右・左の回り込みとfloatを解除する方法</h1>
+<p class="post-meta">公開: 2022-10-15｜最終更新: 2022-10-15</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、floatの使い方、右・左の回り込みとfloatを解除する方法について解説します。</p>
+
+<h2>CSSのfloatの使い方を理解する</h2>
+
+<h3>floatとは？</h3>
+
+<p>floatは、<span class="keiko_red">指定した要素を浮動化（浮いた状態）にさせ、右や左に配置</span>することができます。</p>
+
+<p>つまり、<span class="keiko_blue">Block要素を、横並びにするときに「 float 」</span>が役立ちます。</p>
+
+<p>横並びにする際に使用するfloatプロパティの値は、<strong>left</strong>と<strong>right</strong>のどちらかです。</p>
+
+<p>要素を左に寄せたいときは<strong>left</strong>、右に寄せたいときは<strong>right</strong>を使用します。</p>
+
+<h3>要素を左に回り込ませる(左側に横並びになる) [ float: left ]</h3>
+
+<p><strong>[ float: left; ]</strong>を設定すると、縦並びになっていた要素を、<strong>左側から順番に横並びにする</strong>ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>/* [ float: left ] の設定によって、指定された要素は、左に回り込む */
+float: left;</code></pre></div>
+
+<h3>要素を右に回り込ませる(右側に横並びになる) [ float: right ]</h3>
+
+<p><strong>[ float: right; ]</strong>を設定すると、縦並びになっていた要素を、<strong>右側から順番に横並びにする</strong>ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>/* [ float: right ] の設定によって、指定された要素は、右に回り込む */
+float: right;</code></pre></div>
+
+<h3>floatを解除する方法 [ clear: both ]</h3>
+
+<p><strong>floatによる回り込みを解除</strong>するには、回り込む要素に対して<strong>clearプロパティ</strong>を使います。</p>
+
+<p><strong>left</strong>と<strong>right</strong>のどちらも<span class="keiko_red"> [ clear: both; ] でfloat効果を解除</span>することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>/* [ float: right ] と [ float: left ] どちらも解除する  */
+clear: both;</code></pre></div>
+
+<h2>SampleCode全文とHTML実行イメージ</h2>
+
+<p>SampleCodeとHTML実行イメージは、次のとおりです。</p>
+
+<p>Block要素は、横方向に通常積み上がります。</p>
+
+<p>それに対して、<strong>[ float: left; ]</strong> を指定した要素たちは、左側に順に並んでいき、</p>
+
+<p><strong>[ float: right; ]</strong> を指定した要素たちは、右側に順に並んでいきます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/float-sample-1024x360.png" alt="" class="wp-image-1482"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;style&gt;
+
+.box1{
+    background-color: red;
+    width:200px;
+    height:100px;
+}
+.box2{
+    background-color: blue;
+    width:200px;
+    height:100px;
+}
+.box3{
+    background-color: chartreuse;
+    width:200px;
+    height:100px;
+}
+
+.left{
+    /* [ float: left ] の設定によって、指定された要素は、左に回り込む */
+    float: left;
+}
+
+.right{
+    /* [ float: right ] の設定によって、指定された要素は、右に回り込む */
+    float: right;
+}
+
+.clear {
+    /* [ float: right ] と [ float: left ] どちらも解除する  */
+    clear: both;
+}
+
+&lt;/style&gt;
+
+&lt;h2&gt;Block要素は、縦方向に積み上がる&lt;/h2&gt;
+&lt;div class=&quot;box1&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;box2&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;box3&quot;&gt;&lt;/div&gt;
+
+
+&lt;h2&gt;[ float: left; ] Block&lt;/h2&gt;
+&lt;div class=&quot;box1 left&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;box2 left&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;box3 left&quot;&gt;&lt;/div&gt;
+
+
+&lt;h2 class=&quot;right&quot;&gt;[ float: right; ] Block&lt;/h2&gt;
+&lt;div class=&quot;box1 right&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;box2 right&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;box3 right&quot;&gt;&lt;/div&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

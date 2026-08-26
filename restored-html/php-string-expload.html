@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】文字列を指定した文字列で分割する expload関数の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】文字列を指定した文字列で分割する expload関数の使い方</h1>
+<p class="post-meta">公開: 2022-09-19｜最終更新: 2022-09-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、文字列を指定した文字列で分割する expload関数の使い方について解説します。</p>
+
+<h2>expload関数とは？</h2>
+
+<p><span class="keiko_blue">expload関数は、文字列を指定した文字列で分割することができるPHPの関数</span>です。</p>
+
+<blockquote class="wp-block-quote"><p>explode — 文字列を文字列により分割する</p><p><strong>[ 説明 ]</strong></p><p><strong>explode</strong>(string <code>$separator</code>, string <code>$string</code>, int <code>$limit</code> = <strong><code>PHP_INT_MAX</code></strong>): array</p><p>文字列の配列を返します。</p><p>この配列の各要素は、 <code>string</code> を文字列 <code>separator</code> で区切った部分文字列となります。</p><p><strong>[ パラメータ ]</strong></p><p>1. <strong>separator</strong> : 区切り文字列</p><p>2.  <strong>string</strong> : 入力文字列</p><p>3. <strong>limit</strong> : <code>limit</code> に正の値が指定された場合、返される配列には 最大 <code>limit</code> の要素が含まれ、</p><p>その最後の要素には <code>string</code> の残りの部分が全て含まれます。</p><p><strong>[ 戻り値 ]</strong></p><p><code>string</code> の内容を <code>separator</code> で分割した文字列の配列を返します。</p><p>空の文字列 ("") が <code>separator</code> として使用された場合、 <strong>explode()</strong> は <a href="https://www.php.net/manual/ja/class.valueerror.php">ValueError</a> をスローします。 </p><p><code>separator</code> に引数 <code>string</code> に含まれていない値が含まれている場合は、 </p><p><code>limit</code> が負の値なら空の配列、そうでなければ 引数 <code>string</code> を含む配列を返します。 </p><p><code>separator</code> の値が <code>string</code> の最初か最後に現れた場合、</p><p>その位置に応じて、 返される配列の最初か最後に空の配列が追加されます。</p><cite>引用元: <a href="https://www.php.net/manual/ja/function.explode">PHP-Manual: explode</a></cite></blockquote>
+
+<p>URLのPathから一部を取り出したい時などに使えます。</p>
+
+<p><span class="keiko_red">返り値は、指定した</span><span class="keiko_red">区切り</span><span class="keiko_red">文字列(Separator)で分割された string配列</span>です。</p>
+
+<p><span class="keiko_blue">返り値の string配列の中に、指定した区切り文字列(Separator)は含まれないので注意</span>が必要です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 文字列の加工処理メソッド ]
+
+// 1. expload() : 文字列を指定した文字列により分割する。
+
+$url = &quot;https://masanyon.com/php-cast/&quot;;
+
+// 2. 「 / 」を指定して、URL文字列を分割する。
+$result = explode(&#39;/&#39;, $url);
+
+var_export($result);
+// array (
+//     0 =&gt; &#39;https:&#39;,
+//     1 =&gt; &#39;&#39;,
+//     2 =&gt; &#39;masanyon.com&#39;,
+//     3 =&gt; &#39;php-cast&#39;,
+//     4 =&gt; &#39;&#39;,
+//   )</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.explode">PHP-Manual: explode</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】配列の破壊的・非破壊的メソッド一覧と解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】配列の破壊的・非破壊的メソッド一覧と解説</h1>
+<p class="post-meta">公開: 2022-07-04｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptで、配列の「破壊的メソッド/非破壊的メソッド」について解説して行きます。</p>
+
+<h2>配列の破壊的/非破壊的メソッドとは？</h2>
+
+<p>JavaScriptの配列メソッドには、破壊的メソッドと非破壊的メソッドの2種類があります。</p>
+
+<p><span class="keiko_red">破壊的メソッドは、操作する配列を破壊する(変更する)メソッドなので、注意して使う必要があります。</span></p>
+
+<p>たとえば、pushメソッドは破壊的メソッドの1つです。これは、配列末尾に要素を追加します。</p>
+
+<p>すなわち、<span class="keiko_blue">元の配列を書き換える(update)するメソッドだと言えます。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; 破壊的メソッド &gt;
+
+const numList = [ 1, 2, 3, 4 ];
+
+numList.push(&#39;ロボ玉&#39;);
+
+// 操作する配列が、書き変わる(updateされる)
+console.log({numList});
+// numList: (5) [1, 2, 3, 4, &#39;ロボ玉&#39;]</code></pre></div>
+
+<p>それに対して、<span class="keiko_blue">非破壊的メソッドは、操作する配列を破壊しない(変更しない)メソッドです。</span></p>
+
+<p>たとえば、concatメソッドは非破壊的なメソッドです。</p>
+
+<p>これは複数の配列を結合するメソッドです。もとの配列は書き換えず、新しい配列を返します。</p>
+
+<p>すなわち、<span class="keiko_red">元の配列は操作せず、新しい処理結果の作成すると言うことです。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; 非破壊的メソッド Ver.concat() &gt;
+
+const protoTypeRobotama = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+const cats = [&#39;ももちゃん&#39;, &#39;白桃&#39;];
+
+const robotamaAndCats = protoTypeRobotama.concat(cats);
+
+// 実行結果(返り値)は、処理した結果
+console.log({robotamaAndCats});
+// robotamaAndCats: (5) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;, &#39;ももちゃん&#39;, &#39;白桃&#39;]
+
+// 操作する配列を破壊しない！ =&gt; 新しい処理結果を作成する！
+console.log({protoTypeRobotama});
+// protoTypeRobotama: (3) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+console.log({cats});
+// cats: (2) [&#39;ももちゃん&#39;, &#39;白桃&#39;]</code></pre></div>
+
+<h2>破壊的メソッドを安全に使う方法</h2>
+
+<p><span class="keiko_blue">配列の破壊的メソッドを安全に使うには、破壊的操作を行う前に、配列を別の配列にCopyします。</span></p>
+
+<p>配列のCopyには、スプレッド構文や、concat()、slice()などを使います。</p>
+
+<p>Copyした配列に対してなら、破壊的メソッドを使っても思わぬ配列の変更(破壊)が行われずにすみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Arrayに対する破壊的メソッドを安全に使う方法 &gt;
+
+const robotamaArray = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. 破壊的なメソッドを安全に使うためには、Copyする。
+console.log([...robotamaArray].reverse());
+// (3) [&#39;ロボ玉試作3号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作1号機&#39;]
+
+console.log(robotamaArray);
+// (3) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]</code></pre></div>
+
+<h2>破壊的なメソッドの一覧</h2>
+
+<p>破壊的メソッドの方が数は少ない&amp;思わぬ配列操作をしないように、この一覧のメソッドには注意しましょう。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td>メソッド</td><td>操作</td></tr><tr><td>push</td><td>配列の末尾に要素を追加する</td></tr><tr><td>pop</td><td>配列から最後の要素を取り除き、その要素を返す</td></tr><tr><td>shift</td><td>配列から最初の要素を取り除き、その要素を返す</td></tr><tr><td>unshift</td><td>配列の最初に要素を追加する</td></tr><tr><td>splice</td><td>要素を取り除いたり、置き換えたり、新しい要素を追加する</td></tr><tr><td>sort</td><td>配列の要素をソートする</td></tr><tr><td>reverse</td><td>配列の要素を逆順に並び替える</td></tr><tr><td>fill</td><td>開始インデックスから終了インデックスまでのすべての要素を、静的な値に変更した配列を返す</td></tr><tr><td>copyWithin</td><td>サイズを変更せずに、配列の一部を同じ配列内の別の場所にシャローコピーして返す</td></tr></tbody></table><figcaption>引用元：<a href="https://typescriptbook.jp/reference/values-types-variables/array/array-operations">サバイバルTypeScript 配列の破壊的操作</a>(破壊的メソッド一覧)</figcaption></figure>
+
+<h2>非破壊的なメソッドを使用する際のポイント</h2>
+
+<p><span class="keiko_red">非破壊的メソッドを使用する際は、新しい処理結果を作成するので、操作による実行結果(返り値)に注目すれば問題なく扱えるはずです。</span></p>
+
+<h2>まとめ</h2>
+
+<ol><li>JavaScriptの配列メソッドには、破壊的なものと非破壊的なものがある。</li><li>破壊的メソッドは、操作する配列に変更を加える(破壊する)。</li><li>非破壊的メソッドは、操作する配列に変更を加えない(破壊しない)。</li><li>非破壊的メソッドは、実行結果・返り値に注目する！</li><li>破壊的メソッド使う際は、Copyしてから配列操作をすると安全。</li></ol>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/Shokorep/items/929e2e66908eaa915286">[JavaScript] Arrayメソッド破壊・非破壊チートシート</a></li><li><a href="https://typescriptbook.jp/reference/values-types-variables/array/array-operations">サバイバルTypeScript 配列の破壊的操作</a></li><li><a href="https://qiita.com/yamotuki/items/99af49bc3de6dae1b134">JavaScriptでArrayに対する破壊的メソッドを安全に使う方法</a></li><li><a href="https://prograshi.com/language/javascript/mutable-and-immutable/">【JavaScript】破壊と非破壊的処理の違いは何か？どっちがいいのか(使うべき)？変換する方法｜for-ofやspliceの書き換え実例(mutableとimmutableとは何か？)</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+<p></p>
+
+<p></p>
+
+</article>
+</main>
+</body>
+</html>

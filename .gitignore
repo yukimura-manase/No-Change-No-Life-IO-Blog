@@ -4,3 +4,7 @@
 
 # Claude Code（個人ローカル設定は共有しない）
 .claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc

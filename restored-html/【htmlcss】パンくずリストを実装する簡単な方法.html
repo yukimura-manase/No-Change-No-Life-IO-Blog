@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML&amp;CSS】パンくずリストを実装する簡単な方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML&amp;CSS】パンくずリストを実装する簡単な方法</h1>
+<p class="post-meta">公開: 2022-10-10｜最終更新: 2022-10-10</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、パンくずリストを実装する簡単な方法について解説します。</p>
+
+<h2>パンくずリストとは？</h2>
+
+<p>パンくずリストとは、<span class="keiko_blue">Webサイトを閲覧しているユーザーが、現時点でWebサイト上のどの位置にいるかをわかりやすく示す</span>テキストリンクのことです。</p>
+
+<p>用語の由来は、『ヘンゼルとグレーテル』で道に迷わないようにパンくずを落としながら歩いたように、</p>
+
+<p>辿ってきた経路が一目でわかるようになっているのが特徴です。</p>
+
+<p>Webサイト上でよく見るのは、次のような「 > 」区切りのものだと思います。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/pan_list_sample-1-1024x342.png" alt="" class="wp-image-1364"/></figure>
+
+<p>英語だと、ブレッドクラムとか、トピックパスと呼ばれているらしいです。</p>
+
+<blockquote class="wp-block-quote"><p>用語の由来は、童話「ヘンゼルとグレーテル」で、</p><p>森の中で迷わないように<strong>パンくず</strong>を落としながら歩き、帰り道がわかるようにしたという物語である。</p><p> 他に、「ブレッドクラム」「トピックパス」とも呼ばれる。</p><cite>引用元: <a href="https://www.irep.co.jp/knowledge/glossary/detail/id=10188/">パンくずリストとは｜用語集 - アイレップ</a></cite></blockquote>
+
+<p> </p>
+
+<h2>パンくずリストの実装SampleCodeとHTML実行イメージ</h2>
+
+<p>パンくずリストのSampleCodeを実行すると次のような「 > 」区切りのパンくずリストが生成されます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/pan_list_sample-1024x342.png" alt="" class="wp-image-1363"/></figure>
+
+<p>ポイントは、疑似要素「 ::before 」の「 > 」指定の際に「 ~ 」を使っている点です。</p>
+
+<p>「~」で区切ると同階層の後につづく要素に指定したStyleが適用されるので、今回は「li ~ li」にすることで、最初の「li」以降のすべての「li」の前に擬似要素「 > 」が作成されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;style&gt;
+
+ul.breadcrumb {
+    padding: 10px 16px;
+    list-style: none;
+    background-color: #eee;
+}
+
+ul.breadcrumb li {
+    display: inline;
+    font-size: 18px;
+}
+
+/* 疑似要素 */
+ul.breadcrumb li~li::before {
+    padding: 8px;
+    color: black;
+    content: &quot;&gt;&quot;;
+}
+
+ul.breadcrumb li a {
+    color: #0275d8;
+    text-decoration: none;
+}
+
+/* 疑似クラス */
+ul.breadcrumb li a:hover {
+    color: #01447e;
+    text-decoration: underline;
+}
+
+&lt;/style&gt;
+
+&lt;h1&gt;パンくずリストのSample&lt;/h1&gt;
+
+&lt;ul class=&quot;breadcrumb&quot;&gt;
+    &lt;li&gt;&lt;a href=&quot;#gunma&quot;&gt;グンマー帝国&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#capital&quot;&gt;首都&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#maebasi&quot;&gt;前橋市&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#gunmachan&quot;&gt;ぐんまちゃんの家&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.w3schools.com/howto/howto_css_breadcrumbs.asp">How TO - CSS Breadcrumbs</a></li><li><a href="https://public-constructor.com/breadcrumb-navigation-menu/">【HTML&amp;CSS】パンくずリストの作り方を順を追って解説</a></li><li><a href="https://saruwakakun.com/html-css/reference/selector">CSSのセレクタとは？覚えておきたい25種類と書き方</a></li><li><a href="https://www.irep.co.jp/knowledge/glossary/detail/id=10188/">パンくずリストとは｜用語集 - アイレップ</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

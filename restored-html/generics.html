@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript】ジェネリクス(Generics)とは？ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript】ジェネリクス(Generics)とは？</h1>
+<p class="post-meta">公開: 2022-06-25｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptにおけるGenerics(ジェネリクス)の使い方について解説して行きます。</p>
+
+<h2>Generics(ジェネリクス)とは何か？</h2>
+
+<p>Generics(ジェネリクス)を使用すると<strong>「型の安全性とコードの共通化を両立する」</strong>ことができます。</p>
+
+<p>迷えるTypeScript-Beginnerのバイブルである『サバイバルTypeScript』では次のように記述されています。</p>
+
+<blockquote class="wp-block-quote"><p>コードの共通化と型の安全性の両方を達成するにはどうしたらいいのでしょうか？</p><p>ここで、役に立つのがジェネリクスです。</p><p>ジェネリクスの発想は実はとてもシンプルで、「型も変数のように扱えるようにする」というものです。</p><cite>引用元：<a href="https://typescriptbook.jp/reference/generics">サバイバルTypeScript: ジェネリクス (generics)</a></cite></blockquote>
+
+<p>この<span class="keiko_red">「型も変数のように扱えるようにする」と言うのが、Genericsの特徴</span>です。</p>
+
+<p>Genericsとは、「汎用」と言う意味の英単語です。</p>
+
+<p><span class="keiko_blue">プログラミングにおけるGenericsは「型とそれを使用した処理を汎用的に使い回せるようにしたもの」</span>だと言えます。</p>
+
+<p>このように処理などを「汎用化」して、使い回せるようにすると、同じような記述をGenericsにまとめることができて、Code量を削減することができるというメリットがあります。</p>
+
+<p>TypeScript以外にも、C#やJavaといった言語もGenericsを搭載しています。</p>
+
+<p><span class="keiko_green">TypeScriptにおけるGenericsは「抽象的」な「型引数」を使用して、「実際に利用されるまで型が確定しない」クラス・関数・インターフェイスを実現する為に使用されます。</span></p>
+
+<p>つまり、「抽象化」することでInterface(窓口)としては「汎用化」して、「具体的な型」がParameterとして渡ってくることで、初めて中身の処理も「具体化」されるといった特徴を持っています。</p>
+
+<p>それでは、Sample-Codeを観て行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// [ Generics の簡単な具体例(関数編) ]
+
+// number型-専用-Function
+function test(arg: number): number {
+    return arg;
+}
+
+// string型-専用-Function
+function test2(arg: string): string {
+    return arg;
+}
+
+test(1); //=&gt; 1
+test2(&quot;文字列&quot;); //=&gt; 文字列
+
+// 1. 上記2つのFunctionは、扱うデータの「型」が違うだけで構造的には一緒です。
+
+// 2. このような構造が共通の処理は、Genericsにしましょう！
+
+// 3. Generics Ver.Function
+function GenericsTest&lt;T&gt;(arg: T): T {
+  return arg;
+}
+
+// 4. 呼び出す時に、「型引数」に「具体的」な型を渡す(型を決定する)
+GenericsTest&lt;number&gt;(1); // 1
+GenericsTest&lt;string&gt;(&quot;ももちゃん&quot;); // ももちゃん
+
+// 5. Genericsでも型推論ができるので、引数から型が明示的にわかる場合は省略が可能
+GenericsTest(&quot;白桃&quot;); // 白桃
+
+// &lt; まとめ &gt;
+// Genericsでは抽象的な型引数&lt;T&gt;を関数に与え、実際に利用されるまで型が確定しない関数を作成しています。</code></pre></div>
+
+<h2>TypeScriptでのGenerics-基本構文</h2>
+
+<p>ここで一度、TypeScriptにおけるGenericsの基本構文を確認しましょう。</p>
+
+<p><span class="keiko_red">Genericsでは、Function, Class, interfaceなど のObject-構造に対して、&lt; 型引数 &gt; の形で「抽象化したParameter」を設定することができます。</span></p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Generics の基本構文</span><pre><code>Object&lt;型引数> { 処理を記述 }
+
+Function, Class, interfaceなど Object-構造に対して、&lt;型引数>を設定して、処理内で使用することができる。</code></pre></div>
+
+<h2>複数の型引数を定義するPattern</h2>
+
+<p>Genericsでは、複数の型引数を使用することも可能です。</p>
+
+<p><span class="keiko_blue">抽象的な型引数の設定なので、慣習的にT(Type), U(Use), P(Param)などの大文字アルファベットを使用することが多いようです。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// [ 複数の型引数を定義する ]
+
+function MultiGenerics&lt;T, U, P&gt;(arg1:T, arg2: U, arg3: P): P {
+  return arg3;
+}
+
+//※ Genericsでも型推論ができるので、引数から型が明示的にわかる場合は省略が可能
+MultiGenerics({robotama: &#39;ロボ玉&#39;}, true, &#39;ロボ玉試作1号機&#39;); // ロボ玉試作1号機</code></pre></div>
+
+<h2>Genericsの簡単な具体例(クラス編)</h2>
+
+<p>Generic関数の様に &lt; 型引数 &gt; を渡す事で、クラスもGenerics化する事が可能です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// [ Genericsの簡単な具体例(クラス編) ]
+
+// 1. 型引数Tはメソッドの返り値の型や、引数の型として、クラスを通して使用されている事が見てとれます。
+class GenericsClass&lt;T&gt; {
+  item: T;
+
+  constructor(item: T) {
+    this.item = item;
+  }
+
+  getItem(): T {
+    return this.item;
+  }
+}
+
+const strObj = new GenericsClass&lt;string&gt;(&quot;Generics-Type-ロボ玉&quot;);
+console.log(strObj.getItem()); // Generics-Type-ロボ玉
+
+const numObj = new GenericsClass&lt;number&gt;(12);
+console.log(numObj.getItem()); //  12</code></pre></div>
+
+<h2>Genericsの簡単な具体例(インターフェイス編)</h2>
+
+<p>TypeScriptのInterfaceでもGenericを使用する事が可能です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// [ Genericsの簡単な具体例(インターフェイス編) ]
+
+interface KeyValue&lt;T, U&gt; {
+    key: T;
+    value: U;
+}
+
+const obj: KeyValue&lt;string, number&gt; = { key: &quot;ももちゃん&quot;, value: true }
+
+console.log(obj); // {key: &quot;ももちゃん&quot;, value: true}</code></pre></div>
+
+<h2>Genericsの型引数に制約をかける</h2>
+
+<p>ここまで紹介したGenericの型引数はどんな型の引数も受け入れてきました。</p>
+
+<p>しかし、<span class="keiko_green">「引数で受け入れる値を特定の型のみに制限したい場合」</span>もあります。</p>
+
+<p>例えば下記の例ではargのnameというプロパティを取得しようとしていますが、全ての型がnameを持つ訳ではないので、コンパイラが警告を出しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>function getName&lt;T&gt;(arg: T): string {
+  return arg.name; //　Error-Occur: Property &#39;name&#39; does not exist on type &#39;T&#39;.
+}
+// argの型はこの時点でnameを持つか不明なので、コンパイラは警告を出す。</code></pre></div>
+
+<p>次の様に書くことで「型引数はextendsで指定したインタフェースを満たす型でなければならない」ということを指定する事ができます。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Genericsに制約をかける</span><pre><code>「 型引数 extends 実体のある型 」</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// [ 型引数に制約を付ける ]
+
+interface argTypes {
+    name: string;
+}
+
+// 1.「 型引数 extends 実体のある型 」=&gt; 「型引数に制約を入れる」ことができる！
+function GenericsGetName&lt;T extends argTypes&gt;(arg: T): string {
+    return arg.name;
+}
+
+GenericsGetName({ name: &quot;ロボ・ロボ玉&quot; });</code></pre></div>
+
+<p>以上、Genericsの解説でした。</p>
+
+<p>Genericsを活用して、Code量を最適化して行きましょう！</p>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>参考・引用</h2>
+
+<p>1. <a href="https://qiita.com/k-penguin-sato/items/9baa959e8919157afcd4">【TypeScript】Generics(ジェネリクス)を理解する</a></p>
+
+<p>2. &nbsp;<a href="https://future-architect.github.io/typescript-guide/generics.html">仕事ですぐに使えるTypeScript: ジェネリクス</a></p>
+
+<p>3. <a href="https://typescriptbook.jp/reference/generics">サバイバルTypeScript: ジェネリクス (generics)</a></p>
+
+<h2>最近の投稿</h2>
+
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+</article>
+</main>
+</body>
+</html>

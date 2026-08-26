@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Web開発】HTTP通信とは？HTTPステータスコードとは？HTTP通信の仕組みと要点整理 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Web開発】HTTP通信とは？HTTPステータスコードとは？HTTP通信の仕組みと要点整理</h1>
+<p class="post-meta">公開: 2022-09-24｜最終更新: 2022-11-17</p>
+<article>
+ <p id="block-1149e998-3a89-47ce-a123-78b2d580824d">こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p id="block-bd4c7af4-de24-4e37-8e47-460eb50aa4c7">今回は、Web開発のエンジニアなら知っておきたい、HTTP通信やHTTPステータスコードについて解説していきます。</p>
+
+<h2>HTTP通信とは？</h2>
+
+<p><strong>HTTP(Hypertext Transfer Protocol)</strong>とは<span class="keiko_blue">「Webクライアント」と「Webサーバー」がWeb上で情報をやり取りするためのプロトコル(通信ルール)</span>です。</p>
+
+<p>そして、そのHTTPプロトコルを使った通信を「HTTP通信」と言います。</p>
+
+<p>つまり、HTTP通信は「Webクライアント」と「Webサーバー」がWeb上で情報をやり取り(通信)することです。</p>
+
+<p>HTTP通信では、<span class="keiko_blue">1つの要求（リクエスト）には1つの応答（レスポンス）を返すルール</span>になっています。</p>
+
+<p>元々は「Hypertext」(HTML)をやり取りするためのProtocol(通信ルール)でしたが、</p>
+
+<p>そのシンプルさから、今では「REST-API」などのAPI実装時の通信プロトコルとしても採用されています。</p>
+
+<p>次の説明が、とてもわかりやすいので引用します。</p>
+
+<blockquote class="wp-block-quote"><p><span class="keiko_blue">HTTP(Hypertext Transfer Protocol)</span>とは、</p>
+
+<p>WebサーバとWebブラウザの間で、Web情報をやりとりするためのプロトコル（通信規則）です。</p>
+
+<p></p>
+
+<p>私たちが普段、ホームページで情報収集したり、ブログを読んだりする時、</p>
+
+<p>このHTTPを使ってサーバとクライアント（ユーザ）間でやり取りが行われます。</p>
+
+<p></p>
+
+<p>HTTPの特徴の1つは動作がとてもシンプルな点です。</p>
+
+<p>情報のやり取りは常に、クライアント（Webブラウザなど）が要求を出し、サーバが応答を返します。</p>
+
+<p></p>
+
+<p>1つの要求（リクエスト）には1つの応答（レスポンス）を返すルールになっていて、</p>
+
+<p>どちらかが多くなることはありません。</p>
+
+<p></p>
+
+<p>また、以前に何を要求したかで応答が変わることなく、</p>
+
+<p>同じ条件ならば、ある要求に対する応答は常に同じものになります。</p>
+
+<p></p>
+
+<p>HTTPは完結で素直な特性を持つことから、WebサーバとWebブラウザ間のやり取り以外に、</p>
+
+<p>スマホやアプリからのサーバ機能呼び出しや、サーバ間のサービス呼び出しなどに幅広く使われており、</p>
+
+<p>主に「REST API」に関係する事項で、</p>
+
+<p>アプリケーション開発時にプログラムが持つ機能を呼び出す場合に利用されます。</p>
+
+<p></p>
+<cite>引用元: <a href="https://www.itmanage.co.jp/column/about-http-https/">HTTPとは？HTTPSとの違いをサイト移行で実施するリダイレクト設定などをもとに解説</a></cite></blockquote>
+
+<h3>HTTP通信のHTTPリクエストとHTTPレスポンスをざっくりと理解する</h3>
+
+<p>HTTP通信の処理フローをざっくりと理解するのが大事です。</p>
+
+<p>HTTP通信は「Webクライアント」と「Webサーバー」がWeb上で情報をやり取り(通信)することです。</p>
+
+<p><span class="keiko_red">HTTP通信のやり取り(通信)は、1つのリクエストとそれに対する1つのレスポンスと言うシンプルなやり取り</span>です。</p>
+
+<p>①「Webクライアント」から「Webサーバー」に送信されるデータを<strong>「HTTPリクエスト」</strong>と言います。</p>
+
+<p>②「Webサーバー」から「Webクライアント」に送信されるデータを<strong>「HTTPレスポンス」</strong>と言います。</p>
+
+<p>次の図がわかりやすいです。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/about-http-1024x313.png" alt="" class="wp-image-1185"/><figcaption class="wp-element-caption">引用元: <a href="https://www.itmanage.co.jp/column/about-http-https/">HTTPとは？HTTPSとの違いをサイト移行で実施するリダイレクト設定などをもとに解説</a></figcaption></figure>
+
+<p>もう少し細かく分けると、次のようにHTTP通信のフローは、4つに分割できます。</p>
+
+<ol><li>Client側が<strong>HTTPリクエスト</strong>を送信する。</li>
+
+<li>Server側が<strong>HTTPリクエスト</strong>を受信&amp;処理をする。</li>
+
+<li>Server側が<strong>HTTPレスポンス</strong>を送信する。</li>
+
+<li>Client側が<strong>HTTPレスポンス</strong>を受信&amp;処理をする。</li>
+</ol>
+
+<p><strong>超高速で軽量な素晴らしいホームページ</strong>である<a href="http://abehiroshi.la.coocan.jp/" target="_blank" rel="noreferrer noopener">『阿部 寛のホームページ』</a>を事例に具体化してみましょう。</p>
+
+<ol><li>ブラウザのアドレスバーに<a href="http://abehiroshi.la.coocan.jp/">『阿部 寛のホームページ』</a>のアドレス(http://abehiroshi.la.coocan.jp/)を入力する。</li>
+
+<li>Web-Server(Apacheなど)が「http://abehiroshi.la.coocan.jp/」のRequestを受信してHTMLを発見する。</li>
+
+<li>Web-Serverは、ブラウザにResponse情報としてHTMLを送信する。</li>
+
+<li>ブラウザは、HTML情報を受信して、それを画面に表示する。</li>
+</ol>
+
+<h2>HTTPステータスコードとは？</h2>
+
+<p><strong>HTTPステータスコード</strong>とは、<span class="keiko_blue">HTTPリクエストに対するサーバー処理の結果を表す3桁の番号</span>です。</p>
+
+<h3>HTTPステータスコードの分類と概要を理解する</h3>
+
+<p>HTTPステータスコードには、次の5つの分類があります。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td>HTTPステータスコード番号</td><td>コードの概要</td></tr><tr><td>100番台</td><td>情報レスポンス(処理中)</td></tr><tr><td>200番台</td><td>成功レスポンス</td></tr><tr><td>300番台</td><td>リダイレクション</td></tr><tr><td>400番台</td><td>クライアントエラー</td></tr><tr><td>500番台</td><td>サーバーエラー</td></tr></tbody></table><figcaption class="wp-element-caption">【 HTTPステータスコードの分類と概要 】</figcaption></figure>
+
+<p>上記のように、200番台なら成功や、400番台ならクライアント側でエラー、500番台ならサーバー側でエラーなど</p>
+
+<p><span class="keiko_red">何番台のステータスコードかでHTTP通信の状態がわかる</span>ようになっています。</p>
+
+<p>それでは、Web制作やWeb開発でよく見かけるステータスコードをいくつか紹介していきます。</p>
+
+<h3>HTTP 200番台 成功レスポンス</h3>
+
+<p><strong>HTTPステータスコード200番台は、クライアントからのリクエストが正常に受付されたことを示すステータスコードです。</strong></p>
+
+<figure class="wp-block-table"><table><thead><tr><td>ステータスコード</td><td>状態</td><td>概要</td></tr></thead><tbody><tr><td>200 OK</td><td>正常</td><td>リクエストが成功したこと</td></tr><tr><td>201 Created</td><td>正常</td><td>リクエストが成功し、新たなリソースが作成されたこと</td></tr><tr><td>202 Accepted</td><td>正常</td><td>リクエストは受理されたが、処理が完了していないこと</td></tr></tbody></table></figure>
+
+<h3>HTTP 300番台 リダイレクションメッセージ</h3>
+
+<p><strong>HTTPステータスコード300番台は、「リダイレクト」が発生した際に表示されるステータスコードです。</strong></p>
+
+<figure class="wp-block-table"><table><thead><tr><td>ステータスコード</td><td>状態</td><td>概要</td></tr></thead><tbody><tr><td>300 Multiple Choice</td><td>正常</td><td>リクエストに対してレスポンスが複数あること</td></tr><tr><td>301 Moved Permanently</td><td>正常</td><td>リクエストされたリソースのURLが恒久的に変更されたこと</td></tr><tr><td>302 Found</td><td>正常</td><td>リクエストされたリソースのURLが一時的に変更されたたこと</td></tr></tbody></table></figure>
+
+<h3>HTTP 400番台 クライアントエラーレスポンス</h3>
+
+<p><strong>HTTPステータスコード400番台は、「クライアントエラー」が出たときに表示されるステータスコードです。</strong></p>
+
+<figure class="wp-block-table"><table><thead><tr><td>ステータスコード</td><td>状態</td><td>概要</td></tr></thead><tbody><tr><td>400 Bad Request</td><td>エラー</td><td>リクエストが不正であること</td></tr><tr><td>401 Unauthorized</td><td>エラー</td><td>ログインが必要なページなどでアクセス権が無いこと</td></tr><tr><td>403 Forbidden</td><td>エラー</td><td>特定IPのみからアクセスできるページなどでアクセス権が無いこと</td></tr><tr><td>404 Not Found</td><td>エラー</td><td>リクエストされたリソースがないこと</td></tr><tr><td>405 Method Not Allowed</td><td>エラー</td><td>許可されていないHTTPメソッドであること</td></tr><tr><td>413 Payload Too Large</td><td>エラー</td><td>リクエストのサイズが上限を超えていること</td></tr></tbody></table></figure>
+
+<h3>HTTP 500番台 サーバーエラーレスポンス</h3>
+
+<p><strong>HTTPステータスコード500番台は、「サーバーエラー」が出たときに表示されるステータスコードです。</strong></p>
+
+<figure class="wp-block-table"><table><thead><tr><td>ステータスコード</td><td>状態</td><td>概要</td></tr></thead><tbody><tr><td>500 Internal Server Error</td><td>エラー</td><td>サーバーで何らかのエラーが起きたこと</td></tr><tr><td>502 Bad Gateway</td><td>エラー</td><td>ゲートウェイまたはプロキシで何らかのエラーが起きたこと</td></tr></tbody></table></figure>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./html-hypertext-hyperlink-markup-lang.html
+</div><figcaption class="wp-element-caption">【 HTMLとは？ ハイパーテキストとハイパーリンクの意味 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-command-curl.html
+</div><figcaption class="wp-element-caption">【 curlコマンドの使い方 Get・Post・REST-APIとの通信 】</figcaption></figure>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="./html-hypertext-hyperlink-markup-lang.html">【HTML入門】HTMLとは？ハイパーテキストとハイパーリンクの意味とマークアップとマークダウンの違いを解説</a></li>
+
+<li><a href="https://www.itmanage.co.jp/column/about-http-https/">HTTPとは？HTTPSとの違いをサイト移行で実施するリダイレクト設定などをもとに解説</a></li>
+
+<li><a href="http://abehiroshi.la.coocan.jp/">『阿部 寛のホームページ』</a></li>
+
+<li><a href="https://www.seohacks.net/blog/1147/">【よく見るものを解説】HTTPステータスコードとは？コード番号別に詳しく解説</a></li>
+
+<li><a href="https://www.rail-c.com/%E3%82%88%E3%81%8F%E4%BD%BF%E3%81%86http%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%89%E3%81%BE%E3%81%A8%E3%82%81/">よく使うHTTPステータスコードまとめ</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

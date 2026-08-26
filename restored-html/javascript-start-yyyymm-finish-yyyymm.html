@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで開始年月(yyyymm)と終了年月の間の年と月のListを自動作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで開始年月(yyyymm)と終了年月の間の年と月のListを自動作成する方法</h1>
+<p class="post-meta">公開: 2023-02-07｜最終更新: 2023-02-07</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで開始年月(yyyymm)と終了年月の間の年と月のListを自動作成する方法について解説していきます。</p>
+
+<h2>開始年月(yyyymm)と終了年月の間の年と月のListを自動作成する</h2>
+
+<p>開始年月と終了年月(yyyymmの形)の情報から年月のデータセットを作成するSampleCodeを2つ紹介します。</p>
+
+<p>1つは順々にfor文で処理するバージョンで、もう1つは関数にまとめたバージョンです。</p>
+
+<h3>開始年月(yyyymm)と終了年月の間の年と月のListを作成する処理</h3>
+
+<p>処理のポイントは、次の4点です。</p>
+
+<ol><li>開始年月と終了年月のデータ(yyyymmの形)から年・月を分離して取得する。</li>
+
+<li>開始年月のデータから開始年 &amp; 開始月のデータセットを作成する。</li>
+
+<li>開始年と終了年の間の年のデータセットを作成する。</li>
+
+<li>終了年月ののデータから終了年 &amp; 終了月のデータセットを作成する。</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="Yyyymm.js" data-lang="JavaScript"><code>// [ JavaScriptで開始年月(yyyymm)と終了年月の間の年と月のListを自動作成する ]
+
+// 1. min:yyyymm, max: yyyymm
+let yyyyMmData = {min: &#39;202207&#39;, max: &#39;202508&#39;};
+
+const yyyyMmList = [];
+
+// 2. 開始年 & 開始月
+const startYear = yyyyMmData.min.substring(0, 4);
+let startMonth = Number(yyyyMmData.min.substring(4, 6));
+
+// 3. 終了年 & 終了月
+const lastYear = yyyyMmData.max.substring(0, 4);
+let lastMonth = Number(yyyyMmData.max.substring(4, 6));
+
+// 5. 開始年のData作成
+let startYearMonthData = {year: &#39;&#39;, month: []};
+startYearMonthData.year = startYear;
+// startMonthから始まって、その年の12月までの Monthを投入する
+// 12以上になったらループ終了(12まではtrue)
+for (let month = startMonth; month &lt;= 12; month++ ) {
+  startYearMonthData.month.push(month);
+}
+yyyyMmList.push(startYearMonthData);
+
+// 6. 開始年と終了年の間の年のData作成
+// 1月から12月までのListを作成する
+for (let year = Number(startYear) + 1; year &lt; Number(lastYear); year++) {
+    let yearMonthData = {year: &#39;&#39;, month: []}; // 初期化処理
+    yearMonthData.year = String(year);
+    for (let month = 1; month &lt;= 12; month++ ) {
+        yearMonthData.month.push(month);
+    }
+    yyyyMmList.push(yearMonthData);
+}
+
+// 7. 終了年のData作成
+let lastYearMonthData = {year: &#39;&#39;, month: []};
+lastYearMonthData.year = lastYear;
+for (let month = 1; month &lt;= lastMonth; month++ ) {
+    lastYearMonthData.month.push(month);
+}
+yyyyMmList.push(lastYearMonthData);
+
+
+console.log({yyyyMmList});</code></pre></div>
+
+<h3>JavaScriptで開始年月(yyyymm)と終了年月の間の年と月のListを作成する関数</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="YyyymmCreate.js" data-lang="JavaScript"><code>// [ JavaScriptで開始年月(yyyymm)と終了年月の間の年と月のListを自動作成する ]
+
+// 1. min:yyyymm, max: yyyymm
+let yyyyMmData = {min: &#39;202207&#39;, max: &#39;202508&#39;};
+
+const yyyyMmList = [];
+
+// 2. 開始年 & 開始月
+const startYear = yyyyMmData.min.substring(0, 4);
+let startMonth = Number(yyyyMmData.min.substring(4, 6));
+
+// 3. 終了年 & 終了月
+const lastYear = yyyyMmData.max.substring(0, 4);
+let lastMonth = Number(yyyyMmData.max.substring(4, 6));
+
+// 4. createYyyyMmData (年, 開始月, 終了月) =&gt; 実行結果: { year: string; month: number[] }[]
+function createYyyyMmData (year, startMonth, lastMonth) {
+    let yearMonthData = {year: &#39;&#39;, month: []};
+    yearMonthData.year = String(year);
+    let limit = Number((lastMonth ? lastMonth : 12));
+    for (let month = startMonth; month &lt;= limit; month++ ) {
+        yearMonthData.month.push(month);
+    }
+    return yearMonthData;
+}
+
+// 5. 開始年のData作成
+yyyyMmList.push(createYyyyMmData(startYear, startMonth, 12));
+
+// 6. 開始年と終了年の間の年のData作成
+for (let year = Number(startYear) + 1; year &lt; Number(lastYear); year++) {
+    yyyyMmList.push(createYyyyMmData(year, 1, 12));
+}
+
+// 7. 終了年のData作成
+yyyyMmList.push(createYyyyMmData(lastYear, 1, lastMonth));
+
+console.log(&#39;yyyyMmList&#39;, yyyyMmList);
+</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>別々のdocker-compose.yml で作成された DockerコンテナをNetwork接続する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">別々のdocker-compose.yml で作成された DockerコンテナをNetwork接続する方法</h1>
+<p class="post-meta">公開: 2023-05-08｜最終更新: 2023-05-08</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、別々のdocker-compose.yml で作成された DockerコンテナをNetwork接続する方法について解説します。</p>
+
+<h2 class="wp-block-heading">別々のdocker-compose.yml で作成された DockerコンテナをNetwork接続する方法</h2>
+
+<p>今回は、以前に作成した<span class="keiko_blue">2つのDocker Compose環境で作成したDocker Container間で通信する方法を確立</span>させたいと思います。</p>
+
+<p>つまり、<strong>FrontEndApp</strong> の Container と <strong>BackEnd-API</strong> の Container、この2つの Docker Compose 間の Container で通信ができるようにしていきます。</p>
+
+<p><strong>[ FrontEndApp ]</strong></p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-react-typescript-env.html
+</div></figure>
+
+<p><strong>[ BackEnd-API ]</strong></p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-python-flask-env-dockerfile-dockercompose.html
+</div></figure>
+
+<h3 class="wp-block-heading">前提知識： Docker Compose内のContainerは、自動でNetwork接続ができる</h3>
+
+<p><span class="keiko_blue">Docker Composeで作成したContainer同士は、Defaul</span><span class="keiko_blue">t</span><span class="keiko_blue">で同じ Docker Network に自動で接続されます。</span></p>
+
+<p>これにより、Docker Composeファイル内で定義されたサービス間で簡単に通信することができます。</p>
+
+<p>つまり、Docker Composeを使用する場合、Container同士のNetwork接続は自動的に行われるため、</p>
+
+<p>通常は、ユーザーが追加の設定を行う必要はありません。</p>
+
+<p>ただし、ポートマッピングなど<span class="keiko_red">外部から、Docker Compose環境内の Docker Containerに接続する設定が必要な場合は、Docker Composeファイルで明示的に設定する</span>必要があります。</p>
+
+<h3 class="wp-block-heading">Dockerでは、独自のNetworkを作成することができる</h3>
+
+<p>Dockerでは、独自のNetworkを作成することができます。</p>
+
+<p>もちろん、Docker Composeでも、先述のDefaultのネットワーク以外に、独自の Docker Network を作成することもできます。</p>
+
+<p>ただ、ユーザー定義のNetworkを作成する場合、各サービス・Containerを手動で、Docker Network に接続する必要があります。</p>
+
+<p>今回は、複数のDocker Compose間の Container で通信をしたいので、共通のネットワークを追加する必要があります。</p>
+
+<h3 class="wp-block-heading">Docker Compose 間で、通信するための共通のネットワークを作成する</h3>
+
+<p>Docker Compose 間で、通信するための共通の Network を作成しておきます。</p>
+
+<p><code>docker network create</code> コマンドで、独自のNetworkを作成することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network create insta_word_cloud_app_network</code></pre></div>
+
+<h3 class="wp-block-heading">Docker Network の作成を確認する</h3>
+
+<p><code>docker network ls</code> コマンドで、Docker Network の一覧を確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network ls     
+
+## [ 実行結果 ] ##                            
+NETWORK ID     NAME                           DRIVER    SCOPE
+6905ce02f3e1   bridge                         bridge    local
+7d0ac1503226   docker-practice-network        bridge    local
+7d2a0edfd235   flask-api_default              bridge    local
+a99e9af11f39   host                           host      local
+026def818f56   insta_word_cloud_app_default   bridge    local
+83e651bc9f6c   insta_word_cloud_app_network   bridge    local</code></pre></div>
+
+<h3 class="wp-block-heading">Docker Compose に Network設定を追加する</h3>
+
+<p>それでは、<span class="keiko_blue">2つのDocker Compose環境(<code>docker-compose.yml</code>)に独自の Network設定を追加</span>していきます。</p>
+
+<p>今回は、<code>insta_word_cloud_app_network</code>という名前のユーザー定義の独自_Networkを作成していきます。</p>
+
+<p>まずは、<strong>FrontEndApp</strong> の<code>docker-compose.yml</code>から設定を追加していきます。</p>
+
+<p><strong>[ FrontEndApp の docker-compose.yml ]</strong></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="docker-compose.yml" data-lang="Bash"><code># versionは、3系
+version: &#39;3&#39;
+# Serviceを設定する
+services:
+  # Service名は、自由に決めていい
+  frontend:
+    # DockerfileまでのPath
+    build: .
+    # 環境変数を定義する
+    environment:
+      # Node.jsのグローバル変数: 開発用途なのでdevelopmentを指定
+      - NODE_ENV=development
+    # ホストマシン:コンテナ =&gt; ファイルを共有するための設定
+    volumes:
+      - ./:/usr/src/app
+    # Dockerコンテナ内で実行されるコマンドを指定する
+    command: sh -c &#39;cd frontend && yarn start&#39;
+    # ホストマシンPort番号:コンテナのPost番号
+    ports:
+      - 8001:3000
+    # CLI画面の操作をできるようにする
+    tty: true
+    # Containerが接続するNetworkを定義
+    networks:
+        # Default_Network
+        - default
+        # ユーザー定義の独自_Network
+        - insta_word_cloud_app_network
+# servicesと同じ階層(レベル)で、networks という項目を設定
+# Docker Compose環境が接続するNetworkを追加する
+networks:
+  insta_word_cloud_app_network:
+    # Networkの名前
+    name: insta_word_cloud_app_network
+    # external: true はdocker-composeで管理されていない外部のネットワークという意味
+    external: true</code></pre></div>
+
+<p>追加した Network関連の設定ポイントをまとめると、次のとおりです。</p>
+
+<ol><li><code>services</code>と同じ階層(レベル)に<code>networks</code>という項目を追加します。<ul><li>ここに、<span class="keiko_blue">Docker Compose環境が接続するNetworkを追加定義</span>します。</li>
+
+<li>external: true はdocker-composeで管理されていない外部のネットワークという意味です。</li>
+</ul>
+</li>
+
+<li><code>services</code>で定義した<code>frontend</code>の Container設定内に<code>networks</code>を追加します。<ul><li>ここに、<span class="keiko_red">Containerが接続するNetworkを追加定義</span>します。</li>
+
+<li>ユーザー定義の独自_Networkである<code>insta_word_cloud_app_network</code>を追加します。</li>
+</ul>
+</li>
+</ol>
+
+<p><code>docker-compose.yml</code>では、一番上位の階層(レベル)に<code>networks</code>という項目を追加することができます。</p>
+
+<p>ここに、Docker Compose環境が接続するNetworkを追加します。</p>
+
+<p>この項目を追加しなければ、自動でdefaultのネットワークだけが接続されます。</p>
+
+<p>ただ、ユーザー定義の独自Networkを設定したい場合は、この<code>networks</code>という項目を追加して接続するNetwork設定を追加していきます。</p>
+
+<p><code>external: true</code> はdocker-composeで管理されていない外部のネットワークという意味になります。</p>
+
+<p>次は、<strong>BackEnd-API</strong> の<code>docker-compose.yml</code>に設定を追加していきます。</p>
+
+<p>追加するNetworkの設定内容は、上記と同様です。</p>
+
+<p><strong>[ BackEnd-API の docker-compose.yml ]</strong></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="docker-compose.yml" data-lang="Bash"><code>version: &quot;3&quot;
+services:
+  # Service名は、flask
+  backend-app:
+    # DockerfileまでのPath
+    build: .
+    # ports =&gt; HostPort: CotainerPort の形で、Portを公開している。
+    ports:
+      - &quot;5001:5000&quot;
+    # コンテナに名前をつける
+    container_name: flask_api
+    # Hostマシンの ./app を Container の /usr/src/app にマウントしています。
+    volumes:
+      - ./app:/usr/src/app
+      - /app/__pycache__
+    # 環境変数で、Flaskを開発用サーバーとして指定する =&gt; 開発用-Serverには、Hot-Reload機能がある！
+    # Flask の開発用サーバーには、ファイルの変更を検知して自動的にアプリケーションを再起動する機能があります。
+    environment:
+      FLASK_APP: app.py
+      FLASK_ENV: development
+    # Flaskを実行するコマンド
+    command: flask run --host=0.0.0.0
+    # Containerが接続するNetworkを定義
+    networks:
+      - default
+      # ユーザー定義の独自_Network
+      - insta_word_cloud_app_network
+# servicesと同じ階層(レベル)で、networks という項目を設定
+# Docker Compose環境が接続するNetworkを追加する
+networks:
+  insta_word_cloud_app_network:
+    name: insta_word_cloud_app_network
+    # external: true はdocker-composeで管理されていない外部のネットワークという意味
+    external: true</code></pre></div>
+
+<h3 class="wp-block-heading">Docker Composeの実行</h3>
+
+<p>次のコマンドで、定義したサービスをバックグラウンドで起動します。</p>
+
+<p><strong>FrontEndApp</strong> の Container と <strong>BackEnd-API</strong> の Container、両方とも起動します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose up -d</code></pre></div>
+
+<p><code>docker-compose up</code>&nbsp;コマンドは、<code>docker-compose.yml</code>ファイルからサービスをビルドし、Containerを起動するためのコマンドです。</p>
+
+<p><code>-d</code>&nbsp;フラグは、コンテナをデタッチドモードで実行することを指定しています。</p>
+
+<h3 class="wp-block-heading">Networkの接続を確認する</h3>
+
+<p><code>docker network inspect</code>コマンドで、Docker Networkの状況を確認します。</p>
+
+<p>ちなみに、inspectは検査するという意味の英単語です。</p>
+
+<p><span class="keiko_blue">独自に作成したDocker Network内に、2つのDocker Compose環境で作成した Container がある</span>ことがわかりました。</p>
+
+<p>これで、Network接続ができる状態になっていることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network inspect insta_word_cloud_app_network
+
+## [ 実行結果 ] ## 
+[
+    {
+        &quot;Name&quot;: &quot;insta_word_cloud_app_network&quot;,
+        &quot;Id&quot;: &quot;83e651bc9f6cdcbc7e0158dea081f62fd6fe95c07f6d051dd3860b41df3004fc&quot;,
+        &quot;Created&quot;: &quot;2023-05-07T09:53:08.519710555Z&quot;,
+        &quot;Scope&quot;: &quot;local&quot;,
+        &quot;Driver&quot;: &quot;bridge&quot;,
+        &quot;EnableIPv6&quot;: false,
+        &quot;IPAM&quot;: {
+            &quot;Driver&quot;: &quot;default&quot;,
+            &quot;Options&quot;: {},
+            &quot;Config&quot;: [
+                {
+                    &quot;Subnet&quot;: &quot;172.31.0.0/16&quot;,
+                    &quot;Gateway&quot;: &quot;172.31.0.1&quot;
+                }
+            ]
+        },
+        &quot;Internal&quot;: false,
+        &quot;Attachable&quot;: false,
+        &quot;Ingress&quot;: false,
+        &quot;ConfigFrom&quot;: {
+            &quot;Network&quot;: &quot;&quot;
+        },
+        &quot;ConfigOnly&quot;: false,
+        &quot;Containers&quot;: {
+            &quot;1353d6af732b88cb510c515ed8b9ed2f1eabbe494730ba1ee5fb7b255acdfce8&quot;: {
+                &quot;Name&quot;: &quot;flask_api&quot;,
+                &quot;EndpointID&quot;: &quot;417d0a98e24eb0d8888b2f050429519bf2b6514bab134637d2268badb3d59218&quot;,
+                &quot;MacAddress&quot;: &quot;02:42:ac:1f:00:02&quot;,
+                &quot;IPv4Address&quot;: &quot;172.31.0.2/16&quot;,
+                &quot;IPv6Address&quot;: &quot;&quot;
+            },
+            &quot;18e6b6ddbd91813f524fc48506b7c32cd0482c4488970042f999ec246f9e70b0&quot;: {
+                &quot;Name&quot;: &quot;insta_word_cloud_app-frontend-1&quot;,
+                &quot;EndpointID&quot;: &quot;5dabe23ec71c126ac244f30ee994fa33796c64d0793b2103d4bbe066c0c95f0a&quot;,
+                &quot;MacAddress&quot;: &quot;02:42:ac:1f:00:03&quot;,
+                &quot;IPv4Address&quot;: &quot;172.31.0.3/16&quot;,
+                &quot;IPv6Address&quot;: &quot;&quot;
+            }
+        },
+        &quot;Options&quot;: {},
+        &quot;Labels&quot;: {}
+    }
+]</code></pre></div>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://tech.anti-pattern.co.jp/docker-compose/">複数のdocker-compose間で通信する</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

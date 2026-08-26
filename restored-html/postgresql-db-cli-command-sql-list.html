@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQLの基本的な操作方法・コマンドまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PostgreSQLの基本的な操作方法・コマンドまとめ</h1>
+<p class="post-meta">公開: 2023-04-14｜最終更新: 2023-04-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PostgreSQLの基本的な操作方法・コマンドについてまとめて解説します。</p>
+
+<h2 class="wp-block-heading">PostgreSQLに入る前の操作</h2>
+
+<h3 class="wp-block-heading">PostgreSQLのバージョン確認 &amp; install確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>psql --version</code></pre></div>
+
+<h3 class="wp-block-heading">psql コマンドのヘルプ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>psql --help
+
+# [ psql --help コマンドの実行結果 ]
+psql is the PostgreSQL interactive terminal.
+
+Usage:
+  psql [OPTION]... [DBNAME [USERNAME]]
+
+General options:
+  -c, --command=COMMAND    run only single command (SQL or internal) and exit
+  -d, --dbname=DBNAME      database name to connect to (default: &quot;suda&quot;)
+  -f, --file=FILENAME      execute commands from file, then exit
+  -l, --list               list available databases, then exit
+  -v, --set=, --variable=NAME=VALUE
+                           set psql variable NAME to VALUE
+                           (e.g., -v ON_ERROR_STOP=1)
+  -V, --version            output version information, then exit
+  -X, --no-psqlrc          do not read startup file (~/.psqlrc)
+  -1 (&quot;one&quot;), --single-transaction
+                           execute as a single transaction (if non-interactive)
+  -?, --help[=options]     show this help, then exit
+      --help=commands      list backslash commands, then exit
+      --help=variables     list special variables, then exit
+
+Input and output options:
+  -a, --echo-all           echo all input from script
+  -b, --echo-errors        echo failed commands
+  -e, --echo-queries       echo commands sent to server
+  -E, --echo-hidden        display queries that internal commands generate
+  -L, --log-file=FILENAME  send session log to file
+  -n, --no-readline        disable enhanced command line editing (readline)
+  -o, --output=FILENAME    send query results to file (or |pipe)
+  -q, --quiet              run quietly (no messages, only query output)
+  -s, --single-step        single-step mode (confirm each query)
+  -S, --single-line        single-line mode (end of line terminates SQL command)
+
+Output format options:
+  -A, --no-align           unaligned table output mode
+      --csv                CSV (Comma-Separated Values) table output mode
+  -F, --field-separator=STRING
+                           field separator for unaligned output (default: &quot;|&quot;)
+  -H, --html               HTML table output mode
+  -P, --pset=VAR[=ARG]     set printing option VAR to ARG (see \pset command)
+  -R, --record-separator=STRING
+                           record separator for unaligned output (default: newline)
+  -t, --tuples-only        print rows only
+  -T, --table-attr=TEXT    set HTML table tag attributes (e.g., width, border)
+  -x, --expanded           turn on expanded table output
+  -z, --field-separator-zero
+                           set field separator for unaligned output to zero byte
+  -0, --record-separator-zero
+                           set record separator for unaligned output to zero byte
+
+Connection options:
+  -h, --host=HOSTNAME      database server host or socket directory (default: &quot;local socket&quot;)
+  -p, --port=PORT          database server port (default: &quot;5432&quot;)
+  -U, --username=USERNAME  database user name (default: &quot;suda&quot;)
+  -w, --no-password        never prompt for password
+  -W, --password           force password prompt (should happen automatically)
+
+For more information, type &quot;\?&quot; (for internal commands) or &quot;\help&quot; (for SQL
+commands) from within psql, or consult the psql section in the PostgreSQL
+documentation.
+
+Report bugs to &lt;pgsql-bugs@lists.postgresql.org&gt;.
+</code></pre></div>
+
+<h2 class="wp-block-heading">Login/Logout関連の操作</h2>
+
+<h3 class="wp-block-heading">PostgreSQL(DB-System)にLoginする</h3>
+
+<p>PostgreSQLを直接操作するために、Loginします。</p>
+
+<p>-p オプションを付与すると、Passwordの入力を求められるので、入力してEnterをします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># localhostのDBに入る
+psql &lt;database_name&gt;
+
+# localHostのPostgreSQLに、User名 & DataBase名を指定してログインする
+psql -U &lt;username&gt; -d &lt;database_name&gt;
+
+# 外部PostgreSQLサーバーに接続する
+psql -h &lt;host&gt; -p &lt;port&gt; -U &lt;username&gt; -d &lt;database_name&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">PostgreSQL(DB-System)からLogoutする</h3>
+
+<p>次の3つのコマンドのいずれかでログアウトできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>postgres=# \q
+
+postgres=# quit
+
+postgres=# exit</code></pre></div>
+
+<h2 class="wp-block-heading">PostgreSQLログイン後のヘルプ</h2>
+
+<p>PostgreSQL にLoginしている状態で、次のどちらかのコマンドでヘルプの確認ができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>postgres=# help
+
+# [ helpコマンドの実行結果 ]
+You are using psql, the command-line interface to PostgreSQL.
+Type:  \copyright for distribution terms
+       \h for help with SQL commands
+       \? for help with psql commands
+       \g or terminate with semicolon to execute query
+       \q to quit</code></pre></div>
+
+<h3 class="wp-block-heading">SQLコマンドのヘルプ： \h</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>postgres=# \h
+
+# [  \hコマンドの実行結果: SQLコマンドのヘルプ ]
+Available help:
+  ABORT                            ALTER SEQUENCE                   CREATE AGGREGATE                 CREATE SUBSCRIPTION              DROP EXTENSION                   DROP TEXT SEARCH PARSER          REVOKE
+  ALTER AGGREGATE                  ALTER SERVER                     CREATE CAST                      CREATE TABLE                     DROP FOREIGN DATA WRAPPER        DROP TEXT SEARCH TEMPLATE        ROLLBACK
+  ALTER COLLATION                  ALTER STATISTICS                 CREATE COLLATION                 CREATE TABLE AS                  DROP FOREIGN TABLE               DROP TRANSFORM                   ROLLBACK PREPARED
+  ALTER CONVERSION                 ALTER SUBSCRIPTION               CREATE CONVERSION                CREATE TABLESPACE                DROP FUNCTION                    DROP TRIGGER                     ROLLBACK TO SAVEPOINT
+  ALTER DATABASE                   ALTER SYSTEM                     CREATE DATABASE                  CREATE TEXT SEARCH CONFIGURATION DROP GROUP                       DROP TYPE                        SAVEPOINT
+  ALTER DEFAULT PRIVILEGES         ALTER TABLE                      CREATE DOMAIN                    CREATE TEXT SEARCH DICTIONARY    DROP INDEX                       DROP USER                        SECURITY LABEL
+  ALTER DOMAIN                     ALTER TABLESPACE                 CREATE EVENT TRIGGER             CREATE TEXT SEARCH PARSER        DROP LANGUAGE                    DROP USER MAPPING                SELECT
+  ALTER EVENT TRIGGER              ALTER TEXT SEARCH CONFIGURATION  CREATE EXTENSION                 CREATE TEXT SEARCH TEMPLATE      DROP MATERIALIZED VIEW           DROP VIEW                        SELECT INTO
+  ALTER EXTENSION                  ALTER TEXT SEARCH DICTIONARY     CREATE FOREIGN DATA WRAPPER      CREATE TRANSFORM                 DROP OPERATOR                    END                              SET
+  ALTER FOREIGN DATA WRAPPER       ALTER TEXT SEARCH PARSER         CREATE FOREIGN TABLE             CREATE TRIGGER                   DROP OPERATOR CLASS              EXECUTE                          SET CONSTRAINTS
+  ALTER FOREIGN TABLE              ALTER TEXT SEARCH TEMPLATE       CREATE FUNCTION                  CREATE TYPE                      DROP OPERATOR FAMILY             EXPLAIN                          SET ROLE
+  ALTER FUNCTION                   ALTER TRIGGER                    CREATE GROUP                     CREATE USER                      DROP OWNED                       FETCH                            SET SESSION AUTHORIZATION
+  ALTER GROUP                      ALTER TYPE                       CREATE INDEX                     CREATE USER MAPPING              DROP POLICY                      GRANT                            SET TRANSACTION
+  ALTER INDEX                      ALTER USER                       CREATE LANGUAGE                  CREATE VIEW                      DROP PROCEDURE                   IMPORT FOREIGN SCHEMA            SHOW
+  ALTER LANGUAGE                   ALTER USER MAPPING               CREATE MATERIALIZED VIEW         DEALLOCATE                       DROP PUBLICATION                 INSERT                           START TRANSACTION
+  ALTER LARGE OBJECT               ALTER VIEW                       CREATE OPERATOR                  DECLARE                          DROP ROLE                        LISTEN                           TABLE
+  ALTER MATERIALIZED VIEW          ANALYZE                          CREATE OPERATOR CLASS            DELETE                           DROP ROUTINE                     LOAD                             TRUNCATE
+  ALTER OPERATOR                   BEGIN                            CREATE OPERATOR FAMILY           DISCARD                          DROP RULE                        LOCK                             UNLISTEN
+  ALTER OPERATOR CLASS             CALL                             CREATE POLICY                    DO                               DROP SCHEMA                      MOVE                             UPDATE
+  ALTER OPERATOR FAMILY            CHECKPOINT                       CREATE PROCEDURE                 DROP ACCESS METHOD               DROP SEQUENCE                    NOTIFY                           VACUUM
+  ALTER POLICY                     CLOSE                            CREATE PUBLICATION               DROP AGGREGATE                   DROP SERVER                      PREPARE                          VALUES
+  ALTER PROCEDURE                  CLUSTER                          CREATE ROLE                      DROP CAST                        DROP STATISTICS                  PREPARE TRANSACTION              WITH
+  ALTER PUBLICATION                COMMENT                          CREATE RULE                      DROP COLLATION                   DROP SUBSCRIPTION                REASSIGN OWNED                   
+  ALTER ROLE                       COMMIT                           CREATE SCHEMA                    DROP CONVERSION                  DROP TABLE                       REFRESH MATERIALIZED VIEW        
+  ALTER ROUTINE                    COMMIT PREPARED                  CREATE SEQUENCE                  DROP DATABASE                    DROP TABLESPACE                  REINDEX                          
+  ALTER RULE                       COPY                             CREATE SERVER                    DROP DOMAIN                      DROP TEXT SEARCH CONFIGURATION   RELEASE SAVEPOINT                
+  ALTER SCHEMA                     CREATE ACCESS METHOD             CREATE STATISTICS                DROP EVENT TRIGGER               DROP TEXT SEARCH DICTIONARY      RESET                </code></pre></div>
+
+<h3 class="wp-block-heading">psqlコマンドのヘルプ： \?</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>postgres=# \?
+
+# [  \?コマンドの実行結果: psqlコマンドのヘルプ ]
+General
+  \copyright             show PostgreSQL usage and distribution terms
+  \crosstabview [COLUMNS] execute query and display results in crosstab
+  \errverbose            show most recent error message at maximum verbosity
+  \g [FILE] or ;         execute query (and send results to file or |pipe)
+  \gdesc                 describe result of query, without executing it
+  \gexec                 execute query, then execute each value in its result
+  \gset [PREFIX]         execute query and store results in psql variables
+  \gx [FILE]             as \g, but forces expanded output mode
+  \q                     quit psql
+  \watch [SEC]           execute query every SEC seconds
+
+Help
+  \? [commands]          show help on backslash commands
+  \? options             show help on psql command-line options
+  \? variables           show help on special variables
+  \h [NAME]              help on syntax of SQL commands, * for all commands
+
+Query Buffer
+  \e [FILE] [LINE]       edit the query buffer (or file) with external editor
+  \ef [FUNCNAME [LINE]]  edit function definition with external editor
+  \ev [VIEWNAME [LINE]]  edit view definition with external editor
+  \p                     show the contents of the query buffer
+  \r                     reset (clear) the query buffer
+  \s [FILE]              display history or save it to file
+  \w FILE                write query buffer to file
+
+Input/Output
+  \copy ...              perform SQL COPY with data stream to the client host
+  \echo [STRING]         write string to standard output
+  \i FILE                execute commands from file
+  \ir FILE               as \i, but relative to location of current script
+  \o [FILE]              send all query results to file or |pipe
+  \qecho [STRING]        write string to query output stream (see \o)
+
+Conditional
+  \if EXPR               begin conditional block
+  \elif EXPR             alternative within current conditional block
+  \else                  final alternative within current conditional block
+  \endif                 end conditional block
+
+Informational
+  (options: S = show system objects, + = additional detail)
+  \d[S+]                 list tables, views, and sequences
+  \d[S+]  NAME           describe table, view, sequence, or index
+  \da[S]  [PATTERN]      list aggregates
+  \dA[+]  [PATTERN]      list access methods
+  \db[+]  [PATTERN]      list tablespaces
+  \dc[S+] [PATTERN]      list conversions
+  \dC[+]  [PATTERN]      list casts
+  \dd[S]  [PATTERN]      show object descriptions not displayed elsewhere
+  \dD[S+] [PATTERN]      list domains
+  \ddp    [PATTERN]      list default privileges
+  \dE[S+] [PATTERN]      list foreign tables
+  \det[+] [PATTERN]      list foreign tables
+  \des[+] [PATTERN]      list foreign servers
+  \deu[+] [PATTERN]      list user mappings
+  \dew[+] [PATTERN]      list foreign-data wrappers
+  \df[anptw][S+] [PATRN] list [only agg/normal/procedures/trigger/window] functions
+  \dF[+]  [PATTERN]      list text search configurations
+  \dFd[+] [PATTERN]      list text search dictionaries
+  \dFp[+] [PATTERN]      list text search parsers
+  \dFt[+] [PATTERN]      list text search templates
+  \dg[S+] [PATTERN]      list roles
+  \di[S+] [PATTERN]      list indexes
+  \dl                    list large objects, same as \lo_list
+  \dL[S+] [PATTERN]      list procedural languages
+  \dm[S+] [PATTERN]      list materialized views
+  \dn[S+] [PATTERN]      list schemas
+  \do[S+] [PATTERN]      list operators
+  \dO[S+] [PATTERN]      list collations
+  \dp     [PATTERN]      list table, view, and sequence access privileges
+  \dP[itn+] [PATTERN]    list [only index/table] partitioned relations [n=nested]
+  \drds [PATRN1 [PATRN2]] list per-database role settings
+  \dRp[+] [PATTERN]      list replication publications
+  \dRs[+] [PATTERN]      list replication subscriptions
+  \ds[S+] [PATTERN]      list sequences
+  \dt[S+] [PATTERN]      list tables
+  \dT[S+] [PATTERN]      list data types
+  \du[S+] [PATTERN]      list roles
+  \dv[S+] [PATTERN]      list views
+  \dx[+]  [PATTERN]      list extensions
+  \dy[+]  [PATTERN]      list event triggers
+  \l[+]   [PATTERN]      list databases
+  \sf[+]  FUNCNAME       show a function&#39;s definition
+  \sv[+]  VIEWNAME       show a view&#39;s definition
+  \z      [PATTERN]      same as \dp
+
+Formatting
+  \a                     toggle between unaligned and aligned output mode
+  \C [STRING]            set table title, or unset if none
+  \f [STRING]            show or set field separator for unaligned query output
+  \H                     toggle HTML output mode (currently off)
+  \pset [NAME [VALUE]]   set table output option
+                         (border|columns|csv_fieldsep|expanded|fieldsep|
+                         fieldsep_zero|footer|format|linestyle|null|
+                         numericlocale|pager|pager_min_lines|recordsep|
+                         recordsep_zero|tableattr|title|tuples_only|
+                         unicode_border_linestyle|unicode_column_linestyle|
+                         unicode_header_linestyle)
+  \t [on|off]            show only rows (currently off)
+  \T [STRING]            set HTML &lt;table&gt; tag attributes, or unset if none
+  \x [on|off|auto]       toggle expanded output (currently off)
+
+Connection
+  \c[onnect] {[DBNAME|- USER|- HOST|- PORT|-] | conninfo}
+                         connect to new database (currently &quot;postgres&quot;)
+  \conninfo              display information about current connection
+  \encoding [ENCODING]   show or set client encoding
+  \password [USERNAME]   securely change the password for a user
+
+Operating System
+  \cd [DIR]              change the current working directory
+  \setenv NAME [VALUE]   set or unset environment variable
+  \timing [on|off]       toggle timing of commands (currently off)
+  \! [COMMAND]           execute command in shell or start interactive shell
+
+Variables
+  \prompt [TEXT] NAME    prompt user to set internal variable
+  \set [NAME [VALUE]]    set internal variable, or list all if no parameters
+  \unset NAME            unset (delete) internal variable
+
+Large Objects
+  \lo_export LOBOID FILE
+  \lo_import FILE [COMMENT]
+  \lo_list
+  \lo_unlink LOBOID      large object operations</code></pre></div>
+
+<h2 class="wp-block-heading">ロール(ユーザー)の各種操作</h2>
+
+<h3 class="wp-block-heading">ユーザー情報一覧を表示</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># select * from pg_user; で、ユーザー情報一覧を表示する
+
+postgres=# select * from pg_user;
+ usename  | usesysid | usecreatedb | usesuper | userepl | usebypassrls |  passwd  | valuntil | useconfig 
+----------+----------+-------------+----------+---------+--------------+----------+----------+-----------
+ postgres |       10 | t           | t        | t       | t            | ******** |          | 
+ robotama |    16386 | f           | f        | f       | f            | ******** |          | 
+(2 rows)</code></pre></div>
+
+<h3 class="wp-block-heading">現在のユーザー(Role)を表示</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>select current_user;</code></pre></div>
+
+<h3 class="wp-block-heading">ユーザーのロールを一覧表示</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \du でユーザーのロールを一覧表示
+
+postgres=# \du
+                                   List of roles
+ Role name |                         Attributes                         | Member of 
+-----------+------------------------------------------------------------+-----------
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}</code></pre></div>
+
+<h3 class="wp-block-heading">ロール(ユーザー)作成</h3>
+
+<p>ロール属性には、login, superuser, createdb, createrole, replication, password の6つのがあります。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>Role</th><th>説明</th></tr></thead><tbody><tr><td>login</td><td>PostgreSQLにログインすることができるRole。<br>データベースにアクセスする権限を持たない。</td></tr><tr><td>superuser</td><td>すべてのデータベース、テーブル、そしてロールに対して完全な制御権限を持つRole。</td></tr><tr><td>createdb</td><td>新しいデータベースを作成することができるRole。</td></tr><tr><td>createrole</td><td>新しいロールを作成することができるRole。</td></tr><tr><td>replication</td><td>ストリーミングレプリケーションを設定するために必要な権限を持つRole。</td></tr><tr><td>password</td><td>他のユーザーのパスワードを変更する権限を持つRole。<br>superuserにもこの権限があるため、このRoleは必ずしも必要ではない。</td></tr></tbody></table></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># create role &lt;ROLE_NAME&gt; &lt;Attributes&gt;; でロール(ユーザー)作成
+
+postgres=# create role robotama login;
+CREATE ROLE
+
+# 追加した、Roleを確認する
+postgres=# \du
+                                   List of roles
+ Role name |                         Attributes                         | Member of 
+-----------+------------------------------------------------------------+-----------
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+ robotama  |                                                            | {}</code></pre></div>
+
+<h3 class="wp-block-heading">ユーザーの切り替え</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain"><code>\connect - &lt;USER_NAME&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">ロール(ユーザー)属性の変更</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># alter role &lt;ROLE_NAME&gt; &lt;Attributes&gt;; でロール(ユーザー)属性の変更
+
+postgres=# alter role robotama nologin;
+ALTER ROLE
+postgres=# \du
+                                   List of roles
+ Role name |                         Attributes                         | Member of 
+-----------+------------------------------------------------------------+-----------
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}
+ robotama  | Cannot login                                               | {}</code></pre></div>
+
+<h4 class="wp-block-heading">スーパーユーザーへ変更</h4>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>alter role &lt;USER_NAME&gt; with creatural superuser;</code></pre></div>
+
+<h3 class="wp-block-heading">ロール(ユーザー)の削除</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># drop role &lt;ROLE_NAME&gt;; でロール(ユーザー)の削除
+
+postgres=# drop role robotama;
+DROP ROLE
+postgres=# \du
+                                   List of roles
+ Role name |                         Attributes                         | Member of 
+-----------+------------------------------------------------------------+-----------
+ postgres  | Superuser, Create role, Create DB, Replication, Bypass RLS | {}</code></pre></div>
+
+<h4 class="wp-block-heading">スーパーユーザー権限剥奪</h4>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>alter role &lt;USER_NAME&gt; with creatural nosuperuser;</code></pre></div>
+
+<h3 class="wp-block-heading">ロール(ユーザー)にTableの操作権限を付与する</h3>
+
+<p>与えられる権限の一覧は、次のとおりです。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>権限</th><th>説明</th></tr></thead><tbody><tr><td>SELECT</td><td>テーブルから行を選択する権限。</td></tr><tr><td>INSERT</td><td>テーブルに新しい行を挿入する権限。</td></tr><tr><td>UPDATE</td><td>テーブル内の既存の行を更新する権限。</td></tr><tr><td>DELETE</td><td>テーブル内の既存の行を削除する権限。</td></tr><tr><td>TRUNCATE</td><td>テーブルの全行を削除する権限。</td></tr><tr><td>REFERENCES</td><td>外部キー制約を設定する権限。</td></tr><tr><td>TRIGGER</td><td>テーブルにトリガーを作成する権限。</td></tr><tr><td>CREATE</td><td>データベースオブジェクトを作成する権限。</td></tr><tr><td>CONNECT</td><td>データベースに接続する権限。</td></tr><tr><td>TEMPORARY</td><td>一時的なテーブルを作成する権限。</td></tr><tr><td>EXECUTE</td><td>関数やストアドプロシージャを実行する権限。</td></tr><tr><td>USAGE</td><td>データベースオブジェクトを使用する権限。</td></tr><tr><td>ALL PRIVILEGES</td><td>オブジェクトに対する全ての操作を行う権限。主にSUPERUSERに設定される。</td></tr></tbody></table></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># grant &lt;権限&gt; on &lt;TABLE_NAME&gt; to &lt;ROLE_NAME&gt;; でロール(ユーザー)に権限を付与する
+
+# usersテーブルの参照、レコード追加、更新、削除の権限をrobotamaロールに付与する
+postgres=# grant select, insert, update, delete on users to robotama;</code></pre></div>
+
+<h3 class="wp-block-heading">ロール(ユーザー)のTable操作権限を確認する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \z &lt; TABLE_NAME &gt; または、\dp &lt; TABLE_NAME &gt; でロール(ユーザー)のTable操作権限を確認する
+
+postgres=# \dp users
+                                 Access privileges
+ Schema | Name  | Type  |     Access privileges     | Column privileges | Policies 
+--------+-------+-------+---------------------------+-------------------+----------
+ public | users | table | postgres=arwdDxt/postgres+|                   | 
+        |       |       | robotama=arwd/postgres    |                   | 
+(1 row)
+
+postgres=# \z users
+                                 Access privileges
+ Schema | Name  | Type  |     Access privileges     | Column privileges | Policies 
+--------+-------+-------+---------------------------+-------------------+----------
+ public | users | table | postgres=arwdDxt/postgres+|                   | 
+        |       |       | robotama=arwd/postgres    |                   | 
+(1 row)</code></pre></div>
+
+<h3 class="wp-block-heading">ロール(ユーザー)の権限を剥奪する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># revoke &lt;権限&gt; on &lt;TABLE_NAME&gt; from &lt;ROLE_NAME&gt;; でロール(ユーザー)の権限を剥奪する
+
+postgres=# revoke select, insert, update, delete on users from robotama;</code></pre></div>
+
+<h2 class="wp-block-heading">データベースの操作系統</h2>
+
+<h3 class="wp-block-heading">データベース一覧の表示・確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \l で、データベース一覧の表示・確認
+
+postgres-# \l
+                                  List of databases
+   Name    |  Owner   | Encoding |   Collate   |    Ctype    |   Access privileges   
+-----------+----------+----------+-------------+-------------+-----------------------
+ postgres  | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | 
+ template0 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+ template1 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+(3 rows)</code></pre></div>
+
+<h3 class="wp-block-heading">データベースを新規作成する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># create database &lt; DB_NAME &gt;; で データベースの追加
+
+postgres=# create database robotama;
+CREATE DATABASE
+
+postgres=# \l
+                                  List of databases
+   Name    |  Owner   | Encoding |   Collate   |    Ctype    |   Access privileges   
+-----------+----------+----------+-------------+-------------+-----------------------
+ postgres  | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | 
+ robotama  | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | 
+ template0 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+ template1 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+(4 rows)</code></pre></div>
+
+<h3 class="wp-block-heading">データベースをオーナー指定して新規作成する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>create database &lt;DB_NAME&gt; owner &lt;OWNER_NAMR&gt;;</code></pre></div>
+
+<h3 class="wp-block-heading">データベースをエンコーディング指定して新規作成する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>create database &lt;DB_NAME&gt; encoding &lt;ENCODE_NAMR&gt;;</code></pre></div>
+
+<h3 class="wp-block-heading">データベースをオーナー&amp;エンコーディング指定して新規作成する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>postgres=# create database test owner robotama encoding UTF8;
+CREATE DATABASE
+
+postgres=# \l
+                                  List of databases
+   Name    |  Owner   | Encoding |   Collate   |    Ctype    |   Access privileges   
+-----------+----------+----------+-------------+-------------+-----------------------
+ postgres  | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | 
+ robotama  | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | 
+ template0 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+ template1 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+ test      | robotama | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | 
+(5 rows)</code></pre></div>
+
+<h3 class="wp-block-heading">データベースの選択・切り替え</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \c &lt; DB_NAME &gt; または、\connect &lt; DB_NAME &gt; でデータベースの選択・切り替え
+
+postgres=# \c robotama
+psql (12.14, server 11.19)
+You are now connected to database &quot;robotama&quot; as user &quot;postgres&quot;.
+
+robotama=# \connect postgres
+psql (12.14, server 11.19)
+You are now connected to database &quot;postgres&quot; as user &quot;postgres&quot;.
+
+postgres=# </code></pre></div>
+
+<h3 class="wp-block-heading">データベースの削除</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>postgres=# drop database robotama;
+DROP DATABASE</code></pre></div>
+
+<h2 class="wp-block-heading">Tableの操作系統</h2>
+
+<h3 class="wp-block-heading">テーブルの作成</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># テーブルの作成
+
+postgres=# CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMP
+);</code></pre></div>
+
+<h3 class="wp-block-heading">テーブルだけの一覧表示</h3>
+
+<p><code>\dt</code> コマンドは、データベース内のテーブルだけの一覧を表示します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \dtコマンドで、テーブルだけの一覧表示
+
+postgres=# \dt
+         List of relations
+ Schema | Name  | Type  |  Owner   
+--------+-------+-------+----------
+ public | users | table | postgres
+(1 row)</code></pre></div>
+
+<h3 class="wp-block-heading">テーブル一覧の表示( View, Index, Sequence 含む詳細情報 )</h3>
+
+<p><code>\d</code> と <code>\dt</code> コマンドは、どちらもテーブル情報を表示するために使用されますが、表示される情報の範囲に違いがあります。</p>
+
+<p><code>\d</code> コマンドは、<span class="keiko_blue">Table や View, Index, Sequenceなどのオブジェクトに関する詳細情報</span>を表示します。</p>
+
+<p>それに対して<code>\dt</code> コマンドは、テーブルだけの一覧を表示するために使用されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \d で、テーブル一覧の表示( View, Index, Sequence 含む詳細情報 )
+
+postgres=# \d
+              List of relations
+ Schema |     Name     |   Type   |  Owner   
+--------+--------------+----------+----------
+ public | users        | table    | postgres
+ public | users_id_seq | sequence | postgres
+(2 rows)</code></pre></div>
+
+<h3 class="wp-block-heading">テーブルの詳細表示 (テーブル構造の確認)</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \d &lt;TABLE_NAME&gt; で、テーブルのスキーマの詳細表示
+
+postgres=# \d users
+                                        Table &quot;public.users&quot;
+   Column   |            Type             | Collation | Nullable |              Default              
+------------+-----------------------------+-----------+----------+-----------------------------------
+ id         | integer                     |           | not null | nextval(&#39;users_id_seq&#39;::regclass)
+ name       | character varying(50)       |           | not null | 
+ email      | character varying(100)      |           | not null | 
+ password   | character varying(100)      |           | not null | 
+ created_at | timestamp without time zone |           | not null | now()
+ updated_at | timestamp without time zone |           |          | 
+Indexes:
+    &quot;users_pkey&quot; PRIMARY KEY, btree (id)
+    &quot;users_email_key&quot; UNIQUE CONSTRAINT, btree (email)</code></pre></div>
+
+<h2 class="wp-block-heading">スキーマ操作関連</h2>
+
+<h3 class="wp-block-heading">スキーマ一覧</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># \dn でスキーマ一覧表示できます。
+
+postgres=# \dn
+  List of schemas
+  Name  |  Owner   
+--------+----------
+ public | postgres
+(1 row)</code></pre></div>
+
+<h3 class="wp-block-heading">スキーマを確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># select current_schema; でスキーマを確認できます。
+
+postgres=# select current_schema;
+ current_schema 
+----------------
+ public
+(1 row)</code></pre></div>
+
+<h3 class="wp-block-heading">スキーマ作成</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>create schema &lt;schema_name&gt;;</code></pre></div>
+
+<h3 class="wp-block-heading">スキーマ変更</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>set search_path to &lt;schema_name&gt;;</code></pre></div>
+
+<h2 class="wp-block-heading">DB・SQL関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798144452&amp;linkId=85e57f114583a4133fb10c3342d003a6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295013390&amp;linkId=1277e824333609c061fd0e4c25b22c37"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774173010&amp;linkId=9f58ac7c30242135d4810ebc9bba3883"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839961263&amp;linkId=c8be689b3e49f0805f6983836c550cf7"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://intellectual-curiosity.tokyo/2019/04/20/postgresql%E3%81%AE%E3%82%88%E3%81%8F%E4%BD%BF%E3%81%86%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E4%B8%80%E8%A6%A7/">PostgreSQLのよく使うコマンド一覧</a></li>
+
+<li><a href="https://dev.classmethod.jp/articles/postgresql-organize-command/">[PostgreSQL] よく使うコマンドまとめ</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

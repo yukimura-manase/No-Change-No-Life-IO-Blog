@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript reduceメソッド】配列の値を再利用して計算する方法(reduceの使い方) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript reduceメソッド】配列の値を再利用して計算する方法(reduceの使い方)</h1>
+<p class="post-meta">公開: 2022-05-18｜最終更新: 2022-08-14</p>
+<article>
+ <p>どうもフロントエンドエンジニアのまさぴょんです！</p>
+
+<p>今回は、JavaScriptの配列メソッド連載シリーズ reduceメソッド編に入ります。</p>
+
+<p>前回、配列の中身に対して、指定条件にすべて一致するか判定できるeveryメソッドを紹介しました。興味がある人は、ぜひCheckしてみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./every.html
+</div><figcaption>【JavaScriptの配列メソッド解説: every編】</figcaption></figure>
+
+<h2>配列メソッド reduce()とは？</h2>
+
+<blockquote class="wp-block-quote"><p><strong><code>reduce()</code></strong>&nbsp;メソッドは、配列のそれぞれの要素に対して、順番通りに、ユーザーが提供した「縮小」コールバック関数を呼び出します。</p><p>その際、直前の要素における計算結果の返値を渡します。</p><p>配列のすべての要素に対して縮小関数を実行した結果が単一の値が最終結果になります。</p><p>コールバックの初回実行時には「直前の計算の返値」は存在しません。</p><p> 初期値が与えらえた場合は、代わりに使用されることがあります。</p><p> そうでない場合は、配列の要素 0 が初期値として使用され、次の要素（0 の位置ではなく 1 の位置）から反復処理が開始されます。</p><p></p><cite>引用元： <a href="MDN: Array.prototype.reduce()">MDN: Array.prototype.reduce()</a></cite></blockquote>
+
+<p>と天下のMDN-Docが言っておりますが、これだけだとわかりづらいですね、、、</p>
+
+<p>reduceは、「減らす」という意味を持つ英単語です。</p>
+
+<p>その英語の原義からも、メソッド機能の意味を理解することができます。</p>
+
+<p><span class="keiko_red">このreduceメソッドの1番の特徴は、直前の処理結果を引数(prev-value)として保持できることです。</span></p>
+
+<p>reduce, reuse, recycle と言う3Rがありますが、まさにreduceメソッドはまさに再利用性を備えたエコ・メソッドです。</p>
+
+<p>直前の処理の結果を保持する特性があるので、値の計算などに役立ちます。</p>
+
+<h2>Array.prototype.reduce() の構文</h2>
+
+<p>メソッドの基本の形を確認しましょう！</p>
+
+<p><span class="keiko_red">メソッドを理解する時に意識すべきなのは、「引数」(Parameter)と「実行結果」(返り値)です。</span></p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>reduce()・基本の形</span><pre><code>array.reduce( (previousValue, currentValue, currentIndex, array) => { 処理記述 }, initialValue );
+
+// previousValue には、直前の処理結果の値が入る！ => 初回は、initialValue or Array&#91;0]の値
+// currentIndex（現在のindex）, array(配列・本体), initialValue（初期値）は、省略可・設定してもしなくてもOK！</code></pre></div>
+
+<p>reduceメソッドは、設定できる「引数」(Parameter)が多いので注意が必要です。</p>
+
+<p>1番、注意すべきポイントは第一引数のpreviousValueです。</p>
+
+<p><span class="keiko_blue">reduceメソッドの第一引数には、previousValue(直前の処理結果の値)が入ります。</span></p>
+
+<p>ただし、初回のpreviousValueの値は、initialValue（初期値）が設定されていればそれが入ります。</p>
+
+<p>&nbsp;initialValue（初期値）が設定されていなければ、array[0]の値が初期値として入り計算がStartします。</p>
+
+<p>MDNに記載されている通り、array[0]が初期値としてStartした場合は、array[1]の位置から反復処理が開始されます。</p>
+
+<p><span class="keiko_red">必須なのは、第一・第二引数で第三・第四引数のcurrentIndexとarrayやinitialValueは、省略できます。</span></p>
+
+<p>reduceメソッドの「引数」(Parameter)をまとめると、それぞれ次のようになります。</p>
+
+<ul><li>previousValue: 直前までの累積値 (初回は、initialValue or array[0]の値)</li><li>currentValue: 配列から取り出した現在(current)のvalue</li><li>currentIndex: 取り出している現在のindex番号</li><li>array: reduceメソッドを呼び出している配列そのもの</li><li>initialValue: 初期値, 設定しない場合は、array[0]のvalueが初期値となる。</li></ul>
+
+<p>この上記の特徴を把握すれば、reduceメソッドの概要は理解できたと思います。</p>
+
+<h2>reduceメソッドを使ってみよう！ Sample-Code①</h2>
+
+<p>それでは次にreduceメソッドを使ってみましょう！</p>
+
+<p>以下のCodeをコピーして、ブラウザのコンソールなどで実行してみましょう！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. reduceメソッド: 直前の処理結果をpreviousValue(第一引数)が受け取ってくれる。
+let sife = 20000;
+
+const itemPrice = [1000, 2000, 3000, 4000, 5000];
+
+let sumItemPrice = itemPrice.reduce( (previousValue, currentValue) =&gt; previousValue + currentValue);
+console.log(sumItemPrice); // 出力結果: 15000
+
+sife &gt;= sumItemPrice ? console.log(&quot;所持金の方が多い！&quot;) : console.log(&quot;所持金の方が少ない！&quot;);
+// 出力結果: 所持金の方が多い！</code></pre></div>
+
+<p>上記のコードでは、itemPriceの合計金額(sumItemPrice)を算出して、sifeがその合計金額より多いか判定していますね。</p>
+
+<h2>reduceメソッドを使ってみよう！ Sample-Code②</h2>
+
+<p>次のコードもコピーして、コンソールなどで実行してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. reduceメソッド: 直前の処理結果をpreviousValue(第一引数)が受け取ってくれる。
+let sife = 20000;
+
+const izakayaPrice = [
+    { price: 1000, name: &quot;ハイボール&quot; },
+    { price: 2000, name: &quot;焼きそば&quot; },
+    { price: 3000, name: &quot;お茶漬け&quot; },
+    { price: 4000, name: &quot;イカの塩辛&quot; },
+    { price: 5000, name: &quot;梅酒&quot; },
+];
+
+const otoosi = 6000;
+
+let sumIzakayaPrice = izakayaPrice.reduce( (previousValue, currentValue, currentIndex, array) =&gt; previousValue + array[currentIndex].price, otoosi );
+console.log(sumIzakayaPrice); // 出力結果: 21000
+
+sife &gt;= sumIzakayaPrice ? console.log(&quot;所持金の方が多い！&quot;) : console.log(&quot;所持金の方が少ない！&quot;);
+// 出力結果: 所持金の方が少ない！</code></pre></div>
+
+<h2>まとめ</h2>
+
+<ol><li>基本構文 &amp; 引数： Array.reduce( (previousValue, currentValue, currentIndex, array) =&gt; { 処理記述 }, initialValue );</li><li>ポイント： previousValueが1回ごとの実行結果を格納する。</li><li>実行結果 :  処理内容の結果</li></ol>
+
+<p>次回は、sliceメソッドについて解説します。</p>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<p>1. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce">MDN: Array.prototype.reduce()</a></p>
+
+<p>2.<a href="https://www.sejuku.net/blog/69622">【JavaScript入門】初心者でも分かるreduce()の使い方とサンプル例まとめ</a></p>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

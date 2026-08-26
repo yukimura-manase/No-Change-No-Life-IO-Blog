@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】ObjectをCopy・Mergeする方法 | Object.assign()・スプレッド構文 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】ObjectをCopy・Mergeする方法 | Object.assign()・スプレッド構文</h1>
+<p class="post-meta">公開: 2022-07-07｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptで、ObjectをCopy・Mergeする方法について解説して行きます。</p>
+
+<p>前回・前々回と、配列のCopy・Mergeについて解説しました。</p>
+
+<p>そちらが気になる方は、Checkしてみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./array-copy-method.html
+</div><figcaption>配列をCopyする方法</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./array-merge.html
+</div><figcaption>配列をMergeする方法</figcaption></figure>
+
+<h2>Object.assign() でObjectをCopyする方法</h2>
+
+<p>ObjectをCopyする方法として、Object.assign() と「スプレッド構文」(Spread-Syntax)の2つがあります。</p>
+
+<p>それぞれ解説して行きます。</p>
+
+<p><span class="keiko_red">「 Object.assign() 」は、Object専用のメソッドで第一引数にCopy先のObjectを指定して、第二引数・以降にCopyするObjectを指定することで、Objectを合成(Merge)するメソッドです。</span></p>
+
+<p>なので、<span class="keiko_blue">第一引数に「 {} 」(空Object)を指定すると値渡し-Copyができますし、既存のObjectを指定すれば既存のObjectに他のObjectをMergeできます。</span></p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Object.assign()</span><pre><code>構文： Object.assign(target, ...sources);
+
+引数:  target, sources
+ 1. target: コピー先オブジェクト — コピー元のプロパティを適用するもので、変更後に返されます。
+ 2. sources: コピー元オブジェクト (単数または複数) — 適用したいプロパティを含むオブジェクトです。
+
+実行結果(返値): コピー先オブジェクトです。</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Object.assign()を使用したCopy &gt;
+
+const obj = { a: 1, b: 2 };
+
+// 1. 「値渡し-Copy」(Pass by value)
+const copyObj = Object.assign({}, obj);
+
+// 2. copyObjを更新する
+copyObj.a = 12;
+
+console.log({obj});
+// obj: {a: 1, b: 2}
+
+console.log({copyObj});
+// copyObj: {a: 12, b: 2}</code></pre></div>
+
+<h2 id="i-3">スプレッド構文(Spread-Syntax)でObjectをCopyする</h2>
+
+<p>「スプレッド構文」(Spread-Syntax)は、ArrayやObjectを展開するのに使える構文です。</p>
+
+<p>「 … 」の後にArrayやObjectを記述することで、その中身を展開します。</p>
+
+<p><span class="keiko_blue">スプレッド構文は、元のArrayやObjectには変更を加えない非破壊的な記法なので、Copyに使えます。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; spread構文を使用したCopy &gt;
+const robotama = {id:1,pirotName:&#39;群馬のまー&#39;, name: &#39;ロボ玉&#39;};
+
+// 1. spread構文で一度展開してから再度、{}で包むとCopyできる。
+const copyRobotama = {...robotama};
+
+// 2. CopyしたObjectに新しいkey&valueを追加する。
+copyRobotama.from = &#39;グンマー帝国&#39;;
+
+console.log({robotama});
+// robotama: {id: 1, pirotName: &#39;群馬のまー&#39;, name: &#39;ロボ玉&#39;}
+
+// 3. Copyだけ変更 =&gt; Spread構文のCopyは「値渡し」(Pass by value)で、非破壊的！
+console.log({copyRobotama});
+// copyRobotama: {id: 1, pirotName: &#39;群馬のまー&#39;, name: &#39;ロボ玉&#39;, from: &#39;グンマー帝国&#39;}</code></pre></div>
+
+<h2>Object.assign() でObjectをMergeする方法</h2>
+
+<p>ObjectのMerge方法もCopyと同様、Object.assign() または、「スプレッド構文」(Spread-Syntax)を使って行います。</p>
+
+<p>まずは、Object.assign()を使って既存のObjectを加工する方法を見て行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Object.assign()を使用したMerge Ver.既存のObjectを加工する &gt;
+
+const momo = {id:1,pirotName:&#39;ももちゃん&#39;, from: &#39;千葉&#39;};
+
+const hakutou = {id:2,pirotName: &#39;白桃&#39;,name:&#39;ロボ玉試作3号機&#39;, special: &#39;白桃ビーム&#39;};
+
+const momoAndHakutou = Object.assign(momo, hakutou);
+
+// 1. 第一引数に指定したObjectは、直接加工される！
+console.log({momo});
+// momo: {id: 2, pirotName: &#39;白桃&#39;, from: &#39;千葉&#39;, name: &#39;ロボ玉試作3号機&#39;, special: &#39;白桃ビーム&#39;}
+
+console.log({hakutou});
+// hakutou: {id: 2, pirotName: &#39;白桃&#39;, name: &#39;ロボ玉試作3号機&#39;, special: &#39;白桃ビーム&#39;}
+
+// 2. Object.assign()を使用したMerge-Result
+console.log({momoAndHakutou}) 
+// momoAndHakutou: {id: 2, pirotName: &#39;白桃&#39;, from: &#39;千葉&#39;, name: &#39;ロボ玉試作3号機&#39;, special: &#39;白桃ビーム&#39;}</code></pre></div>
+
+<p><span class="keiko_red">Object.assign()を使って、元のObjectを破壊せずMerge(合成)する場合は、第一引数を「空Object」にしてMergeします。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Object.assign()を使用したMerge Ver.元のObjectを破壊しない &gt;
+
+const tokyo = {id:1, pirotName:&#39;東京のまー&#39;, favoriteMovie: &#39;翔んで埼玉&#39;, from: &#39;グンマー帝国&#39;};
+
+const gunma = {id:2, pirotName: &#39;ロボ玉&#39;, name:&#39;ロボ玉試作2号機&#39;};
+
+// 1. 第一引数がAssign(割り当て)のtargetなので、{}(空のObject)を渡すと、そこに第二引数以降のObjectをAssignしてくれる。
+const mergeJapanCapital = Object.assign({}, tokyo, gunma);
+
+console.log({tokyo});
+// tokyo: {id: 1, pirotName: &#39;東京のまー&#39;, favoriteMovie: &#39;翔んで埼玉&#39;, from: &#39;グンマー帝国&#39;}
+
+console.log({gunma});
+// gunma: {id: 2, pirotName: &#39;ロボ玉&#39;, name: &#39;ロボ玉試作2号機&#39;}
+
+// 2. 元のObjectたちは、破壊されず新しいMerge-Objectの完成！
+console.log({mergeJapanCapital});
+// mergeJapanCapital: {id: 2, pirotName: &#39;ロボ玉&#39;, favoriteMovie: &#39;翔んで埼玉&#39;, from: &#39;グンマー帝国&#39;, name: &#39;ロボ玉試作2号機&#39;}
+
+// 3. Spread-構文の方がシンプルに記述できるので、おすすめ！
+const spreadMerge = { ...tokyo, ...gunma };
+
+console.log({spreadMerge});
+// spreadMerge: {id: 2, pirotName: &#39;ロボ玉&#39;, favoriteMovie: &#39;翔んで埼玉&#39;, from: &#39;グンマー帝国&#39;, name: &#39;ロボ玉試作2号機&#39;}</code></pre></div>
+
+<h2>スプレッド構文(Spread-Syntax)でObjectをMergeする</h2>
+
+<p><span class="keiko_blue">スプレッド構文(Spread-Syntax)でObjectをMergeする際の注意点は、既にあるkeyに関しては後からMergeする方のvalueでupdateされるという点です。</span></p>
+
+<p>次のSample-Codeを見ていただければ分かる通り、後からMergeする方のvalueでupdateされていますね。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; spread構文を使用したMerge &gt;
+
+const object1 = {id:1,pirotName:&#39;群馬のまー&#39;};
+
+const ID = 12;
+
+// 1. id に ID を紐付けてMerge =&gt; id は既にある値なので、後から入って来た値でupdateされる！
+console.log({ ...object1, id:ID});
+// {id: 12, pirotName: &quot;群馬のまー&quot;}
+
+const roboBall = {id:1,pirotName:&#39;群馬のまー&#39;, name: &#39;ロボ・ボール&#39;};
+
+const prototypeRobo = {id:2,pirotName:&#39;東京のまー&#39;, name:&#39;ロボ玉試作1号機&#39;, special: &#39;ロボ玉ビーム&#39;};
+
+// 2. ObjectとObjectのMerge
+const mergedRobo = { ...roboBall, ...prototypeRobo };
+
+// 3. 重複しているkeyのvalueは、後から合成(Merge)する方でupdateされる！
+console.log(mergedRobo);
+// {id: 2, pirotName: &#39;東京のまー&#39;, name: &#39;ロボ玉試作1号機&#39;, special: &#39;ロボ玉ビーム&#39;}</code></pre></div>
+
+<p>以上、Object.assign()とSpread-Syntaxを使用したObjectのCopyとMerge方法でした。</p>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/assign">MDN: Object.assign()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators/Spread_syntax" target="_blank" rel="noreferrer noopener">MDN: スプレッド構文</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

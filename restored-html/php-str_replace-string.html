@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】文字列中の特定の文字を削除する str_replace関数の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】文字列中の特定の文字を削除する str_replace関数の使い方</h1>
+<p class="post-meta">公開: 2022-09-19｜最終更新: 2022-09-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、文字列中の特定の文字を削除する str_replace関数の使い方について解説します。</p>
+
+<h2>str_replace関数とは？</h2>
+
+<p><span class="keiko_blue">str_replace関数は、検索文字列に一致したすべての文字列を置換する</span>PHPの関数です。</p>
+
+<p>文字列の置換操作を簡単にすることができて、文字列中の特定の文字を削除する操作などによく使います。</p>
+
+<p><span class="keiko_red">第一引数に検索文字列、第二引数に置換文字列、第三引数に操作する文字列を指定</span>して、対象の文字列を操作します。</p>
+
+<p>PHPマニュアルの詳しい説明は、次のとおり。</p>
+
+<blockquote class="wp-block-quote"><p>str_replace — 検索文字列に一致したすべての文字列を置換する</p><p><strong>[ 説明 ]</strong></p><p><strong>str_replace</strong>(</p><p>    array|string <code>$search</code>,</p><p>    array|string <code>$replace</code>,</p><p>    string|array <code>$subject</code>,</p><p>    int <code>&amp;$count</code> = <strong><code>null</code></strong></p><p>): string|array</p><p>この関数は、<code>subject</code> の中の <code>search</code> を全て <code>replace</code> に置換します。</p><p>(正規表現のような) 技巧的な置換ルールを必要としない場合、 </p><p><a href="https://www.php.net/manual/ja/function.preg-replace.php">preg_replace()</a> の代わりにこの関数を使うべきです。</p><p><strong>[ パラメータ ]</strong></p><p>1. <strong>search</strong> : 探したい値。</p><p><em>needle (針)</em> と呼ばれることもあります。 配列を使えば、複数の値を指定することもできます。</p><p></p><p>2. <strong>replace</strong> : 見つかった <code>search</code> を置き換える値。 </p><p>配列を使えば、複数の値を指定することもできます。</p><p></p><p>3. <strong>subject</strong> : 検索・置換の対象となる文字列あるいは配列。 </p><p><em>haystack (干し草の山)</em> と呼ばれることもあります。</p><p><code>subject</code> が配列の場合、 <code>subject</code> の各エントリについて検索と置換が行われ、 </p><p>戻り値は同様に配列となります。</p><p></p><p>4. <strong>count</strong> : 指定した場合は、マッチして置換が行われた箇所の個数がここに格納されます。</p><p></p><p><code>search</code> と <code>replace</code> が配列の場合、<strong>str_replace()</strong> は各配列から値をひとつ取り出し、 </p><p><code>subject</code> 上で検索と置換を行うために使用します。 </p><p></p><p><code>replace</code> の値が <code>search</code> よりも少ない場合、 </p><p>置換される値の残りの部分には空の文字列が使用されます。 </p><p></p><p><code>search</code> が配列で <code>replace</code> が文字列の場合、</p><p>この置換文字列が <code>search</code> の各値について使用されます。</p><p>しかし、 逆は意味がありません。</p><p></p><p><code>search</code> あるいは <code>replace</code> が配列の場合は、配列の最初の要素から順に処理されます。</p><p></p><p><strong>[ 戻り値 ]</strong></p><p>この関数は、置換後の文字列あるいは配列を返します。</p><cite>引用元: <a href="https://www.php.net/manual/ja/function.str-replace">PHP-Manual: str_replace</a> </cite></blockquote>
+
+<p>次のSampleCodeは、文字列中の特定の文字を削除する操作をしています。</p>
+
+<p><strong>「 '' 」(空文字)に置換　= 文字列の削除</strong></p>
+
+<p>がポイントです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. str_replace() =&gt; 文字列中の特定の文字を削除する。
+
+$hello_robotama = &#39;ロボ玉なのだ！&#39;;
+
+// 2. $hello_robotama の「 &#39;なのだ！&#39; 」を「 &#39;&#39; 」(空文字)に置換する！
+// =&gt; 「 &#39;&#39; 」(空文字)に置換　= 文字列の削除
+
+$robotama = str_replace(&#39;なのだ！&#39;, &#39;&#39;, $hello_robotama);
+
+echo $hello_robotama . &quot;\n&quot;;
+    // ロボ玉なのだ！
+
+// 3. 置換後の文字列
+echo $robotama . &quot;\n&quot;;
+    // ロボ玉</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.str-replace">PHP-Manual: str_replace</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

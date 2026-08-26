@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptでランダムなuuidを作成する方法(randomUUIDの使い方) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptでランダムなuuidを作成する方法(randomUUIDの使い方)</h1>
+<p class="post-meta">公開: 2024-01-17｜最終更新: 2024-01-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでランダムなuuidを作成する方法(randomUUIDの使い方)について解説していきます。</p>
+
+<h2 class="wp-block-heading">ランダムなuuidを作成するなら、crypto.randomUUID</h2>
+
+<p>ランダムなuuidを作成するには、ブラウザ標準の<code>crypto.randomUUID()</code> を使います。</p>
+
+<p><span class="keiko_blue">実行結果(返り値)は、ランダムに生成された 36 文字長の v4 UUID を含む文字</span>列です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// UUID を作成する
+const uuid = crypto.randomUUID();
+console.log(uuid);</code></pre></div>
+
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID">MDN: Crypto: randomUUID() method</a> を見てもらえば、わかりますが、すべてのBrowserでサポートされており、Node.jsでも使用することができます。</p>
+
+<p>ただし、バージョンなどには注意です。</p>
+
+<p>Nodeのバージョンが低いなど、環境的に使えない場合は、<a href="https://www.npmjs.com/package/uuid">こちらの uuid ライブラリ</a>があります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2024/01/uuid_web-1024x563.png" alt="" class="wp-image-3380"/></figure>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID">MDN: Crypto: randomUUID() method</a></li>
+
+<li><a href="https://www.npmjs.com/package/uuid">npmパッケージ: uuid</a></li>
+
+<li><a href="https://qiita.com/aosho235/items/79a7bb234af047ca5460">Node.jsでUUIDを生成する（crypto.randomUUID）</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

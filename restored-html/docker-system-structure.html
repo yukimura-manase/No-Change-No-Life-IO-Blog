@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Docker入門】Dockerの基本用語 | Docker とそのエコシステムの意味を理解する(初心者向け) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Docker入門】Dockerの基本用語 | Docker とそのエコシステムの意味を理解する(初心者向け)</h1>
+<p class="post-meta">公開: 2022-10-19｜最終更新: 2022-10-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerの基本用語について解説していきます。</p>
+
+<p>以前に、Dockerの新旧CLIについて解説しました。</p>
+
+<p>Dockerの新旧CLIについて知らない方は、ぜひこちらもCheckしてみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-cli-new-old.html
+</div><figcaption>【 docker container/image コマンド | Docker-CLIの新旧コマンドを比較 】</figcaption></figure>
+
+<h2>なぜDockerは難しく感じるのか？</h2>
+
+<p>なぜDockerは難しく感じるのか、少しだけ理解してきたからこそ思うのは、次の2点にあると思っています。</p>
+
+<ol><li>Docker初心者を混乱させる Docker関連のCLI 多すぎ問題！</li><li>Docker用語いろいろありすぎ問題！</li><li>Dockerエコシステム(周辺のDocker関連システム)がいろいろある問題！</li></ol>
+
+<p>まず「Docker初心者を混乱させる Docker関連のCLI 多すぎ問題」に関しては、</p>
+
+<p>以前の記事である<a href="./docker-cli-new-old.html">『docker container/image コマンド | Docker-CLIの新旧コマンドを比較』</a>にて紹介した「docker container / image」などのDocker-CLIに新旧コマンドがあることや、</p>
+
+<p>Docker-ComposeのCLIもあることから、CLIが多く初心者には混乱を招くと思っています。</p>
+
+<p>2つ目・3つ目の<span class="keiko_blue">「Docker用語いろいろありすぎ問題！」</span>と</p>
+
+<p><span class="keiko_red">「Dockerエコシステム(周辺のDocker関連System)がいろいろある問題」</span>に関しては、</p>
+
+<p>Docker fileやDocker Compose, Docker Hubなどなど挙げるとたくさんありますし、</p>
+
+<p>さらに、Dockerを学び始めた当初は「Docker ImageとDocker Containerって何？ よくわからん」って思っていました。</p>
+
+<p>今回は、Dockerの基本用語や、Docker関連のシステム(Dockerのエコシステム)について基本的な点を解説していきます。</p>
+
+<p>つまり、2番目と3番目の問題を少しでも解決するための記事になります。</p>
+
+<h2>Dockerの基本用語を理解する</h2>
+
+<h3>1. Docker: コンテナ型の仮想環境を作成・配布・実行するためのプラットフォーム</h3>
+
+<p><strong>Docker社</strong>が開発した、<span class="keiko_blue">コンテナ型の仮想環境を作成・配布・実行するためのプラットフォーム(platform)</span>です。</p>
+
+<p>プラットファーム(platform)は、土台, 基盤, Base-System と言った意味合いの英単語です。</p>
+
+<p>SNSのプラットフォーマーはTwitterやInstagramであったり、</p>
+
+<p>ChartAppのプラットフォーマーはLINEやFacebook - Messengerだったり、 </p>
+
+<p>検索エンジンのプラットフォーマーはGoogleだったりと様々な分野で、その分野の土台となるシステムを提供するプラットフォーマーがいます。</p>
+
+<p>少し話は、脱線しましたが、Dockerもまた仮想環境を簡単に作成して、配布・実行できると<strong>仮想環境構築</strong>のプラットフォームです。</p>
+
+<h3>2. Docker Engine: 3つの構成要素からなるDockerアプリケーション</h3>
+
+<p>Docker Engine は、Dockerの核となるアプリケーションです。</p>
+
+<p>次の説明がわかりやすいので、引用します。</p>
+
+<blockquote class="wp-block-quote"><p>Docker Engine は３つの主なコンポーネント（構成要素）を持つクライアント・サーバ型アプリケーションです。</p><p>・サーバはデーモン・プロセスと呼ばれる長期間実行するプログラムの種類</p><p>・インターフェースを規定する REST API は、プログラムがデーモンと通信に使うものであり、何をするか指示</p><p>・コマンドライン・インターフェース（CLI）クライアント</p><p>CLI は Docker REST API のスクリプトもしくは直接 CLI コマンドを使い、Docker デーモンを制御または対話します。</p><p>多くの他の Docker アプリケーションは、根底となる API と CLI を利用します。</p><p>デーモンは Docker オブジェクトを作成・管理します。</p><p>Docker オブジェクトには、イメージ、コンテナ、ネットワーク、データ・ボリュームなどを含みます。</p><p></p><cite>引用元: Docker-Docs-ja: <a href="https://docs.docker.jp/v1.12/engine/understanding-docker.html#id27">Docker Engine とは何ですか？</a></cite></blockquote>
+
+<p>上記にあるように、Dockerの核となるコンポーネントは、次の3つです。</p>
+
+<ol><li>Docker CLI : Docker デーモンを制御または対話するためのCLI</li><li>REST API: Docker デーモンを制御または対話するためのAPI</li><li>Dockerデーモン: イメージ, コンテナ, ネットワーク, データ・ボリュームなどのDockerオブジェクトを管理</li></ol>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/engine-components-flow-1024x653.png" alt="" class="wp-image-1516"/><figcaption>【 <em>引用元: Docker-Docs </em><a href="https://docs.docker.jp/v1.12/engine/understanding-docker.html#id27">Docker Engine とは何ですか？</a> 】</figcaption></figure>
+
+<h3>3. Docker Hub: <strong>Docker版のGitHub</strong>(Docker-Imageの共有サービス)</h3>
+
+<p>Docker-Imageをクラウド上で共有できるサービスで、<strong>Docker版のGitHub</strong>のようなものです。</p>
+
+<p>自分で作ったコンテナをアップロードしてチームでバージョン管理をしたり、</p>
+
+<p>既に公開されているコンテナをダウンロードして、簡単に環境を作るために必要不可欠なDockerのサービスです。</p>
+
+<h3>4. Docker Image: Docker Containerの元となる設計図</h3>
+
+<p>Docker Imageは、OSやアプリケーションがインストールされたテンプレート（ファイル）であり、</p>
+
+<p>Docker Container を作成するための土台です。</p>
+
+<p>Docker Image を元に、Docker Container が作られているので、設計図のようなものと考えて間違いないです。</p>
+
+<blockquote class="wp-block-quote"><p>Docker イメージとはコンテナの土台です。</p><p>docker run を実行する度に、どのイメージを使うのか指定します。</p><p>Docker はダウンロードしたイメージを Docker ホスト上に保管しており、それらを見ることができます。</p><p>もしホスト上にイメージがなければ、Docker はレジストリからイメージをダウンロードします。</p><cite>引用元: docker-docs-ja: <a href="https://docs.docker.jp/engine/userguide/dockerimages.html">イメージの構築</a></cite></blockquote>
+
+<p>ローカルの Docker に必要な Image ない場合は、Docker CLI を使って、Docker Hub から Image を Pullする(Installする)ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image pull イメージ名</code></pre></div>
+
+<p>Docker Image は、先述した <strong>Docker Hub</strong> からダウンロードする以外にも、<strong>Docker file</strong> を元に自分で作ることもできます。</p>
+
+<p>Docker file に関しては、後述します。</p>
+
+<h3>5. Docker Container: Dokcer Image から作成された仮想サーバー</h3>
+
+<p>Docker Container（サーバー）とは、Docker Image から生成された<strong>仮想サーバー</strong>のことです。</p>
+
+<p><span class="keiko_blue">Docker Image を「実体化」(Instance)したもの</span>であり、Container内では Docker Imageに基づいて環境が構築されます。</p>
+
+<p>アプリケーションの実行環境が入った箱(Container)であり、外部の環境からは隔離された独立した環境(Container)です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run イメージ名</code></pre></div>
+
+<blockquote class="wp-block-quote"><p>コンテナとは、イメージが実行状態となった<strong>インスタンス</strong>のことです。</p><p>コンテナに対する生成、開始、停止、移動、削除は Docker API や CLI を使って行われます。</p><p>コンテナは、複数のネットワークへの接続、ストレージの追加を行うことができ、</p><p>さらには現時点の状態にもとづいた新たなイメージを生成することもできます。</p><p></p><p>デフォルトでは、<span class="keiko_blue">コンテナは他のコンテナやホストマシンとは、程よく分離</span>されています。</p><p>コンテナに属するネットワーク、ストレージ、基盤となるサブシステムなどを、</p><p>いかにして他のコンテナやホストマシンから切り離すか、その程度は制御することが可能です。</p><p></p><p><span class="keiko_red">コンテナはイメージによって定義されるもの</span>です。</p><p>また<span class="keiko_blue">これを生成、実行するために設定したオプションによっても定義</span>されます。</p><p>コンテナを削除すると、その時点での状態に対して変更がかかっていたとしても、永続的なストレージに保存されていないものは消失します。</p><cite>引用元:  docker-docs-ja: <a href="https://docs.docker.jp/get-started/overview.html#:~:text=%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%81%A8%E3%81%AF%E3%80%81%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%81%8C,%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%82%82%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82">コンテナ</a></cite></blockquote>
+
+<h3>6. Docker file: Docker Image の設計図</h3>
+
+<p>Dockerfileとは、<span class="keiko_red">新しく</span><span class="keiko_red"> Docker Image を作成するための手順を記したテキストファイル</span>になります。</p>
+
+<p>一言で説明すると、<strong>Docker Imageの設計図</strong>になります。</p>
+
+<p>Docker file には、どのような Container にするのかをコマンドを書いて表現します。</p>
+
+<p>Docker Hub 上で公開されている Docker Image をそのまま使うのではなく、</p>
+
+<p>必要に応じてカスタマイズした Docker Image を作成したい時に Docker file を作ります。</p>
+
+<p>Docker file を用意して、Docker Container を作る場合は、</p>
+
+<p><span class="keiko_blue">Docker file => Docker Image => Docker Container</span></p>
+
+<p>という順番で最終的に Docker Container が作られます。</p>
+
+<blockquote class="wp-block-quote"><p>Docker は Dockerfile から命令を読み込み、自動的にイメージをビルドできます。 </p><p>Dockerfile はテキストファイルであり、イメージを作り上げるために実行するコマンドライン命令を、</p><p>すべてこのファイルに含められます。 </p><p></p><p>docker build を実行すると、順次コマンドライン命令を自動化した処理を行い、</p><p>ビルド結果となるイメージが得られます。</p><cite>引用元: <a href="https://docs.docker.jp/engine/reference/builder.html#:~:text=Dockerfile%20%E3%81%AF%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A7,%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%81%8C%E5%BE%97%E3%82%89%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82">docker-docs-ja: <a href="https://docs.docker.jp/engine/reference/builder.html#:~:text=Dockerfile%20%E3%81%AF%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A7,%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%81%8C%E5%BE%97%E3%82%89%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82">Dockerfile リファレンス</a></a></cite></blockquote>
+
+<h3>7. Docker Compose: 複数の Docker Container を定義・実行するツール</h3>
+
+<p><strong>Docker Compose </strong>は、複数の <strong>Docker Container</strong> で構成されるアプリケーションを定義、実行するツールです。</p>
+
+<p>複数の Docker Container で構成されるアプリケーションについて、</p>
+
+<p>各 Container の起動・停止や、Docker Image の Build などを「 <strong>docker-compose.yml</strong> 」という<strong>YAML(ヤメル)</strong>ファイルにまとめて管理・実行できるツールです。</p>
+
+<ol><li>docker-compose.yml という名前で yml ファイルを作成</li><li>docker-compose up のコマンドを実行</li></ol>
+
+<p>これだけでアプリケーション全体が起動・実行されます。</p>
+
+<p>AWSのCloudFormation を使ったことがある人は、CloudFormation と似ていると感じるかもしれません。</p>
+
+<blockquote class="wp-block-quote"><p>Compose とは、<span class="keiko_blue">複数のコンテナを定義し実行する Docker アプリケーションのためのツール</span>です。</p><p>Compose においては <strong>YAML(ヤメル) ファイル</strong>を使ってアプリケーションサービスの設定を行います。</p><p>コマンドを１つ実行するだけで、設定内容に基づいたアプリケーションサービスの生成、起動を行います。</p><p></p><p>Compose は本番環境、ステージング環境、開発環境において動作し、</p><p>CI ワークフローとしても利用することができます。</p><p></p><p>Compose を使うには、基本的に３つのステップを踏みます。</p><p><span class="keiko_red">アプリケーション環境を Dockerfile に定義</span>します。こうしてその環境は再構築が可能となります。</p><p><span class="keiko_blue">アプリケーションを構成するサービスを docker-compose.yml ファイル内に定義</span>します。</p><p>こうすることで、各サービスは独立した環境において起動することになります。</p><p>最後に、docker-compose up を実行したら、Compose はアプリケーション全体を起動・実行します。</p><p></p><cite>引用元: docker-docs-ja: <a href="https://docs.docker.jp/compose/overview.html">Docker Compose 概要</a></cite></blockquote>
+
+<h2>Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li>docker-docs-ja: <a href="https://docs.docker.jp/v1.12/engine/understanding-docker.html#id27">Docker Engine とは何ですか？</a> </li><li>docker-docs-ja: <a href="https://docs.docker.jp/engine/userguide/dockerimages.html">イメージの構築</a></li><li>docker-docs-ja: <a href="https://docs.docker.jp/get-started/overview.html#:~:text=%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%81%A8%E3%81%AF%E3%80%81%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%81%8C,%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%82%82%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82">コンテナ</a></li><li>docker-docs-ja: <a href="https://docs.docker.jp/engine/reference/builder.html#:~:text=Dockerfile%20%E3%81%AF%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A7,%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E3%81%8C%E5%BE%97%E3%82%89%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82">Dockerfile リファレンス</a></li><li>docker-docs-ja: <a href="https://docs.docker.jp/compose/overview.html">Docker Compose 概要</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

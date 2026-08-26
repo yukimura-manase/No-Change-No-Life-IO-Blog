@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concrete5でプログラムからExpressのエンティティと属性(カラム)を作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Concrete5でプログラムからExpressのエンティティと属性(カラム)を作成する方法</h1>
+<p class="post-meta">公開: 2023-02-05｜最終更新: 2023-02-05</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Concrete5でプログラムからExpressのセレクト属性のオプションを作成する方法について解説していきます。</p>
+
+<h2>Concrete5でプログラムからExpressのセレクト属性のオプションを作成する方法</h2>
+
+<p>次のSampleCodeでは、Expressのセレクト属性の選択肢を動的に作成しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 入力フォーム-Table
+$request_forms = Express::getObjectByHandle(&#39;request_form&#39;);
+
+// Option-Listを作成する Handle名-List
+$attr_handle = [&#39;information_item_select&#39;, &#39;existing_ocean_info_select&#39;, &#39;api_request_select&#39;];
+
+foreach ($request_forms-&gt;getAttributes() as $attr) {
+
+    // 属性情報からハンドル-Keyを取得する
+    $handle = $attr-&gt;getAttributeKeyHandle();
+    
+    // Targetのハンドル-Keyだったら処理を開始する
+    if (in_array($handle, $attr_handle)) {
+
+        // 属性のコントローラーを取得する
+        $controller = $attr-&gt;getController();
+
+        $type = $attr-&gt;getAttributeKeySettings();
+        $list = $type-&gt;getOptionList();
+        $displayOrder = $list-&gt;getOptions()-&gt;count();
+
+        foreach ($option_list as $value) {
+            $displayOrder++;
+
+            // Select属性のOptionを作成して、データや並び順などをセットする
+            $option = new SelectValueOption();
+            $option-&gt;setSelectAttributeOptionValue($value);
+            $option-&gt;setIsEndUserAdded(true);
+            $option-&gt;setDisplayOrder($displayOrder);
+            $option-&gt;setOptionList($list);
+
+            // 作成したOptionを保存・反映させる
+            $em = \Database::connection()-&gt;getEntityManager();
+            $em-&gt;persist($option);
+            $em-&gt;flush();
+        }
+
+    }
+}</code></pre></div>
+
+<h3>セレクト属性のオプションを作成するSampleCode全文</h3>
+
+<p>セレクト属性のオプションを作成するJob機能のPHPファイルのSampleCode全文です。</p>
+
+<p>Express・エンティティからデータを取得して、そのデータを加工してOption-Listをプログラムから作成しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="create_options.php" data-lang="PHP"><code>&lt;?php
+namespace Application\Job;
+use \Concrete\Core\Job\Job as AbstractJob;
+
+use Express;
+use Concrete\Core\Express\EntryList;
+use Concrete\Core\Entity\Attribute\Value\Value\SelectValueOption;
+use Database;
+use Concrete\Core\Support\Facade\Log; # Debug専用のLog
+
+// パスカルケースでClass名を命名する
+class CreateInfoItemOption extends AbstractJob
+{
+
+    public function getJobName()
+    {
+        return t(&quot;Create option list.&quot;);
+    }
+
+    public function getJobDescription()
+    {
+        return t(&quot;Create select-option-list of information items.&quot;);
+    }
+
+    // Job-実行内容
+    public function run()
+    {
+
+        \Log::addEntry(&#39;Start Create option list.！&#39;);
+
+        // [ Task ]
+
+        // 1. 海しる-APIのデータセット管理テーブルからデータを取得する & Option-Listを作成する
+
+        // 2. データセット管理テーブルから取得したデータをもとに、Option-Listを作成する
+
+
+        // [ 1. 海しる-APIのデータセット管理テーブルからデータを取得する & Option-Listを作成する ]
+
+        $umisiru_api_entity = Express::getObjectByHandle(&#39;umisiru_api_data&#39;);
+        $umisiru_api_entryList = new EntryList($umisiru_api_entity);
+        $umisiru_api_entries = $umisiru_api_entryList-&gt;getResults();
+
+        $option_list = [];
+
+        foreach ($umisiru_api_entries as $umisiru_data_set) {
+
+            // no_display =&gt; 非表示フラグ: Default-false
+            if (!( $umisiru_data_set-&gt;getAttribute(&#39;no_display&#39;) )) {
+                $large_classification = $umisiru_data_set-&gt;getAttribute(&#39;large_classification&#39;);
+                $middle_classification = $umisiru_data_set-&gt;getAttribute(&#39;middle_classification&#39;);
+                $group_name = &quot;group@{$large_classification}({$middle_classification})&quot;;
+
+                // グループ名が登録されていなかったら、グループ名を登録する
+                if (!in_array($group_name, $option_list)) array_push($option_list, $group_name);
+
+                array_push($option_list, $umisiru_data_set-&gt;getAttribute(&#39;display_name&#39;));
+            }
+        }
+
+        \Log::addEntry(&#39;海しる-APIのデータセット管理テーブルからデータを取得、完了！&#39;);
+
+        // [ 2. データセット管理テーブルから取得したデータをもとに、Option-Listを作成する ]
+
+        // 入力フォーム-Table
+        $request_forms = Express::getObjectByHandle(&#39;request_form&#39;);
+
+        // Option-Listを作成する Handle名-List
+        $attr_handle = [&#39;information_item_select&#39;, &#39;existing_ocean_info_select&#39;, &#39;api_request_select&#39;];
+
+        foreach ($request_forms-&gt;getAttributes() as $attr) {
+            
+
+            // 属性情報からハンドル-Keyを取得する
+            $handle = $attr-&gt;getAttributeKeyHandle();
+            
+            // Targetのハンドル-Keyだったら処理を開始する
+            if (in_array($handle, $attr_handle)) {
+
+                // 属性のコントローラーを取得する
+                $controller = $attr-&gt;getController();
+
+                $type = $attr-&gt;getAttributeKeySettings();
+                $list = $type-&gt;getOptionList();
+                $displayOrder = $list-&gt;getOptions()-&gt;count();
+
+                foreach ($option_list as $value) {
+                    $displayOrder++;
+
+                    $option = new SelectValueOption();
+                    $option-&gt;setSelectAttributeOptionValue($value);
+                    $option-&gt;setIsEndUserAdded(true);
+                    $option-&gt;setDisplayOrder($displayOrder);
+                    $option-&gt;setOptionList($list);
+
+                    $em = \Database::connection()-&gt;getEntityManager();
+                    $em-&gt;persist($option);
+                    $em-&gt;flush();
+                }
+
+            }
+        }
+
+        \Log::addEntry(&#39;Option-List作成、完了！&#39;);
+    }
+}</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

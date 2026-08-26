@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML・CSS・JavaScriptでLoadingのアニメーション・Popupを実装する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">HTML・CSS・JavaScriptでLoadingのアニメーション・Popupを実装する方法</h1>
+<p class="post-meta">公開: 2023-04-04｜最終更新: 2023-04-04</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、HTML・CSS・JavaScriptでLoadingのアニメーション・Popupを実装する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">HTML・CSS・JavaScriptでLoadingのアニメーション・Popupを実装する</h2>
+
+<p>次のようなLoadingのアニメーション・Popupを実装します。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/04/LoadingPopup-1024x648.png" alt="" class="wp-image-2448"/></figure>
+
+<h3 class="wp-block-heading">HTML・CSS・JavaScriptでLoadingのアニメーション・PopupのSampleCode</h3>
+
+<p>LoadingのアニメーションCSSは、<a href="https://projects.lukehaas.me/css-loaders/">Single Element CSS Spinners</a> から引用しました。</p>
+
+<p><code>Loading-Style-Start</code> から<code>Loading-Style-Finish</code> のStyleは、上記Linkのデザインの中から好きなStyleで置換してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="loading.html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Loading-Popup🔥&lt;/title&gt;
+  &lt;style&gt;
+
+    /* Popup-Style-Start */
+    #loadingPopup {
+      font-family: serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: #fff;
+      /* Default =&gt; [ display: none; ] */
+      display: none;
+      position: fixed;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .popup-content {
+      background-color: #f4f4f4;
+      margin: 20% auto;
+      width: 50%;
+      box-shadow: 0 5px 8px 0 rgba(0,0,0,0.2),0 7px 20px 0 rgba(0,0,0,0.17);
+    }
+
+    .popup-header h1 {
+      margin: 1rem 0;
+    }
+
+    .popup-header {
+      background: lightblue;
+      padding: 3px 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .popup-body {
+      padding: 10px 20px;
+      color: black;
+    }
+    /* Popup-Style-Finish */
+
+    /* Loading-Style-Start */
+    .loader {
+      margin: 100px auto;
+      font-size: 25px;
+      width: 1em;
+      height: 1em;
+      border-radius: 50%;
+      position: relative;
+      text-indent: -9999em;
+      -webkit-animation: load5 1.1s infinite ease;
+      animation: load5 1.1s infinite ease;
+      -webkit-transform: translateZ(0);
+      -ms-transform: translateZ(0);
+      transform: translateZ(0);
+    }
+    @-webkit-keyframes load5 {
+      0%,
+      100% {
+        box-shadow: 0em -2.6em 0em 0em #5f77ec, 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.5), -1.8em -1.8em 0 0em rgba(95,119,236, 0.7);
+      }
+      12.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.7), 1.8em -1.8em 0 0em #5f77ec, 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.5);
+      }
+      25% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.5), 1.8em -1.8em 0 0em rgba(95,119,236, 0.7), 2.5em 0em 0 0em #5f77ec, 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      37.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.5), 2.5em 0em 0 0em rgba(95,119,236, 0.7), 1.75em 1.75em 0 0em #5f77ec, 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      50% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.5), 1.75em 1.75em 0 0em rgba(95,119,236, 0.7), 0em 2.5em 0 0em #5f77ec, -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      62.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.5), 0em 2.5em 0 0em rgba(95,119,236, 0.7), -1.8em 1.8em 0 0em #5f77ec, -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      75% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.5), -1.8em 1.8em 0 0em rgba(95,119,236, 0.7), -2.6em 0em 0 0em #5f77ec, -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      87.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.5), -2.6em 0em 0 0em rgba(95,119,236, 0.7), -1.8em -1.8em 0 0em #5f77ec;
+      }
+    }
+    @keyframes load5 {
+      0%,
+      100% {
+        box-shadow: 0em -2.6em 0em 0em #5f77ec, 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.5), -1.8em -1.8em 0 0em rgba(95,119,236, 0.7);
+      }
+      12.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.7), 1.8em -1.8em 0 0em #5f77ec, 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.5);
+      }
+      25% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.5), 1.8em -1.8em 0 0em rgba(95,119,236, 0.7), 2.5em 0em 0 0em #5f77ec, 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      37.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.5), 2.5em 0em 0 0em rgba(95,119,236, 0.7), 1.75em 1.75em 0 0em #5f77ec, 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      50% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.5), 1.75em 1.75em 0 0em rgba(95,119,236, 0.7), 0em 2.5em 0 0em #5f77ec, -1.8em 1.8em 0 0em rgba(95,119,236, 0.2), -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      62.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.5), 0em 2.5em 0 0em rgba(95,119,236, 0.7), -1.8em 1.8em 0 0em #5f77ec, -2.6em 0em 0 0em rgba(95,119,236, 0.2), -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      75% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.5), -1.8em 1.8em 0 0em rgba(95,119,236, 0.7), -2.6em 0em 0 0em #5f77ec, -1.8em -1.8em 0 0em rgba(95,119,236, 0.2);
+      }
+      87.5% {
+        box-shadow: 0em -2.6em 0em 0em rgba(95,119,236, 0.2), 1.8em -1.8em 0 0em rgba(95,119,236, 0.2), 2.5em 0em 0 0em rgba(95,119,236, 0.2), 1.75em 1.75em 0 0em rgba(95,119,236, 0.2), 0em 2.5em 0 0em rgba(95,119,236, 0.2), -1.8em 1.8em 0 0em rgba(95,119,236, 0.5), -2.6em 0em 0 0em rgba(95,119,236, 0.7), -1.8em -1.8em 0 0em #5f77ec;
+      }
+    }
+    /* Loading-Style-Finish */
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;!-- LoaingPopup --&gt;
+  &lt;div id=&quot;loadingPopup&quot;&gt;
+    &lt;div class=&quot;popup-content&quot;&gt;
+      &lt;div class=&quot;popup-header&quot;&gt;
+        &lt;h1&gt;Now Loading... &lt;/h1&gt;
+      &lt;/div&gt;
+
+      &lt;div class=&quot;popup-body&quot;&gt;
+        &lt;div class=&quot;contents&quot;&gt;
+          &lt;div class=&quot;loader&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  
+  &lt;!-- TodoListを表示する --&gt;
+  &lt;ol id=&quot;todos&quot;&gt;&lt;/ol&gt;
+
+  &lt;script type=&#39;text/javascript&#39;&gt;
+    // JSONPlaceHolderから TodoDataをFetchする処理
+    let todoData = null;
+    ( async ()=&gt; {
+      try {
+        let res = await fetch(&#39;https://jsonplaceholder.typicode.com/todos/&#39;);
+        console.log(res);
+        todoData = await res.json();
+        console.log(todoData);
+      } catch (error) {
+        console.log(error);
+      } finally {
+        setTimeout( 
+          async () =&gt; {
+            // Load、完了後の処理
+            const todos = document.getElementById(&#39;todos&#39;);
+            todoData.forEach((todo, idx) =&gt; {
+              const li = document.createElement(&#39;li&#39;);
+              li.setAttribute(&#39;id&#39;, todo.id);
+              li.innerText = todo.title;
+              todos.appendChild(li);
+            });
+            PopupClose();
+        }, 5000);
+      }
+    })();
+
+    // Popup全体のHTML-Element
+    const popup = document.getElementById(&#39;loadingPopup&#39;);
+
+    // PopupをDisplayするFucntion
+    function PopupDisplay() {
+        popup.style.display = &#39;block&#39;;
+    };
+
+    // Popupを閉じるFunction
+    function PopupClose() {
+        popup.style.display = &#39;none&#39;;
+    };
+    
+    PopupDisplay();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

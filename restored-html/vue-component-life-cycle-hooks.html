@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue Componentのライフサイクルフック(created, mounted, updated, destroyed など )一覧・まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Vue Componentのライフサイクルフック(created, mounted, updated, destroyed など )一覧・まとめ</h1>
+<p class="post-meta">公開: 2023-07-01｜最終更新: 2023-07-01</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Vue Componentのライフサイクルフック(created, mounted, updated, destroyed)などについて、まとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">Vue Componentのライフサイクルフックまとめ・一覧</h2>
+
+<p>Vue.jsのコンポーネントは、いくつかのライフサイクルフック（lifecycle hooks）を持っています。</p>
+
+<p>これらのフックは、コンポーネントの作成、更新、破棄などの Componentの 状態によって、特定のコードを実行するために使用されます。</p>
+
+<p>Vue.js 2系のライフサイクルフックをまとめると次のとおりです。</p>
+
+<ol><li>beforeCreate: コンポーネントが初期化され、データの監視やイベントの設定などの前に実行されます。</li>
+
+<li>created: コンポーネントが初期化され、依存関係の解決、データの監視、イベントの設定などが完了した後に実行されます。<ul><li>このフックでは、データの初期化や非同期のデータの取得などを行うことができます。</li>
+</ul>
+</li>
+
+<li>beforeMount: コンポーネントがDOMにマウントされる前に実行されます。<ul><li>このフックでは、テンプレートのコンパイルが完了し、レンダリングの準備が整った後に実行されるため、DOMにアクセスすることができます。</li>
+</ul>
+</li>
+
+<li>mounted: コンポーネントがDOMに正常にマウントされた後に実行されます。<ul><li>このフックでは、DOM要素に対する操作や外部ライブラリの初期化など、コンポーネントのマウント後に必要な処理を行うことができます。</li>
+</ul>
+</li>
+
+<li>beforeUpdate: データが変更され、DOMが更新される前に実行されます。<ul><li>このフックでは、変更前のデータやDOMの状態にアクセスすることができます。</li>
+</ul>
+</li>
+
+<li>updated: データが変更され、DOMが更新された後に実行されます。<ul><li>このフックでは、DOMの変更後の状態にアクセスすることができます。</li>
+
+<li>ただし、このフック内でのデータの変更は避ける必要があります（無限ループの原因となります）。</li>
+</ul>
+</li>
+
+<li>beforeDestroy: コンポーネントが破棄される前に実行されます。<ul><li>このフックでは、コンポーネントが破棄される前に必要なクリーンアップやリソースの解放を行うことができます。</li>
+</ul>
+</li>
+
+<li>destroyed: コンポーネントが完全に破棄された後に実行されます。<ul><li>このフックでは、コンポーネントが破棄された後のクリーンアップや後処理を行うことができます。</li>
+</ul>
+</li>
+</ol>
+
+<p>これらのライフサイクルフックは、コンポーネントの各段階で特定のタスクを実行するために、活用できます。</p>
+
+<h3 class="wp-block-heading">ライフサイクルフックの SampleCodeまとめ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="LifeCycleHooks.vue" data-lang="HTML"><code>&lt;template&gt;
+  &lt;!-- document is not defined などの SSR_Error を防止する: no-ssrタグ --&gt;
+  &lt;no-ssr&gt;
+    &lt;div&gt;
+      &lt;h2&gt;Robotama_LifeCycle_Hooks&lt;/h2&gt;
+    &lt;/div&gt;
+  &lt;/no-ssr&gt;
+&lt;/template&gt;
+&lt;script&gt;
+export default {
+  components: {},
+  data() {
+    return {};
+  },
+  computed: {},
+  watch: {},
+  methods: {},
+  // 1. beforeCreate_Timing
+  beforeCreate() {
+    console.log(&quot;Component_BeforeCreate&quot;);
+  },
+  // 2. created_Timing
+  created() {
+    console.log(&quot;Component_Created&quot;);
+  },
+  // 3. beforeMount_Timing
+  beforeMount() {
+    console.log(&quot;Component_BeforeMounted&quot;);
+  },
+  // 4. mounted_Timing
+  mounted() {
+    console.log(&quot;Component_Mounted&quot;);
+  },
+  // 5. beforeUpdate_Timing
+  beforeUpdate() {
+    console.log(&quot;Component_BeforeUpdated&quot;);
+  },
+  // 6. updated_Timing
+  updated() {
+    console.log(&quot;Component_Updated&quot;);
+  },
+  // 7. beforeDestroy_Timing
+  beforeDestroy() {
+    console.log(&quot;Component_BeforeDestoryed&quot;);
+  },
+  // 8. destroyed_Timing
+  destroyed() {
+    console.log(&quot;Component_Destoryed&quot;);
+  },
+};
+&lt;/script&gt;
+&lt;style&gt;&lt;/style&gt;</code></pre></div>
+
+<p></p>
+
+<p></p>
+
+<p></p>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

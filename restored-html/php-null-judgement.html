@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP入門】Nullの判定をする is_null, empty, isset関数 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP入門】Nullの判定をする is_null, empty, isset関数</h1>
+<p class="post-meta">公開: 2022-09-15｜最終更新: 2022-09-15</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPでのNull判定をする関数について解説していきます。</p>
+
+<p>紹介する関数は、is_null, empty, isset関数の3つです。</p>
+
+<h2>is_null関数で Null判定をする</h2>
+
+<p>is_null() で変数が Null かどうか調べることができます。</p>
+
+<p><span class="keiko_red">nullならtrue, それ以外は falseなので、この関数を使用するのが Null判定では確実</span>です。</p>
+
+<blockquote class="wp-block-quote"><p><strong>is_null</strong></p><p>is_null — 変数が <strong><code>null</code></strong> かどうか調べる</p><p><strong>[ 説明 ]</strong></p><p><strong>is_null</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a> <code>$value</code>): bool</p><p>指定した変数が <strong><code>null</code></strong> かどうかを調べます。</p><p><strong>[ パラメータ ]</strong></p><p><strong>value</strong> : 評価する変数</p><p><strong>[ 戻り値 ]</strong></p><p><code>value</code> が null の場合に <strong><code>true</code></strong>、 それ以外の場合に <strong><code>false</code></strong> を返します。</p><cite>引用元： <a href="https://www.php.net/manual/ja/function.is-null"><a href="https://www.php.net/manual/ja/function.is-null">PHP-Manual: is_null</a></a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$null_value = null;
+$zero = 0;
+$number = 1;
+$double = 0.0;
+$robotama = &#39;ロボ玉&#39;;
+$str_zero = &#39;0&#39;;
+$str_num = &#39;1&#39;;
+$empty_str = &#39;&#39;;
+$space_str = &#39; &#39;;
+$null_str = &#39;NULL&#39;;
+$empty_array = [];
+$array = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;];
+$object = new stdClass();
+
+// 1. is_null() で変数が Null かどうか調べる
+
+// is_null($変数) =&gt; nullだったら true
+
+function Is_Null_Judgment ($target) {
+    $output = json_encode($target, JSON_UNESCAPED_UNICODE);
+    if (is_null($target)) {
+        echo &quot;{$output} は、nullです&quot; .&quot;\n&quot;;
+    } else {
+        echo &quot;{$output} は、nullではありません&quot; .&quot;\n&quot;;
+    }
+};
+
+Is_Null_Judgment($null_value);
+
+Is_Null_Judgment($zero);
+Is_Null_Judgment($number);
+Is_Null_Judgment($double);
+Is_Null_Judgment($robotama);
+Is_Null_Judgment($str_zero);
+
+Is_Null_Judgment($str_num);
+Is_Null_Judgment($empty_str);
+Is_Null_Judgment($space_str);
+Is_Null_Judgment($null_str);
+
+Is_Null_Judgment($empty_array);
+Is_Null_Judgment($array);
+Is_Null_Judgment($object);
+
+echo &#39;Is_Null_Judgment ------------------------------------&#39; . &quot;\n&quot;;</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>null は、nullです
+0 は、nullではありません
+1 は、nullではありません
+0 は、nullではありません
+"ロボ玉" は、nullではありません
+"0" は、nullではありません
+"1" は、nullではありません
+"" は、nullではありません
+" " は、nullではありません
+"NULL" は、nullではありません
+&#91;] は、nullではありません
+&#91;"a","b","c"] は、nullではありません
+{} は、nullではありません</code></pre></div>
+
+<h2>empty関数で Null判定をする</h2>
+
+<p>empty() で変数が空であるかどうか調べることができます。</p>
+
+<p>ポイントとすると<span class="keiko_blue">「 null, 0, "0", "", [] 」は、空(empty)だと判定</span>されます。</p>
+
+<p><span class="keiko_red">純粋なNull判定は、is_null関数がベストですが、empty関数はemptyな値、falsyな値の判定</span>に役立ちます。</p>
+
+<blockquote class="wp-block-quote"><p><strong>empty</strong></p><p>empty — 変数が空であるかどうかを検査する</p><p><strong>[ 説明 ]</strong></p><p><strong>empty</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a> <code>$var</code>): bool</p><p>変数が空であるかどうかを検査します。 </p><p>変数が空であるとみなされるのは、変数が存在しない場合や 変数の値が <strong><code>false</code></strong> に等しい場合です。 </p><p><strong>empty()</strong> は、変数が存在しない場合でも警告を発しません。</p><p><strong>[ パラメータ ]</strong></p><p><strong>var</strong> : チェックする変数</p><p>変数が存在しなくても警告は発生しません。 </p><p>つまり、<strong>empty()</strong> は本質的に <strong>!isset($var) || $var == false</strong> と同じことを簡潔に記述しているだけです。</p><p><strong>[ 戻り値 ]</strong></p><p><code>var</code> が存在しない、 または空や0の値が設定されている場合、 </p><p>つまり boolean のコンテキストで <strong><code>false</code></strong> と見なされる場合、 <strong><code>true</code></strong> を返します。 </p><p>詳細は <a href="https://www.php.net/manual/ja/language.types.boolean.php#language.types.boolean.casting">boolean への変換</a> を参照して下さい。 </p><p>それ以外の場合は <strong><code>false</code></strong> を返します。</p><cite>引用元: <a href="https://www.php.net/manual/ja/function.empty">PHP-Manual: empty</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$null_value = null;
+$zero = 0;
+$number = 1;
+$double = 0.0;
+$robotama = &#39;ロボ玉&#39;;
+$str_zero = &#39;0&#39;;
+$str_num = &#39;1&#39;;
+$empty_str = &#39;&#39;;
+$space_str = &#39; &#39;;
+$null_str = &#39;NULL&#39;;
+$empty_array = [];
+$array = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;];
+$object = new stdClass();
+
+
+// 2. empty() で変数かどうか調べる
+
+// empty($変数) =&gt; 空だったら true
+
+function Empty_Judgment ($target) {
+    $output = json_encode($target, JSON_UNESCAPED_UNICODE);
+    if (empty($target)) {
+        echo &quot;{$output} は、空です&quot; .&quot;\n&quot;;
+    } else {
+        echo &quot;{$output} は、空ではありません&quot; .&quot;\n&quot;;
+    }
+}
+
+Empty_Judgment($null_value);
+Empty_Judgment($zero);
+Empty_Judgment($number);
+
+Empty_Judgment($double);
+Empty_Judgment($robotama);
+Empty_Judgment($str_zero);
+
+Empty_Judgment($str_num);
+Empty_Judgment($empty_str);
+Empty_Judgment($space_str);
+
+Empty_Judgment($null_str);
+Empty_Judgment($empty_array);
+Empty_Judgment($array);
+Empty_Judgment($object);
+
+echo &#39;Empty_Judgment ------------------------------------&#39; . &quot;\n&quot;;
+</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>null は、空です
+0 は、空です
+1 は、空ではありません
+0 は、空です
+"ロボ玉" は、空ではありません
+"0" は、空です
+"1" は、空ではありません
+"" は、空です
+" " は、空ではありません
+"NULL" は、空ではありません
+&#91;] は、空です
+&#91;"a","b","c"] は、空ではありません
+{} は、空ではありません</code></pre></div>
+
+<h2>isset関数で Null判定をする</h2>
+
+<p>isset() は、変数が宣言されていること、そして <strong><code>null</code></strong> ではないことを判定します。</p>
+
+<p>つまり、値がちゃんとSetされていることを確認する関数です。</p>
+
+<p>is_null関数との違いとして、<span class="keiko_blue">isset関数は、null以外の値ならtrueであること</span>です。</p>
+
+<p>「 null以外の値は、true / nullならfalse 」は、 is_null関数の逆の結果です。</p>
+
+<blockquote class="wp-block-quote"><p><strong>isset</strong></p><p>isset — 変数が宣言されていること、そして <strong><code>null</code></strong> とは異なることを検査する</p><p><strong>[ 説明 ]</strong></p><p><strong>isset</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a> <code>$var</code>, <a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a> <code>...$vars</code>): bool</p><p>変数がセットされているかを調べます。 </p><p>これは変数が宣言されており、 <strong><code>null</code></strong> とは異なる値だということです。</p><p>変数が、<a href="https://www.php.net/manual/ja/function.unset.php">unset()</a> により割当を解除された場合、 もはやセットされているとは見做されません。</p><p><strong><code>null</code></strong> が代入されている変数をチェックしたときは、 <strong>isset()</strong> は <strong><code>false</code></strong> を返します。 </p><p>null文字 (<code>"\0"</code>) は PHP の <strong><code>null</code></strong> 定数とは異なることにも注意してください。</p><p>複数のパラメータが渡された場合は、 <strong>isset()</strong> は全てのパラメータがセットされている場合にだけ <strong><code>true</code></strong> を返します。 </p><p>評価は左から右へと行われ、セットされていない値に出会うとすぐに評価が止まります。</p><p><strong>[ パラメータ ]</strong></p><p><strong>var</strong> : 調べたい変数。</p><p><strong>vars</strong> : 別の変数。</p><p><strong>[ 戻り値 ]</strong></p><p><code>var</code> が存在して <strong><code>null</code></strong> 以外の値をとれば <strong><code>true</code></strong>、 そうでなければ <strong><code>false</code></strong> を返します。</p><cite>引用元: <a href="https://www.php.net/manual/ja/function.isset">PHP-Manual: isset</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$null_value = null;
+$zero = 0;
+$number = 1;
+$double = 0.0;
+$robotama = &#39;ロボ玉&#39;;
+$str_zero = &#39;0&#39;;
+$str_num = &#39;1&#39;;
+$empty_str = &#39;&#39;;
+$space_str = &#39; &#39;;
+$null_str = &#39;NULL&#39;;
+$empty_array = [];
+$array = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;];
+$object = new stdClass();
+
+// 1. isset() で変数が Nullではないかどうかを調べる
+// 「 null以外の値は、true / nullならfalse 」 =&gt; is_null()の逆
+
+// 変数の値が Setされている、またはNullではないことを確認するには、isset() を使用します。
+
+// isset() は、Null以外であれば戻り値に trueを返します。
+
+function IsSet_Judgment ($target) {
+    $output = json_encode($target, JSON_UNESCAPED_UNICODE);
+    if (isset($target)) {
+        echo &quot;{$output} は、nullではありません&quot; .&quot;\n&quot;;
+    } else {
+        echo &quot;{$output} は、nullです&quot; .&quot;\n&quot;;
+    }
+}
+
+IsSet_Judgment($null_value);
+
+IsSet_Judgment($zero);
+IsSet_Judgment($number);
+IsSet_Judgment($double);
+
+IsSet_Judgment($robotama);
+IsSet_Judgment($str_zero);
+IsSet_Judgment($str_num);
+IsSet_Judgment($empty_str);
+IsSet_Judgment($space_str);
+IsSet_Judgment($null_str);
+
+IsSet_Judgment($empty_array);
+IsSet_Judgment($array);
+IsSet_Judgment($object);
+
+echo &#39;IsSet_Judgment ------------------------------------&#39; . &quot;\n&quot;;
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $like = &#39;ひまたね&#39;;
+    public $from = &#39;グンマー帝国&#39;;
+    public $cost = null;
+}
+
+// Object(Class)は、new でインスタンス化(実体化)する
+$robotama = new Robotama;
+
+function NullChecker ($object, $key) {
+    if (isset($object-&gt;$key)) {
+        echo &quot;{$key}は、{$object-&gt;$key}&quot; . &quot;\n&quot;;
+    } else {
+        echo &quot;{$key}は、nullな値です&quot; . &quot;\n&quot;;
+    }
+}
+
+NullChecker($robotama, &quot;name&quot;);
+NullChecker($robotama, &quot;like&quot;);
+NullChecker($robotama, &quot;from&quot;);
+NullChecker($robotama, &quot;cost&quot;);</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>null は、nullです
+0 は、nullではありません
+1 は、nullではありません
+0 は、nullではありません
+"ロボ玉" は、nullではありません
+"0" は、nullではありません
+"1" は、nullではありません
+"" は、nullではありません
+" " は、nullではありません
+"NULL" は、nullではありません
+&#91;] は、nullではありません
+&#91;"a","b","c"] は、nullではありません
+{} は、nullではありません
+
+IsSet_Judgment ------------------------------------
+
+nameは、ロボ玉
+likeは、ひまたね
+fromは、グンマー帝国
+costは、nullな値です</code></pre></div>
+
+<h2>SampleCode全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ NULL判定をする方法とは ]
+
+// 変数の値がNULLか空かを判定する手段として、is_null関数、empty関数、isset関数を使う方法があります。
+
+// それぞれの関数には以下の働きがあります。
+
+    // is_null関数 ----- 変数の値がNULLかそうではないか
+    // empty関数 ----- 変数の値が空か
+    // isset関数 ----- 変数の値がNULL以外か
+
+
+// それぞれの返り値は以下のようになります。
+
+    // is_null関数 ----- NULLの時にTURE、NULL以外はFALSE
+    // empty関数 ----- 0、’0’、0.0、NULL、False、$array()、if($x)、未定義の変数はTRUE、それ以外はFALSE
+    // isset関数 ----- NULL以外の時にTURE、NULLの時はFALSE
+
+
+$null_value = null;
+$zero = 0;
+$number = 1;
+$double = 0.0;
+$robotama = &#39;ロボ玉&#39;;
+$str_zero = &#39;0&#39;;
+$str_num = &#39;1&#39;;
+$empty_str = &#39;&#39;;
+$space_str = &#39; &#39;;
+$null_str = &#39;NULL&#39;;
+$empty_array = [];
+$array = [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;];
+$object = new stdClass();
+
+
+// 1. is_null() で変数が Null かどうか調べる
+
+// is_null($変数) =&gt; nullだったら true
+
+function Is_Null_Judgment ($target) {
+    $output = json_encode($target, JSON_UNESCAPED_UNICODE);
+    if (is_null($target)) {
+        echo &quot;{$output} は、nullです&quot; .&quot;\n&quot;;
+    } else {
+        echo &quot;{$output} は、nullではありません&quot; .&quot;\n&quot;;
+    }
+};
+
+Is_Null_Judgment($null_value);
+
+Is_Null_Judgment($zero);
+Is_Null_Judgment($number);
+Is_Null_Judgment($double);
+Is_Null_Judgment($robotama);
+Is_Null_Judgment($str_zero);
+
+Is_Null_Judgment($str_num);
+Is_Null_Judgment($empty_str);
+Is_Null_Judgment($space_str);
+Is_Null_Judgment($null_str);
+
+Is_Null_Judgment($empty_array);
+Is_Null_Judgment($array);
+Is_Null_Judgment($object);
+
+echo &#39;Is_Null_Judgment ------------------------------------&#39; . &quot;\n&quot;;
+
+// null は、nullです
+// 0 は、nullではありません
+// 1 は、nullではありません
+// 0 は、nullではありません
+// &quot;ロボ玉&quot; は、nullではありません
+// &quot;0&quot; は、nullではありません
+// &quot;1&quot; は、nullではありません
+// &quot;&quot; は、nullではありません
+// &quot; &quot; は、nullではありません
+// &quot;NULL&quot; は、nullではありません
+// [] は、nullではありません
+// [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;] は、nullではありません
+// {} は、nullではありません
+// Is_Null_Judgment ------------------------------------
+
+
+// 2. empty() で変数かどうか調べる
+
+// empty($変数) =&gt; 空だったら true
+
+function Empty_Judgment ($target) {
+    $output = json_encode($target, JSON_UNESCAPED_UNICODE);
+    if (empty($target)) {
+        echo &quot;{$output} は、空です&quot; .&quot;\n&quot;;
+    } else {
+        echo &quot;{$output} は、空ではありません&quot; .&quot;\n&quot;;
+    }
+}
+
+Empty_Judgment($null_value);
+Empty_Judgment($zero);
+Empty_Judgment($number);
+
+Empty_Judgment($double);
+Empty_Judgment($robotama);
+Empty_Judgment($str_zero);
+
+Empty_Judgment($str_num);
+Empty_Judgment($empty_str);
+Empty_Judgment($space_str);
+
+Empty_Judgment($null_str);
+Empty_Judgment($empty_array);
+Empty_Judgment($array);
+Empty_Judgment($object);
+
+echo &#39;Empty_Judgment ------------------------------------&#39; . &quot;\n&quot;;
+
+// null は、空です
+// 0 は、空です
+// 1 は、空ではありません
+// 0 は、空です
+// &quot;ロボ玉&quot; は、空ではありません
+// &quot;0&quot; は、空です
+// &quot;1&quot; は、空ではありません
+// &quot;&quot; は、空です
+// &quot; &quot; は、空ではありません
+// &quot;NULL&quot; は、空ではありません
+// [] は、空です
+// [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;] は、空ではありません
+// {} は、空ではありません
+
+
+
+// Empty_Judgment ------------------------------------
+
+
+// 1. isset() で変数が Nullではないかどうかを調べる
+// 「 null以外の値は、true / nullならfalse 」 =&gt; is_null()の逆
+
+// 変数の値が Setされている、またはNullではないことを確認するには、isset() を使用します。
+
+// isset() は、Null以外であれば戻り値に trueを返します。
+
+function IsSet_Judgment ($target) {
+    $output = json_encode($target, JSON_UNESCAPED_UNICODE);
+    if (isset($target)) {
+        echo &quot;{$output} は、nullではありません&quot; .&quot;\n&quot;;
+    } else {
+        echo &quot;{$output} は、nullです&quot; .&quot;\n&quot;;
+    }
+}
+
+IsSet_Judgment($null_value);
+
+IsSet_Judgment($zero);
+IsSet_Judgment($number);
+IsSet_Judgment($double);
+
+IsSet_Judgment($robotama);
+IsSet_Judgment($str_zero);
+IsSet_Judgment($str_num);
+IsSet_Judgment($empty_str);
+IsSet_Judgment($space_str);
+IsSet_Judgment($null_str);
+
+IsSet_Judgment($empty_array);
+IsSet_Judgment($array);
+IsSet_Judgment($object);
+
+echo &#39;IsSet_Judgment ------------------------------------&#39; . &quot;\n&quot;;
+
+
+// null は、nullです
+// 0 は、nullではありません
+// 1 は、nullではありません
+// 0 は、nullではありません
+// &quot;ロボ玉&quot; は、nullではありません
+// &quot;0&quot; は、nullではありません
+// &quot;1&quot; は、nullではありません
+// &quot;&quot; は、nullではありません
+// &quot; &quot; は、nullではありません
+// &quot;NULL&quot; は、nullではありません
+// [] は、nullではありません
+// [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;] は、nullではありません
+// {} は、nullではありません
+// IsSet_Judgment ------------------------------------
+
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $like = &#39;ひまたね&#39;;
+    public $from = &#39;グンマー帝国&#39;;
+    public $cost = null;
+}
+
+// Object(Class)は、new でインスタンス化(実体化)する
+$robotama = new Robotama;
+
+
+function KeyNullChecker ($object, $key) {
+    if (isset($object-&gt;$key)) {
+        echo &quot;{$key}は、{$object-&gt;$key}&quot; . &quot;\n&quot;;
+    } else {
+        echo &quot;{$key}は、nullな値です&quot; . &quot;\n&quot;;
+    }
+}
+
+KeyNullChecker($robotama, &quot;name&quot;);
+KeyNullChecker($robotama, &quot;like&quot;);
+KeyNullChecker($robotama, &quot;from&quot;);
+KeyNullChecker($robotama, &quot;cost&quot;);
+
+// nameは、ロボ玉
+// likeは、ひまたね
+// fromは、グンマー帝国
+// costは、nullな値です
+</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.sejuku.net/blog/22964">【PHP入門】NULL判定をする方法まとめ！3つの関数の結果を比べる</a></li><li><a href="https://www.php.net/manual/ja/function.is-null">PHP-Manual: is_null</a></li><li><a href="https://www.php.net/manual/ja/function.empty">PHP-Manual: empty</a></li><li><a href="https://www.php.net/manual/ja/function.isset">PHP-Manual: isset</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

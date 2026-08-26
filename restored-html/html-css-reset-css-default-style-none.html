@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リセットCSSとは？ リセットCSSの使い方・ブラウザのデフォルトStyleを無効化する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">リセットCSSとは？ リセットCSSの使い方・ブラウザのデフォルトStyleを無効化する方法</h1>
+<p class="post-meta">公開: 2023-07-04｜最終更新: 2023-07-04</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、リセットCSSとは？ リセットCSSの使い方・ブラウザのデフォルトStyleを無効化する方法 使い分け方について解説していきます。</p>
+
+<h2 class="wp-block-heading">リセットCSS (ResetCSS)とは？ </h2>
+
+<p>リセットCSSとは、WebサイトやWebアプリなどを作成する際に、ブラウザで設定されているデフォルトのスタイルを無効化するためのCSSになります。</p>
+
+<p>そして、このリセットCSSには<strong>「WebブラウザのDefaultのStyleをほぼ完全に打ち消すタイプのResetCSS」</strong>と、</p>
+
+<p><strong>「Webブラウザ間のDefaultのStyleを統一するタイプのResetCSS」</strong>の２種類があります。</p>
+
+<h3 class="wp-block-heading"><strong>WebブラウザのDefaultのStyleをほぼ完全に打ち消すタイプのResetCSS</strong></h3>
+
+<p>WebブラウザのDefaultのStyleをほぼ完全に打ち消すタイプのResetCSSは、<span class="keiko_blue">Defaultの余計なStyleを無効化した状態で、CSSを設定することができます。</span></p>
+
+<p>ほぼ完全に Defaultの Styleが打ち消されているので、自由に、サイトやAppに応じたStylingができるのが特徴です。</p>
+
+<p>有名なリセットCSSには、<a href="https://meyerweb.com/eric/tools/css/reset/">RecetCSS</a> や <a href="https://github.com/nicolas-cusan/destyle.css/blob/master/destyle.css">destyle.css</a> などがあります。</p>
+
+<h3 class="wp-block-heading"><strong><strong>Webブラウザ間のDefaultのStyleを統一するタイプのResetCSS</strong></strong></h3>
+
+<p>Webブラウザ間のDefaultのStyleを統一するタイプのResetCSSは、<span class="keiko_red">ブラウザ間で違う状態であるStyleをある程度整ったDefaultのStyleに統一するように設定することができます。</span></p>
+
+<p>どのブラウザで見たとしても画像のような同じデフォルトのスタイルになります。</p>
+
+<p>有名なリセットCSSには、<a href="https://github.com/necolas/normalize.css/blob/master/normalize.css">Normalize.css</a> や <a href="https://csstools.github.io/sanitize.css/">sanitize.css</a>などがあります。</p>
+
+<h2 class="wp-block-heading">リセットCSSの使い方・ブラウザのデフォルトStyleを無効化する方法</h2>
+
+<p>ここからは、実際にリセットCSS (ResetCSS)を使用する際の注意点など、より具体的な使い方について、まとめていきます。</p>
+
+<h3 class="wp-block-heading">リセットCSS (ResetCSS) は先に読み込む</h3>
+
+<p>あたりまですが、<span class="keiko_blue">リセットCSS (ResetCSS) は、他の CSSを読み込む前に最初に当たるように設定</span>します。</p>
+
+<p>( CSSの詳細度の最初に持ってくる )</p>
+
+<p>リセットCSS (ResetCSS)を後から読み込んでしまうと、作った独自のStyle が打ち消されてしまうため注意です。</p>
+
+<h3 class="wp-block-heading">リセットCSS (ResetCSS) の SampleCode</h3>
+
+<p>今回、参考・引用させてもらった <a href="https://zero-plus.io/media/">Zero Plus Media</a> さんの ZeroPlusのリセットCSS を引用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-file="Reset.css" data-lang="CSS"><code>/* ------------------------------ */
+/*          リセットCSS */
+/* ------------------------------ */
+
+html {
+  color: #000;
+  background: #fff;
+}
+
+body,
+div,
+dl,
+dt,
+dd,
+ul,
+ol,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+pre,
+code,
+form,
+fieldset,
+legend,
+input,
+textarea,
+p,
+blockquote,
+th,
+td {
+  margin: 0;
+  padding: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  width: 100%;
+}
+
+fieldset,
+img {
+  border: 0;
+}
+
+​
+
+address,
+caption,
+cite,
+code,
+dfn,
+em,
+strong,
+th,
+var {
+  font-style: normal;
+  font-weight: normal;
+}
+​
+ol,
+ul {
+  list-style: none;
+}
+
+caption,
+th {
+  text-align: left;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: 100%;
+  font-weight: normal;
+}
+
+q:before,
+q:after {
+  content: &#39;&#39;;
+}
+​
+abbr,
+acronym {
+  border: 0;
+  font-variant: normal;
+}
+
+sup {
+  vertical-align: text-top;
+}
+
+sub {
+  vertical-align: text-bottom;
+}
+
+input,
+textarea,
+select,
+button {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  font-size: 100%;
+  border-radius: 0;
+  border: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: inherit;
+}
+​
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+​
+textarea {
+  resize: vertical;
+  display: block;
+}
+​
+button {
+  padding: 0;
+  cursor: pointer;
+}
+​
+legend {
+  color: #000;
+}
+​
+main {
+  display: block;
+}
+​
+a {
+  text-decoration: none;
+  color: inherit;
+}
+​
+img {
+  width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+​
+svg {
+  display: block;
+}
+​
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}</code></pre></div>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://zero-plus.io/media/reset-css-to-unify-browser-display/">各ブラウザの表示を統一するリセットCSSを学ぼう</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】配列の操作まとめ(作成・更新・削除) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】配列の操作まとめ(作成・更新・削除)</h1>
+<p class="post-meta">公開: 2022-11-14｜最終更新: 2022-11-26</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの配列の操作(作成・更新・削除)について解説していきます。</p>
+
+<h2>PHPの配列の操作(作成・更新・削除)</h2>
+
+<p>PHPの配列について、配列の作成, 取得, 新規追加, 更新, 削除などの処理(CRUD処理)の方法・使い方をそれぞれ見ていきます。</p>
+
+<h3>PHP の配列の作り方は2つある</h3>
+
+<p>PHP の配列の作り方には<code>array()</code> と<code> [] </code>の 2通りあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// PHP の 配列の作り方 =&gt; array() と [] の 2通りある！
+
+// 1. [] で配列を作成するパターン
+$array = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 2. array() で配列を作成するパターン
+$array2 = array(&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;);</code></pre></div>
+
+<h3>配列からデータを取得(Read)する: Array[key]</h3>
+
+<p>配列からデータを取得する際は、<code>Array[key]</code> の形でデータを取得できます。</p>
+
+<p>key は <strong>index</strong> または <strong>key名</strong>で、通常の配列は <strong>index</strong>で、連想配列の場合は <strong>key名</strong>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$array = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+
+// 1. 配列からデータを取得する =&gt; Array[key]
+
+// 2. key は index or key名
+echo $array[0].&quot;\n&quot;;
+    // ロボ玉試作1号機
+
+echo &#39;型: &#39; . gettype($array).&quot;\n&quot;;
+    // 型: array</code></pre></div>
+
+<h3>配列に値を新規追加(Create)する: array_push または Array[] = Setする値</h3>
+
+<p>配列に値を新規追加するには、いくつか方法がありますが、</p>
+
+<p>よく使用するのは<code>array_push()</code> または <code>Array[] = Setする値</code> になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$array = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+$array2 = array(&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;);
+
+
+// 配列の末尾に値を追加する Ver. array_push
+array_push($array, &#39;Gunmar-Robotama&#39;);
+
+// 配列の末尾に値を追加する Ver. Array[]
+$array2[] = &#39;Neo-Robotama&#39;;</code></pre></div>
+
+<h3>配列の値を更新(Update)する: Array[key] = Setする値</h3>
+
+<p>配列の値を更新(Update)する際は、<code>Array[key名] = Setする値</code> の形で更新します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$array2 = array(&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;);
+
+// 配列の値を更新(Update)する
+$array2[0] = &#39;ロボ玉0号機 (ProtoTypeZero)&#39;;</code></pre></div>
+
+<h3>ここまでの操作のまとめ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// PHP の 配列の作り方 =&gt; array() と [] の 2通りある！
+
+// 1. [] で配列を作成するパターン
+$array = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 2. array() で配列を作成するパターン
+$array2 = array(&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;);
+
+
+// 配列からデータを取得する =&gt; Array[key]
+
+// key は index =&gt; indexを指定して値を取り出す。
+echo $array[0].&quot;\n&quot;;
+    // ロボ玉試作1号機
+
+echo &#39;型: &#39; . gettype($array).&quot;\n&quot;;
+    // 型: array
+
+// 配列の末尾に値を追加する Ver. array_push
+array_push($array, &#39;Gunmar-Robotama&#39;);
+
+// 配列の末尾に値を追加する Ver. Array[]
+$array2[] = &#39;Neo-Robotama&#39;;
+
+
+// 配列の値を更新(Update)する
+$array2[0] = &#39;ロボ玉0号機 (ProtoTypeZero)&#39;;
+
+
+var_export($array);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+// array (
+//     0 =&gt; &#39;ロボ玉試作1号機&#39;,  
+//     1 =&gt; &#39;ロボ玉試作2号機&#39;,  
+//     2 =&gt; &#39;ロボ玉試作3号機&#39;,  
+//     3 =&gt; &#39;Gunmar-Robotama&#39;,  
+//   )
+
+var_export($array2);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+// array (
+//     0 =&gt; &#39;ロボ玉0号機 (ProtoTypeZero)&#39;,
+//     1 =&gt; &#39;ロボ玉試作2号機&#39;,  
+//     2 =&gt; &#39;ロボ玉試作3号機&#39;,  
+//     3 =&gt; &#39;Neo-Robotama&#39;,     
+// )</code></pre></div>
+
+<h3>配列から特定の要素を削除(Delete)する: Indexを指定して削除する</h3>
+
+<p>配列から特定の要素を削除する方法には、indexを指定して削除する方法や、要素そのものを指定して削除する方法があります。</p>
+
+<p>それぞれ解説していきます。</p>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">array_splice関数を使って、index指定削除をする</span></span></h4>
+
+<p>まずは、array_splice関数を使って、index指定削除をするについてです。</p>
+
+<p>array_splice関数は、配列のindexで指定した要素を削除し、他の要素で置換する関数です。</p>
+
+<p>詳細は、PHP-Manualから引用します。</p>
+
+<blockquote class="wp-block-quote"><p><a href="https://www.php.net/manual/ja/function.array-splice">array_splice</a></p>
+
+<p>array_splice&nbsp;—&nbsp;配列の一部を削除し、他の要素で置換する</p>
+
+<p><strong>[ 説明 ]</strong></p>
+
+<p><strong>array_splice</strong>(<br>&nbsp;&nbsp;&nbsp;&nbsp;array&nbsp;<code>&amp;$array</code>,<br>&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;<code>$offset</code>,<br>&nbsp;&nbsp;&nbsp;&nbsp;?int&nbsp;<code>$length</code>&nbsp;=&nbsp;<strong><code>null</code></strong>,<br><a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a><code>$replacement</code>&nbsp;= []<br>):&nbsp;array</p>
+
+<p>配列&nbsp;<code>array</code>&nbsp;から&nbsp;<code>offset</code>&nbsp;および&nbsp;<code>length</code>&nbsp;で指定された要素を削除し、</p>
+
+<p>配列&nbsp;<code>replacement</code>&nbsp;でそれを置換します。</p>
+
+<p><strong>[ パラメーター ]</strong></p>
+
+<ol><li><strong>array</strong>: 入力の配列 =&gt; 削除対象配列</li>
+
+<li><strong>offset</strong>: どこから切り取るか？ =&gt; 切り取り開始Index</li>
+
+<li><strong>length</strong>: 切り取る長さ =&gt; 切り取り数</li>
+
+<li><strong>replacement</strong>: 削除対象と置換する(入れ替える)データの配列</li>
+</ol>
+
+<p><strong>[ 戻り値 ]</strong></p>
+
+<p>抽出された要素を含む配列を返します。</p>
+<cite>引用元: <a href="https://www.php.net/manual/ja/function.array-splice">array_splice</a></cite></blockquote>
+
+<p>今回の場合は、array_splice関数は、</p>
+
+<p><strong>切り取られた値(返り値・実行結果) = array_splice(削除対象配列, 切り取り開始Index, 切り取り数);</strong></p>
+
+<p>のような形で使っていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. array_splice関数を使って、index指定削除をする
+
+$target = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 削除実行
+$split = array_splice($target, 1, 1);
+// 切り取られた値(返り値・実行結果) = array_splice(削除対象配列, 切り取り開始Index, 切り取り数);
+
+// 削除結果
+var_export($target);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+// array (
+//     0 =&gt; &#39;ロボ玉試作1号機&#39;,
+//     1 =&gt; &#39;ロボ玉試作3号機&#39;,
+//   )
+
+// 実行結果・返り値 =&gt; 切り取った値
+var_export($split);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+// array (
+//     0 =&gt; &#39;ロボ玉試作2号機&#39;,
+//   )</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">unset関数を使って、index指定削除をする</span></span></h4>
+
+<p>indexを指定して削除する方法として、unset関数を使って、index指定削除をするというものがあります。</p>
+
+<p>ただ、unset関数を使用する場合は、array_values関数でIndexを詰める必要があります。</p>
+
+<p>2つの関数の詳細は、PHP-Manualから引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>unset</strong></p>
+
+<p>unset&nbsp;—&nbsp;指定した変数の割当を解除する</p>
+
+<p>[ 説明 ]</p>
+
+<p><strong>unset</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a>&nbsp;<code>$var</code>,&nbsp;<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a>&nbsp;<code>...$vars</code>):&nbsp;void</p>
+
+<p><strong>unset()</strong>&nbsp;は指定した変数を破棄します。</p>
+
+<p>関数&nbsp;<strong>unset()</strong>&nbsp;の内部動作は、 破棄しようとする変数の型に依存します。</p>
+
+<p>あるグローバル変数が関数の中で&nbsp;<strong>unset()</strong>&nbsp;された場合、ローカル変数のみが破棄されます。</p>
+
+<p>呼出側の環境にある変数は、&nbsp;<strong>unset()</strong>&nbsp;がコールされる前と同じ値を保持します。</p>
+<cite>引用元: <a href="https://www.php.net/manual/ja/function.unset">unset</a></cite></blockquote>
+
+<blockquote class="wp-block-quote"><p><strong>array_values</strong></p>
+
+<p>array_values&nbsp;—&nbsp;配列のすべての値を返す</p>
+
+<p><strong>[ 説明 ]</strong></p>
+
+<p><strong>array_values</strong>(array&nbsp;<code>$array</code>):&nbsp;array</p>
+
+<p><strong>array_values()</strong>&nbsp;は、配列&nbsp;<code>array</code>&nbsp;から全ての値を取り出し、数値添字をつけた配列を返します。</p>
+
+<p><strong>[ パラメーター ]</strong></p>
+
+<ol><li><strong>array</strong>: 配列</li>
+</ol>
+
+<p><strong>[ 戻り値 ]</strong></p>
+
+<p>数値添字の値の配列を返します。</p>
+<cite>引用元 <a href="https://www.php.net/manual/ja/function.array-values.php">array_values</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. unset関数を使って、index指定削除をする
+
+$target2 = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 削除実行
+unset($target2[1]);
+
+// 実行結果
+//indexの1を削除したため、indexが連番でなくなっている!
+var_export($target2);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+// array (
+//     0 =&gt; &#39;ロボ玉試作1号機&#39;,
+//     2 =&gt; &#39;ロボ玉試作3号機&#39;,
+//   )
+
+
+// indexを詰める
+$target2 = array_values($target2);
+
+// indexの欠番が詰められて連番になった
+var_export($target2);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+//   array (
+//     0 =&gt; &#39;ロボ玉試作1号機&#39;,
+//     1 =&gt; &#39;ロボ玉試作3号機&#39;,
+//   )</code></pre></div>
+
+<h3>配列から特定の要素を削除する: 要素(value)を直接指定して削除する</h3>
+
+<p>要素(value)を直接指定して削除する方法もあります。</p>
+
+<p>この方法では、<code>array_diff()</code> でindex値ではなく、要素そのものを指定して値の削除を行った後に、</p>
+
+<p><code>array_values()</code> indexを詰める作業をします。</p>
+
+<p> ちなみに<code>array_diff()</code>は第1引数の配列と第2引数以降の配列と比較し、 </p>
+
+<p>第1引数の要素の中で他の配列には存在しないものだけを返す関数です。</p>
+
+<blockquote class="wp-block-quote"><p><strong>array_diff</strong></p>
+
+<p>array_diff&nbsp;—&nbsp;配列の差を計算する</p>
+
+<p><strong>[ 説明 ]</strong></p>
+
+<p><strong>array_diff</strong>(array&nbsp;<code>$array</code>,&nbsp;array&nbsp;<code>...$arrays</code>):&nbsp;array</p>
+
+<p><code>array</code>&nbsp;を他の配列と比較し、&nbsp;<code>array</code>&nbsp;の要素の中で他の配列には存在しないものだけを返します。</p>
+
+<p><strong>[ パラメーター ]</strong></p>
+
+<ol><li><strong>array</strong>: 比較元の配列</li>
+
+<li><strong>arrays</strong>: 比較対象の配列</li>
+</ol>
+
+<p><strong>[ 戻り値 ]</strong></p>
+
+<p><code>array</code>&nbsp;のエントリのうち、他のどの配列にも含まれない要素のみを含む配列を返します。&nbsp;</p>
+
+<p><code>array</code>&nbsp;の配列のキーは維持されます。</p>
+<cite>引用元: <a href="https://www.php.net/manual/ja/function.array-diff.php">array_diff</a> </cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. 要素(value)を直接指定して削除する
+
+$target3 = [&#39;Robotama&#39;,&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;, &#39;Robo-Ball&#39;];
+
+// 2. array_diff() で削除実行
+$result = array_diff($target3, [&#39;Robotama&#39;, &#39;ロボ玉試作2号機&#39;]);
+
+// 3. array_values() でindexを詰める
+$result = array_values($result);
+
+// 削除結果を出力
+var_export($result);
+echo &quot;\n&quot;;
+
+array (
+  0 =&gt; &#39;ロボ玉試作1号機&#39;,
+  1 =&gt; &#39;ロボ玉試作3号機&#39;,
+  2 =&gt; &#39;Robo-Ball&#39;,
+)
+</code></pre></div>
+
+<h3>多次元配列</h3>
+
+<p>多次元配列は、配列の中にさらに配列が格納されているようなデータ構造です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. 多次元配列
+$multi_array = [
+    [&#39;ロボ玉試作1号機&#39;, 01],
+    [&#39;ロボ玉試作2号機&#39;, 02],
+    [&#39;ロボ玉試作3号機&#39;, 03],
+];
+
+var_export($multi_array);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+// array (
+//     0 =&gt;
+//     array (
+//       0 =&gt; &#39;ロボ玉試作1号機&#39;,
+//       1 =&gt; 1,
+//     ),
+//     1 =&gt;
+//     array (
+//       0 =&gt; &#39;ロボ玉試作2号機&#39;,
+//       1 =&gt; 2,
+//     ),
+//     2 =&gt;
+//     array (
+//       0 =&gt; &#39;ロボ玉試作3号機&#39;,
+//       1 =&gt; 3,
+//     ),
+// )
+
+
+echo &#39;型: &#39; . gettype($multi_array).&quot;\n&quot;;
+    // 型: array
+
+echo &quot;foreachでループして中の値を取り出す&quot; .&quot;\n&quot;;
+
+foreach ($multi_array as $index =&gt; $array) {
+    foreach($array as $index2 =&gt; $val) {
+        echo &quot;{$index}-{$index2}: {$val}&quot; . &quot;\n&quot;;
+    }
+}
+
+// [ 出力結果 ]
+// 0-0: ロボ玉試作1号機
+// 0-1: 1
+// 1-0: ロボ玉試作2号機
+// 1-1: 2
+// 2-0: ロボ玉試作3号機
+// 2-1: 3
+</code></pre></div>
+
+<h3>連想配列</h3>
+
+<p>PHPの連想配列では、<code>[ key1 =&gt; value1, key2 =&gt; value2 ]</code> のような形で<span class="keiko_red"> key名とそれに対応するvalueを設定</span>できます。</p>
+
+<p>連想配列のCRUD処理も順に掲載しておきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. 連想配列を作成する・定義する
+$associative_array = [
+    &quot;Robotama-1&quot;  =&gt; &quot;Tokyo&quot;,
+    &quot;Robotama-2&quot;  =&gt; &quot;Saitama&quot;, 
+    &quot;Robotama-3&quot; =&gt; &quot;Gunmar&quot;, 
+];
+
+
+// 2. 連想配列にデータを新規追加する: Create
+$associative_array[&#39;Robotama-4&#39;] = &#39;Kanagawa&#39;;
+
+// 3. key名を指定して、値を取り出す: Read
+echo $associative_array[&quot;Robotama-1&quot;] . &quot;\n&quot;;
+    // Tokyo
+
+// 4. 連想配列のデータを更新する: Update
+$associative_array[&#39;Robotama-2&#39;] = &#39;飛んで埼玉&#39;;
+
+// 5. 連想配列の値を削除する: Delete
+unset($associative_array[&#39;Robotama-1&#39;]);
+
+
+var_export($associative_array);
+echo &quot;\n&quot;;
+
+// [ 出力結果 ]
+// array (
+//     &#39;Robotama-2&#39; =&gt; &#39;飛んで埼玉&#39;,
+//     &#39;Robotama-3&#39; =&gt; &#39;Gunmar&#39;,
+//     &#39;Robotama-4&#39; =&gt; &#39;Kanagawa&#39;,
+//   )
+  
+
+echo &#39;型: &#39; . gettype($associative_array).&quot;\n&quot;;
+    // 型: array
+
+
+echo &quot;foreachでループして中の値を取り出す&quot; .&quot;\n&quot;;
+
+foreach ($associative_array as $key =&gt; $val) {
+    echo &quot;{$key} の値は、{$val}&quot; . &quot;\n&quot;;
+}
+
+// [ 出力結果 ]
+// Robotama-2 の値は、飛んで埼玉
+// Robotama-3 の値は、Gunmar
+// Robotama-4 の値は、Kanagawa
+</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/Quantum/items/767dba44af81d1825248">PHPで配列から特定の要素を削除する</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.array-splice">array_splice</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.unset">unset</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.array-values.php">array_values</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.array-diff.php">array_diff</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

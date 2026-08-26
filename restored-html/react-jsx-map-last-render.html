@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReactのJSX内のmapループで最後だけ特定の処理やコンテンツを表示する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">ReactのJSX内のmapループで最後だけ特定の処理やコンテンツを表示する方法</h1>
+<p class="post-meta">公開: 2023-11-10｜最終更新: 2023-11-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、ReactのJSX内のmapループで最後だけ特定の処理やコンテンツを表示する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">ReactのJSX内のmapループで最後だけ特定の処理やコンテンツを表示する方法</h2>
+
+<p>ReactのJSX内のmapループで最後だけ特定の処理やコンテンツを表示する場合は、次のように通常の条件分岐を使って、処理をすることができます。</p>
+
+<p>そもそも<code>map()</code>内部がJavaScriptの処理空間なので、そのままJSの条件文が使えます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="Sample.tsx" data-lang="TypeScript"><code>interface Card {
+  id: number;
+  participant: string;
+  affiliation: string;
+}
+
+const Test2 = () =&gt; {
+  /** 名前と部署の名簿情報List */
+  const cardList: Card[] = [
+    { id: 1, participant: &quot;ロボたま&quot;, affiliation: &quot;エンジニア&quot; },
+    { id: 2, participant: &quot;まりたま&quot;, affiliation: &quot;エンジニア&quot; },
+    { id: 3, participant: &quot;白桃&quot;, affiliation: &quot;営業部&quot; },
+    { id: 4, participant: &quot;ももちゃん&quot;, affiliation: &quot;営業部&quot; },
+    { id: 5, participant: &quot;まさぴょん&quot;, affiliation: &quot;営業部&quot; },
+    { id: 6, participant: &quot;まりぴょん&quot;, affiliation: &quot;デザイナー&quot; },
+    { id: 7, participant: &quot;ハム太郎&quot;, affiliation: &quot;エンジニア&quot; },
+    { id: 8, participant: &quot;ロボ太郎&quot;, affiliation: &quot;デザイナー&quot; },
+    { id: 9, participant: &quot;まり太郎&quot;, affiliation: &quot;デザイナー&quot; },
+    { id: 10, participant: &quot;ぷる玉&quot;, affiliation: &quot;人事部&quot; },
+    { id: 11, participant: &quot;ぷるぷる玉&quot;, affiliation: &quot;人事部&quot; },
+    { id: 12, participant: &quot;ロボ玉試作1号機&quot;, affiliation: &quot;エンジニア&quot; },
+    { id: 13, participant: &quot;ロボ玉試作2号機&quot;, affiliation: &quot;デザイナー&quot; },
+    { id: 14, participant: &quot;ロボ玉試作1号機&quot;, affiliation: &quot;ロボ玉開発部&quot; },
+  ];
+
+  return (
+    &lt;div&gt;
+      &lt;div&gt;
+        {cardList.map((card: Card, index: number) =&gt; {
+          // mapメソッドの内部で、条件文を記述する
+          if (cardList.length === index + 1) {
+            return (
+              &lt;div&gt;
+                &lt;div&gt;
+                  &lt;span&gt;ID: {card.id}&lt;/span&gt;
+                  &lt;span&gt;所属・部署: {card.affiliation}&lt;/span&gt;
+                  &lt;span&gt;名前: {card.affiliation}&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div&gt;〜完〜&lt;/div&gt;
+              &lt;/div&gt;
+            );
+          } else {
+            return (
+              &lt;div&gt;
+                &lt;span&gt;ID: {card.id}&lt;/span&gt;
+                &lt;span&gt;所属・部署: {card.affiliation}&lt;/span&gt;
+                &lt;span&gt;名前: {card.affiliation}&lt;/span&gt;
+              &lt;/div&gt;
+            );
+          }
+        })}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default Test2;</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

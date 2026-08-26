@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactの状態管理ツールであるRecoilのstateとHooks(atom, selector, useRecoilState)の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Reactの状態管理ツールであるRecoilのstateとHooks(atom, selector, useRecoilState)の使い方</h1>
+<p class="post-meta">公開: 2023-03-18｜最終更新: 2023-03-18</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Reactの状態管理ツールであるRecoilのstateとHooks(atom, selector, useRecoilState)の使い方について解説していきます。</p>
+
+<h2>Recoilのstate(atom, selector)の定義方法・使い方</h2>
+
+<p>Recoilの基本は、AtomによるState(状態)の定義です。</p>
+
+<h3>AtomでState(状態)を定義する</h3>
+
+<p>Recoilではatomを利用して共有したい状態(State)の定義を行います。</p>
+
+<p>atomは複数設定することができ、個々のatomは独立した状態(State)を持ちます。</p>
+
+<p><span class="keiko_red">atomでは、Objectのkeyプロパティに一意となる名前、defaultプロパティに初期値を設定</span>します。</p>
+
+<p>keyプロパティは、アプリケーション内のatomの中で一意となるように設定する必要があるので、注意が必要です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="userManagement.ts" data-lang="TypeScript"><code>import { atom } from &#39;recoil&#39;;
+
+// Loginを管理するフラグ
+export const isLogined = atom&lt;boolean&gt;({
+  key: &#39;isLogined&#39;,
+  default: false,
+});</code></pre></div>
+
+<h3>selectorを使って、atomを使った計算処理・更新処理をする</h3>
+
+<p>selectorはatomの状態を操作したい場合(atomの値を利用して別の処理を行う)に利用することができます。</p>
+
+<p>つまり、atom(State)を使って、何か計算したり、データ処理をするのに使えるわけです。</p>
+
+<p>selectorはatomと同様にkeyプロパティで一意の名前をつける必要がありますがatomとは違い、初期値の設定は必要ありません。</p>
+
+<p><span class="keiko_blue">selectorでは、defaultの代わりにgetプロパティ</span><span class="keiko_blue">や、</span><span class="keiko_blue">setプロパティを設定</span>することができます。</p>
+
+<p>getプロパティのget関数はselectorの中のみで利用することができ、atomやselectorにアクセスすることができます。</p>
+
+<p>また、setプロパティのset関数を利用して、atomの値を更新することもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="userManagement.ts" data-lang="TypeScript"><code>import { atom, selector } from &#39;recoil&#39;;
+
+// Loginを管理するState
+export const isLogined = atom&lt;boolean&gt;({
+  key: &#39;isLogined&#39;,
+  default: false,
+});
+
+// Adminを管理するState
+export const isAdmin = atom&lt;boolean&gt;({
+  key: &#39;isAdmin&#39;,
+  default: false,
+});
+
+// 1. selector は、 get関数 や set関数を内部に持つことができる。
+// 2. get関数なら、AtomのStateを取得して、そこから計算した結果を返すなとができる。
+// 3. set関数なら、AtomのStateを更新することができる。
+
+// AdminUser, LoginUser, NoLoginUser で、それぞれstatusCodeを分ける処理
+export const userStatus = selector({
+  key: &#39;userStatus&#39;,
+  get: ({ get }) =&gt; {
+    const isLogined = get(isLogined);
+    const isAdmin = get(isAdmin);
+    let statusCode = 0;
+    if (isLogined) {
+      statusCode = 1;
+    }
+    if (isAdmin) {
+      statusCode = 2;
+    }
+    return statusCode;
+  }
+});</code></pre></div>
+
+<h2>Recoilの提供するHooks</h2>
+
+<p>先述した、atomで定義した状態(State)には、直接アクセスするのではなくRecoil 独自の Hooks を利用する必要があります。</p>
+
+<p>ここからは、Recoilの提供するHooksの一部を紹介していきます。</p>
+
+<h3>useRecoilValue： atomからvalue(state)だけを取得するためのHook</h3>
+
+<p><code>useRecoilValue()</code> は、atomからvalue(state)だけを取得したい場合に使います。</p>
+
+<p>つまり、このHookは、Setter関数 を提供しないで、value(state)だけを提供します。</p>
+
+<p>通常、 write しない(readonly)意思を明確にしたい時に使用します。</p>
+
+<p>write もしたい場合は代わりに <code>useRecoilState()</code> を使用します。</p>
+
+<p>Recoil state が変化したとき、コンポーネントは再描画されるので、get ではなく subscribe していると考えるといいです。</p>
+
+<p>使い方は、<code>useRecoilValue(atomエイリアス)</code> の形で、value(state)を取得することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>import { useRecoilValue } from &#39;recoil&#39;;
+import { isLogined } from &#39;@/states/userManagement&#39;; // atom定義をimport
+
+// useRecoilValue(atomエイリアス) で、valueを取得できる。
+if (useRecoilValue(isLogined)) {
+  console.log(&#39;ログインしています&#39;);
+} else {
+  console.log(&#39;ログインしていません&#39;);
+}</code></pre></div>
+
+<h3>useSetRecoilState：atomからSetterだけを取得するためのHook</h3>
+
+<p><code>useSetRecoilState()</code> は、 atomからSetterだけを取得したい場合に使います。</p>
+
+<p>つまり、このHook は value そのものを提供しないで、Setter関数だけを提供します。</p>
+
+<p>コンポーネントが value に依存しないので、value が変化しても再描画されない（再描画コストを抑えられる）などのメリットもあります。</p>
+
+<p>使い方は、<code>const setter = useSetRecoilState(更新したいatomエイリアス);</code> のような形でSetter関数を作成できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>import { useSetRecoilState } from &#39;recoil&#39;;
+import { isLogined } from &#39;@/states/userManagement&#39;; // atom定義をimport
+
+// const setter = useSetRecoilState(atomエイリアス);
+const setIsLogined = useSetRecoilState(isLogined);
+
+setIsLogined(true);</code></pre></div>
+
+<h3>useRecoilState： atomからvalueとSetter関数、両方を取得するためのHook</h3>
+
+<p><code>useRecoilState() </code>は、atomからvalueとSetter関数、両方を取得したい場合に使います。</p>
+
+<p>つまり、Recoil state(Atom) から value と setter の両方を取り出す時に使う Hookです。</p>
+
+<p>これは、先述の useRecoilValue と useSetRecoilState を合わせた Hookです。</p>
+
+<p><code>const [ value, setter ] = useRecoilState(atomエイリアス);</code> のような形で定義して使います。</p>
+
+<p>これは <code>React.useState</code>と同じインターフェイス（タプル）です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>import { useRecoilState } from &#39;recoil&#39;;
+import { isLogined } from &#39;@/states/userManagement&#39;; // atom定義をimport
+
+const [isLogined, setIsLogined] = useRecoilState(isLogined);</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://reffect.co.jp/react/react-recoil">React Recoil入門 Todoアプリを作成してRecoilの基本設定を理解</a></li>
+
+<li><a href="https://scrapbox.io/study-react/useRecoilValue">useRecoilValue</a></li>
+
+<li><a href="https://scrapbox.io/study-react/useSetRecoilState">useSetRecoilState</a></li>
+
+<li><a href="https://scrapbox.io/study-react/useRecoilState">useRecoilState</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

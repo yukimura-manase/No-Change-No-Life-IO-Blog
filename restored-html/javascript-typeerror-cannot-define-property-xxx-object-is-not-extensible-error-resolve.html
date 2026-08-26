@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptでTypeError: Cannot define property xxx, object is not extensible エラーの解決方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptでTypeError: Cannot define property xxx, object is not extensible エラーの解決方法</h1>
+<p class="post-meta">公開: 2023-10-12｜最終更新: 2023-10-12</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでTypeError: Cannot define property xxx, object is not extensible エラーの解決方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">TypeError: Cannot define property xxx, object is not extensible エラーとは？</h2>
+
+<p>TypeError: Cannot define property xxx, object is not extensible エラーとは、拡張不可能なオブジェクトに新しいプロパティを追加しようとすることによって、発生するエラーです。</p>
+
+<p>TypeError: Cannot define property xxx, object is not extensible を翻訳すると「TypeError: プロパティ xxx を定義できません。オブジェクトは拡張できません」という意味になります。</p>
+
+<p>通常、オブジェクトは拡張可能であり、新しいプロパティを追加できます。</p>
+
+<p>ただし、<code>Object.preventExtensions()</code>のような Objectの拡張を抑制するメソッドによって、プロパティの追加が抑制されている場合は、新しいプロパティは追加できなくなります。</p>
+
+<p>つまり、<code>Object.preventExtensions()</code>によって、ObjectがReadonly状態になっているということです。</p>
+
+<h3 class="wp-block-heading">TypeError: Cannot define property xxx, object is not extensible エラーの解決方法</h3>
+
+<p>TypeError: Cannot define property xxx, object is not extensible エラーを解決するには、次の3つの方法があります。</p>
+
+<ol><li><code>Object.preventExtensions()</code> 以前の段階で、Object に Data を追加する。</li>
+
+<li>Strict Mode で、Code を実行しない。<ul><li>このErrorは、Strict Mode でしか発動しません。</li>
+</ul>
+</li>
+
+<li>Deep Copy で、Object を Copy する。</li>
+</ol>
+
+<p><code>Object.preventExtensions()</code>というObjectプロトタイプのメソッドの挙動や、今回のエラーの3番の解決方法を示す Sample Code を用意しました。</p>
+
+<p>ぜひ、実際に、Consoleで確認してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/** 1. Strict Mode であることが前提条件 */
+&quot;use strict&quot;;
+const Robotama = { name: &quot;ロボ玉&quot; };
+
+/**
+ * 2. Object.isExtensible() で、オブジェクトが拡張可能であるかどうかを確認する
+ * =&gt; 通常は、Objectは、拡張可能
+ */
+console.log(Object.isExtensible(Robotama)); // 出力: true
+
+Robotama.like = &quot;ひま種&quot;;
+
+/**
+ * 3. Object.preventExtensions() で、オブジェクトを拡張不可能にする
+ */
+Object.preventExtensions(Robotama);
+
+// オブジェクトが拡張可能であるかどうかを確認
+console.log(Object.isExtensible(Robotama)); // 出力: false
+
+/**
+ * 4. Error・パターン
+ * =&gt; オブジェクトが拡張不可の状態で、Object に Dataを追加しようとする Errorが発生する
+ */
+// Robotama.power = 1000;
+// 出力: TypeError: Cannot add property power, object is not extensible
+
+/**
+ * 5. Error を回避するには、3つ手段があります。
+ * =&gt; 1. Object.preventExtensions() 以前の段階で、Data を追加する。
+ * =&gt; 2. Strict Mode で、Code を実行しない。
+ * =&gt; 3. Deep Copy で、Object を Copy する。
+ */
+const deepCopyRobotama = JSON.parse(JSON.stringify(Robotama));
+
+// オブジェクトが拡張可能であるかどうかを確認
+console.log(Object.isExtensible(deepCopyRobotama)); // 出力: true
+
+deepCopyRobotama.from = &quot;Tokyo&quot;;
+
+/** Readonly状態(拡張不可) の Object */
+console.log(&quot;Robotama&quot;, Robotama);
+// 出力: Robotama {name: &#39;ロボ玉&#39;, like: &#39;ひま種&#39;}
+
+/** Deep Copy して Custom できるようにした Object */
+console.log(&quot;deepCopyRobotama&quot;, deepCopyRobotama);
+// 出力: deepCopyRobotama {name: &#39;ロボ玉&#39;, like: &#39;ひま種&#39;, from: &#39;Tokyo&#39;}
+</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/preventExtensions">MDN: Object.preventExtensions()</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object/isExtensible">MDN: Object.isExtensible()</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

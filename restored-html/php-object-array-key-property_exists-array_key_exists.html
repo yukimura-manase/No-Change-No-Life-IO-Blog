@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPでClass・Objectや連想配列のkey(プロパティ)があるか存在を確認する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPでClass・Objectや連想配列のkey(プロパティ)があるか存在を確認する方法</h1>
+<p class="post-meta">公開: 2023-01-19｜最終更新: 2023-01-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPでClass・Objectや連想配列のkey(プロパティ)があるか存在を確認する方法について解説していきます。</p>
+
+<h2>Class・Objectや連想配列のkey(プロパティ)があるか存在を確認する方法</h2>
+
+<p>PHPでClass・Objectに特定のkey(プロパティ)があるか存在を確認したい場合は、<code>property_exists()</code> を使います。</p>
+
+<p>また、連想配列に特定のkey(プロパティ)があるか存在を確認したい場合は、<code>array_key_exists()</code>を使います。</p>
+
+<h3>property_exists関数でClass・Objectや連想配列のkeyの存在を確認する</h3>
+
+<p><code>property_exists()</code>は、オブジェクトもしくはクラスにプロパティが存在するかどうかを調べられます。</p>
+
+<p>PHP-Manual記載の構文の構造は次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>property_exists(object|string $object_or_class, string $property): bool</code></pre></div>
+
+<p>プロパティが存在している場合は <strong><code>true</code></strong>、存在していない場合に <strong><code>false</code></strong>、 エラー時には <strong><code>null</code></strong> を実行結果として返します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+function KeyCheck (bool $bool): void {
+    if ($bool) echo &#39;Keyあり!&#39; . &quot;\n&quot;;
+    else echo &#39;Keyなし!&#39; . &quot;\n&quot;;
+}
+
+$robotama = (object)[];
+$robotama-&gt;id = 1;
+$robotama-&gt;name = &#39;ロボ玉試作1号機&#39;;
+
+// 1. property_exists(対象Object, &#39;key名&#39;) で、Objectのkey名の存在を確認する
+$result = property_exists($robotama, &#39;id&#39;);
+
+KeyCheck($result);
+// Keyあり!
+
+class Robotama {
+    public $robotama_nanoda = &#39;ロボ玉&#39;;
+    public $purupuru = true;
+}
+
+// 2. property_exists(対象Class-Instance, &#39;key名&#39;) で、Classのkey名の存在を確認する
+$result_2 = property_exists(new Robotama(), &#39;purupuru&#39;);
+
+KeyCheck($result_2);
+// Keyあり!
+
+// 3. property_exists(Class名-String, &#39;key名&#39;) で、Classのkey名の存在を確認する
+$result_3 = property_exists(&#39;Robotama&#39;, &#39;purupuru&#39;);
+
+KeyCheck($result_3);
+// Keyあり!</code></pre></div>
+
+<p></p>
+
+<h3>array_key_exists関数で連想配列のkeyの存在を確認する</h3>
+
+<p><code>array_key_exists()</code>は指定した key または index が配列にあるかどうかを調べられます。</p>
+
+<p>指定した <code>key</code> が配列に設定されている場合<code>array_key_exists() </code>は <code><strong>true</strong></code> を返し、存在しない場合は <code><strong>false</strong></code> を返します。</p>
+
+<p>注意点として、<code>array_key_exists()</code> は、最初のレベルのキーだけを捜します。 </p>
+
+<p>多次元配列のネストされたキーは、この関数では見つけられません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+function KeyCheck (bool $bool): void {
+    if ($bool) echo &#39;Keyあり！&#39; . &quot;\n&quot;;
+    else echo &#39;Keyなし！&#39; . &quot;\n&quot;;
+}
+
+$from_array = [
+    &#39;Tokyo&#39; =&gt; &#39;東京&#39;,
+    &#39;Saitama&#39; =&gt; &#39;さいたま共和国&#39;,
+];
+
+// 4. array_key_exists(&#39;key名&#39;, 対象配列) で、連想配列のkey名の存在を確認する
+// array_key_exists(string|int $key, array $array): bool
+
+$result_4 = array_key_exists(&#39;Gunmar&#39;, $from_array);
+
+KeyCheck($result_4);
+// Keyなし!</code></pre></div>
+
+<h3>SampleCode全文</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+function KeyCheck (bool $bool): void {
+    if ($bool) echo &#39;Keyあり!&#39; . &quot;\n&quot;;
+    else echo &#39;Keyなし!&#39; . &quot;\n&quot;;
+}
+
+$robotama = (object)[];
+$robotama-&gt;id = 1;
+$robotama-&gt;name = &#39;ロボ玉試作1号機&#39;;
+
+// 1. property_exists(対象Object, &#39;key名&#39;) で、Objectのkey名の存在を確認する
+$result = property_exists($robotama, &#39;id&#39;);
+
+KeyCheck($result);
+// Keyあり!
+
+class Robotama {
+    public $robotama_nanoda = &#39;ロボ玉&#39;;
+    public $purupuru = true;
+}
+
+// 2. property_exists(対象Class-Instance, &#39;key名&#39;) で、Classのkey名の存在を確認する
+$result_2 = property_exists(new Robotama(), &#39;purupuru&#39;);
+
+KeyCheck($result_2);
+// Keyあり!
+
+// 3. property_exists(Class名-String, &#39;key名&#39;) で、Classのkey名の存在を確認する
+$result_3 = property_exists(&#39;Robotama&#39;, &#39;purupuru&#39;);
+
+KeyCheck($result_3);
+// Keyあり!
+
+
+$from_array = [
+    &#39;Tokyo&#39; =&gt; &#39;東京&#39;,
+    &#39;Saitama&#39; =&gt; &#39;さいたま共和国&#39;,
+];
+
+// 4. array_key_exists(&#39;key名&#39;, 対象配列) で、連想配列のkey名の存在を確認する
+// array_key_exists(string|int $key, array $array): bool
+
+$result_4 = array_key_exists(&#39;Gunmar&#39;, $from_array);
+
+KeyCheck($result_4);
+// Keyなし!</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.property-exists.php">PHP-Manual: property_exists</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.array-key-exists.php">PHP-Manual: array_key_exists</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

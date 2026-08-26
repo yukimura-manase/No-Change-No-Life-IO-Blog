@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで配列の要素をランダムに並び替える・シャッフルする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで配列の要素をランダムに並び替える・シャッフルする方法</h1>
+<p class="post-meta">公開: 2023-03-08｜最終更新: 2023-03-08</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで配列の要素をランダムに並び替える・シャッフルする方法について解説していきます。</p>
+
+<h2>JavaScriptで配列の要素をランダムに並び替える・シャッフルする方法</h2>
+
+<h3>配列の要素をランダムに並び替える・シャッフルする関数</h3>
+
+<p>次の関数が、配列の要素を並び替える・シャッフルする処理になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 配列の要素をランダムに並び替える関数
+const shuffleArray = (array) =&gt; {
+  const cloneArray = [...array];
+
+  for (let i = cloneArray.length - 1; 0 &lt;= i; i--) {
+    let randomNum = Math.floor(Math.random() * (i + 1));
+    // 要素を一時的に保管する
+    let tmpStorage = cloneArray[i];
+
+    // 要素の保管場所を入れ替える
+    cloneArray[i] = cloneArray[randomNum];
+    cloneArray[randomNum] = tmpStorage;
+  }
+  return cloneArray;
+};
+
+console.log(shuffleArray([{id:1,age:23},{id:2,age:24},{id:3,age:25},{id:4,age:28},{id:5,age:35}, ]));
+
+console.log(shuffleArray([&#39;JavaScript&#39;, &#39;TypeScript&#39;, &#39;React&#39;, &#39;Next.js&#39;, &#39;Node.js&#39;, &#39;Express&#39;]));</code></pre></div>
+
+<h3>forEachでランダムに並び替える・シャッフルする</h3>
+
+<p>forEachでランダムに並び替える・シャッフルするバージョンは、次のようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const JsCategory = [&#39;JavaScript&#39;, &#39;TypeScript&#39;, &#39;React&#39;, &#39;Next.js&#39;, &#39;Node.js&#39;, &#39;Express&#39;];
+
+JsCategory.forEach((item, idx) =&gt; {
+
+  // ランダムの数値を取得する
+  // 厳密には、(0 &lt;= idx &lt;= idx + 1) な数値を取得する
+  let randomNum = Math.floor(Math.random() * (idx + 1));
+  console.log({randomNum});
+  // {randomNum: 0}
+
+  // 要素を一時的に保管する
+  let tmpStorage = JsCategory[idx];
+  console.log({tmpStorage});
+  // {tmpStorage: &#39;Express&#39;}
+
+  // 要素の保管場所を入れ替える
+  JsCategory[idx] = JsCategory[randomNum];
+  JsCategory[randomNum] = tmpStorage;
+});
+
+console.log(&#39;JsCategory&#39;, JsCategory);</code></pre></div>
+
+<h2>配列の要素をランダムに並び替える・シャッフルする関数のポイント</h2>
+
+<h3>Math.random() </h3>
+
+<p><code>Math.random()</code> は、0以上1未満の「乱数」を返します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. Math.random() =&gt; 0以上1未満の「乱数」を返します
+console.log(Math.random());
+// 0.003657242827176832</code></pre></div>
+
+<h3>Math.floor()</h3>
+
+<p><code>Math.floor()</code> は、実引数に与えられた数値以下の「整数」を返します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 2. Math.floor() =&gt; 実引数に与えられた数値以下の「整数」を返します
+console.log(Math.floor(2.25));
+// 2</code></pre></div>
+
+<h3>Math.floor() と Math.random() の組み合わせで数値を作成する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>//「 0 &lt;= randomNum &lt;= 1 」な値をランダムに作成する
+let randomNum = Math.floor(Math.random() * (1 + 1));
+console.log({randomNum});
+
+//「 0 &lt;= randomNum2 &lt;= 2 」な値をランダムに作成する
+let randomNum2 = Math.floor(Math.random() * (2 + 1));
+console.log({randomNum2});
+
+//「 0 &lt;= randomNum3 &lt;= 3 」な値をランダムに作成する
+let randomNum3 = Math.floor(Math.random() * (3 + 1));
+console.log({randomNum3});</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/k_kazukiiiiii/articles/cf3256ef6cbd84">配列の要素をランダムにシャッフルさせたい</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

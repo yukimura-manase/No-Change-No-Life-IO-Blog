@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.jsのインストール方法(Mac)とnpmのコマンド・CLIの使い方まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Node.jsのインストール方法(Mac)とnpmのコマンド・CLIの使い方まとめ</h1>
+<p class="post-meta">公開: 2022-12-30｜最終更新: 2023-04-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Node.jsのインストール方法(Mac)とnpmのコマンド・CLIの使い方について解説していきます。</p>
+
+<h2 class="wp-block-heading">npm(Node Package Manager)とは？</h2>
+
+<p>npm(Node Package Manager)とは、Node.js のパッケージ管理ツールで、</p>
+
+<p>パッケージのインストール、アンインストール、バージョンの管理をするためのツールです。</p>
+
+<p>他のプログラミング言語で言うならば、Pythonで言うところの pip, PHPで言うところの composer と同様の役割です。</p>
+
+<p>Node.js をインストールすると合わせて、npm もインストールされます。</p>
+
+<h2 class="wp-block-heading">Node.jsのインストール方法 Ver. Mac</h2>
+
+<p>Node.jsのインストール方法は、<a href="https://code-graffiti.com/how-to-install-node-js-on-mac-with-homebrew/">Node.jsをMacにHomebrew（nodebrew）でインストールする方法</a> を参照させてもらっています。</p>
+
+<h3 class="wp-block-heading">HomebrewをMacにインストール</h3>
+
+<p>Macのパッケージ管理ツールである Homebrewをインストールします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>/bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;</code></pre></div>
+
+<h3 class="wp-block-heading">nodebrewのインストール</h3>
+
+<p>nodebrewはNode.jsのバージョン管理ツールで、</p>
+
+<p>複数のバージョンのNode.jsをインストールして、バージョンの切り替えをして利用することができます。</p>
+
+<p>Node.js のバージョン管理ツールには、nvm や nodebrewなどがあります。</p>
+
+<p>brew install でインストールします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>brew install nodebrew</code></pre></div>
+
+<p>nodebrew -v で nodebrewのバージョンやnode.jsのインストールコマンドを確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nodebrew -v</code></pre></div>
+
+<h3 class="wp-block-heading"><strong>Node.jsのインストール</strong></h3>
+
+<p>次のコマンドでインストールできるNode.jsのバージョンを確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nodebrew ls-remote</code></pre></div>
+
+<p>nodebrew でNode.jsを管理する(インストールする)専用のディレクトリを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir -p ~/.nodebrew/src</code></pre></div>
+
+<p>上記までの確認が完了したら、次の3パターンのいずれかで、Node.jsをインストールします。</p>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">バージョン指定でインストールする場合</span></span></h4>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># バージョン指定でインストールする場合
+nodebrew install-binary v18.12.1</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">最新版をインストールする場合</span></span></h4>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 最新版をインストールする場合
+nodebrew install-binary latest</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">安定版をインストールする場合</span></span></h4>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 安定版をインストールする場合
+nodebrew install-binary stable</code></pre></div>
+
+<h3 class="wp-block-heading">Node.jsを有効化</h3>
+
+<p><strong>nodebrew ls</strong> で nodebrew を使ってインストールした Node.js の一覧を確認できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nodebrew ls</code></pre></div>
+
+<p>実行結果は次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain"><code># 実行結果
+v18.12.1
+
+current: none</code></pre></div>
+
+<p>currentが、現在有効化されている Node.jsのバージョンになります。</p>
+
+<p>current が noneと表示されているので、インストールしたNode.jsのバージョンを次のコマンドで有効化します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nodebrew use v18.12.1</code></pre></div>
+
+<p>実行結果は次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>v18.12.1
+
+current: v18.12.1</code></pre></div>
+
+<h3 class="wp-block-heading">PATHを通す</h3>
+
+<p>Node.jsを実行できるように、PATHを次のように通します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>echo &#39;export PATH=$HOME/.nodebrew/current/bin:$PATH&#39; &gt;&gt; ~/.zshrc</code></pre></div>
+
+<p>ターミナルを再起動して、次のコマンドを実行してバージョンが確認できたらインストール完了です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>node -v</code></pre></div>
+
+<h3 class="wp-block-heading">Node.jsのアンインストール</h3>
+
+<p>不要になったバージョンのnode.jsは、次のコマンドで削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nodebrew uninstall バージョン</code></pre></div>
+
+<h2 class="wp-block-heading">npmの使い方・CLIまとめ</h2>
+
+<h3 class="wp-block-heading">npmのバージョンの確認 (インストール確認)</h3>
+
+<p>npmのバージョンの確認 (インストール確認)は、npm -v か npm --version か npm version ですることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm -v
+
+npm --version
+
+npm version</code></pre></div>
+
+<h3 class="wp-block-heading">ヘルプを表示する</h3>
+
+<p>npm help や npm help コマンド で、コマンドに関するヘルプを表示することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm help
+
+npm --help
+
+# install に関するヘルプを表示する
+npm help install
+
+# install に関するヘルプを表示する
+npm -h install</code></pre></div>
+
+<h3 class="wp-block-heading">パッケージを検索する</h3>
+
+<p>キーワードに関連するパッケージを npm リポジトリから検索します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm search パッケージ名</code></pre></div>
+
+<p>次のコマンドのいずれかで、パッケージの詳細情報を表示します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm info パッケージ名
+npm view パッケージ名
+npm show パッケージ名</code></pre></div>
+
+<p>パッケージのバージョンを表示します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 最新バージョンを表示
+npm info パッケージ名 version
+
+# インストール可能なバージョン一欄を表示
+npm info パッケージ名 versions</code></pre></div>
+
+<h3 class="wp-block-heading">npm でパッケージをインストールする</h3>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">npm install で package.json に記載されているパッケージをインストールする</span></span></h3>
+
+<p><code>npm install</code> コマンドを実行すると、<strong>package.json</strong>に記載されているパッケージをインストールすることができます。</p>
+
+<p>基本的には、<strong>package-lock.json</strong>でバージョンを指定していなければ最新バージョンがインストールされます。</p>
+
+<p>バージョンを固定して使いたい場合は、<strong>package-lock.json</strong>でバージョン指定する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm install</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">グローバルインストール</span></span></h4>
+
+<p>パッケージをどのディレクトリからでも参照可能な場所にインストールするのが、グローバルインストールです。</p>
+
+<ol><li>パッケージはすべてのプロジェクト(ディレクトリ)で参照・利用可能</li>
+
+<li>パッケージは指定したルートの先のnode_modulesに保存される</li>
+
+<li>保存先は変更可能</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm install -g パッケージ名
+
+npm i -g パッケージ名</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ローカルインストール</span></span></h4>
+
+<p>パッケージを作業ディレクトリにインストールするのが、ローカルインストールです。</p>
+
+<ol><li>パッケージはインストールした作業ディレクトリでのみ参照・利用可能</li>
+
+<li>作業ディレクトリの node_modules に保存される</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm install パッケージ名
+
+npm i パッケージ名</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">複数インストールする際は半角スペースあける</span></span></h4>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm install パッケージ名 パッケージ名</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">パッケージのバージョンを指定していする際は@をつけて指定する</span></span></h4>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm install パッケージ名＠バージョン</code></pre></div>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">インストールのオプションとショートカット</span></span></h4>
+
+<p>インストールの際に、次のようなオプションを指定することで本番環境用と開発環境用などを区別して保存することが可能です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 開発環境だけで使用するパッケージ
+npm install パッケージ名 --save-dev</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 開発・本番、両方で使用するパッケージ
+npm install パッケージ名 --save</code></pre></div>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>ショートカット</th><th>説明</th></tr></thead><tbody><tr><td>--save</td><td>-S</td><td>• packahge.json の&nbsp;<strong>dependencies</strong>に保存される<br>• prodはprodaction&nbsp;<strong>(本番環境)</strong>&nbsp;の意味をもつ</td></tr><tr><td>--save-dev</td><td>-D</td><td>• package.json の&nbsp;<strong>devDependencies</strong>に追加される<br>• devはdevelopment&nbsp;<strong>(開発環境)</strong>&nbsp;の意味をもつ</td></tr></tbody></table><figcaption class="wp-element-caption">引用元: <a href="https://zenn.dev/thao_0108/articles/10bb038982eff3">npmまとめ！</a></figcaption></figure>
+
+<h3 class="wp-block-heading">インストール先のPathを確認する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># グローバルインストールのインストール先確認
+npm root -g</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ローカルインストールのインストール先確認
+npm root</code></pre></div>
+
+<h3 class="wp-block-heading">インストールされているパッケージの確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># グローバルインストールされたパッケージの一覧を見る
+npm list -g</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ローカルインストールされたパッケージの確認
+npm list
+npm ls
+npm la
+npm ll</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 第一階層のパッケージ(直接インストールしたパッケージ)のみを表示する
+npm list --depth=0</code></pre></div>
+
+<h3 class="wp-block-heading">特定のパッケージがインストールされているかどうかの確認</h3>
+
+<p>特定のパッケージが、グローバルにインストールされているかどうかを確認する。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm list -g &lt;パッケージ名&gt;</code></pre></div>
+
+<p>特定のパッケージが、ローカルのプロジェクトにインストールされているかどうかを確認する。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm list &lt;パッケージ名&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">パッケージのアップデート方法</h3>
+
+<p>インストール済みのものより新しいものがないか確認する。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm outdated
+
+npm outdated -g</code></pre></div>
+
+<p>パッケージをアップデートします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm update パッケージ名
+npm update パッケージ名 -g</code></pre></div>
+
+<p>パッケージ名を省略すると、package.json に記述されたすべてのパッケージをアップデートします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm update</code></pre></div>
+
+<h3 class="wp-block-heading" id="%E3%82%A2%E3%83%B3%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95">パッケージのアンインストール方法</h3>
+
+<figure class="wp-block-table"><table><thead><tr><th>コマンド</th><th>ショートカット</th></tr></thead><tbody><tr><td>uninstall</td><td>un</td></tr><tr><td>remove</td><td>rm</td></tr></tbody></table><figcaption class="wp-element-caption">引用元: <a href="https://zenn.dev/thao_0108/articles/10bb038982eff3">npmまとめ！</a></figcaption></figure>
+
+<p>※ 以下removeでも可能</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm uninstall -g パッケージ名
+npm un -g パッケージ名</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ローカルインストールのパッケージをアンインストール
+npm uninstall パッケージ名
+npm un パッケージ名</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># dependenciesからアンインストールする場合
+npm uninstall --save　パッケージ名
+npm uninstall -S　パッケージ名</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># devDependenciesからアンインストールする場合
+npm uninstall --save-dev パッケージ名
+npm uninstall -D パッケージ名</code></pre></div>
+
+<h3 class="wp-block-heading">npmでキャッシュの強制クリア</h3>
+
+<p>npmで原因不明のエラーは、キャッシュの強制クリアで解決することがあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm cache clean --force
+
+# または、、、
+
+npm cache clean -f</code></pre></div>
+
+<h3 class="wp-block-heading">package.jsonの作成(初期化)</h3>
+
+<p><code>npm init</code> コマンドを実行すると、npm環境をセットアップして、<strong>package.json</strong> を生成します。</p>
+
+<p><code>npm init</code>でパッケージに関する情報が記述されている <strong>package.json</strong> が作成されます。</p>
+
+<p>生成される際にプロジェクトについて、初期情報を設定する</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm init</code></pre></div>
+
+<p>質問に答えていき、答えた内容の<code>package.json</code>が作成されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>$ npm init 
+This utility will walk you through creating a package.json file.
+It only covers the most common items, and tries to guess sensible defaults.
+ 
+See `npm help json` for definitive documentation on these fields
+and exactly what they do.
+ 
+Use `npm install &lt;pkg&gt;` afterwards to install a package and
+save it as a dependency in the package.json file.
+ 
+Press ^C at any time to quit.
+package name: プロジェクト名  
+version: (1.0.0)  
+description:  
+entry point: (index.js)  
+test command:  
+git repository:  
+keywords:  
+author:  
+license: 
+
+
+### 作成される package.json
+{
+  &quot;name&quot;: &quot;プロジェクト名&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;test&quot;: &quot;echo \&quot;Error: no test specified\&quot; && exit 1&quot;
+  },
+  &quot;author&quot;: &quot;&quot;,
+  &quot;license&quot;: 
+}
+ </code></pre></div>
+
+<p>上記の質問をスキップするのが、-y オプションです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npm init -y</code></pre></div>
+
+<p>npm init -y とすると質問をスキップして、基本的な情報だけを搭載した<code>package.json</code>が作成されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="package.json" data-lang="JSON"><code>{
+  &quot;name&quot;: &quot;プロジェクト名&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;main&quot;: &quot;index.js&quot;,
+  &quot;scripts&quot;: {
+    &quot;test&quot;: &quot;echo \&quot;Error: no test specified\&quot; && exit 1&quot;
+  },
+  &quot;keywords&quot;: [],
+  &quot;author&quot;: &quot;&quot;,
+  &quot;license&quot;: &quot;ISC&quot;
+}</code></pre></div>
+
+<h3 class="wp-block-heading"><strong>package.json とは？</strong></h3>
+
+<p><strong>package.json</strong> とは、<code>npm install</code>したパッケージのバージョン情報などが記載されたファイルで、</p>
+
+<p>自身のアプリケーションが<span class="keiko_blue">直接的に依存する</span><span class="keiko_blue">パッケージ</span><span class="keiko_blue">を記載</span>しています。</p>
+
+<p>npm でアプリのパッケージのバージョン管理をするためのファイルであり、編集が可能です。</p>
+
+<p>各項目の意味は、次のとおりです。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>各項目</th><th>説明</th></tr></thead><tbody><tr><td>name</td><td>名前</td></tr><tr><td>version</td><td>バージョン</td></tr><tr><td>description</td><td>説明</td></tr><tr><td>main</td><td>エントリポイント</td></tr><tr><td>scripts</td><td>コマンドで実行するスクリプト</td></tr><tr><td>keywords</td><td>パッケージ検索に使用されるキーワード</td></tr><tr><td>author</td><td>制作者</td></tr><tr><td>license</td><td>ライセンス</td></tr><tr><td>dependencies</td><td>• 本番環境で使用すパッケージの一覧<br>• npm install [オプションなし　または　<code>--save-prod</code>]を実行した際に追加される</td></tr><tr><td>devDependencies</td><td>• 開発環境で使用するパッケージの一覧<br>npm install [<code>--save-dev</code>]を実行した際に追加される</td></tr></tbody></table><figcaption class="wp-element-caption">引用元: <a href="https://zenn.dev/thao_0108/articles/10bb038982eff3">npmまとめ！</a></figcaption></figure>
+
+<h3 class="wp-block-heading" id="package-lock-json">package-lock.json とは？</h3>
+
+<p><strong>packge-lock.json </strong>とは、<code>npm install</code>したパッケージの<span class="keiko_red">すべての依存</span><span class="keiko_red">モジュール</span><span class="keiko_red">(依存関係)が記載</span>されたパッケージ管理ファイルです。</p>
+
+<p>つまり、自身のアプリケーションが<span class="keiko_blue">間接的に依存するパッケージがすべて記載</span>されているわけです。</p>
+
+<p><code>npm install</code>や<code>npm update</code>を実行する際に、<strong>packge-lock.json</strong> が存在する場合、この内容を優先して、パッケージをインストールします。</p>
+
+<p>逆に <strong>packge-lock.json </strong>が存在しない場合は、<strong>package.json</strong> を元に最新のパッケージのバージョンがインストールされます。</p>
+
+<p>インストールした依存関係パッケージのバージョンを記録しておき、</p>
+
+<p>依存関係モジュールの新しいパッケージが出たとしてもバージョンを固定しておくためには、<strong>package-lock.json</strong> を使います。</p>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://code-graffiti.com/how-to-install-node-js-on-mac-with-homebrew/">Node.jsをMacにHomebrew（nodebrew）でインストールする方法</a></li>
+
+<li><a href="https://zenn.dev/thao_0108/articles/10bb038982eff3">npmまとめ！</a></li>
+
+<li><a href="https://qiita.com/rubytomato@github/items/1696530bb9fd59aa28d8">npmとyarnのコマンド早見表</a></li>
+
+<li><a href="https://www.tohoho-web.com/ex/npm.html">npm入門</a></li>
+
+<li><a href="https://hirooooo-lab.com/development/npm-command/">npmでよく使うコマンドまとめ</a></li>
+
+<li><a href="https://note.com/shohey_tech/n/n103120f6295e">package.jsonとpackage-lock.jsonの違い。package.jsonはなぜ必要なのか？</a></li>
+</ol>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

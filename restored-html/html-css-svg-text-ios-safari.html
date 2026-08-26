@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG にテキストを埋め込む際に注意すべきこと(iOS・Safari対応) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">SVG にテキストを埋め込む際に注意すべきこと(iOS・Safari対応)</h1>
+<p class="post-meta">公開: 2023-08-18｜最終更新: 2023-08-18</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、SVG にテキストを埋め込む際に注意すべきこと(iOS・Safari対応)について解説していきます。</p>
+
+<h2 class="wp-block-heading">SVG にテキストを埋め込む際に注意すべきこと</h2>
+
+<p>実務で、SVG にテキストを埋め込む際にハマった罠について、今回は紹介します。</p>
+
+<h3 class="wp-block-heading">iOS・Safariで、SVGのテキストがゴシック体から明朝体になっている・・・</h3>
+
+<p>SVGを使用して、実装したボタンを確認していた際に、</p>
+
+<p>パソコンでは問題なく表示出来ていたのに、iPhone・Safariで表示すると、ゴシック体のテキストが明朝体になっていました。</p>
+
+<h3 class="wp-block-heading">SVG内のテキストは、フォントがブラウザによって影響を受ける</h3>
+
+<p>JPGやGIF、PNGなどは、その形式でテキストを保存した際は、テキスト部分も画像として扱われる為、フォントの変更や文字化けなどの現象は起きません。</p>
+
+<p>ただ、SVGは画像ファイルの形式ですが、SVGに埋め込まれたテキストは、画像として扱われずに、そのままテキストとして扱われるため、フォントが変わったり文字化けなどを起こす可能性があります。</p>
+
+<h3 class="wp-block-heading">SVG にテキストを埋め込む際にフォントの変更や文字化けを避ける方法</h3>
+
+<p>SVG にテキストを埋め込む際にフォントの変更や文字化けを避ける方法は、2つあります。</p>
+
+<ol><li>SVG内で使用するテキストをアウトライン化する。</li>
+
+<li>SVG内で使用するテキストのフォントをどのOS・ブラウザでも対応しているフォントに設定する。</li>
+</ol>
+
+<p>それぞれ解説していきます。</p>
+
+<h3 class="wp-block-heading">SVG内で使用するテキストをアウトライン化する</h3>
+
+<p>Adobe XD など、WebデザインツールなどSVGの編集ができるツールを使えば、テキストをアウトライン化することができます。</p>
+
+<p>Adobe XDを使用している人の場合は、 <a href="https://www.synergate.co.jp/blog/svg-serif-mojibake/">Adobe XDでテキストをアウトライン化する手順</a> をご参照ください。</p>
+
+<h3 class="wp-block-heading">SVG内で使用するテキストのフォントをどのOS・ブラウザでも対応しているフォントに設定する</h3>
+
+<p>SVG内で使用するテキストのフォントをどのOS・ブラウザでも対応しているフォントに設定することで、対応するという方法もあります。</p>
+
+<p>例えば次のボタンのSVGでは、ユニバーサルなフォントである<code>Arial</code>を<code>font-family="Arial"</code>で、textタグの属性として設定しています。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/08/SVG_Test.png" alt="" class="wp-image-3184" style="width:358px;height:322px" width="358" height="322"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="btn.svg" data-lang="HTML"><code>&lt;!-- 1. SVG に対して、class を付与して、外部から、Styleをあてることもできる --&gt;
+&lt;svg
+  class=&quot;robotama_btn&quot;
+  width=&quot;199&quot;
+  height=&quot;31&quot;
+  viewBox=&quot;0 0 199 31&quot;
+  fill=&quot;none&quot;
+  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+&gt;
+  &lt;rect width=&quot;199&quot; height=&quot;31&quot; rx=&quot;15.5&quot; fill=&quot;rgb(14, 125, 255)&quot; /&gt;
+  &lt;!-- 2. Textタグで、SVG に文字を挿入する --&gt;
+  &lt;text
+    class=&quot;text_area&quot;
+    x=&quot;50%&quot;
+    y=&quot;61%&quot;
+    font-size=&quot;10&quot;
+    font-weight=&quot;600&quot;
+    fill=&quot;white&quot;
+    font-family=&quot;Arial&quot;
+    text-anchor=&quot;middle&quot;
+    dy=&quot;.1em&quot;
+  &gt;
+    ロボ玉なのだ！
+  &lt;/text&gt;
+&lt;/svg&gt;</code></pre></div>
+
+<p>SVGファイルは、htmlにそのまま埋め込むことができます。</p>
+
+<p>また、svgタグ内部に対して外部から、CSSをあてることもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="SVG_Test.html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;SVG_Test&lt;/title&gt;
+    &lt;style&gt;
+      .image svg {
+        width: 100%;
+        height: auto;
+      }
+      .robotama_btn:hover {
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+      }
+      .text_area {
+        cursor: pointer;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;!-- 1. SVG に対して、class を付与して、Styleをあてることもできる --&gt;
+      &lt;svg
+        class=&quot;robotama_btn&quot;
+        width=&quot;199&quot;
+        height=&quot;31&quot;
+        viewBox=&quot;0 0 199 31&quot;
+        fill=&quot;none&quot;
+        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+      &gt;
+        &lt;rect width=&quot;199&quot; height=&quot;31&quot; rx=&quot;15.5&quot; fill=&quot;rgb(14, 125, 255)&quot; /&gt;
+        &lt;!-- 2. Textタグで、SVG に文字を挿入する --&gt;
+        &lt;text
+          class=&quot;text_area&quot;
+          x=&quot;50%&quot;
+          y=&quot;61%&quot;
+          font-size=&quot;10&quot;
+          font-weight=&quot;600&quot;
+          fill=&quot;white&quot;
+          font-family=&quot;Arial&quot;
+          text-anchor=&quot;middle&quot;
+          dy=&quot;.1em&quot;
+        &gt;
+          ロボ玉なのだ！
+        &lt;/text&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/ka215/items/f9834dca40bb3d7e9c8b">HTML5でのSVGファイル操作のおさらい</a></li>
+
+<li><a href="https://www.synergate.co.jp/blog/svg-serif-mojibake/">SVGでテキストが意図せず明朝体になったり文字化けする原因</a></li>
+
+<li><a href="https://shanabrian.com/web/svg/style-sheet.php">図形にスタイルシートを適用</a></li>
+
+<li><a href="https://b1san-blog.com/post/svg/svg-base/">【SVG】SVGの基本と読み込み方法</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

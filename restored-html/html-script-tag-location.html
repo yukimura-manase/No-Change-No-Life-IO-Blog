@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript・HTML入門】scriptタグの位置と実行順序の関係・タイミングの調整方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript・HTML入門】scriptタグの位置と実行順序の関係・タイミングの調整方法</h1>
+<p class="post-meta">公開: 2022-09-10｜最終更新: 2022-09-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、HTML内のscriptタグの位置と実行順序の関係・タイミングの調整方法について解説していきます。</p>
+
+<h2>Scriptタグの位置は、どこが最適なのか？</h2>
+
+<p>Scriptタグの位置によって、どんな影響があるのか？どこが最適なのか？考えていきましょう。</p>
+
+<h3>Scriptタグの基本的な記述位置</h3>
+
+<p>基本的にScriptタグの記述位置は、次のどちらかにすべきと言われています。</p>
+
+<ol><li>head タグ内</li><li>body 終了タグの直前</li></ol>
+
+<h3>読み込む順序の違いを理解する</h3>
+
+<p>どこが最適なのか考える上でのポイントは、<strong><span class="keiko_red">読み込む順序の違い</span></strong>です！</p>
+
+<p><span class="keiko_blue">HTMLは「 headタグ => bodyタグ 」と上から順に読み込まれます。</span></p>
+
+<p>もちろん、JavaScriptもheadタグ内にあるものの方が先に起動します。</p>
+
+<p>ここで気づいていただきたいのは「headタグ内のJavaScript」が起動したときに、HTML構造は存在するのか？</p>
+
+<p>という点です。</p>
+
+<p>答えを言うと<span class="keiko_red">「headタグ内のJavaScript」が起動したときに、HTML構造はまだDOMには存在しません。</span></p>
+
+<p>Web画面上に作られていないのです。</p>
+
+<p>と言うことは、もし「headタグ内のJavaScript」でDOM操作をしようとするとErrorがでてしまうわけです。</p>
+
+<p>なので、<span class="keiko_blue">HTML構造を操作するDOM操作の記述は「body終了タグ直前の JavaScript」に記載した方がいい</span>と言うことになります。</p>
+
+<p>それでは「headタグ内のJavaScript」なんていらないのでは？</p>
+
+<p>と思うかもしれません。</p>
+
+<p>しかし、そんなことはないです。</p>
+
+<p><span class="keiko_blue">外部からのデータ取得やHTML構造の完成前に準備しておきたい処理などを記述するのなら「headタグ内のJavaScript」に記述する方が最適</span>だからです。</p>
+
+<p>どんな処理をしたいのかで、headタグ内 or body終了タグの直前を使い分けましょう！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+
+    &lt;script type=&quot;text/javascript&quot;&gt;
+
+        console.log(&#39;headタグ内の JavaScript起動🔥&#39;);
+
+        console.log(&#39;Data-Feach(外部からのデータ取得)などHTMLが生成される前に実行したい処理を記述しよう🔥&#39;);
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Scriptタグの位置は、どこが最適なのか？&lt;/h1&gt;
+
+    &lt;h2&gt;Scriptタグの記述位置は、次のどちらか🔥&lt;/h2&gt;
+
+    &lt;h3&gt;1. head タグ内&lt;/h3&gt;
+    &lt;h3&gt;2. body タグの終了直前&lt;/h3&gt;
+
+    &lt;script type=&quot;text/javascript&quot;&gt;
+        console.log(&#39;body 終了タグ直前の JavaScript起動(HTML構造は、作られた後)🔥&#39;);
+
+        console.log(&#39;DOM-操作など、HTMLが必要な処理は、ここに記述しよう🔥&#39;);
+
+        console.log(&#39;HTML構造がすでに読み込まれているので、HTML要素を処理する場合にエラーが起きない&#39;);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>scriptタグの属性による JavaScript実行タイミングの調整</h2>
+
+<p>scriptタグの属性には、JavaScriptの実行タイミングを調整できるものがあるので紹介します。</p>
+
+<h3>async属性で非同期処理(バックグラウンドで処理実行)にする</h3>
+
+<p>async属性は非同期に対象スクリプトの読み込みと実行をします。</p>
+
+<p><span class="keiko_blue">非同期(バックグラウンドで処理を実行)なので、時間のかかる処理などを記述するのに向いています。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;head&gt;
+    &lt;script async&gt;
+        console.log(&#39;async属性を利用した非同期処理-Script-Tag🔥&#39;);
+
+        console.log(&#39;async属性は非同期に対象スクリプトの読み込みと実行をします。&#39;);
+
+        console.log(&#39;非同期なので処理の完了を待たずに、次の処理に進んでいきます！&#39;);
+
+        console.log(&#39;非同期(バックグラウンドで処理を実行)なので、時間のかかる処理などを記述するのに向いている&#39;);
+    &lt;/script&gt;
+&lt;/head&gt;</code></pre></div>
+
+<h3>defer属性でDOMのレンダリング完了を待つ</h3>
+
+<p>defer属性は対象スクリプトの読み込み後、実行はDOMのレンダリング後に行います。</p>
+
+<p>defer は「延期する」という意味の英単語です。</p>
+
+<p><span class="keiko_red">HTML構造の読み込みを完了したら、実行するのが「 defer属性 」</span>と覚えましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;head&gt;
+    &lt;script defer&gt;
+        console.log(&#39;defer属性を適用した Script-Tag🔥&#39;);
+
+        console.log(&#39;defer は「延期する」という意味の英単語&#39;);
+
+        console.log(&#39;defer属性は対象スクリプトの読み込み後、実行はDOMのレンダリング後に行います。&#39;);
+
+        console.log(&#39;HTMLの構造がすべて読み込み完了したら実行するのが「 defer属性 」&#39;);
+
+    &lt;/script&gt;
+&lt;/head&gt;</code></pre></div>
+
+<h2>JavaScriptの関数によるJavaScript実行タイミングの調整</h2>
+
+<p>JavaScriptの関数によるJavaScriptの実行タイミングの調整は、以前にこちらの記事で紹介しました。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-page-load-run-timing.html
+</div><figcaption>【 ページ(HTML)の表示・読み込み時に実行されるJavaScriptのイベントまとめ 】</figcaption></figure>
+
+<p>簡単に紹介すると、<span class="keiko_blue">JavaScriptの実行タイミングを調整できる関数には、次の3つの種類があります。</span></p>
+
+<ol><li>scriptタグの該当関数まで到達したらすぐに実行する関数</li><li>HTMLが読み込み完了したら実行する関数</li><li>HTMLや画像など、すべてのデータの読み込みが完了したら実行される関数</li></ol>
+
+<p>このようにJavaScriptには、実行タイミングを調整できる関数があるので、これらで処理のタイミングを決めることができます。</p>
+
+<h2>SampleCode全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Script-Location-Test🔥&lt;/title&gt;
+
+    &lt;script type=&quot;text/javascript&quot;&gt;
+
+        console.log(&#39;headタグ内の JavaScript起動🔥&#39;);
+
+        console.log(&#39;Data-Feach(外部からのデータ取得)などHTMLが生成される前に実行したい処理を記述しよう🔥&#39;);
+
+        console.log(&#39;-------------------------------- headタグ内の普通の scriptタグ終了🔥 -----------------------------------------&#39;);
+    &lt;/script&gt;
+
+    &lt;script async&gt;
+        console.log(&#39;async属性を利用した非同期処理-Script-Tag🔥&#39;);
+
+        console.log(&#39;async属性は非同期に対象スクリプトの読み込みと実行をします。&#39;);
+
+        console.log(&#39;非同期なので処理の完了を待たずに、次の処理に進んでいきます！&#39;);
+
+        console.log(&#39;非同期(バックグラウンドで処理を実行)なので、時間のかかる処理などを記述するのに向いている&#39;);
+
+        console.log(&#39;-------------------------------- headタグ内の async-scriptタグ終了🔥 -----------------------------------------&#39;);
+    &lt;/script&gt;
+
+    &lt;script defer&gt;
+        console.log(&#39;defer属性を適用した Script-Tag🔥&#39;);
+
+        console.log(&#39;defer は「延期する」という意味の英単語&#39;);
+
+        console.log(&#39;defer属性は対象スクリプトの読み込み後、実行はDOMのレンダリング後に行います。&#39;);
+
+        console.log(&#39;HTMLの構造がすべて読み込み完了したら実行するのが「 defer属性 」&#39;);
+
+        console.log(&#39;-------------------------------- headタグ内の defer-scriptタグ終了🔥 -----------------------------------------&#39;);
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Scriptタグの位置は、どこが最適なのか？&lt;/h1&gt;
+
+    &lt;h2&gt;Scriptタグの記述位置は、次のどちらか🔥&lt;/h2&gt;
+
+    &lt;h3&gt;1. head タグ内&lt;/h3&gt;
+    &lt;h3&gt;2. body タグの終了直前&lt;/h3&gt;
+
+    &lt;h2&gt;[ Point ]&lt;/h2&gt;
+    &lt;h3&gt;1. ファイルを読み込むタイミングの違いを理解する🔥&lt;/h3&gt;
+    &lt;h3&gt;2. ブラウザは、HTMLファイルを上から順に読み込んでいきます。&lt;/h3&gt;
+    &lt;p&gt;「 headタグ =&gt; bodyタグ 」と上から順に読み込まれます。&lt;/p&gt;
+    &lt;p&gt;JavaScriptもheadタグ内にあるものの方が先に起動します。&lt;/p&gt;
+
+    &lt;h3&gt;3. どんな処理をしたいのかで、headタグ内 or bodyタグの終了直前を使い分けましょう！&lt;/h3&gt;
+
+
+
+    &lt;h2&gt;HTMLタグ属性による JavaScript実行タイミングの調整&lt;/h2&gt;
+
+    &lt;h3&gt;1. async属性の活用&lt;/h3&gt;
+    &lt;p&gt;async属性は非同期に対象スクリプトの読み込みと実行をします。&lt;/p&gt;
+
+    &lt;h3&gt;2. defer属性の活用&lt;/h3&gt;
+    &lt;p&gt;defer属性は対象スクリプトの読み込み後、実行はDOMのレンダリング後に行います。&lt;/p&gt;
+
+
+
+    &lt;h2&gt;JavaScriptの関数によるJavaScript実行タイミングの調整🔥&lt;/h2&gt;
+
+    &lt;h3&gt;
+        以前にこちらの記事で紹介しました！
+        &lt;a href=&quot;https://masanyon.com/javascript-page-load-run-timing/&quot; target=&quot;_blank&quot; style=&quot;text-decoration: none;&quot; &gt;
+            ページ(HTML)の表示・読み込み(load)時に実行されるJavaScriptのイベントまとめ
+        &lt;/a&gt;
+        &lt;br&gt;&lt;br&gt;
+        &nbsp; &nbsp;
+        1. scriptタグの該当関数まで到達したらすぐに実行する関数
+        &lt;br&gt;&lt;br&gt;
+        &nbsp; &nbsp;
+        2. HTMLが読み込み完了したら実行する関数
+        &lt;br&gt;&lt;br&gt;
+        &nbsp; &nbsp;
+        3. HTMLや画像など、すべてのデータの読み込みが完了したら実行される関数
+        &lt;br&gt;&lt;br&gt;
+        などのJavaScriptの関数があるので、これらでタイミングを調整できます。
+    &lt;/h3&gt;
+
+    
+
+    &lt;h2&gt;参考・引用&lt;/h2&gt;
+
+    &lt;h3&gt;
+        &lt;ol&gt;
+            &lt;li&gt;
+                &lt;a href=&quot;https://codeaid.jp/js-load/&quot; target=&quot;_blank&quot;&gt;JavaScriptを書く場所や読み込む場所はどこがいいのか？&lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li&gt;
+                &lt;a href=&quot;https://webukatu.com/wordpress/blog/39711/&quot; target=&quot;_blank&quot;&gt;JavaScriptはheadとbodyのどちらで読み込むのが最適なのか？&lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/h3&gt;
+    
+
+    &lt;script type=&quot;text/javascript&quot;&gt;
+        console.log(&#39;body 終了タグ直前の JavaScript起動(HTML構造は、作られた後)🔥&#39;);
+
+        console.log(&#39;DOM-操作など、HTMLが必要な処理は、ここに記述しよう🔥&#39;);
+
+        console.log(&#39;HTML構造がすでに読み込まれているので、HTML要素を処理する場合にエラーが起きない&#39;);
+
+        console.log(&#39;-------------------------------- body終了タグ直前の scriptタグ終了🔥 -----------------------------------------&#39;);
+    &lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://codeaid.jp/js-load/">JavaScriptを書く場所や読み込む場所はどこがいいのか？</a></li><li><a href="https://webukatu.com/wordpress/blog/39711/">JavaScriptはheadとbodyのどちらで読み込むのが最適なのか？</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

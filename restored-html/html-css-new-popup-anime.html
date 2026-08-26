@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML&amp;CSS】最新記事を強調する「New」のPopupアニメーションのSampleCode | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML&amp;CSS】最新記事を強調する「New」のPopupアニメーションのSampleCode</h1>
+<p class="post-meta">公開: 2022-10-14｜最終更新: 2022-10-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、最新記事を強調する「New」のPopupアニメーションのSampleCodeを掲載します。</p>
+
+<h2>最新記事を強調する「New」のPopupアニメーションのSampleCode</h2>
+
+<p>SampleCodeを実行すると次のような<span class="keiko_blue">「New」で最新記事を強調するリスト</span>が画面に表示されます。</p>
+
+<p>この最新記事リストは<strong>アニメーション</strong>によって、<span class="keiko_red">指定した間隔でStyleが変わる</span>ようになっています。</p>
+
+<p>HTMLを実行してみてもらえばわかりますが、Newが一定間隔で点滅するようになっています。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/10/New.png" alt="" class="wp-image-1459"/></figure>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>
+&lt;!-- Page-List-Style --&gt;
+&lt;style&gt;
+
+    .new-article-list {
+        list-style: none; 
+    }
+                    
+    .new-article-highlight {
+        color: orangered;
+        transform: scale(0.6)
+                    translateX(-30%);
+        animation: newAnime .9s infinite alternate; /* ブリンクのアニメ指定    */
+    }
+    @keyframes newAnime {
+        0% { color: orangered;          /* ブリンク時の文字色      */
+                background : #ffffff;          /* ブリンク時の背景色      */
+            }
+        100% { color: orangered;      /* ブリンク時の文字色      */
+                background : #ff0000;          /* ブリンク時の背景色      */
+            }
+    }
+&lt;/style&gt;
+
+&lt;div&gt;
+    &lt;ul class=&quot;new-article-list&quot;&gt;
+        &lt;li&gt;
+            &lt;span class=&quot;new-article-highlight&quot;&gt;New&lt;/span&gt;
+            &nbsp;
+            &lt;span&gt;ロボ玉の冒険🔥&lt;/span&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;span class=&quot;new-article-highlight&quot;&gt;New&lt;/span&gt;
+            &nbsp;
+            &lt;span&gt;神聖グンマー帝国、ロボ玉教団🔥&lt;/span&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;span class=&quot;new-article-highlight&quot;&gt;New&lt;/span&gt;
+            &nbsp;
+            &lt;span&gt;今日もぷるぷる！！ロボ玉なのだ🔥&lt;/span&gt;
+        &lt;/li&gt;
+    &lt;/ul&gt;
+&lt;/div&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

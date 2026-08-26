@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】スマホ判定をする2つの方法 | userAgentと画面幅でスマホ判定 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】スマホ判定をする2つの方法 | userAgentと画面幅でスマホ判定</h1>
+<p class="post-meta">公開: 2022-10-18｜最終更新: 2022-10-18</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptでスマホ判定をする2つの方法(userAgentと画面幅でスマホ判定する方法)について解説します。</p>
+
+<h2>JavaScriptでスマホ判定をする</h2>
+
+<p>JavaScriptでスマホ判定をするには、「 <strong>navigator.userAgent</strong> 」による判定と「<strong>画面幅</strong>」による判定のどちらかを使います。</p>
+
+<p>それぞれ解説していきます。</p>
+
+<h3>navigator.userAgent からスマホ判定するパターン</h3>
+
+<p>接続してきたユーザーのデバイス情報を知るには「<strong>navigator</strong> オブジェクト」が使えます。</p>
+
+<p>「navigator オブジェクト」には、いくつもの「ユーザー端末」(ユーザー・デバイス)の情報が格納されていて、プロパティとして、各情報を取得できます。</p>
+
+<p>なかでも、スマホ判定に使えるプロパティとして、<strong>userAgent</strong> と言うものがあります。</p>
+
+<p>デバイスによって、<strong>userAgent</strong>に格納されている情報は違います。</p>
+
+<p>ただ、<span class="keiko_blue">スマホの場合、Mobile と iPhone または Android の記述がある</span>ので、その情報を<strong>正規表現</strong>でCheckすることで、スマホ判定ができます。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>iPhoneから接続された場合の UserAgent</span><pre><code>Mozilla/5.0 (iPhone; CPU iPhone OS 6_0 like Mac OS X) AppleWebKit/577.01 (KHTML, like Gecko) 
+Version/6.8 Mobile/11A111 Safari/9788.91</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. navigatorオブジェクトのuserAgentプロパティで、デバイス情報を取得することができる。
+let userDevice = navigator.userAgent;
+
+console.log({navigator});
+console.log({userDevice});
+
+// 2. navigator.userAgent からスマホ判定する関数
+function JudgingFromUserAgent() {
+
+    // 3. UserAgentからのスマホ判定 =&gt; navigator.userAgent.match(正規表現)
+    if (navigator.userAgent.match(/iPhone|Android.+Mobile/)) {
+        console.log(&#39;スマホです！&#39;);
+    } else {
+        console.log(&#39;スマホ以外のデバイスです！&#39;);
+    }
+}
+
+JudgingFromUserAgent();
+ // スマホです！</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. スマホ・タブレット・PCの判断をする条件分岐のSample
+if(userDevice.indexOf(&#39;iPhone&#39;) &gt; 0 || userDevice.indexOf(&#39;iPod&#39;) &gt; 0 || userDevice.indexOf(&#39;Android&#39;) &gt; 0 && userDevice.indexOf(&#39;Mobile&#39;) &gt; 0){
+    console.log(&#39;SmartPhon&#39;);
+}else if(userDevice.indexOf(&#39;iPad&#39;) &gt; 0 || userDevice.indexOf(&#39;Android&#39;) &gt; 0){
+    console.log(&#39;Tablet&#39;);
+}else{
+    console.log(&#39;PC&#39;);
+}
+</code></pre></div>
+
+<h3>画面幅から、スマホサイズとして判定するパターン</h3>
+
+<p>画面幅から、スマホサイズとして判定するパターンでは、ブラウザをUserが縮小した場合でも判定できるので、柔軟な対応が可能です。</p>
+
+<p><strong>window.matchMedia()</strong> を使うことで、<strong>JavaScriptでデバイスの画面幅を判定</strong>できます。</p>
+
+<p>なので、画面幅によってUIを変更したいときに使えます。</p>
+
+<p>また、<span class="keiko_red">この方法の注意点としては、スマホサイズの境界を決め打ちする必要がある点</span>です。</p>
+
+<p>スマホも大型から小型のサイズまでさまざまな種類があるので、スマホサイズの基準点の設定には、注意が必要です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. 画面幅から、スマホサイズとして判定するパターン =&gt; スマホサイズの境界を決め打ちする
+function JudgingFromScreenWidth() {
+
+    // 2. window.matchMedia()関数を使うことで、デバイス画面幅を判定できる！
+    if (window.matchMedia && window.matchMedia(&#39;(max-device-width: 640px)&#39;).matches) {
+        console.log(&#39;画面幅から考えて、スマホです！&#39;);
+    } else {
+        console.log(&#39;画面幅から考えて、スマホ以外のデバイスです！&#39;);
+    }
+}
+
+JudgingFromScreenWidth();
+ // 画面幅から考えて、スマホ以外のデバイスです！</code></pre></div>
+
+<p>先述のとおり、JavaScriptで画面幅を判定して、UIを変更したいときにも使えます。</p>
+
+<p>次のSampleは、スマホ or PC・タブレットで、画面に表示するTitelを変更しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;span id=&quot;members-only-title&quot;&gt;Members Only Page&lt;/span&gt;
+
+&lt;script type=&quot;text/javascript&quot;&gt;
+
+    const membersOnlyTitle = document.getElementById(&#39;members-only-title&#39;);
+
+    if (window.matchMedia && window.matchMedia(&#39;(max-device-width: 767px)&#39;).matches) {
+
+        // 1. スマホ端末でのTitel表示
+        membersOnlyTitle.innerHTML = `&lt;h2&gt;Robotama Members  Page&lt;/h2&gt;`;
+    } else {
+        // 2. PC・タブレット端末でのTitelサイズ
+        membersOnlyTitle.innerHTML = `&lt;h1&gt;Gunmar Members Page&lt;/h1&gt;`;
+    }
+    
+&lt;/script&gt;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.site-convert.com/archives/2188">JavaScriptでスマホ判定する2つの方法</a></li><li><a href="https://qiita.com/mzmz__02/items/8a308e768ae83768a9d5">【JavaScript】スマホ判定する方法</a></li><li><a href="https://magazine.techacademy.jp/magazine/24013">JavaScriptでアクセス元の端末がスマホかどうか判定する方法を現役エンジニアが解説【初心者向け】</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/API/Window/matchMedia">MDN: window.matchMedia</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

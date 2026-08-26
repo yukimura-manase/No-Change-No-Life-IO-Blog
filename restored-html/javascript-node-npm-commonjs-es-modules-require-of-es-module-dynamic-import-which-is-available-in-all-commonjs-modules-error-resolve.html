@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommonJS と ES Modules の違いとは？互換性や require() と import文 の違いについて | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">CommonJS と ES Modules の違いとは？互換性や require() と import文 の違いについて</h1>
+<p class="post-meta">公開: 2023-07-05｜最終更新: 2023-07-05</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、CommonJS と ES Modules の違いと、その互換性や require() と import文 の違いについて解説していきます。</p>
+
+<h2 class="wp-block-heading">CommonJS と ES Modules の違いは？</h2>
+
+<p>JavaScript使い・FrontEndエンジニアにとって、切っても切り離せない Node の Package (Module) たち、</p>
+
+<p>そんな <span class="keiko_blue">Node の Package  (Module) を取り扱うための Module System には、主に CommonJS と ES Modules の2種類があります。</span></p>
+
+<p>ここでは、JS の Module 読み込み ( Module System ) の歴史的な経緯と、 Module System である CommonJS と ES Modules の違いについて説明していきます。</p>
+
+<h3 class="wp-block-heading">原初の HTML + JS には、モジュールの仕組み( Module System )がなかった</h3>
+
+<p>そもそも、<span class="keiko_red">原初の JavaScriptには、他のJSファイルを取り込む標準的な仕様( Module System )が、存在しませんでした。</span></p>
+
+<p>なので、外部JSファイルを読み込みたい時は、HTMLファイルに<code>script</code>タグを書き込むことで別ファイルを読み込むようにしていました。</p>
+
+<p>たとえば次のような HTMLコードです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="sample.html" data-lang="HTML"><code>&lt;script src=&quot;js/vender/jquery.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;js/vender/jquery.cookie.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;js/vender/jquery.easing.1.3.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;js/common.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;js/utils.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;js/app.js&quot;&gt;&lt;/script&gt;</code></pre></div>
+
+<p>この方法だと扱いづらい点があります。</p>
+
+<ol><li>HTMLファイルと密結合となる</li>
+
+<li>JSファイル単独で管理できない</li>
+
+<li>読み込みの順番を気にしなければならない</li>
+</ol>
+
+<p>これを解決するための手段として、さまざまなアプローチが登場しました。</p>
+
+<p>その有名な解決アプローチの技術の1つが <a href="https://www.commonjs.org/" target="_blank" rel="noreferrer noopener">CommonJS</a> になります。</p>
+
+<p>ただ、<a href="https://www.commonjs.org/" target="_blank" rel="noreferrer noopener">CommonJS</a> は<span class="keiko_blue">独自仕様だったため、これからはES Modulesが標準仕様として取って代わっていく</span>と考えられ、実際に ES Modules に統一するような動きがあります。</p>
+
+<h3 class="wp-block-heading">CommonJS とは？</h3>
+
+<p>CommonJSとは、ServerSide などの Webブラウザ環境( ClientSide )外におけるJavaScriptの各種仕様を定めることを目標としたプロジェクトです。</p>
+
+<p>そして、Node.jsはデフォルトですべてのモジュールをCommonJSで扱うようになっていました。</p>
+
+<p>ただ、最近のバージョンでES Modulesに対応するなどしていて、潮流はES Modulesに流れつつあります。</p>
+
+<p>CommonJSでは、外部から Module を呼び出す際は<code>require()</code> を使用して呼び出します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="sample.js" data-lang="JavaScript"><code>const functions = require(&#39;./libs/functions&#39;)
+functions.hoge()</code></pre></div>
+
+<h3 class="wp-block-heading"> ES Modules とは？</h3>
+
+<p>ES Modules ( ECMA Script Modules ) とは、ES2015で策定された JavaScriptの Module System の規格です。</p>
+
+<p>また、Module Systemとは、ファイルを外部から Moduleとして読み込み使用するための仕組みになります。</p>
+
+<p>例えば、JSファイルから別のJSファイルを読み込み Moduleとして使用する場合などがそれにあたります。</p>
+
+<p>Reactや、Vueなどで最近の JavaScriptフレームワーク・ライブラリを使用していると、</p>
+
+<p><code>import</code>文や<code>export</code>文などを使用しますが、そういった Module利用のための新しい Module System (仕組み)が ES Modules です。</p>
+
+<p>ES Modulesの一部である<code>import</code>文と<code>export</code>文の事例を見てみます。</p>
+
+<p><code>export</code>文では、次のようにModule(ファイル) から、Dataを exportするように設定することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="example.js" data-lang="JavaScript"><code>// モジュール内でのエクスポート
+export const variable = 123;
+export function greet(name) {
+  return `Hello, ${name}!`;
+}</code></pre></div>
+
+<p>また、<code>import</code>文では、他の Moduleから利用したい Data を指定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="main.js" data-lang="JavaScript"><code>// モジュールからのインポート
+import { variable, greet } from &#39;./example.js&#39;;
+
+console.log(variable); // 123
+console.log(greet(&#39;Alice&#39;)); // Hello, Alice!</code></pre></div>
+
+<p>上記の Sampleのように、ES Modules が実装されている環境では、import文を利用することで、他のJSファイルの内容を読み込むことが可能になりました。</p>
+
+<p>また、ES Modules が Webブラウザだけではなく、Node.js ( ServerSide の JS実行環境 ) にも対応した Module System となったことで、</p>
+
+<p>最近では、ES Modules に統一するような動きも強くなっています。</p>
+
+<h3 class="wp-block-heading">Node 環境に ES Modules に Module System を変える方法</h3>
+
+<p>まだ Node.js の古いバージョンなどは、Defaultですべての Module を CommonJS で扱うので、</p>
+
+<p>次のような 3つの対応のいずれかで Module System を変える必要があるようです。</p>
+
+<p>package.jsonを追加して<code>"type": "module"</code>を設定する。<code>main</code>を設定する必要がある。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="package.json" data-lang="JSON"><code>{
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;main&quot;: &quot;./main.js&quot;
+}</code></pre></div>
+
+<p><code>--input-type=module</code> をつけて実行する</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain"><code>node main.js --input-type=module</code></pre></div>
+
+<p><code>.mjs</code>に拡張子を変える。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="main.mjs" data-lang="JavaScript"><code>const functions = require(&#39;./libs/functions.mjs&#39;)
+functions.hoge()</code></pre></div>
+
+<h3 class="wp-block-heading">CommonJS と ES Modules の互換性について</h3>
+
+<p>開発の際に気になるのは、CommonJS と ES Modules の互換性は、どのような状況なのかという点です。</p>
+
+<p>これまで、Webブラウザでは、Module System がなく、Node.jsは独自のCommonJS で、Moduleの読み込み・利用の対応をしてきました。</p>
+
+<p>しかし、Node.jsと Webブラウザ両方に対応した Module System仕様 である ES Modulesのおかげで、</p>
+
+<p>Webブラウザ( ClientSide )と Node ( ServerSide )で、同様の Module規格が使用できるようになりました。</p>
+
+<p>なので、CommonJS の Module から ES Modules を呼ぶのは、互換性がないため、Errorになりますが、</p>
+
+<p>ES Modules から CommonJS の Module を呼ぶのは、互換性があるため実行できます。</p>
+
+<p>つまり、<code>require()</code> で ES Modules を使用することはできませんが、<code>import</code> で CommonJS の Module を使用することはできるわけです。</p>
+
+<h3 class="wp-block-heading">CommonJS と ES Modules の違い・まとめ</h3>
+
+<p>Module のインポートで2つを比較すると次のような形になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// ESM (ES Modules)
+import { robotama } from &quot;robotama&quot;;
+
+// CommonJS
+const { robotama } = require(&quot;robotama&quot;);</code></pre></div>
+
+<h4 class="wp-block-heading" id="commonjs-1">CommonJS</h4>
+
+<p>CommonJS の意味や特徴などをまとめると、次のとおり。</p>
+
+<ol><li>ES Modules が登場する以前の Node ( ServerSide の JS )独自の Module Systemも含む仕様群。</li>
+
+<li>Node.jsが Defaultで採用している。</li>
+
+<li>ES Modulesで書かれた Module は使用できない ( CommonJS => ES Modules の互換性なし )</li>
+</ol>
+
+<h4 class="wp-block-heading" id="es-modules-1"><a href="https://zenn.dev/yodaka/articles/596f441acf1cf3#es-modules-1"></a>ES Modules</h4>
+
+<p>ES Modules の意味や特徴などをまとめると、次のとおり。</p>
+
+<ol><li>ES2015で策定されたJSファイルから別のJSファイルを読み込む仕組み ( Module System )</li>
+
+<li>Web ブラウザが、Defaultで採用している Module System</li>
+
+<li>Node.jsも最近のバージョンで対応している。</li>
+
+<li>CommonJSで書かれたモジュールも使用できる ( ES Modules => CommonJS の互換性あり )</li>
+
+<li>ES Modules に統一していくために、動いている最中。</li>
+</ol>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/yodaka/articles/596f441acf1cf3">CommonJSとES Modulesについてまとめる</a></li>
+
+<li><a href="https://www.memory-lovers.blog/entry/2022/05/31/110000">TypeScriptのESMでハマる</a></li>
+
+<li><a href="https://zenn.dev/highgrenade/scraps/495a3a8775353e">ES Modulesとは</a></li>
+
+<li><a href="https://ics.media/entry/16511/">ES Modules入門 JavaScriptでモジュールを使う時代</a></li>
+
+<li><a href="https://www.codegrid.net/articles/2017-es-modules-1/">ES modules基礎知識 第1回 仕様の概要とその周辺課題</a></li>
+
+<li><a href="https://quramy.medium.com/typescript-4-7-%E3%81%A8-native-node-js-esm-189753a19ba8">TypeScript 4.7 と Native Node.js ESM</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

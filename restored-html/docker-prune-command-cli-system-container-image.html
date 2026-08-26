@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerを軽量化するために使えるdocker prune コマンド・Dockerを軽量化する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Dockerを軽量化するために使えるdocker prune コマンド・Dockerを軽量化する方法</h1>
+<p class="post-meta">公開: 2023-05-23｜最終更新: 2023-08-26</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerを軽量化するために使えるdocker prune コマンド・Dockerを軽量化する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Dockerを軽量化するために使えるdocker prune コマンド・Dockerを軽量化する方法</h2>
+
+<h3 class="wp-block-heading">Dockerのストレージ使用量を調べる</h3>
+
+<p>Dockerのストレージ使用量を調べるには、次のコマンドを使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker system df</code></pre></div>
+
+<p>実行すると次のように、Dockerのストレージ使用状況が、表示されるはずです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          44        20        30.54GB   21.75GB (71%)
+Containers      24        4         16.22MB   16.22MB (99%)
+Local Volumes   29        7         2.811GB   1.527GB (54%)
+Build Cache     252       0         13.57GB   13.57GB</code></pre></div>
+
+<h3 class="wp-block-heading">不要なDockerコンテナの自動削除</h3>
+
+<p><code>docker container prune</code> コマンドを使用することで、<span class="keiko_blue">停止しているDocker Containerを一括で削除することができます。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container prune</code></pre></div>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>説明</th></tr></thead><tbody><tr><td><code>-f</code><br><code>--force</code></td><td>作業の続行確認をパスする</td></tr><tr><td><code>--filter</code></td><td>対象イメージの制限をかけることができる。<br>例）<code>--filter "until=24h"</code></td></tr></tbody></table></figure>
+
+<p>停止しているコンテナはメモリやリソースを占有するため、定期的に削除するクセを持っておいた方がいいです。</p>
+
+<h3 class="wp-block-heading">不要なDockerイメージの自動削除</h3>
+
+<p><code>docker image prune</code> コマンドを使用することで、<span class="keiko_red">使用していないDocker Imageを自動で、一括で削除することができます。</span></p>
+
+<p>タグを持たず、他のコンテナからも参照されないイメージが、使用していないイメージとして判断されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image prune</code></pre></div>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>説明</th></tr></thead><tbody><tr><td><code>-a</code></td><td>既存のコンテナから使用されていないイメージを全て削除する</td></tr><tr><td><code>-f</code><br><code>--force</code></td><td>作業の続行確認をパスする</td></tr><tr><td><code>--filter</code></td><td>対象イメージの制限をかけることができる。<br>例）<code>--filter "until=24h"</code></td></tr></tbody></table></figure>
+
+<h3 class="wp-block-heading">不要なDockerボリュームの削除</h3>
+
+<p><code>docker volume prune</code> コマンドを使用することで、使用していない Docker の Volumeを削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker volume prune</code></pre></div>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>説明</th></tr></thead><tbody><tr><td><code>-f</code><br><code>--force</code></td><td>作業の続行確認をパスする</td></tr><tr><td><code>--filter</code></td><td>対象イメージの制限をかけることができる。<br>例）<code>--filter "label!=keep"</code></td></tr></tbody></table></figure>
+
+<h3 class="wp-block-heading">不要なDockerネットワークの削除</h3>
+
+<p><code>docker network prune</code> コマンドを使用することで、使用していない Docker の Network を削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network prune</code></pre></div>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>説明</th></tr></thead><tbody><tr><td><code>-f</code><br><code>--force</code></td><td>作業の続行確認をパスする</td></tr><tr><td><code>--filter</code></td><td>対象イメージの制限をかけることができる。<br>例）<code>--filter "until=24h"</code></td></tr></tbody></table></figure>
+
+<h3 class="wp-block-heading">Docker build cacheの削除</h3>
+
+<p>次のコマンドで、Docker での Build時に使用している Cacheを Clearすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker builder prune</code></pre></div>
+
+<h3 class="wp-block-heading">不要なDocker Image, Container, Volume, Network の一括削除</h3>
+
+<p><code>docker system prune</code> コマンドを使用することで、<span class="keiko_blue">使用されていないDocker Image, Container, Volume, Networkなどを一括で削除することができます。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker system prune</code></pre></div>
+
+<p>デフォルトでは、Volume は削除されないようなので、VolumeもClearしたい場合は、オプションを付与する必要があります。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>説明</th></tr></thead><tbody><tr><td><code>-f</code><br><code>--force</code></td><td>作業の続行確認をパスする</td></tr><tr><td><code>--volumes</code></td><td>ボリュームも含めて削除</td></tr></tbody></table></figure>
+
+<p>試しに、<code>docker system prune</code>で、使っていないDocker関連のデータをClearしたら 14.38GB 再利用スペースができたと、出力で表示されました。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker system prune
+WARNING! This will remove:
+  - all stopped containers
+  - all networks not used by at least one container
+  - all dangling images
+  - all dangling build cache
+
+Are you sure you want to continue? [y/N] y
+
+Total reclaimed space: 14.38GB</code></pre></div>
+
+<h2 class="wp-block-heading">関連記事</h2>
+
+<p>通常の Image や Container の削除コマンドなどに関しては、こちらをご覧ください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-command-option-cli-list-container-image.html
+</div></figure>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

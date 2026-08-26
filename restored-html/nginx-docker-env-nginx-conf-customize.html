@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker で環境構築した Nginxの設定(nginx.conf)をカスタマイズする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Docker で環境構築した Nginxの設定(nginx.conf)をカスタマイズする方法</h1>
+<p class="post-meta">公開: 2023-07-09｜最終更新: 2023-07-09</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Docker で環境構築した Nginxの設定(nginx.conf)をカスタマイズする方法について解説していきます。</p>
+
+<p>Docker で Nginxの環境を構築する方法は、以前に記事にしていますので、そちらをご確認ください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-nginx-env-config-setting-web-server.html
+</div></figure>
+
+<h2 class="wp-block-heading">Docker で環境構築した Nginxの設定をカスタマイズする方法</h2>
+
+<p>実務で、Docker 上で展開している Nginxの設定をカスタマイズする必要がでてきたので、その調査 &amp; 対応結果の記事になります。</p>
+
+<p>まず Nginxの設定をカスタマイズする方法の結論を言うと、Local プロジェクト内にカスタマイズした <code>nginx.conf</code>を用意して、</p>
+
+<p><code>Dockerfile</code>or<code>docker-compose.yml</code>を使って、それを Docker Container内の<code>/etc/nginx/nginx.conf</code> に Copyすることで、カスタマイズを反映することができます。</p>
+
+<h3 class="wp-block-heading">Nginxの設定をカスタマイズする要件の定義</h3>
+
+<p>今回、Nginxの設定をカスタマイズしたい内容 (要件の定義) は、次のとおりです。</p>
+
+<ol><li>Response Header にサーバー情報が出力されている問題を解決したい。</li>
+
+<li>X-Frame-Optionsヘッダが、Set されていない問題を解決したい。</li>
+</ol>
+
+<p>解決方法など詳細は、それぞれ後述します。</p>
+
+<h3 class="wp-block-heading">Response Header にサーバー・バージョン情報が出力されている問題を解決する</h3>
+
+<p>Nginx の Default設定では、Response Header にサーバーのバージョン情報が出力されてしまいます。</p>
+
+<p>例えば、<code>curl http://localhost:80/ -I "accept: application/json"</code> で Sever からの Response Header を確認すると、</p>
+
+<p><code>Server: nginx/1.19.10</code> とバージョン情報が出力されてしまっていることがわかります。</p>
+
+<p>わざわざ、WebServerのバージョン情報を表示してしまうと、セキュリティ上のリスクになる可能性もあるとのことで、これを表示しないように設定していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>Nginx_Test % curl http://localhost:80/ -I &quot;accept: application/json&quot;
+
+# [ 出力結果 ]
+HTTP/1.1 200 OK
+Server: nginx/1.19.10
+Date: Sat, 08 Jul 2023 04:02:23 GMT
+Content-Type: text/html
+Content-Length: 106
+Last-Modified: Sat, 08 Jul 2023 03:19:42 GMT
+Connection: keep-alive
+ETag: &quot;64a8d5ce-6a&quot;
+Accept-Ranges: bytes</code></pre></div>
+
+<p>今回は、<a href="./docker-nginx-env-config-setting-web-server.html">Dockerで Nginx の環境構築をする方法と基本設定について(ハンズオン)</a> で作成した、</p>
+
+<p><code>docker-compose.yml</code>の<code>volumes</code>に<code>./nginx.conf:/etc/nginx/nginx.conf</code> を追加します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="docker-compose.yml" data-lang="Bash"><code>version: &quot;3.8&quot;
+services:
+  # Nginx (Web-Server)
+  nginx:
+    container_name: &quot;nginx&quot;
+    image: nginx:1.19
+    ports:
+      - &quot;80:80&quot;
+    volumes:
+      - ./html:/usr/share/nginx/html
+      - ./nginx.conf:/etc/nginx/nginx.conf</code></pre></div>
+
+<p>続いて、プロジェクト内にカスタマイズするための<code>nginx.conf</code> を作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="nginx.conf" data-lang="Bash"><code># worker プロセスのユーザ名
+user  nginx;
+# worker プロセスの数
+worker_processes  1;
+# プロセス数はデフォルトで1となっていますが worker_processes auto; とすることで、CPUコア数と同数のプロセスを選択することができます。
+
+# エラーログの出力先とログレベルの設定です。
+error_log  /var/log/nginx/error.log warn;
+# ログレベルには debug, info, notice, warn, error, crit, alert, emerg が設定可能です。
+
+# プロセスIDの記載先となるPIDファイルの格納先の指定です。
+pid        /var/run/nginx.pid;
+
+
+# モジュール名 { } という形で、それぞれのモジュールに対する設定を行います。
+# 指定したモジュールのスコープは { } で囲まれた範囲となり、これをコンテキストと呼びます。
+events {
+    # worker_connections で、イベントループを行う worker プロセスで同時に受付可能な接続数を定義しています。
+    worker_connections  1024;
+}
+
+http {
+    # 追加設定-1. server_tokens off; =&gt; Nginxのサーバー情報をResponseヘッダーから除外する
+    server_tokens off;
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    log_format  main  &#39;$remote_addr - $remote_user [$time_local] &quot;$request&quot; &#39;
+                      &#39;$status $body_bytes_sent &quot;$http_referer&quot; &#39;
+                      &#39;&quot;$http_user_agent&quot; &quot;$http_x_forwarded_for&quot;&#39;;
+
+    access_log  /var/log/nginx/access.log  main;
+
+    sendfile        on;
+    #tcp_nopush     on;
+
+    keepalive_timeout  65;
+
+    #gzip  on;
+
+    include /etc/nginx/conf.d/*.conf;
+}</code></pre></div>
+
+<p>コメントがいろいろありますが、Response Header にサーバー情報が出力されている問題を解決するために追加したのは、次の内容になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="nginx.conf" data-lang="Bash"><code># 追加設定-1. server_tokens off; =&gt; Nginxのサーバー情報をResponseヘッダーから除外する
+server_tokens off;</code></pre></div>
+
+<h3 class="wp-block-heading">X-Frame-Optionsヘッダが、Set されていない問題を解決する</h3>
+
+<p>続いて、X-Frame-Optionsヘッダが、Set されていない問題を解決していきます。</p>
+
+<p>ちなみに、X-Frame-Optionsヘッダが、Set されていないと、<a href="https://zenn.dev/arsaga/articles/66a59c3be422d3">クリックジャッキング</a> というセキュリティリスクがあるため、これも対応すべき問題になります。</p>
+
+<p>こちらも<code>nginx.conf</code>に次のような設定を追加していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="nginx.conf" data-lang="Bash"><code># 追加設定-2. X-Frame-Options（クリックジャッキング対策（add_header）)
+add_header X-Frame-Options SAMEORIGIN;</code></pre></div>
+
+<p><code>add_header X-Frame-Options SAMEORIGIN;</code> を追加すると、<code>nginx.conf</code>は次のような内容になりました。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="nginx.conf" data-lang="Bash"><code># worker プロセスのユーザ名
+user  nginx;
+# worker プロセスの数
+worker_processes  1;
+# プロセス数はデフォルトで1となっていますが worker_processes auto; とすることで、CPUコア数と同数のプロセスを選択することができます。
+
+# エラーログの出力先とログレベルの設定です。
+error_log  /var/log/nginx/error.log warn;
+# ログレベルには debug, info, notice, warn, error, crit, alert, emerg が設定可能です。
+
+# プロセスIDの記載先となるPIDファイルの格納先の指定です。
+pid        /var/run/nginx.pid;
+
+
+# モジュール名 { } という形で、それぞれのモジュールに対する設定を行います。
+# 指定したモジュールのスコープは { } で囲まれた範囲となり、これをコンテキストと呼びます。
+events {
+    # worker_connections で、イベントループを行う worker プロセスで同時に受付可能な接続数を定義しています。
+    worker_connections  1024;
+}
+
+http {
+    # 追加設定-1. server_tokens off; =&gt; Nginxのサーバー情報をResponseヘッダーから除外する
+    server_tokens off;
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    log_format  main  &#39;$remote_addr - $remote_user [$time_local] &quot;$request&quot; &#39;
+                      &#39;$status $body_bytes_sent &quot;$http_referer&quot; &#39;
+                      &#39;&quot;$http_user_agent&quot; &quot;$http_x_forwarded_for&quot;&#39;;
+
+    access_log  /var/log/nginx/access.log  main;
+
+    sendfile        on;
+    #tcp_nopush     on;
+
+    keepalive_timeout  65;
+
+    # 追加設定-2. X-Frame-Options（クリックジャッキング対策（add_header）)
+    add_header X-Frame-Options SAMEORIGIN;
+
+    #gzip  on;
+
+    include /etc/nginx/conf.d/*.conf;
+}</code></pre></div>
+
+<h2 class="wp-block-heading">Nginxの設定をカスタマイズ後の動作確認・Test</h2>
+
+<p>それでは、実際に上記の 2つの追加設定が、Nginxに反映されているかの動作確認・Testを実施します。</p>
+
+<p>まずは、Nginx の Docker Container を Stopします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker compose down</code></pre></div>
+
+<p>Nginx の Docker Container を立ち上げて、<code>nginx.conf</code>を読み込ませます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose up -d</code></pre></div>
+
+<p>続いて、<code>curl http://localhost:80/ -I "accept: application/json"</code>を実行すると、</p>
+
+<p>Server のバージョン情報が表示されず、<code>X-Frame-Options: SAMEORIGIN</code> が Setされていることが確認できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>Nginx_Test % curl http://localhost:80/ -I &quot;accept: application/json&quot;
+
+# [ 出力結果 ]
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sun, 09 Jul 2023 08:59:30 GMT
+Content-Type: text/html
+Content-Length: 106
+Last-Modified: Sat, 08 Jul 2023 03:19:42 GMT
+Connection: keep-alive
+ETag: &quot;64a8d5ce-6a&quot;
+X-Frame-Options: SAMEORIGIN
+Accept-Ranges: bytes</code></pre></div>
+
+<p>ちなみに、今回のように Request Headerを確認したいときは、</p>
+
+<p><code>curl http://localhost:80/ -I "accept: application/json"</code> コマンドを実行する方法と、</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/07/curlCheck.png" alt="" class="wp-image-3112" width="510" height="165"/></figure>
+
+<p>Webブラウザの DevToolsのNetwork確認機能で、確認することができます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/07/X-Frame-Options-1024x538.png" alt="" class="wp-image-3113" width="608" height="319"/></figure>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://blog1.mammb.com/entry/2020/09/01/000000">Docker による nginx の導入と基本設定</a></li>
+
+<li><a href="https://qiita.com/hideji2/items/1421f9bff2a97a5e5794">Nginxセキュリティ設定</a></li>
+
+<li><a href="https://zenn.dev/arsaga/articles/66a59c3be422d3">クリックジャッキングとその対策について調べた件</a></li>
+
+<li><a href="https://qiita.com/morrr/items/7c97f0d2e46f7a8ec967">nginxについてまとめ(設定編)</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>
