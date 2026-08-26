@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】 配列の分割代入 | Arrayから一部の要素を取り出す方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】 配列の分割代入 | Arrayから一部の要素を取り出す方法</h1>
+<p class="post-meta">公開: 2022-07-30｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptで配列(Array)から一部の要素(valu)を抽出・取り出す「Arrayの分割代入」について解説します。</p>
+
+<p>前回は、Objectの分割代入を解説しました。</p>
+
+<p>こちらもぜひCheckしてみてください！</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./object-split-assignment.html
+</div><figcaption>【 Objectの分割代入 】</figcaption></figure>
+
+<h2>配列(Array)の分割代入は、先頭から順番に格納される</h2>
+
+<p>配列(Array)の分割代入とは、Array から要素を一部だけ取り出して変数に代入することを言います。</p>
+
+<p><span class="keiko_red">Arrayの分割代入では、要素は先頭から順番に格納</span>されます。</p>
+
+<p>また、<span class="keiko_blue">「,」で取り出す順番をスキップすることができます。</span></p>
+
+<p>上記のルールを押さえておけば、配列(Array)の分割代入は使えるはずです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; 配列の分割代入 &gt;
+
+// 1. 順番に格納するPattern
+
+const robotamaDev = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// Arrayの分割代入では、要素は先頭から順番に格納されます。
+// 次のように「,」で順番を飛ばすこともできます。
+
+let [ robo1, , robo2, robo3 ] = robotamaDev;
+// =&gt; 2番目の要素(index-番号: 1)を飛ばす！
+
+console.log({robo1}); // {robo1: &#39;ロボ玉試作1号機&#39;}
+
+console.log({robo2}); // {robo2: &#39;ロボ玉試作2号機&#39;}
+
+console.log({robo3}); // {robo3: &#39;ロボ玉試作3号機&#39;}
+</code></pre></div>
+
+<h2>残り部分をすべて格納するPattern</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 2. 残り部分をすべて格納するPattern
+
+const robotamaDev2 = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+let robo_group1, robo_group2;
+
+// 「...」を利用すると残りの部分をすべて格納することができます。
+[robo_group1, ...robo_group2] = robotamaDev2
+
+console.log({robo_group1});
+// {robo_group1: &#39;ロボ玉試作1号機&#39;}
+
+console.log({robo_group2});
+// robo_group2: (3) [&#39;ロボ玉&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]</code></pre></div>
+
+<h2>Default値を設定するPattern</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 3. Default値を設定するPattern
+
+const cats = [&#39;白桃&#39;, &#39;ももちゃん&#39;];
+
+let hakutou, momo, pom;
+
+// 「 key = value 」の形で Defalut-value を設定できます！
+[hakutou, momo, pom=&#39;ぽむ&#39;] = cats;
+
+console.log({hakutou}); // {hakutou: &#39;白桃&#39;}
+console.log({momo}); // {momo: &#39;ももちゃん&#39;}
+console.log({pom}); //  {pom: &#39;ぽむ&#39;}
+
+const robotaman = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+// Default-value をよりも後から代入される値の方が優先される。
+let [robotama, prototypeRobo=&#39;ロボ・ボール&#39;] = robotaman;
+
+console.log({robotama}); // {robotama: &#39;ロボ玉&#39;}
+console.log({prototypeRobo}); // {prototypeRobo: &#39;ロボ玉試作1号機&#39;}</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.wakuwakubank.com/posts/461-javascript-destructuring-assignment/">分割代入の使い方(配列, オブジェクト)</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

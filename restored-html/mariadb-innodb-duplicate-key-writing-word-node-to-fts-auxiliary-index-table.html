@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【MariaDB・MySQL】InnoDB: (Duplicate key) writing word node to FTS auxiliary index table のエラー解決方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【MariaDB・MySQL】InnoDB: (Duplicate key) writing word node to FTS auxiliary index table のエラー解決方法</h1>
+<p class="post-meta">公開: 2022-10-13｜最終更新: 2022-10-13</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、InnoDB: (Duplicate key) writing word node to FTS auxiliary index table のエラー解決する方法について解説します。</p>
+
+<h2>解決方法: Indexの重複が原因のようなので、Indexを再構築する</h2>
+
+<p>ある日Mariaちゃんが、InnoDB: (Duplicate key) writing word node to FTS auxiliary index table と言い出しました。</p>
+
+<p>Mariaちゃんがの心を理解するために、ググってみると、どうやらIndexが重複して、壊れたようです。</p>
+
+<p>Indexを再構築すれば、解決するようなので、実施したら無事に解決しました。</p>
+
+<p>ちなみに、Indexの再構築は、該当DBのDumpを取って、再投入すればIndexは自動で再生成されます。</p>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>DB・SQL関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798144452&amp;linkId=85e57f114583a4133fb10c3342d003a6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295013390&amp;linkId=1277e824333609c061fd0e4c25b22c37"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774173010&amp;linkId=9f58ac7c30242135d4810ebc9bba3883"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839961263&amp;linkId=c8be689b3e49f0805f6983836c550cf7"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://dba.stackexchange.com/questions/195310/how-to-resolve-innodb-error-duplicate-key-writing-word-node-to-fts-auxiliary">how to resolve "InnoDB: Error (Duplicate key) writing word node to FTS auxiliary index table" in mysql</a></li><li><a href="https://dbadojo.com/2020/06/12/error-innodb-duplicate-key-writing-word-node-to-fts-auxiliary-index-table/">Fixing Error: InnoDB: (Duplicate key) writing word node to FTS auxiliary index table.</a></li><li><a href="https://dev.mysql.com/doc/refman/5.6/ja/rebuilding-tables.html">テーブルまたはインデックスの再作成または修復</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

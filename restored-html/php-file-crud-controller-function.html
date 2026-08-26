@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPでfileのCRUD処理をするファイル操作関数の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPでfileのCRUD処理をするファイル操作関数の使い方</h1>
+<p class="post-meta">公開: 2022-12-17｜最終更新: 2022-12-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPでfileのCRUD処理をするファイル操作関数の使い方について解説していきます。</p>
+
+<h2>PHPでfileのCRUD処理をするファイル操作関数の使い方</h2>
+
+<h3>PHPでfileのCRUD処理をするSampleCode全文</h3>
+
+<p>まずは、PHPでfileのCRUD処理をするSampleCodeの全文を掲載しておきます。</p>
+
+<p>各ファイル操作処理に関する詳細は、後述します。</p>
+
+<p>ポイントとすると、<code>file_put_contents() </code> がファイルの新規作成(Create)と追記などの更新(Update)を担っていることぐらいです。</p>
+
+<p>他は<code>file_get_contents()</code>でファイルの読み込み処理(Read)をして<code>unlink()</code>でファイルの削除を実施しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="file_crud.php" data-lang="PHP"><code>&lt;?php
+
+$DataDir = dirname(__FILE__) . &#39;/TestDir/&#39;;
+
+// [ PHPでFileのCRUD処理をする =&gt; ファイルの Create, Read, Update, Delete 処理🔥 ]
+
+try {
+
+    // [ 1. File の Create or Update-処理🔥 ]
+
+    // file_put_contents() で、ファイルを新規作成 or 存在すれば、設定したデータを書き込む
+    
+    $target_file = &#39;Robotama.txt&#39;;
+
+    $target_file_path = &quot;{$DataDir}{$target_file}&quot;;
+
+    // 1-1. ファイル新規作成 or ファイル内容上書きパターン
+    $file_create_result = file_put_contents($target_file_path, &#39;Robotama-Nanoda&#39;);
+
+    // ファイルを作成失敗したら、Error-throw
+    if (!$file_create_result) throw new Exception(&quot;Error when creating file. Failed to create file {$target_file_path}.&quot;);
+
+
+    // [ 2. File の Read-処理🔥 ]
+    
+    // 2-1. ファイルを読み込む
+    $file_data = file_get_contents($target_file_path);
+
+    // ファイルの読み込みに失敗したら、Error-throw
+    if (!$file_create_result) throw new Exception(&quot;Error when Reading file. Failed to read file {$target_file_path}.&quot;);
+
+    // 2-2. 読み込んだデータを出力する
+    echo &#39;新規作成後のファイルのコンテンツ&#39; . &quot;\n&quot;;
+    echo $file_data . &quot;\n&quot;;
+    // [ 出力結果 ]
+    // 新規作成後のファイルのコンテンツ
+    // Robotama-Nanoda
+    
+
+    // [ 3. File の Create or Update-処理🔥 ]
+
+    $msg = &#39;ぷるぷるロボ玉なのだ！&#39;;
+
+    // 3-1. ファイル新規作成 or すでにファイルが存在する場合は、データを追記するパターン
+    $msg_add_result = file_put_contents($target_file_path, &quot;\n{$msg}&quot;, FILE_APPEND);
+    
+    // ファイルに追記が失敗したら、Error-throw
+    if (!$file_create_result) throw new Exception(&quot;Error when updating file. Failed to update file {$target_file_path}.&quot;);
+
+    // 3-2. 追記内容の確認
+    $file_data2 = file_get_contents($target_file_path);
+
+    echo &#39;追記後ののファイルのコンテンツ&#39; . &quot;\n&quot;;
+    echo($file_data2) . &quot;\n&quot;;
+    // [ 出力結果 ]
+    // 追記後ののファイルのコンテンツ  
+    // Robotama-Nanoda
+    // ぷるぷるロボ玉なのだ！
+
+
+    // [ 4. File の Delete-処理🔥 ]
+
+    // 4-1. ファイルを削除する
+    $delete_process_result = unlink($target_file_path);
+
+    // ファイルの削除に失敗したら、Error-throw
+    if (!$delete_process_result) throw new Exception(&quot;Error when deleting file. Failed to delete {$target_file_path}.&quot;);
+
+
+// 異常系の処理インターファイス
+} catch(Exception $e) {
+    header(&#39;Content-Type: application/json&#39;);
+    $response = [
+        &#39;result&#39; =&gt; false,
+        &#39;error&#39; =&gt; $e-&gt;getMessage()
+    ];
+    echo json_encode($response);
+    return;
+}
+</code></pre></div>
+
+<h3>file_put_contents関数でファイルのCreate処理 or Update処理をする</h3>
+
+<p><strong>file_put_contents関数</strong>を使用すると、指定したファイルが存在しなければ新規作成(Create)の処理をしてくれるし、</p>
+
+<p>すでにファイルが存在する場合は、更新処理(Update)をしてくれます。</p>
+
+<p>ちなみに、<code>FILE_APPEND</code> を第3引数に設定することで、ファイルを更新(Update)する際に、</p>
+
+<p><span class="keiko_blue">上書きではなく、追記の処理としてテキストの投入</span>をしてくれます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$DataDir = dirname(__FILE__) . &#39;/TestDir/&#39;;
+
+try {
+
+    // [ 1. File の Create or Update-処理🔥 ]
+
+    // file_put_contents() で、ファイルを新規作成 or 存在すれば、設定したデータを書き込む
+    
+    $target_file = &#39;Robotama.txt&#39;;
+
+    $target_file_path = &quot;{$DataDir}{$target_file}&quot;;
+
+    // 1-1. ファイル新規作成 or ファイル内容上書きパターン
+    $file_create_result = file_put_contents($target_file_path, &#39;Robotama-Nanoda&#39;);
+
+    // ファイルを作成失敗したら、Error-throw
+    if (!$file_create_result) throw new Exception(&quot;Error when creating file. Failed to create file {$target_file_path}.&quot;);
+
+    // ファイルを読み込む
+    $file_data = file_get_contents($target_file_path);
+
+    // 読み込んだデータを出力する
+    echo &#39;新規作成後のファイルのコンテンツ&#39; . &quot;\n&quot;;
+    echo $file_data . &quot;\n&quot;;
+
+    // [ 出力結果 ]
+    // 新規作成後のファイルのコンテンツ
+    // Robotama-Nanoda
+
+
+    // [ 3. File の Create or Update-処理🔥 ]
+
+    $msg = &#39;ぷるぷるロボ玉なのだ！&#39;;
+
+    // 3-1. ファイル新規作成 or すでにファイルが存在する場合は、データを追記するパターン
+    $msg_add_result = file_put_contents($target_file_path, &quot;\n{$msg}&quot;, FILE_APPEND);
+    
+    // ファイルに追記が失敗したら、Error-throw
+    if (!$file_create_result) throw new Exception(&quot;Error when updating file. Failed to update file {$target_file_path}.&quot;);
+
+    // 3-2. 追記内容の確認
+    $file_data2 = file_get_contents($target_file_path);
+
+    echo &#39;追記後ののファイルのコンテンツ&#39; . &quot;\n&quot;;
+    echo($file_data2) . &quot;\n&quot;;
+    // [ 出力結果 ]
+    // 追記後ののファイルのコンテンツ  
+    // Robotama-Nanoda
+    // ぷるぷるロボ玉なのだ！
+
+
+// 異常系の処理インターファイス
+} catch(Exception $e) {
+    header(&#39;Content-Type: application/json&#39;);
+    $response = [
+        &#39;result&#39; =&gt; false,
+        &#39;error&#39; =&gt; $e-&gt;getMessage()
+    ];
+    echo json_encode($response);
+    return;
+}</code></pre></div>
+
+<h3>file_get_contents関数でファイルのRead処理をする</h3>
+
+<p>PHPでファイルの中身のテキストを読み込み(Read)処理をする場合は、file_get_contents関数を使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$DataDir = dirname(__FILE__) . &#39;/TestDir/&#39;;
+
+try {
+    $target_file = &#39;Robotama.txt&#39;;
+    $target_file_path = &quot;{$DataDir}{$target_file}&quot;;
+
+    $file_create_result = file_put_contents($target_file_path, &#39;Robotama-Nanoda&#39;);
+
+    // [ 2. File の Read-処理🔥 ]
+    
+    // 2-1. ファイルを読み込む
+    $file_data = file_get_contents($target_file_path);
+
+    // ファイルの読み込みに失敗したら、Error-throw
+    if (!$file_create_result) throw new Exception(&quot;Error when Reading file. Failed to read file {$target_file_path}.&quot;);
+
+    // 2-2. 読み込んだデータを出力する
+    echo &#39;新規作成後のファイルのコンテンツ&#39; . &quot;\n&quot;;
+    echo $file_data . &quot;\n&quot;;
+
+    // [ 出力結果 ]
+    // 新規作成後のファイルのコンテンツ
+    // Robotama-Nanoda
+
+
+// 異常系の処理インターファイス
+} catch(Exception $e) {
+    header(&#39;Content-Type: application/json&#39;);
+    $response = [
+        &#39;result&#39; =&gt; false,
+        &#39;error&#39; =&gt; $e-&gt;getMessage()
+    ];
+    echo json_encode($response);
+    return;
+}</code></pre></div>
+
+<h3>unlink関数でファイルのDelete処理をする</h3>
+
+<p>PHPでファイルの削除処理(Delete)をする場合は、unlink関数を使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$DataDir = dirname(__FILE__) . &#39;/TestDir/&#39;;
+
+try {
+    $target_file = &#39;Robotama.txt&#39;;
+    $target_file_path = &quot;{$DataDir}{$target_file}&quot;;
+
+    // [ 4. File の Delete-処理🔥 ]
+
+    // 4-1. ファイルを削除する
+    $delete_process_result = unlink($target_file_path);
+
+    // ファイルの削除に失敗したら、Error-throw
+    if (!$delete_process_result) throw new Exception(&quot;Error when deleting file. Failed to delete {$target_file_path}.&quot;);
+
+
+// 異常系の処理インターファイス
+} catch(Exception $e) {
+    header(&#39;Content-Type: application/json&#39;);
+    $response = [
+        &#39;result&#39; =&gt; false,
+        &#39;error&#39; =&gt; $e-&gt;getMessage()
+    ];
+    echo json_encode($response);
+    return;
+}</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

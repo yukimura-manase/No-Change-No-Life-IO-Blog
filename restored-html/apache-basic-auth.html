@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Apache】Apache(Webサーバー)でBasic認証を実装する方法 | .htaccess | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Apache】Apache(Webサーバー)でBasic認証を実装する方法 | .htaccess</h1>
+<p class="post-meta">公開: 2022-09-19｜最終更新: 2022-11-26</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Apache(Webサーバー)でBasic認証を実装する方法を解説していきます。</p>
+
+<h2>Basic認証をかけたいディレクトリのフルパスを調べる</h2>
+
+<p><span class="keiko_blue">「 .htaccess 」ファイルにBasic認証の設定を記述する際に、サイトのフルパスを記述する</span>必要があります。</p>
+
+<p>なので、まずはBasic認証をかけたいディレクトリのフルパスを調べます。</p>
+
+<p>もしVPSなどのレンタルサーバーで簡単にフルパスを調べられない場合は、次のようなフルパスを調べるために使うPHPファイルを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="sample.php" data-lang="PHP"><code>&lt;?php
+    echo __FILE__;
+?&gt;</code></pre></div>
+
+<p>PHPファイルを用意できたら、フルパスの知りたいディレクトリにアップロードします。</p>
+
+<p>例えば「example.com」というドメインのWebサイトのフルパスを調べるとしたら、</p>
+
+<p>exampleファイル直下に「sample.php」をアップロードしてください。</p>
+
+<p>アップロードした後に「 example.com/sample.php 」にアクセスすると、</p>
+
+<p>WebサイトのフルパスがWeb画面に出力されるので、それをコピーして、テキストファイルなどに貼り付けて保持しておきます。</p>
+
+<h2>Basic認証用の「ID / Pass」設定ファイル「 .htpasswd 」を作成する</h2>
+
+<h3>「 .htpasswd 」を作成する</h3>
+
+<p>まず「 .htpasswd 」という名前のファイルを「 .htaccess 」と同じ階層に作っておきます。</p>
+
+<h3>「ID / Pass」の作成</h3>
+
+<p>Basic認証では、IDとパスワードが必要になります。</p>
+
+<p>また、<strong>パスワードは暗号化されたものでなければいけません。</strong></p>
+
+<p><span class="keiko_blue">暗号化がされていないバスワードを記述してもベーシック認証は動作しない</span>仕組みになっており、</p>
+
+<p>ある程度のセキュリティが担保されています。</p>
+
+<p>今回は、パスワード暗号化ツールを使用して、暗号化されたPasswordを自動生成します。</p>
+
+<p><a href="https://www.luft.co.jp/cgi/htpasswd.php">.htaccess による認証用　パスワード暗号化ツール</a></p>
+
+<p>上記のツールを利用すると、IDと暗号化されたPasswordを自動生成してくれます。</p>
+
+<p>あとは、これを先ほど作成した「 .htpasswd 」ファイルに貼り付けます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/cd0b117d2675f2b01ce6e6cf0813a697-1024x498.png" alt="" class="wp-image-1156"/><figcaption class="wp-element-caption">【 パスワード暗号化ツール 】</figcaption></figure>
+
+<h3>htpasswdコマンドを使って「.htpasswd」ファイルを作成する</h3>
+
+<p><span class="keiko_blue">htpasswdコマンドを使って「.htpasswd」を自動生成する方法</span>もあります。</p>
+
+<blockquote class="wp-block-quote"><p>最初にファイルを作成するときは -c オプションを付けて実行する。</p>
+
+<p>htpasswd -c ＜パスワードファイル名＞ ＜ユーザ名＞</p>
+
+<p></p>
+
+<p>ユーザを追加する場合はオプションなしで実行する。</p>
+
+<p>htpasswd ＜パスワードファイル名＞ ＜ユーザ名＞</p>
+
+<p></p>
+
+<p>ユーザを削除する場合は -D オプションを付けて実行する。</p>
+
+<p>htpasswd -D ＜パスワードファイル名＞ ＜ユーザ名＞</p>
+<cite>引用元: <a href="https://qiita.com/y_ito/items/089393d34a2cb3f0a35d">.htaccessでBASIC認証</a></cite></blockquote>
+
+<h2>「 .htaccess 」にBasic認証の設定を記述する</h2>
+
+<p>「 .htaccess 」ファイルには、Basic認証の設定に関する記述をしていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file=".htaccess" data-lang="Bash"><code># AuthUserFile に指定するのは、「 .htpasswd 」までのフルパス
+AuthUserFile C:¥httpd-2.4.54-win64-VS16¥Apache¥RobotamaWebApp¥.htpasswd
+AuthGroupFile /dev/null
+AuthName &quot;Input ID and Password&quot;
+AuthType Basic
+Require valid-user</code></pre></div>
+
+<p><span class="keiko_red">AuthUserFile は認証で使うユーザ名とパスワードを記述したファイル（パスワードファイル）</span><span class="keiko_red">まで</span><span class="keiko_red">のフルパス</span>を指定します。</p>
+
+<p>今回の場合は「 .htpasswd 」までのフルパスになります。</p>
+
+<p>AuthGroupFile は認証で使うグループを記述したファイルを指定します。</p>
+
+<p>使わない場合は /dev/null とすればいいです。</p>
+
+<p>AuthName はダイアログに表示される文字列（半角英数推奨）を指定します。</p>
+
+<p>ブラウザによっては表示されません。</p>
+
+<p>AuthType は認証方法を指定します。</p>
+
+<p><span class="keiko_blue">Basic認証を使うので「Basic」と記述</span>します。</p>
+
+<p>Require この制限でアクセスを許可するユーザやグループを指定します。</p>
+
+<p><span class="keiko_blue">「valid-user」はIDとPasswordを知っている、すべてのユーザーにアクセスを許可する設定</span>です。</p>
+
+<p>「 .htaccess 」ファイルの設定は、上記で完了です。</p>
+
+<p>「.htpasswd」ファイルには、IDと暗号化されたPasswordが「 ID: 暗号化されたPassword 」の形で記述されています。</p>
+
+<p>この「ID / Password」をBasic認証を通す人達に共有すれば、Basic認証によって特定の人だけが閲覧できるようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file=".htpasswd"><code>Robotama:hBBu7iivf9m3A</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Apache関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844333399&amp;linkId=2f19d5079a9a7b28e5a29c8a1b51ce76"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297100703&amp;linkId=87e04f787822f86c4102aeea180fc0bd"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B01AXQNTJE&amp;linkId=7d4825988f6ad1a1bdee6409188c364b"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B00BIRRRW8&amp;linkId=c433112ebf036aa3cd4939fa16750c01"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797388811&amp;linkId=4935f6ccace907fe76e2d2121d1f68b9"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://and-ha.com/coding/basic/">【簡単に設定】Basic認証のかけ方</a></li>
+
+<li><a href="https://qiita.com/y_ito/items/089393d34a2cb3f0a35d">.htaccessでBASIC認証</a></li>
+
+<li><a href="https://www.itra.co.jp/webmedia/basic_authentication.html">ベーシック認証（Basic認証）とは？設定方法と注意点・エラーになる原因を解説</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

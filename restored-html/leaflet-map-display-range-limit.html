@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Leaflet入門】地図の表示範囲を制限する2つの方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Leaflet入門】地図の表示範囲を制限する2つの方法</h1>
+<p class="post-meta">公開: 2022-10-01｜最終更新: 2022-10-01</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Leafletで地図の表示範囲を制限する2つの方法について解説していきます。</p>
+
+<h2>地図の表示範囲を制限する2つの方法</h2>
+
+<p>地図の表示範囲を制限するには、<strong>maxBoundsプロパティ</strong>に表示範囲の制限設定をSetするか、</p>
+
+<p><strong>setMaxBoundsメソッド</strong>に表示範囲の制限設定をSetする必要があります。</p>
+
+<h3>maxBoundsプロパティに表示範囲の制限設定をSetする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain"><code>// [ 地図の表示範囲を制限する方法 ]
+
+// 1. WorldMapの表示範囲の制限設定をする方法-1 =&gt; 左上：右下 の [ 緯度, 経度 ]
+const bounds = [[51.5, -0.09], [35.68, 139.69]];
+// =&gt; 左上：右下 = イギリス:日本
+
+const map = L.map(&#39;map&#39;,{
+
+    // 2. maxBoundsプロパティに表示範囲の制限設定をSetする
+    maxBounds: bounds,
+})
+.setView([51.5, -0.09], 3);</code></pre></div>
+
+<h3>setMaxBoundsメソッドに表示範囲の制限設定をSetする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ 地図の表示範囲を制限する方法 ]
+
+const map = L.map(&#39;map&#39;)
+.setView([51.5, -0.09], 3);
+
+L.tileLayer(&#39;https://cyberjapandata.gsi.go.jp/xyz/english/{z}/{x}/{y}.png&#39;,
+{
+    attribution: &#39;Map data &lt;a href=&quot;https://maps.gsi.go.jp/development/ichiran.html&quot; target=&quot;_blank&quot;&gt;国土地理院&lt;/a&gt;&#39;,
+    minZoom:2,
+    maxZoom: 6,
+}).addTo(map);
+
+
+// 1. WorldMapの表示範囲の制限設定をする方法-2 =&gt; 左上：右下 の [ 緯度, 経度 ]
+const displayRange = [[70.35201194155984, -28.125000000000004], [-49.20324274417911, 186.67968750000003]];
+// =&gt; 左上：右下 = アイスランド:ニュージーランド
+
+// 2. setMaxBounds()に表示範囲の制限設定をSetする
+map.setMaxBounds(displayRange);
+</code></pre></div>
+
+<h2>SampleCode全文 &amp; HTML実行イメージ</h2>
+
+<p>SampleCodeを実行すると次のような画面になります。</p>
+
+<p>指定した範囲の外側にMapを移動しようとすると、強制的に戻されます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/WorldMap-2-1024x596.jpg" alt="" class="wp-image-1316"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html style=&quot;height: 100%; margin: 0;&quot;&gt;
+&lt;head&gt;
+    &lt;title&gt;Leaflet&lt;/title&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./node_modules/leaflet/dist/leaflet.css&quot; /&gt;
+    &lt;script src=&quot;./node_modules/leaflet/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body style=&quot;height: 100%; margin: 0; overflow: hidden;&quot;&gt;
+    &lt;div id=&quot;map&quot; style=&quot;height: 100%; width: 100%;&quot;&gt;&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script&gt;
+
+    // 1. WorldMapの表示範囲の制限設定をする方法-1 =&gt; 左上：右下 の [ 緯度, 経度 ]
+    const bounds = [[51.5, -0.09], [35.68, 139.69]];
+    // =&gt; 左上：右下 = イギリス:日本
+
+    const map = L.map(&#39;map&#39;,{
+        maxBounds: bounds,
+    })
+    .setView([51.5, -0.09], 3); // イギリスを中心地に設定する
+
+
+    // 2. 地図データの読み込み Ver. 国土地理院 English
+    L.tileLayer(&#39;https://cyberjapandata.gsi.go.jp/xyz/english/{z}/{x}/{y}.png&#39;,
+    {
+        attribution: &#39;Map data &lt;a href=&quot;https://maps.gsi.go.jp/development/ichiran.html&quot; target=&quot;_blank&quot;&gt;国土地理院&lt;/a&gt;&#39;,
+        minZoom:2,
+        maxZoom: 6,
+    }).addTo(map);
+
+
+    // 2. WorldMapの表示範囲の制限設定をする方法-2 =&gt; 左上：右下 の [ 緯度, 経度 ]
+    const displayRange = [[70.35201194155984, -28.125000000000004], [-49.20324274417911, 186.67968750000003]];
+    // =&gt; 左上：右下 = アイスランド:ニュージーランド
+
+    // setMaxBounds を指定して地図の表示範囲を制限
+    map.setMaxBounds(displayRange);
+
+    // 後からSetされた、こちらが適用される🔥
+
+
+    // marker() で指定-Point に Markerを追加する =&gt; .addTo()は、 L.tileLayer()で読み込んだ地図をWebGISオブジェクトに追加する関数
+    L.marker([51.5, -0.09]).addTo(map).bindPopup(&#39;ロボ玉万歳！！！.&lt;br&gt; 神聖グンマー帝国、万歳！！.&#39;);
+
+    L.marker([38.9, -77.01]).addTo(map).bindPopup(&#39;アメリカ合衆国-Robotama&#39;);
+
+    L.marker([38.9, 35.2]).addTo(map).bindPopup(&#39;イスラエル国-Robotama&#39;) //.openPopup();
+
+    L.marker([41.89, 12.48]).addTo(map).bindPopup(&#39;イタリア共和国-Robotama&#39;); // .openPopup();
+
+    L.marker([52.5, 13.4]).addTo(map).bindPopup(&#39;ドイツ連邦共和国-Robotama&#39;); // .openPopup();
+
+    // openPopup() をすると、Clickしなくても Popupが出現した状態(Open-状態)になる！ =&gt; 1つだけ
+    L.marker([35.68, 139.69]).addTo(map).bindPopup(&#39;日本-Robotama&#39;).openPopup();
+
+    L.marker([-41.289, 174.7]).addTo(map).bindPopup(&#39;ニュージーランド-Robotama&#39;);
+
+&lt;/script&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://day-journal.com/memo/leaflet-043/">Leaflet #043 - 移動できる範囲を指定</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

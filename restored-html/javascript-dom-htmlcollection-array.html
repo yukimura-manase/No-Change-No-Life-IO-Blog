@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript・DOM操作】HTMLCollection型を配列にキャストしてforEachする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript・DOM操作】HTMLCollection型を配列にキャストしてforEachする方法</h1>
+<p class="post-meta">公開: 2022-09-29｜最終更新: 2022-09-29</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでHTMLCollection型を配列にしてforEachする方法について解説していきます。</p>
+
+<h2>HTMLCollection型を配列にキャスト(型変換)してforEachする方法</h2>
+
+<h3>HTMLコレクションとは？？？</h3>
+
+<p>配列にような構造のオブジェクトですが、配列じゃないのでforEachなどのArrayメソッドは使えません。</p>
+
+<p>なので、forEachでループ処理をしたい場合は、配列にするキャスト(型変換)する必要があります</p>
+
+<h3>HTMLCollectionを配列にキャスト(型変換)する方法</h3>
+
+<p>HTMLCollectionを配列にするには、次の2つの方法があります。</p>
+
+<ol><li>Array.from()メソッド</li><li>スプレッド構文( [ ... ])</li></ol>
+
+<p>実際にSampleCodeで確認していきましょう。</p>
+
+<h3>SampleCode</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;HTMLCollection to Array🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1 id=&quot;title&quot;&gt;HTMLCollectionとは？ HTMLCollectionを配列にしてforEachする方法&lt;/h1&gt;
+
+    &lt;h2&gt;HTMLコレクションとは？？？&lt;/h2&gt;
+
+    &lt;p&gt;
+        配列っぽいオブジェクトなんだけど配列じゃないからforEachでループが回せない謎オブジェクト
+        &lt;br&gt;
+        なので、forEachで回せるように配列にする必要性がある
+    &lt;/p&gt;
+
+    &lt;h2&gt;HTMLCollectionを配列にする方法&lt;/h2&gt;
+
+    &lt;p&gt;
+        HTMLCollectionを配列にするには二つ方法がある
+        &lt;br&gt;
+        1. Array.from()メソッド
+        &lt;br&gt;
+        2. 「 ... 」というスプレッド構文
+    &lt;/p&gt;
+    
+
+    &lt;div class=&quot;robotama-project&quot;&gt;
+        &lt;h2&gt;document.querySelectorAll() で ロボ玉開発計画のProject-Listをすべて取得する🔥&lt;/h2&gt;
+        &lt;ol&gt;
+            &lt;li&gt;ロボ玉試作1号機🔥&lt;/li&gt;
+            &lt;li&gt;ロボ玉試作2号機🔥&lt;/li&gt;
+            &lt;li&gt;ロボ玉試作3号機🔥&lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/div&gt;
+    
+
+    &lt;div&gt;
+        &lt;h3&gt;参考・引用&lt;/h3&gt;
+        
+        &lt;ol&gt;
+            &lt;li&gt;
+                &lt;a href=&quot;https://twotone.me/web/5087/&quot; target=&quot;_blank&quot;&gt;【javascript】HTMLコレクションのループ方法&lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li&gt;
+                &lt;a href=&quot;https://chaika.hatenablog.com/entry/2019/09/09/083000&quot; target=&quot;_blank&quot;&gt;JavaScript NodeList, HTMLCollection は配列(Array)ではない&lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+
+        // 1. document.querySelectorAll(&#39;Selector-名&#39;) =&gt; 指定-SelectorのHTMLElementをすべて取得する
+        const robotamaProjectList = document.querySelector(&#39;div.robotama-project&#39;);
+        console.log({robotamaProjectList});
+        
+        // 2. 実行結果(返り値)は、HTMLCollection
+        const robotamaChildren = robotamaProjectList.children;
+
+        console.log(robotamaChildren);
+            // HTMLCollection(2) [h2, ol]
+   
+        console.log(Array.from(robotamaChildren));
+            // [h2, ol]
+            // [[Prototype]]
+
+        console.log([...robotamaChildren]);
+            // [h2, ol]
+            // [[Prototype]]
+
+
+        // 3. HTMLCollection to Array
+        const ArrayList = [...robotamaChildren];
+
+        console.log({ArrayList});
+
+        ArrayList.forEach(robotamaElement =&gt; {
+            // 処理を記述する
+            console.log(robotamaElement);
+        });
+    
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://twotone.me/web/5087/">【javascript】HTMLコレクションのループ方法</a></li><li><a href="https://chaika.hatenablog.com/entry/2019/09/09/083000">JavaScript NodeList, HTMLCollection は配列(Array)ではない</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

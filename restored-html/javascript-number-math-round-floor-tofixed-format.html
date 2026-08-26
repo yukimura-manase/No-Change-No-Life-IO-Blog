@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptでカンマ区切りや小数点を切り捨て・四捨五入などの数値処理をする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptでカンマ区切りや小数点を切り捨て・四捨五入などの数値処理をする方法</h1>
+<p class="post-meta">公開: 2023-04-07｜最終更新: 2024-01-20</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでカンマ区切りや小数点を切り捨て・四捨五入などの数値の処理をする方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">カンマ区切りや小数点を切り捨て・四捨五入など数値の処理をする</h2>
+
+<p>カンマ区切りや小数点を切り捨て・四捨五入など数値の処理をする方法について、それぞれ見ていきます。</p>
+
+<h3 class="wp-block-heading">JavaScriptで数値の小数点を切り捨てる: Math.floor()</h3>
+
+<p><code>Math.floor()</code>を使用することで、小数点以下を切り捨てることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const number = 3.141592;
+
+console.log(Math.floor(number)); // 3</code></pre></div>
+
+<h3 class="wp-block-heading">JavaScriptで数値の小数点を切り上げる: Math.ceil()</h3>
+
+<p>小数点以下を切り上げる場合には、<code>Math.ceil()</code>を使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const number2 = 3.141592;
+
+console.log(Math.ceil(number2)); // 4</code></pre></div>
+
+<h3 class="wp-block-heading">JavaScriptで小数点以下を四捨五入する: Math.round()</h3>
+
+<p>小数点以下を四捨五入する場合には、<code>Math.round()</code>を使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const number3 = 3.141592;
+
+console.log(Math.round(number3)); // 3</code></pre></div>
+
+<h3 class="wp-block-heading">数値の3桁ごとにカンマを付与する(カンマ区切り)の方法: Number.toLocaleString()</h3>
+
+<p>JavaScriptで数値の3桁ごとにカンマを付与する・カンマ区切りをするには、<code>Number.toLocaleString()</code> を使用します。</p>
+
+<p>これは、数値を文字列に変換し、指定したロケールに従って数値をフォーマットします。</p>
+
+<p>例えば、<code>toLocaleString()</code>に<code>"ja-JP"</code>という引数を渡すと、日本語のフォーマットで3桁ごとにカンマを挿入することができます</p>
+
+<p>実行結果(返り値)は、<code>String</code>型であることに注意してください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const number4 = 1234567.89;
+const formattedNumber = number4.toLocaleString(&quot;ja-JP&quot;);
+console.log(formattedNumber); // 1,234,567.89
+console.log(typeof formattedNumber); // string</code></pre></div>
+
+<h3 class="wp-block-heading">小数点(レート)をパーセントに変換する方法: Number.toLocaleString()</h3>
+
+<p>小数点(レート)表現をパーセント表現に変換するには、次の<code>toLocaleString()</code>に<code>"ja-JP"</code>と<code>{style: "percent"}</code>を渡すと、変換処理ができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/** 小数点(レート) */
+const postRate = 0.3158;
+
+/** パーセント表記(%) */
+const percent = postRate.toLocaleString(&quot;ja-JP&quot;, {
+  style: &quot;percent&quot;,
+});
+console.log(percent); // 32%</code></pre></div>
+
+<h3 class="wp-block-heading">JavaScriptで数値を小数点x桁まで、表示するようにする方法: toFixed()</h3>
+
+<p>例えば、JavaScriptで数値を小数点以下2桁まで表示するには、以下のように<code>toFixed()</code>を使用します。</p>
+
+<p>実行結果(返り値)は、<code>String</code>型であることに注意してください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const number5 = 123.456789;
+const fixedNum = number5.toFixed(2);
+console.log(fixedNum); // 123.46
+console.log(typeof fixedNum); // string</code></pre></div>
+
+<h3 class="wp-block-heading">JavaScriptで、数値が整数かどうかを判定する: Number.isInteger()</h3>
+
+<p>Number.isInteger()を使用することで、数値が整数かどうかを判定することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>console.log(Number.isInteger(10)); // true
+console.log(Number.isInteger(10.5)); // false
+console.log(Number.isInteger(&quot;10&quot;)); // false</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Git・GitHub】Gitでよく使用するコマンドまとめ・CLIの一覧 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Git・GitHub】Gitでよく使用するコマンドまとめ・CLIの一覧</h1>
+<p class="post-meta">公開: 2023-03-17｜最終更新: 2024-04-03</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、Gitでよく使用するコマンド・CLIについてまとめて解説します。</p>
+
+<h2 class="wp-block-heading">Gitの管理を始める・終わらせるコマンド</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">Gitの管理を始める</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git init</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">Gitの管理を終わらせる</span></span></h3>
+
+<p>Gitコマンドでは、ありませんが、<code>.git</code>ディレクトリをプロジェクトから削除すれば、Git管理状態を削除する(終わらせる)ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>rm -r .git</code></pre></div>
+
+<h2 class="wp-block-heading">Gitの管理状況(add・commit履歴)を確認するGitコマンド</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">Git管理リポジトリのファイルの変更状況(変更・add後)を確認する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git status</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">Git管理リポジトリのコミットの履歴を表示する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git log</code></pre></div>
+
+<h2 class="wp-block-heading">branch系のGitコマンド</h2>
+
+<h4 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ローカルブランチの一覧を表示する</span></span></h4>
+
+<p><code>*</code>マークが付いているのが、今いるブランチです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch
+  develop
+  feature/TP-1443
+  feature/TP-1443-1
+  feature/TP-1443-2
+* feature/TP-1446
+  feature/TP-1447
+  feature/TP-1450
+  feature/TP-1450-1
+  feature/TP-1450-2</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">リモートブランチの一覧を表示する</span></span></h3>
+
+<p>-r、もしくは、--remotesオプションを付与するとリモートブランチの一覧を表示することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch -r</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ローカル・リモート、すべてのブランチの一覧を表示する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch -a</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">新しいローカル・ブランチを作成する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch &lt;branchname&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ローカル・ブランチを切り替える</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git checkout &lt;branchname&gt; </code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">新しいブランチの作成と、ブランチの切り替えを同時に実施する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git checkout -b &lt;branchname&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">指定したローカルのブランチを削除する</span></span></h3>
+
+<p>-d、もしくは、--deleteオプションで、指定したローカルのブランチを削除することができます。</p>
+
+<p>ただし、指定したブランチの内容が、追跡しているリモートブランチ(設定されていない場合はHEAD)にマージされていないと削除はできません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch -d &lt;branchname&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">マージの状態に関わらず、指定したブランチを削除する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch -D &lt;branchname&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">リモートブランチを削除する</span></span></h3>
+
+<p>-rオプションを付けた場合は、リモートブランチを削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch -r -d &lt;branchname&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ローカルのブランチ名を変更する</span></span></h3>
+
+<p>ローカルのブランチ名は、次のようにして変更することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git branch -m &lt;old_branchname&gt; &lt;new_branchname&gt;</code></pre></div>
+
+<p>リモートに反映するのは、次のようにPushをすればOKです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git push origin -u &lt;new_branchname&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">add・commit系のGitコマンド</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">一部をステージング環境にaddする</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git add ファイル名・Path or ディレクトリ名・Path
+
+# 複数addする場合は、スペース区切りでaddできる
+git add readme1.md readme2.md</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">すべてをステージング環境にaddする</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git add .
+
+# または
+
+git add -A</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">git add の一部を取り消す</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git reset ファイル名・Path or ディレクトリ名・Path</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">git add のすべてを取り消す(ステージングエリアをリセットする)</span></span></h3>
+
+<p>git add のすべてを取り消す(ステージングエリアをリセットする)には、次のコマンドを使用します。</p>
+
+<p>このコマンドを実行すると、ステージングエリアの内容を削除し、ワークディレクトリに変更履歴が残った状態に戻ります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git reset .
+
+# または、
+
+git reset</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">コメント付きでcommitする</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git commit -m &quot;メッセージ&quot;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">直前のコミットを取り消す</span></span></h3>
+
+<p><code>git reset --soft HEAD^</code>コマンドを実行すると、直前のコミットを取り消すことができます。</p>
+
+<p>この場合、取り消したコミットの変更内容はステージングエリアに残ります。</p>
+
+<p>--soft オプションは、ワークディレクトリの内容はそのままで、コミットだけを取り消したい場合に使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>git reset --soft HEAD^</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">直前のコミットを取り消す Ver. 最初のコミット</span></span></h3>
+
+<p>最初のコミットを <code>git reset --soft HEAD^</code> で取り消そうとしてもエラーが発生します。</p>
+
+<p>次のコマンドで、変更点がインデックスに登録された状態で元に戻ります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git update-ref -d HEAD</code></pre></div>
+
+<h2 class="wp-block-heading">add前(ワークツリー)のファイルの変更を取り消すGitコマンド</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ワークツリーの指定したファイルの変更を取り消す</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git checkout &lt;filename&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ワークツリーの特定のディレクトリ以下の変更をすべて取り消す</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git checkout &lt;ディレクトリ名&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">特定のファイルではなく、ワークツリーのすべての変更を取り消す</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git checkout .</code></pre></div>
+
+<h2 class="wp-block-heading">addしたけどcommitしていない(ステージング)ファイルの変更を取り消す</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ステージングエリアの指定したファイルの変更を取り消す</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git reset HEAD &lt;ファイル名&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">作業をcommitせずに一時保存する(隠す)Gitコマンド</h2>
+
+<p><code>git stash</code>は作業をcommitせずに、一時保存する(隠す)ためのGitコマンドです。</p>
+
+<p>ちなみに、stashとは、隠し場所という意味の英単語です。</p>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">変更したファイルの変更を一時保存する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash
+
+# または
+
+git stash push</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">特定のファイルだけをstashする</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>git stash push filename
+
+# 複数のファイルをstashする場合
+git stash push file1 file2 file3</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">メッセージをつけて、変更したファイルの変更を一時保存する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash -m &quot;保存時メッセージ&quot;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">保存中のstash情報を表示する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash list</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">保存したstashの内容をブランチに適用する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash apply stash@{0}</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">最新のstashを適用後に削除する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash pop</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">指定したstashを適用後に削除する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code> git stash pop stash@{1}</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">最新のstashを削除する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash drop</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">指定したstashを削除する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash drop stash@{2}</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">すべてのstashを削除する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git stash clear</code></pre></div>
+
+<h2 class="wp-block-heading">ファイルの変更内容や変更したファイルを確認するコマンド</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ファイル内容の変更をすべて確認する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git diff</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">特定のファイル内容の変更を確認する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git diff ファイル名</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">変更したファイルの一覧を確認する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git diff --name-only</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ステージした<strong>(addしている)</strong>ファイルの一覧を確認する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git diff --cached --name-only</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">指定したコミットで変更されたファイル一覧を確認する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git diff --name-only &lt;commit_id&gt;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">2つのコミット間で変更されたファイル名の一覧一覧を確認する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git diff &lt;コミットID1&gt; &lt;コミットID2&gt; --name-only</code></pre></div>
+
+<h2 class="wp-block-heading">チーム開発関連のGitコマンド</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">プルリクエストを送信する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code># git push リモート接続名 リモートに作成するブランチ名(プルリクエス・ブランチ名)
+git push origin feature/test</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ブランチをMergeする</span></span></h3>
+
+<p>基本は、developにて、今まで作業していた作業ブランチを指定してmergeします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git merge マージしたい作業ブランチ</code></pre></div>
+
+<h2 class="wp-block-heading">その他のGitコマンド・Git-CLI</h2>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">Gitコンフィグの確認</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git config -l</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">Gitコンフィグに、user.nameとuser.emailを登録する</span></span></h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git config --global user.name &#39;robotama&#39;
+git config --global user.email &#39;robotama1234@gmail.com&#39;</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">Gitリポジトリ内のファイルでテキストを検索する</span></span></h3>
+
+<p><code>git grep</code>は、Gitリポジトリ内のファイルでテキストを検索するためのコマンドです。</p>
+
+<p><code>-i</code>オプションを使用すると、検索時に大文字小文字を区別しなくなります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-git" data-lang="Git"><code>git grep -i robotama</code></pre></div>
+
+<h2 class="wp-block-heading">Git・GitHub書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=429500524X&amp;linkId=8bf0ea0773b3ae8bac7948379e1284f6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798066338&amp;linkId=6fa65dafc5bbbc0ef768e7e1059a7a47"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295004839&amp;linkId=61aa753a2ca71e97976a068e65f0f602"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4863543433&amp;linkId=de42e03b914193663c54da5029b33883"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

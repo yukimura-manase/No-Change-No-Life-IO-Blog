@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP入門】文字列の連結、改行、変数展開、クオーテーション | 文字列操作ルールまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP入門】文字列の連結、改行、変数展開、クオーテーション | 文字列操作ルールまとめ</h1>
+<p class="post-meta">公開: 2022-08-16｜最終更新: 2022-08-16</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの文字列の連結、変数展開、改行、クオーテーションの使い分けなど文字列操作のルールについて解説していきます。</p>
+
+<h2>文字列の連結 &amp; 改行コード</h2>
+
+<p>文字列の連結は「 . 」を使用します。</p>
+
+<p>また、改行は「 \n 」です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 文字列の連結 & 改行コード ]
+
+// 1. 文字列の連結は「 . 」を使用します。
+echo &#39;白桃と&#39; . &#39;ももちゃん&#39; . &#39;は猫です&#39;;
+// 白桃とももちゃんは猫です
+
+// 2. 改行は「 \n 」です。
+echo &quot;\n&quot;;
+// 「 \n 」は、Escape-文字の1つ =&gt; 「改行」を示すCode</code></pre></div>
+
+<h2>文字列の中に変数を埋め込みたい時(変数展開)</h2>
+
+<p>変数展開は、${変数名} や {$変数名} 、$変数名 のいずれかでできます。</p>
+
+<p>$変数名で剥き出し変数展開する場合は、変数名の後にスペースを入れないとErrorになります。</p>
+
+<p>また、<span class="keiko_red">どこまでが変数でどこからが通常の文字列かを明示的に表現するためにも「 {} 」を使用する変数展開をおすすめ</span>します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 文字列の中に変数を埋め込みたい時(変数展開) ]
+
+// 1. 変数展開は、${変数名} や {$変数名} 、$変数名 のいずれかでできます。
+// 2. どこまでが変数でどこからが通常の文字列かを明示的に表現するためにも
+//「 {} 」を使用する変数展開をおすすめします。
+
+$robotama = &#39;ロボ玉&#39;;
+
+echo &quot;${robotama}は、世界最小のハムスターです&quot; . &quot;\n&quot;;
+// ロボ玉は、世界最小のハムスターです
+
+echo &quot;{$robotama}は、ロボロフスキー・ハムスターが正式名称です&quot; . &quot;\n&quot;;
+// ロボ玉は、ロボロフスキー・ハムスターが正式名称です
+
+// 3. {} なしでも変数展開はできるが、後にスペースを入れないとErrorになる。
+echo &quot;$robotama は、可愛い！&quot;  . &quot;\n&quot;;
+// ロボ玉 は、可愛い！</code></pre></div>
+
+<h2>シングルクオーテーション と ダブルクオーテーション の違い</h2>
+
+<p><span class="keiko_blue">シングルクオーテーションだと変数展開はされません。すべてが文字列として扱われます。</span></p>
+
+<p>ダブルクオーテーションは変数展開がされます。${変数名} や {$変数名} 、$変数名 のいずれかは変数展開として検知されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ シングルクオーテーション と ダブルクオーテーション の違い ]
+
+$hakutou = &#39;白桃&#39;;
+
+// 1. シングルクオーテーションだと変数展開はされない！
+echo &#39;吾輩は猫である。名前は{$hakutou}&#39; . &quot;\n&quot;;
+// 吾輩は猫である。名前は{$hakutou}
+
+// 2. ダブルクオーテーションは変数展開される！
+echo &quot;吾輩は猫である。名前は{$hakutou}&quot; . &quot;\n&quot;;
+// 吾輩は猫である。名前は白桃
+
+echo &#39;$hakutou :&#39; . &quot;{$hakutou}&quot; . &quot;\n&quot;;
+// $hakutou :白桃</code></pre></div>
+
+<h2>関数などの計算式(処理の実行結果)を展開したい場合</h2>
+
+<p>関数をそのまま文字列に埋め込んでも変数のように展開はしてくれません。</p>
+
+<p>実行結果を変数に格納して出力する形か、</p>
+
+<p><span class="keiko_blue">文字列と「 . 」で連結する形にすれば、関数を呼び出した実行結果を連結して出力</span>できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 関数などの計算式(処理の実行結果)を展開したい場合 ]
+
+function RobotamaCalc ( int $a, int $b) {
+    return $a + $b;
+};
+
+// 1. 関数をそのままでは展開されない。
+echo &quot;ロボ玉の数は、{RobotamaCalc(1, 2)}です&quot; . &quot;\n&quot;;
+// ロボ玉の数は、{RobotamaCalc(1, 2)}です
+
+$robotama_num = RobotamaCalc(1, 2);
+
+// 2. 実行結果を変数に格納して出力するPattern
+echo &quot;ロボ玉の数は、{$robotama_num}です&quot; . &quot;\n&quot;;
+// ロボ玉の数は、3です
+
+// 3. 文字列と「 . 」で連結する形にすれば、関数を呼び出した実行結果を連結して出力できる。
+echo &quot;ロボ玉の数は、&quot; . RobotamaCalc(1, 11) . &quot;です&quot; . &quot;\n&quot;;
+// ロボ玉の数は、12です</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

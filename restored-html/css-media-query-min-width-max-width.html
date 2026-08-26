@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【CSS】メディアクエリ(@media)とは？ | 最小値と最大値の指定を初心者向けにわかりやすく使い方を解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【CSS】メディアクエリ(@media)とは？ | 最小値と最大値の指定を初心者向けにわかりやすく使い方を解説</h1>
+<p class="post-meta">公開: 2022-10-14｜最終更新: 2022-12-08</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、メディアクエリ(@media)の 最小値と最大値の指定を初心者向けにわかりやすく使い方を解説します。</p>
+
+<h2>メディアクエリとは？</h2>
+
+<p>メディアクエリとは何か？</p>
+
+<p>次の説明がわかりやすいので、引用します。</p>
+
+<blockquote class="wp-block-quote"><p>メディアクエリとは、現在ページを開いている<strong>デバイス（デスクトップ, スマホ, タブレットなど）や、</strong></p>
+
+<p><strong>画面幅、画面の向きなどを指定する記述</strong>のことです。</p>
+
+<p></p>
+
+<p>デスクトップの画面や、スマホなど<span class="keiko_red">デバイスの画面幅によってページに適用するスタイルを変更するとき</span>に使用します。</p>
+
+<p></p>
+
+<p><strong>レスポンシブ設計</strong>では欠かせない記述になっています。</p>
+
+<p></p>
+
+<p>なお、<span class="keiko_blue">指定するデバイスの種類をメディアタイプ、画面の向きなどをメディア特性</span>と呼びます。</p>
+<cite>引用元: <a href="https://prograshi.com/design/css/media-query/">【CSS】メディアクエリ(@media)とは何か？使い方を実例で解説</a></cite></blockquote>
+
+<p>上記に記載があるように、<span class="keiko_red">デバイスの画面幅によってページに適用するスタイルを変更したい時</span>に、</p>
+
+<p><strong>メディアクエリ(@media)</strong>を使います。</p>
+
+<p>レスポンシブデザインでは、必須の技術になります！</p>
+
+<h2>CSSにおけるメディアクエリの使い方</h2>
+
+<p>メディアクエリを使用するためには<strong>HTMLのheadタグ内に以下のビューポートを記述</strong>する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;!-- メディアクエリを使用するために、必要な記述 --&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;</code></pre></div>
+
+<p><span class="keiko_blue">この記述がないとメディアクエリが反応しない</span>ので注意が必要です。</p>
+
+<h3>CSSでメディアクエリを設定する</h3>
+
+<p>CSSでメディアクエリを設定する際の基本構文は、次のような構造をしています。</p>
+
+<p><strong>@media</strong> に続いて、<strong>メディアタイプの指定</strong>, <strong>論理演算子</strong>, <strong>メディア特性の指定(条件値の指定) </strong>をすることで、</p>
+
+<p>特定の条件の時に、Styleを適用するといった実装をすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>@media [メディアタイプ] [論理演算子] [(メディア特性: 値)]{
+  セレクタ{ 処理 }
+}</code></pre></div>
+
+<h3>メディアタイプの一覧</h3>
+
+<p>メディアタイプとその内容を次の表の通りです。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>メディアタイプ</th><th>内容</th></tr></thead><tbody><tr><td>screen</td><td>ディスプレイ（スマホ、PC、デスクトップなど）</td></tr><tr><td>print</td><td>印刷プレビューモード</td></tr><tr><td>speech</td><td>音声合成</td></tr><tr><td>all</td><td>すべての端末</td></tr></tbody></table><figcaption class="wp-element-caption">【メディアタイプとその内容】</figcaption></figure>
+
+<p>なお、<span class="keiko_red">メディアタイプの指定が無い場合は「all」扱い</span>でメディアクエリ内の処理が適用されます。</p>
+
+<p>レスポンシブ対応するときのメディアクエリは基本的に「screen」を選択します。</p>
+
+<h3 id="論理演算子の一覧">論理演算子の一覧</h3>
+
+<p>メディアクエリの論理演算子には以下の４つが用意されています。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>演算子</th><th>内容</th></tr></thead><tbody><tr><td>and</td><td>複数のメディア特性を一つにまとめる</td></tr><tr><td>,</td><td>複数のメディアクエリを連結する（orのような挙動）</td></tr><tr><td>not</td><td>メディアクエリを否定する</td></tr><tr><td>only</td><td>クエリすべてが一致した場合のみスタイルを適用する</td></tr></tbody></table><figcaption class="wp-element-caption">【 論理演算子の一覧 】</figcaption></figure>
+
+<p><span class="keiko_blue">レスポンシブ対応するときに使う論理演算子は「and」を使うのが一般的</span>です。</p>
+
+<h3 id="主なメディア特性の一覧">メディア特性の一覧</h3>
+
+<p>メディア特性は、カッコ内に記述する条件文のような役割のものです。</p>
+
+<p>数あるメディア特性の中でも、<span class="keiko_blue">レスポンシブ対応するときには「min-width」と「max-width」を使用することが多い</span>です。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>メディア特性</th><th>内容</th><th>min-/max-の指定</th></tr></thead><tbody><tr><td>width</td><td>表示幅を指定する</td><td>✔︎</td></tr><tr><td>max-width</td><td>最大幅を指定する（この画面幅<strong>以下</strong>ならスタイルを適用）</td><td></td></tr><tr><td>min-width</td><td>最少幅を指定する（この画面幅<strong>以上</strong>ならスタイルを適用）</td><td></td></tr><tr><td>height</td><td>表示高さを指定する</td><td>✔︎</td></tr><tr><td>orientation</td><td>画面の向き。値は、縦長ならportrait、横長ならlandscapeとなる</td><td></td></tr><tr><td>resolution</td><td>解像度。値はdpiで指定</td><td>✔︎</td></tr><tr><td>aspect-ratio</td><td>アスペクト比。値は、横/縦 で指定。</td><td>✔︎</td></tr></tbody></table><figcaption class="wp-element-caption">【 メディア特性の一覧 】</figcaption></figure>
+
+<h3>HTML&amp;CSSの「ブレイクポイント」とは？</h3>
+
+<p>メディア特性であるmax-widthやmin-widthで指定した画面幅のように、<span class="keiko_red">適用されるスタイルが切り替わるポイント</span>を</p>
+
+<p><strong>ブレイクポイント(breakpoint)</strong>と呼びます。</p>
+
+<p>例えば、この後紹介するSampleCodeでは「767px」と「768px」が<strong>ブレイクポイント</strong>になっています。</p>
+
+<h2>メディアクエリ(@media)の 最小値と最大値の指定をするSampleCode</h2>
+
+<p>SampleCodeの全文とHTMLの実行イメージを掲載します。</p>
+
+<p>まずは『ブレイクポイント①: 768px』では、</p>
+
+<p>min-widthによって768pxが最小値(768px 以上・から)に設定しています。</p>
+
+<p>なので、画面サイズ:768px 以上からは、次のようなStyleになります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/min-width-1024x953.png" alt="" class="wp-image-1439"/><figcaption class="wp-element-caption">【 ブレイクポイント①: 768px 】</figcaption></figure>
+
+<p>まずは『ブレイクポイント②: 767px』では、</p>
+
+<p>max-widthによって767pxが最大値(767px 以下・まで)に設定しています。</p>
+
+<p>なので、画面サイズ:767px 以下までは、次のようなStyleになります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/max-width-1024x986.png" alt="" class="wp-image-1440"/><figcaption class="wp-element-caption">【 ブレイクポイント②: 767px 】</figcaption></figure>
+
+<p>上記のSampleCodeは次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+
+    &lt;!-- メディアクエリを使用するために、必要な記述 --&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+    &lt;title&gt;Document&lt;/title&gt;
+    &lt;style&gt;
+
+        /* Media-Sizeに関係なく適用させるCSS */
+        .box1 {
+            width:200px;
+            height:100px;
+        }
+        
+        .box2 {
+            width:200px;
+            height:100px;
+        }
+        
+        .box3 {
+            width:200px;
+            height:100px;
+        }
+        
+        /* ブレイクポイント①: 768px */
+        /*　画面サイズ:768px からは、ここのStyleを適用する =&gt; 768pxが最小値(768px 以上)　*/
+　　　　　/* PC-Tablet-Size */
+        @media screen and (min-width:768px) {
+            .box1 {
+                background-color: red;
+            }
+        
+            .box2 {
+                background-color: blue;
+            }
+        
+            .box3 {
+                background-color: chartreuse;
+            }
+                
+        }
+        
+        /* ブレイクポイント②: 767px */
+        /*　画面サイズ:767px までは、ここのStyleを適用する =&gt; 767pxが最大値(767px 以下)　*/
+        /* スマホサイズ */
+        @media screen and (max-width:767px) {
+        
+            .box1 {
+                background-color: orange;
+            }
+        
+            .box2 {
+                background-color: aquamarine;
+            }
+        
+            .box3 {
+                background-color: gray;
+            }
+        
+        }
+        
+        &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;MediaQuery-Test🔥&lt;/h1&gt;
+    
+    &lt;div class=&quot;box1&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;box2&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;box3&quot;&gt;&lt;/div&gt;
+    
+        
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://prograshi.com/design/css/media-query/">【CSS】メディアクエリ(@media)とは何か？使い方を実例で解説｜.cssファイルやlinkタグでの画面幅以上・以下の指定（初心者向け、わかりやすい）</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/Media_Queries/Using_media_queries#media_features">MDN: メディアクエリーの使用</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

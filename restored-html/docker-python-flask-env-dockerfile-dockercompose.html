@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockerでPython・Flask環境を構築する方法(ハンズオン講座) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">DockerでPython・Flask環境を構築する方法(ハンズオン講座)</h1>
+<p class="post-meta">公開: 2023-04-18｜最終更新: 2023-05-22</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、DockerでPython・Flask環境を構築する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">DockerでPython・Flask環境を構築する方法(ハンズオン講座)</h2>
+
+<h3 class="wp-block-heading">プロジェクト・ディレクトリの作成と移動</h3>
+
+<p>まずは、次のコマンドでプロジェクト・ディレクトリの作成と移動をします。</p>
+
+<p>プロジェクト・ディレクトリ名は、自由に決めてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir flask-api && cd flask-api</code></pre></div>
+
+<h3 class="wp-block-heading">FlaskAppのSrcを格納するappディレクトリを作成する</h3>
+
+<p>続いて、FlaskAppのSrcを格納するappディレクトリを作成と移動します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir app && cd app</code></pre></div>
+
+<h3 class="wp-block-heading">Flaskアプリケーションを作成する</h3>
+
+<p>最低限のFlaskアプリケーションを作成します。</p>
+
+<p>次のコマンドで<code>app.py</code> ファイルを作成して、開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch app.py && open app.py</code></pre></div>
+
+<p><code>app.py</code> ファイルには、次のSampleCodeをコピペしてください。</p>
+
+<p>Hello Worldを表示する簡単なアプリケーションです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="app.py" data-lang="Python"><code>from flask import Flask
+
+app = Flask(__name__)
+
+@app.route(&#39;/&#39;)
+def hello():
+    return &#39;Hello, World!&#39;</code></pre></div>
+
+<h3 class="wp-block-heading">requirements.txt を作成する</h3>
+
+<p><code>Dockerfile</code>で使用するPythonパッケージを<code>requirements.txt</code>に記述します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch requirements.txt && open requirements.txt</code></pre></div>
+
+<p>今回は、Python-Flaskの環境構築なので、Flaskを記載します。</p>
+
+<p>初期の段階で、他に必要なパッケージがあったら、ここに記載しておきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="requirements.txt"><code>flask==2.0.1</code></pre></div>
+
+<h3 class="wp-block-heading">Dockerfileを作成する</h3>
+
+<p>それでは、やっとDockerfileを作成していきますが、<code>app</code> ディレクトリから1つ上の階層に戻ります。</p>
+
+<p>Dockerfileなどの設定ファイルは、プロジェクト・ルートにて作成していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>cd ../</code></pre></div>
+
+<p><code>Dockerfile</code>は、Dockerイメージをビルドするための設定ファイルです。</p>
+
+<p>次のコマンドで、<code>Dockerfile</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch Dockerfile && open Dockerfile</code></pre></div>
+
+<p>openした<code>Dockerfile</code>の内容は、次の内容をコピペしてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="Dockerfile" data-lang="Bash"><code>FROM python:3.8-slim-buster
+
+# Docker Image内で実行される作業ディレクトリ(Path)を指定する: ない場合は作ってくれます。
+WORKDIR /usr/src/app
+
+# Flask環境変数: Dockerコンテナ内で、Flaskがアプリケーションを正しく検出し、起動できるようになります。
+ENV FLASK_APP=app
+
+# Hostマシンのディレクトリ・ファイル を Container側のPathに COPY(追加)する
+COPY ./app ./
+
+# RUNコマンド: Docker Image内で、コマンドを実行する
+# pipを最新バージョンに更新する
+RUN pip install --upgrade pip
+
+# パッケージをキャッシュせずにインストール & -rオプションで、依存パッケージを一括インストール
+RUN pip install --no-cache-dir -r requirements.txt</code></pre></div>
+
+<p><code>FLASK_APP</code>環境変数は、<span class="keiko_blue">Flaskアプリケーションのエントリーポイントを指定する</span>ために使用されます。</p>
+
+<p>この環境変数にアプリケーションのエントリーポイントを指定することで、</p>
+
+<p>Dockerコンテナ内でFlaskアプリケーションを起動する際に、Flaskがアプリケーションを正しく検出し、起動できるようになります。</p>
+
+<h3 class="wp-block-heading">docker-compose.yml を作成する</h3>
+
+<p>最後に<code>docker-compose.yml</code>を作成していきます。</p>
+
+<p>次のコマンドを実行して<code>docker-compose.yml</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch docker-compose.yml && open docker-compose.yml</code></pre></div>
+
+<p>openした<code>docker-compose.yml</code>の内容は、次の内容をコピペしてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="docker-compose.yml" data-lang="JSON"><code>version: &quot;3&quot;
+services:
+  # Service名は、flask
+  backend-app:
+    # DockerfileまでのPath
+    build: .
+    # ports =&gt; HostPort: CotainerPort の形で、Portを公開している。
+    ports:
+      - &quot;5001:5000&quot;
+    # コンテナに名前をつける
+    container_name: flask_api
+    # Hostマシンの ./app を Container の /usr/src/app にマウントしています。
+    volumes:
+      - ./app:/usr/src/app
+    # Flaskを実行する
+    command: flask run --host=0.0.0.0</code></pre></div>
+
+<h3 class="wp-block-heading">treeコマンドで、現時点のDirectory構造を確認する</h3>
+
+<p>treeコマンドで、現時点のDirectory構造を確認すると次のようになっているはずです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>flask-api % tree
+.
+├── Dockerfile
+├── app
+│   ├── app.py
+│   └── requirements.txt
+└── docker-compose.yml
+
+2 directories, 4 files</code></pre></div>
+
+<h3 class="wp-block-heading">docker-compose で Dockerfile から image をビルドする</h3>
+
+<p>続いて、Dockerfile から Docker Image を作成します。<br><code>docker-compose build </code>コマンドは、Dockerfile から image を作成してくれるコマンドです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose build</code></pre></div>
+
+<p>このコマンドを実行すると、Dockerfile に従って各サービスの Docker イメージがビルドされ、<br>イメージ名とタグ名が作成されます。</p>
+
+<p><code>docker image ls</code> で、build された image を確認しておきます。</p>
+
+<p><code>flask-api-backend-app</code> という名前のDocker Imageができていることを確認できるはずです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image ls
+# [ 出力結果 ]
+REPOSITORY                         TAG       IMAGE ID       CREATED          SIZE
+flask-api-backend-app              latest    5f1597c166e0   50 seconds ago   135MB</code></pre></div>
+
+<h3 class="wp-block-heading">docker-compose で Docker コンテナを実行する</h3>
+
+<p>次のコマンドで、定義したサービスをバックグラウンドで起動します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose up -d</code></pre></div>
+
+<p><code>docker-compose up</code> コマンドは、<code>docker-compose.yml</code>ファイルからサービスをビルドし、Containerを起動するためのコマンドです。</p>
+
+<p><code>-d</code> フラグは、コンテナをデタッチドモードで実行することを指定しています。</p>
+
+<h3 class="wp-block-heading">Docker Container の起動状況を確認する・FlaskAppにアクセスする</h3>
+
+<p>Docker Container の起動状況は、<code>docker container ps</code> コマンドで確認できます。</p>
+
+<p><code>flask_api</code> という名前のDocker Container が、Hostマシンの<code>0.0.0.0:5001</code> で公開されていることを確認できるはずです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>flask-api % docker container ps
+CONTAINER ID   IMAGE                              COMMAND                  CREATED          STATUS          PORTS                    NAMES
+baf30ca28ee1   flask-api-backend-app              &quot;flask run --host=0.…&quot;   15 seconds ago   Up 14 seconds   0.0.0.0:5001-&gt;5000/tcp   flask_api</code></pre></div>
+
+<p>最後に、Webブラウザから <a href="http://localhost:5001/">http://localhost:5001/</a> にアクセスして「 Hello, World! 」の表示を確認すれば環境構築の最終確認は完了です。</p>
+
+<h3 class="wp-block-heading">Docker Composeの終了</h3>
+
+<p><span class="keiko_blue">Docker Composeで立ち上げたDocker Containerたちは、次のコマンドで、一括停止 &amp; 一括削除できます。</span></p>
+
+<p>コマンドの実行は、プロジェクト・ルードで行います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose down</code></pre></div>
+
+<p>ちなみに、<code>docker-compose down</code>コマンドに引数は必要ありません。</p>
+
+<p>引数を指定しなくても、このコマンドは、プロジェクト内の<code>docker-compose.yml</code>ファイルを自動的に探し、実行されます。</p>
+
+<p>つまり、そのDirectory内の<code>docker-compose.yml</code>を自動で発見して、定義されている、すべてのサービスのコンテナを停止 &amp; 削除してくれるわけです。</p>
+
+<p>引数に指定したサービスのみを停止・削除するには、<code>docker-compose stop</code>や<code>docker-compose rm</code>コマンドを使用する必要があります。</p>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/tatausuru/articles/35e123034b98ba">Docker + Flask 環境構築</a></li>
+
+<li><a href="https://amateur-engineer-blog.com/flask-docker-compose/">Docker Composeでflask開発環境構築</a></li>
+
+<li><a href="https://ryuusan.com/flaskdocker/">Flaskの開発環境をDockerで構築する</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

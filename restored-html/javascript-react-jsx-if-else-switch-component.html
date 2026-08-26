@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactの JSX内部でif文やSwitch文, 三項演算子などの条件分岐をする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Reactの JSX内部でif文やSwitch文, 三項演算子などの条件分岐をする方法</h1>
+<p class="post-meta">公開: 2023-09-22｜最終更新: 2023-09-22</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Reactの JSX内部で if文やSwitch文, 三項演算子などの条件分岐をする方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Reactの JSX内部で、if文やSwitch文, 三項演算子などの条件分岐をする方法</h2>
+
+<h3 class="wp-block-heading">論理積演算子「&amp;&amp;」を使って、JSX内部で条件分岐をする方法</h3>
+
+<p>条件が<code>true</code>の時のみに処理や表示を行いたい場合には、JavaScriptの論理演算子「&amp;&amp;」を利用する方法があります。</p>
+
+<p>特徴としては、次のとおり。</p>
+
+<ol><li><code>条件 &amp;&amp; trueの時の処理</code>の形で表現する。<ul><li>JavaScriptの仕様で、<code>true &amp;&amp; expression(表現)</code> の時は必ず<code>expression</code>と評価するため。</li>
+</ul>
+</li>
+
+<li><code>false</code>の場合の処理を記述することができない。</li>
+
+<li>他のどの方法よりも、表現が短くすむ。</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="Sample.tsx" data-lang="TypeScript"><code>const Sample = () =&gt; {
+  const isLogined = true;
+  return(
+    &lt;div&gt;
+      { isLogined && &lt;p&gt;ログイン済みです。&lt;/p&gt; }
+    &lt;/div&gt;
+  );
+};
+
+export default Sample;</code></pre></div>
+
+<h3 class="wp-block-heading">三項演算子を使って、JSX内部で条件分岐をする方法</h3>
+
+<p>三項演算子を使って、JSX内部で条件分岐をする方法もシンプルなやり方なので、よく使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="ArrowNext.tsx" data-lang="TypeScript"><code>import { CSSProperties } from &#39;react&#39;;
+
+/** Propsの型定義 */
+interface PropsType {
+  style?: CSSProperties;
+  color?: string;
+}
+
+/**
+ * NOTE: ArrowNext
+ *  =&gt; 右向きの・進む矢印
+ */
+const ArrowNext = (props: PropsType) =&gt; {
+  return (
+    &lt;svg
+      width=&#39;13&#39;
+      height=&#39;20&#39;
+      viewBox=&#39;0 0 13 20&#39;
+      fill=&#39;none&#39;
+      xmlns=&#39;http://www.w3.org/2000/svg&#39;
+      style={props.style ? props.style : undefined}
+    &gt;
+      &lt;path
+        d=&#39;M2.025 20L0.25 18.225L8.475 10L0.25 1.775L2.025 0L12.025 10L2.025 20Z&#39;
+        fill={props.color ? props.color : &#39;#0B192D&#39;}
+      /&gt;
+    &lt;/svg&gt;
+  );
+};
+
+export default ArrowNext;</code></pre></div>
+
+<h3 class="wp-block-heading">即時関数を使って、JSX内部で条件分岐をする方法</h3>
+
+<p>即時関数を使って、JSX内部で条件分岐をする方法も強力な手段で、if文をJSX内部で使用したい場合によく使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>import ProEmblemType1 from &quot;@/components/services/robotama/shared/svg/ProEmblemType1&quot;;
+import ProEmblemType2 from &quot;@/components/services/robotama/shared/svg/ProEmblemType2&quot;;
+/** Propsの型定義 */
+interface PropsType {
+  target: { id: number; value: string; isPro: boolean };
+  rank: number;
+}
+
+const RobotamaProEmblem = (props: PropsType) =&gt; {
+  const { target, rank } = props;
+  return (
+    &lt;div&gt;
+      {/* 即時関数を使って、JSX内部で条件分岐をする */}
+      {(() =&gt; {
+        if (target.isPro && rank === 1) {
+          return (
+            &lt;div&gt;
+              &lt;ProEmblemType1 /&gt;
+            &lt;/div&gt;
+          );
+        } else if (target.isPro) {
+          return (
+            &lt;div&gt;
+              &lt;ProEmblemType2 /&gt;
+            &lt;/div&gt;
+          );
+        }
+      })()}
+    &lt;/div&gt;
+  );
+};
+
+export default RobotamaProEmblem;</code></pre></div>
+
+<p>即時関数に関しては、以前こちらの記事にも掲載しました。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-page-load-run-timing.html
+</div></figure>
+
+<h3 class="wp-block-heading">関数Componentを別に用意してCallすることで、JSX内部で条件分岐をする方法</h3>
+
+<p><span class="keiko_blue">Switch文や複雑な条件文などを複数使いたい時などは、関数Componentを別に用意して、条件分岐させる方法</span>もおすすめです。</p>
+
+<p>SampleCodeを見ていただくと、<code>MemberList</code> Componentの中に、<code>CurrentListDisplay</code>という関数Componentがあります。</p>
+
+<p><code>CurrentListDisplay</code>は、<code>displayType</code>という引数の<code>number</code>によって、3つの表示タイプのどれかのComponentを返却するような関数です。</p>
+
+<p>このように複数の条件が絡む場合は、先述の即時関数を使用するか、</p>
+
+<p>このような条件分岐用の関数Componentを別で用意して、それを JSX内で、Callする方法が最適です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="MemberList.tsx" data-lang="TypeScript"><code>import ListDisplayCard from &quot;../../shared/card/ListDisplayCard&quot;;
+import CustomSearchDisplayChangeMenu from &quot;./menu/CustomSearchDisplayChangeMenu&quot;;
+import ModuleDisplayCard from &quot;@/components/services/robotama/shared/card/ModuleDisplayCard&quot;;
+import PostPhotoDisplayCard from &quot;@/components/services/robotama/shared/card/PostPhotoDisplayCard&quot;;
+import { useState } from &quot;react&quot;;
+import { MemberType } from &#39;~/models/services/robotama/Member&#39;;
+
+/** Propsの型定義 */
+interface PropsType {
+  memberList: MemberType[];
+}
+
+/**
+ * NOTE: Member一覧・Component
+ */
+const MemberList = (props: PropsType) =&gt; {
+  const memberList = props.memberList;
+  // console.log(&#39;memberList&#39;, memberList);
+
+  /** 現在の表示形式の種類 =&gt; 初期値: Default表示タイプ */
+  const [currentListDisplayType, setListDisplayType] = useState&lt;number&gt;(2);
+
+  /**
+   * NOTE: CurrentListDisplay
+   * =&gt; 選択されている メンバー・リストの表示形式を返す Switch_文
+   */
+  const CurrentListDisplay = (displayType: number, memberList: MemberType[]) =&gt; {
+    switch (displayType) {
+      case 1: // 1. 投稿写真付き表示
+        return memberList.map((member: MemberType, idx: number) =&gt; {
+          return &lt;PostPhotoDisplayCard member={member} key={idx} /&gt;;
+        });
+      case 2: // 2. モジュール表示
+        return memberList.map((member: MemberType, idx: number) =&gt; {
+          return &lt;ModuleDisplayCard member={member} key={idx} /&gt;;
+        });
+      case 3: // 3. リスト表示
+        return memberList.map((member: MemberType, idx: number) =&gt; {
+          return &lt;ListDisplayCard member={member} key={idx} /&gt;;
+        });
+      default: // Default表示
+        return memberList.map((member: MemberType, idx: number) =&gt; {
+          return &lt;ModuleDisplayCard member={member} key={idx} /&gt;;
+        });
+    }
+  };
+
+  return (
+    &lt;div&gt;
+      {/* メンバー・一覧 Menu Bar */}
+      &lt;div&gt;
+        &lt;CustomSearchDisplayChangeMenu
+          callBack={setListDisplayType}
+          currentDisplayType={currentListDisplayType}
+        /&gt;
+      &lt;/div&gt;
+      {/* メンバー・一覧 を表示する */}
+      &lt;div
+        style={{
+          display: &quot;flex&quot;,
+          flexWrap: &quot;wrap&quot;,
+          gap: &quot;12px&quot;,
+        }}
+      &gt;
+        {/* 1. CurrentListDisplay の関数内で、条件分岐(Switch文)をしている */}
+        {CurrentListDisplay(currentListDisplayType, memberList)}
+      &lt;/div&gt;
+    &lt;/div&gt;
+  );
+};
+
+export default MemberList;</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://www.yoheim.net/blog.php?q=20180409">[フロントエンド] React.jsのJSXで条件分岐を表現する方法（5つ）</a></li>
+
+<li><a href="https://qiita.com/akifumii/items/c302fdc633d8eba2af0a">ReactJSのJSX内で条件式の書き方を３つ紹介【使いやすい順に解説】</a></li>
+</ol>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

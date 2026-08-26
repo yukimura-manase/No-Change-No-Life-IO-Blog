@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dialogタグの使い方(領域展開)・HTMLとJavaScriptで簡単なDialog・モーダルを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">dialogタグの使い方(領域展開)・HTMLとJavaScriptで簡単なDialog・モーダルを作成する方法</h1>
+<p class="post-meta">公開: 2023-09-23｜最終更新: 2023-09-23</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、dialogタグの使い方(領域展開)・HTMLとJavaScriptで簡単なDialog・モーダルを作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">dialogタグの使い方・簡単なDialog・モーダルを作成する方法</h2>
+
+<p>今回の記事は、<a href="https://reffect.co.jp/html/html-dialog/">Dialogタグの使い方をしっかり理解モーダルを作成してみよう</a> を参考・引用させていただき学習した内容をまとめた記事になります。</p>
+
+<p>REFFECTさん、いつも素晴らしい記事をありがとうございます。</p>
+
+<p>それでは、本題の<code>dialog</code>タグ の使い方・簡単なDialog・モーダルを作成する方法について解説していきます。</p>
+
+<h3 class="wp-block-heading">dialogタグのブラウザ対応状況</h3>
+
+<p>まず、一番重要な各ブラウザの<code>dialog</code>タグの対応状況は次のとおりです。</p>
+
+<p>各ブラウザで、対応済みなので、問題なく使用できることで一安心です。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/09/dialog_browser-1024x557.png" alt="" class="wp-image-3259"/></figure>
+
+<p>[ 引用: <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/dialog">MDN dialog要素</a> ]</p>
+
+<h3 class="wp-block-heading">dialogの使い方と特徴</h3>
+
+<p><code>dialog</code>タグを使用する上で押さえておきたい使い方と特徴は、次のとおりです。</p>
+
+<ol><li><code>dialog</code>要素には<code>open</code>属性をつけない場合は何も表示されないです。<ul><li>実態は、<code>open</code>属性の有無による<code>display</code>属性の<code>none</code>か<code>block</code>かのSwitchになります。</li>
+
+<li>つまり、<code>dialog</code>要素に<code>open</code>属性を追加することで、Dialogが表示されるので、動的な<code>open</code>属性の追加が必要になります。</li>
+</ul>
+</li>
+
+<li><code>HTMLDialogElement.show()</code>または<code>HTMLDialogElement.showModal()</code>を使用することで、<code>open</code>属性を追加して、Dialogを表示することができます。<ul><li><code>HTMLDialogElement.show()</code>は、<code>open</code>属性を追加するだけのメソッドです。</li>
+
+<li><code>HTMLDialogElement.showModal()</code>は、<code>open</code>属性の他に<code>top-layer</code>と<code>backdrop</code>の属性も追加するメソッドです。<ul><li><code>top-layer</code>は、z-index を設定しなくても一番上の Layer として表示される属性です。</li>
+
+<li><code>backdrop</code>は、Dialogの背景色を設定するための属性です。</li>
+</ul>
+</li>
+</ul>
+</li>
+
+<li><code>HTMLDialogElement.close()</code> を使用することで、<code>open</code>属性を削除して、Dialogを非表示にすることができます。</li>
+</ol>
+
+<p>それでは、上記の特徴を理解した上で、SampleCodeとその実行結果を見ていきます。</p>
+
+<h3 class="wp-block-heading">dialogタグで作るDialogのSampleCodeと実行結果</h3>
+
+<p>今回のDialogのSampleCodeを実行すると、初期画面は、次のような Openボタンが表示されているだけです。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/09/openBtn.png" alt="" class="wp-image-3265" style="width:161px;height:87px" width="161" height="87"/></figure>
+
+<p>そして、これをClickすると、次のような Dialogが中央に表示されます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/09/open_dialog-1024x792.png" alt="" class="wp-image-3261" style="width:736px;height:569px" width="736" height="569"/></figure>
+
+<p>上記のSampleCodeは、次のとおりです。</p>
+
+<p>要点には、Numberと解説を掲載しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="dialog.html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;Dialog-Test&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;style&gt;
+    /* 
+      1. 背景のスクロールの停止
+      =&gt; ページ内のコンテンツが多くスクロールが可能なページで、Dialog を表示すると、 
+      =&gt; Dialog が中央に表示されていても背景のスクロールを行うことができます。
+      =&gt; Dialog が表示された状態で背景のスクロールを停止するために 次のようなStyleを追加します。
+    */
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+    /* 2. dialog の背景は backdrop で設定されているので backdrop に背景色を設定することで指定した色に変わります。 */
+    dialog::backdrop {
+      background-color: skyblue;
+      /* background-color: rgb(250, 250, 250, 0.5); */
+    }
+    /* 3. 「padding: 0」を追加で、Dialog内部の paddingでのClick判定を無効化する */
+    .custom-dialog {
+      padding: 0;
+      width: 500px;
+      border: 1 solid black;
+      border-radius: 8px;
+    }
+  &lt;/style&gt;
+  &lt;body&gt;
+    &lt;div&gt;
+      &lt;button class=&quot;openBtn&quot;&gt;Open&lt;/button&gt;
+
+      &lt;!-- 4. dialogタグ --&gt;
+      &lt;dialog class=&quot;custom-dialog&quot;&gt;
+        &lt;!-- 
+          5. divタグ 
+          =&gt; style を設定することで dialog の領域一杯にクリック領域を調整しています 
+          =&gt; dialog 要素の中に div 要素を追加することで、追加した div 要素内であればクリックしたとしても Dialog を非表示にさせないように設定を行います。
+        --&gt;
+        &lt;div style=&quot;padding: 1em&quot;&gt;
+          &lt;h2&gt;Dialog&lt;/h2&gt;
+          &lt;button class=&quot;closeBtn&quot;&gt;Close&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/dialog&gt;
+
+      &lt;script&gt;
+        // 6. Dialog & openBtn & closeBtn Element
+        const dialog = document.querySelector(&quot;dialog&quot;);
+        const openBtn = document.querySelector(&quot;.openBtn&quot;);
+        const closeBtn = document.querySelector(&quot;.closeBtn&quot;);
+
+        openBtn.addEventListener(&quot;click&quot;, () =&gt; {
+          // 7. HTMLDialogElement.showModal()
+          // =&gt; open属性追加 & top-layer & backdrop の追加
+          // =&gt; top-layer は z-index を設定しなくても一番上の Layer として表示されるので、
+          // =&gt; Dialog が表示された場合に下の Layer にアクセスすることができせん。
+          // =&gt; backdrop は背景色を設定するために利用することができます。デフォルトでは薄いグレーが設定されています。
+          dialog.showModal();
+        });
+
+        closeBtn.addEventListener(&quot;click&quot;, () =&gt; {
+          // 8. HTMLDialogElement.close() を使用することで、open属性を削除して、Dialogを非表示にすることができます。
+          dialog.close();
+        });
+
+        dialog.addEventListener(&quot;close&quot;, (e) =&gt; {
+          // 9. close イベント
+          // =&gt; Dialog を非表示にする場合に close イベントを設定することで Dialog が非表示になったことを検知することができます。
+          console.log(&quot;Dialog が Close されました&quot;);
+        });
+
+        /**
+         * 10. Dialog の外側のクリック
+         * =&gt; Dialog の外側にある背景をクリックすることで Dialog を非表示にする場合の設定を確認していきます。
+         * =&gt; モーダルウィンドウでは背景をオーバーレイと呼ぶことがありますが、オーバーレイをクリックした場合に表示されている Dialog を非表示にします。
+         */
+        dialog.addEventListener(&quot;click&quot;, (event) =&gt; {
+          console.log(&quot;Dialog_Click&quot;);
+          console.log(event.target);
+          // ポイント1: 外側の領域も含めた DialogElementを Clickしていたら、Closeする
+          // ポイント2: dialogタグ内部の divタグより内側は、対象外にする
+          if (event.target === dialog) {
+            dialog.close();
+          }
+        });
+      &lt;/script&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">Dialogの領域展開・Dialogの外側のクリックと、内側のクリックの判定制御について</h3>
+
+<p>Dialog の外側のクリックと、内側のクリックの判定制御について、Logicは、SrcCodeに記載してある解説のとおりになります。</p>
+
+<p>一応、ポイントをまとめると、次のとおりです。</p>
+
+<ol><li>Dialogは、<code>HTMLDialogElement.showModal()</code>で表示しているので、<code>top-layer</code>に領域展開している。<ul><li>周りの背景部分も、Dialogの領域。</li>
+</ul>
+</li>
+
+<li><code>dialog</code>タグに<code>padding: 0</code>を追加で、Dialog内部の<code>padding</code>でのClick判定を無効化する。</li>
+
+<li><code>dialog</code>タグ直下の<code>div</code>タグをstyle設定で、Dialog内部すべてを満たすようにする。</li>
+
+<li><code>dialog</code>タグの<code>click</code>イベントの際に、<code>dialog</code>タグか<code>dialog</code>以外かで、判定する。<ul><li>Dialogの外側の背景部分は、<code>top-layer</code>で領域展開しているので<code>dialog</code>タグ判定になる。</li>
+
+<li>Dialogの内側の部分は、paddingを0で無くしているので、<code>div</code>タグの領域に収まり、<code>dialog</code>判定ではなくなる。</li>
+</ul>
+</li>
+</ol>
+
+<p>Dialogの内側で、Clickした場合の <code>console</code>結果は次のとおり。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/09/inside_click-1024x271.png" alt="" class="wp-image-3262"/></figure>
+
+<p>Dialogの外側の背景部分で、Clickした場合の <code>console</code>結果は次のとおり。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/09/outside_click-1024x139.png" alt="" class="wp-image-3263"/></figure>
+
+<h2 class="wp-block-heading">まとめ</h2>
+
+<p><code>dialog</code>タグは、仕組みを理解すれば、簡単にDialogを作成できることがわかったので、実務でも活用していきたいと思います。</p>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://reffect.co.jp/html/html-dialog/">Dialogタグの使い方をしっかり理解モーダルを作成してみよう</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/dialog">&lt;dialog>: ダイアログ要素</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

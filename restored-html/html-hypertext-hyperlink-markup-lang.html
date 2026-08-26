@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML入門】HTMLとは？ハイパーテキストとハイパーリンクの意味とマークアップとマークダウンの違いを解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML入門】HTMLとは？ハイパーテキストとハイパーリンクの意味とマークアップとマークダウンの違いを解説</h1>
+<p class="post-meta">公開: 2022-09-09｜最終更新: 2022-09-09</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は「HTMLとは何か？」に答えていきます。</p>
+
+<p>また、その中ででてくるKeyWordであるハイパーテキストとハイパーリンクの意味と、</p>
+
+<p>マークアップとマークダウンの違いについても解説していきます。</p>
+
+<h2>HTMLとは何か？</h2>
+
+<p>まずは、HTMLの公式ドキュメントであるMDNから引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>HTML</strong>&nbsp;(HyperText Markup Language) は、ウェブページ構造を指定する記述言語です。</p><p>【 概念と構文 】</p><p>HTML 文書は、要素によって構造化されたプレーンテキストです。</p><p>要素は、始まりと終わりで対応するタグで囲まれます。</p><p>それぞれのタグは山括弧 (&lt; &gt;) で始まり、&lt; / &gt; で終わります。</p><p>ただし、imgタグのように、どのようなテキストも囲めない、空タグがいくつかあります。 </p><p>HTML タグは、どのようにブラウザーが要素を解釈するかに影響する追加情報を属性で拡張することができます。</p><p>HTML ファイルは、通常は&nbsp;<code>.htm</code>&nbsp;または&nbsp;<code>.html</code>&nbsp;という拡張子で保存され、<a href="https://developer.mozilla.org/ja/docs/Glossary/Server">ウェブサーバー</a>によって提供され、どの<a href="https://developer.mozilla.org/ja/docs/Glossary/Browser">ウェブブラウザー</a>でも表示することができます。</p><cite><a href="https://developer.mozilla.org/ja/docs/Glossary/HTML">MDN: HTML</a></cite></blockquote>
+
+<p>上記に記載のとおり、<span class="keiko_red">HTMLとは「 HyperText Markup Language 」の略</span>で、</p>
+
+<p>Webページを作成するために開発された Markup言語の1つです。</p>
+
+<p>マークアップ言語の中でも<span class="keiko_blue">HTMLは、Webブラウザのレンダリング・エンジン(Web画面を作るエンジン)に「文章構造」を伝えるための言語</span>です。</p>
+
+<p>ハイパーテキスト(HyperText)とマークアップ(Mark up)に関する説明は、後ほど詳しく説明します。</p>
+
+<h3>HTMLの記述ルール①:　タグで囲む</h3>
+
+<p>HTMLでは、<span class="keiko_red">基本的に「開始タグ」(&lt;  &gt;)と「終了タグ」( &lt; / &gt; )で領域を決めて、その中に情報を記述</span>していきます。</p>
+
+<p>ただし、<span class="keiko_blue">imgタグ(画像タグ)など一部のHTMLタグには終了タグがない</span>ので注意が必要です。</p>
+
+<h3>HTMLの記述ルール②:コメントは、&lt;!-- と --&gt; で囲んで記述する</h3>
+
+<p><span class="keiko_red">HTML内で、Web画面に反映させない情報(コメントなど)は、&lt;!-- と --&gt; で囲んで記述</span>します。</p>
+
+<p>このように、通常の処理をさせないようにプログラムに認識させなくすることをコメントアウトと言います。</p>
+
+<h3>HTMLのSampleファイルを確認する</h3>
+
+<p><span class="keiko_blue">HTMLの拡張子は、「 .html 」または「 .htm 」</span>です。</p>
+
+<p>基本的に「 .html 」の拡張子で作成することがほとんどです。</p>
+
+<p>次の文章が、Sampleで用意したHTMLファイルです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="sample.html" data-lang="HTML"><code>&lt;!-- htmlタグ Ver. 開始タグ --&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+
+&lt;!-- これは、コメントです --&gt;
+
+&lt;!-- htmlタグの中に、HTMLの構造を記述していきます！ --&gt;
+
+&lt;!-- HTMLの記述ルール①:　タグで囲む --&gt;
+&lt;!-- 基本的に「開始タグ」と「終了タグ」で領域を決めて、その中に情報を記述していきます --&gt;
+
+&lt;!-- headタグ Ver.開始 --&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;HTML-基礎講座🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;!-- headタグ Ver.終了 --&gt;
+
+&lt;!-- bodyタグ Ver.開始 --&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;HTML-基礎講座を受講するロボ玉🔥&lt;/h1&gt;
+
+    &lt;!-- imgタグ(画像タグ)に、終了タグはない！ --&gt;
+    &lt;img src=&quot;robotama.png&quot; alt=&quot;robotama&quot;&gt;
+
+&lt;/body&gt;
+&lt;!-- bodyタグ Ver.終了 --&gt;
+
+&lt;/html&gt;
+&lt;!-- htmlタグ Ver.終了 --&gt;</code></pre></div>
+
+<h2>ハイパーテキスト(HyperText)とハイパーリンク(HyperLink)の意味とは？</h2>
+
+<p>HTMLとは「 <span class="keiko_blue">HyperText</span> Markup Language 」でしたね。</p>
+
+<p>それでは、HyperTextとは何でしょうか？</p>
+
+<p>まずはMDNで定義を確認していきます。</p>
+
+<blockquote class="wp-block-quote"><p><strong>Hypertext (ハイパーテキスト)</strong></p><p>ハイパーテキストは、ほかのテキストへのリンクを含むテキストであり、小説のように単一で線形の流れのものとは対照的なものです。</p><cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Glossary/Hypertext">MDN: Hypertext (ハイパーテキスト)</a></cite></blockquote>
+
+<p>なるほど、<span class="keiko_blue">Linkを含んだTextのことを「HyperText」</span>と言うようです。</p>
+
+<p>また「小説のように単一で線形の流れのものとは対照的なものです」と記述されています。</p>
+
+<p>たしかに、紙媒体の小説ではWebページのようにLinkをたどって、自動で他のページに移動することはできないです。</p>
+
+<p>ただ、もう少し詳しい解説を見ていきましょう。</p>
+
+<blockquote class="wp-block-quote"><p><strong>ハイパーテキスト&nbsp;【hypertext】</strong></p><p><strong>ハイパーテキスト</strong>とは、コンピュータを利用した文書作成・閲覧システムの一つで、</p><p>文書内の任意の位置や要素に、</p><p><span class="keiko_red">他の文書への参照（所在情報や識別情報）を埋め込み、複数の文書を相互に結びつけたもの。</span></p><p>そのような<span class="keiko_blue">他の文書への参照情報</span>を「<a href="https://e-words.jp/w/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF.html">ハイパーリンク</a>」（hyperlink）あるいは<span class="keiko_blue">単にリンク</span>という。</p><p></p><p>ハイパーテキストを拡張し、文書に留まらず画像や図表、音声、動画、3次元グラフィックスなど</p><p>様々な情報資源間で相互に関連付けや参照などが行えるようにしたものを</p><p>「ハイパーメディア」（hypermedia）という。</p><p></p><p>ハイパーテキストシステムは電子辞書や百科事典ソフトのように</p><p>一つのソフトウェアやコンピュータの内部で完結しているものと、</p><p>通信ネットワークなどを介して複数のコンピュータに分散する文書データにまたがって構築されるものがある。</p><p>その最も有名な応用例は、インターネット上に分散する膨大な文書群を</p><p>ハイパーリンクによって結んだ世界規模の開放型ハイパーテキストシステムである</p><p>「Web」（ウェブ、WWW：World Wide Web）である。</p><p></p><p><strong>【 ハイパーメディア (hypermedia) 】</strong></p><p>米国の学者テッド・ネルソン（Theodor Holm Nelson）氏が著書「Computer Lib」において1974年に提言した情報表現方法で、</p><p>文字情報主体のハイパーテキストを画像や音声などを含めた<a href="https://e-words.jp/w/%E3%83%9E%E3%83%AB%E3%83%81%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2.html">マルチメディア</a>に拡張した概念。</p><p></p><p>ハイパーテキストは互いに関連する情報を含んだ文書同士を相互に関連付ける（リンクする）ことで、</p><p>読者が関連する情報を次々に辿っていけるようにしたシステムだが、</p><p>ハイパーメディアでは、文字情報に加えて画像、音声、動画などを含む様々な種類の情報を扱う機能を追加し、</p><p>これらを相互に対応付けた情報の集合体を表現するシステムである。</p><p></p><p>「マルチメディア」という概念に近く、</p><p>実際、マルチメディアシステムはハイパーメディア的な仕組みを内包している場合が多いが、</p><p>ハイパーメディアという語は、メディアを複合するという意味よりも、</p><p>文書や情報が相互に関連付けられアクセスが容易になっているという点に力点が置かれている。</p><p></p><p>発表された当時は、コンピュータで文字以外のメディアを扱うことは処理性能やデータ量の点から難しく、</p><p>未来的な空想上の概念でしかなかったが、</p><p>現在では、HTMLやHTTPなどの技術を組み合わせて、</p><p>Web（WWW）として世界規模のハイパーメディアシステムが構築されている。</p><p>また、企業の情報システムやパッケージメディアも、</p><p>ハイパーメディアとして構成されることが当たり前になってきた。</p><cite>引用元： <a href="https://e-words.jp/w/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88.html">ハイパーテキストとは - 意味をわかりやすく - IT用語辞典 e-Words</a></cite></blockquote>
+
+<p>上記の引用でかなり意味が、はっきりとわかってきました。</p>
+
+<p><strong>HyperText (ハイパーテキスト)</strong>は、<span class="keiko_red">他のWebリソースへの参照情報を埋め込み(HyperLink)、複数のWebリソースを相互に結びつけたもの</span>です。</p>
+
+<p><span class="keiko_blue">つまり、ハイパーテキスト(HyperText)は、ハイパーリンク(HyperLink)を埋め込むことができる高機能なテキスト</span>なのです。</p>
+
+<p>ちなみに、このWebページでも見かける青く光っているLinkはもちろん「HyperLink」です。</p>
+
+<p>このようにWeb上のページには「HyperLink」(Link)が埋め込まれて、Web上のリソース同士が相互に繋がっています(Linkされています)。</p>
+
+<p>こうして<span class="keiko_blue">Webは、ハイパーテキストとハイパーリンクによってネットワーク上になって繋がるようになった</span>わけです。</p>
+
+<p>今でこそ、いろいろなことがWeb上でできるようになっていますが、</p>
+
+<p>最初の頃のWeb(Web1.0)は、マークアップ言語で作られた文章によるやり取りだけでした。</p>
+
+<p>今は、Web上で動作する「プログラミング言語」である「JavaScript」やServer側のスペックやネットワークのスペックなどが進化して、Web上でできることが広がっています。</p>
+
+<p>文章、画像、音声、動画など、さまざまな情報がWeb上で配信されるようになっています。</p>
+
+<p><span class="keiko_red">1990年代と違い、Webは進化して<strong>「ハイパーメディア (HyperMedia)」</strong>になっています</span>ね。</p>
+
+<p>また、『IT用語辞典』の「HyperLink」の内容も参考になったので、掲載しておきます。</p>
+
+<blockquote class="wp-block-quote"><p><strong>ハイパーリンク&nbsp;【hyperlink】</strong></p><p><strong>ハイパーリンク</strong>とは、文書データなどの情報資源の中に埋め込まれた、他の情報資源に対する参照情報。</p><p>また、そのような参照が設定された、文字や画像など文書内の要素のこと。</p><p>単に「リンク」（link）と略して呼ぶことが多い。</p><p></p><p>ハイパーリンクは参照先の識別情報や所在情報などを特定の記法で記述したもので、</p><p>コンピュータシステムによって参照先を容易に呼び出したり照会したりできるようになっている。</p><p></p><p>このようなハイパーリンクの仕組みによって様々な文書などの情報資源を相互に結びつけた情報メディアを</p><p>「<a href="https://e-words.jp/w/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88.html">ハイパーテキスト</a>」（hypertext）あるいは「<a href="https://e-words.jp/w/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88.html#Section_%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%A1%E3%83%87%E3%82%A3%E3%82%A2">ハイパーメディア</a>」（hypermedia）という。</p><p></p><p><span class="keiko_red">現代において最も身近で最も普及しているハイパーテキストシステム</span>は、</p><p><span class="keiko_blue">インターネット上に構築されたWeb（ウェブ、WWW：World Wide Web）</span>であり、</p><p>単にハイパーリンクといった場合はWebページなどWeb上の様々な情報を相互に結びつけるリンクのことを指すことが多い。</p><p></p><p><strong>【 Web/HTMLのハイパーリンク 】</strong></p><p>Webページでは文書の構造化に用いるHTMLの記法に従って、</p><p>ページ内の構成要素から他のWebページなどインターネット上の情報資源へハイパーリンクを設けることができる。</p><p>HTMLでは<a href="https://e-words.jp/w/a%E3%82%BF%E3%82%B0.html">a要素</a>（アンカータグ）で文字や画像などにリンクを設定でき、</p><p>リンク先として<a href="https://e-words.jp/w/URL.html">URL</a>（<a href="https://e-words.jp/w/URI.html">URI</a>）や<a href="https://e-words.jp/w/%E3%83%91%E3%82%B9.html">パス</a>などを指定できる。</p><p>例えば、&lt;a href=“リンク先URL”&gt;<a href="https://e-words.jp/w/%E3%83%AA%E3%83%B3%E3%82%AF%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88.html">リンクテキスト</a>&lt;/a&gt; のように記述すると、</p><p>リンクテキストで示された文字列がハイパーリンクとなり、</p><p>飛び先として<a href="https://e-words.jp/w/href%E5%B1%9E%E6%80%A7.html">href属性</a>で記述したリンク先URLが設定される。</p><p></p><p><strong>【 Webページ以外のハイパーリンク 】</strong></p><p>WebページやWebブラウザ以外にも、</p><p>文書内などにWeb上の資源へハイパーリンクを設け、参照可能にしているソフトウェアやシステムなどがある。</p><p>例えば、<a href="https://e-words.jp/w/Microsoft_Excel.html">Microsoft Excel</a>など<a href="https://e-words.jp/w/Microsoft_Office.html">Microsoft Office</a>製品の多くは、</p><p>文書内の要素にハイパーリンクを作成し、Webページなどを指し示すことができるようになっている。</p><cite>引用元： <a href="https://e-words.jp/w/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF.html">ハイパーリンクとは - 意味をわかりやすく - IT用語辞典 e-Words</a></cite></blockquote>
+
+<h2>マークアップ言語(Markup Language)とは？</h2>
+
+<p>WebサイトやWebアプリの基本構造は「HTML」(マークアップ言語の1つ)によって作られています。</p>
+
+<p>それでは、そのマークアップ言語の定義を確認していきましょう。</p>
+
+<p>HTMLやCSS、JavaScriptのドキュメントであるMDNから引用します。</p>
+
+<blockquote class="wp-block-quote"><p>マークアップ言語は、テキストを定義し提示するために設計された言語です。&nbsp;</p><p><a href="https://developer.mozilla.org/ja/docs/Glossary/HTML">HTML</a>&nbsp;(HyperText Markup Language) は、マークアップ言語の一例です。</p><p>HTML ファイルなどのテキストファイル内で、</p><p>要素はコンテンツのその部分の目的を説明する<a href="https://developer.mozilla.org/ja/docs/Glossary/Tag">タグ</a>を使用して<em>マークアップ</em>されます。</p><p></p><p>【 <strong>意味マークアップ 】</strong></p><p>文書の区間をプログラムがどのように扱うべきかでラベル付けします。</p><p>例えば、 HTML の&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/td"><code>&lt;td&gt;</code></a>&nbsp;は HTML の表でセルを定義します。</p><cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Glossary/markup">MDN: markup (マークアップ)</a></cite></blockquote>
+
+<p>MDNに記述のあるとおり、<span class="keiko_blue">マークアップ言語は「テキストを定義し提示するための言語」</span>です。</p>
+
+<p>例えば、マークアップ言語の中でも<span class="keiko_red">HTMLは、Webブラウザのレンダリング・エンジン(Web画面を作るエンジン)に「文章構造」を伝えるための言語</span>です。</p>
+
+<p>マークアップ(Mark up)とは、英単語で「印をつける」と言う意味です。</p>
+
+<p><span class="keiko_blue">HTMLではタグ(&lt; &gt; や &lt; / &gt;)を使って「印を付ける」,「意味を付ける」ように記述します</span>。</p>
+
+<h3>マークアップ言語の種類</h3>
+
+<p>マークアップ言語には次のような種類があります。</p>
+
+<ol><li>HTML</li><li>XML</li><li>XHTML</li><li>SGML</li></ol>
+
+<p>興味があったら調べてみてください。</p>
+
+<p>XMLあたりは、実務で使うこともその内でてくるかもしれません。</p>
+
+<h3>マークアップ言語とプログラミング言語の違いとは？</h3>
+
+<p>WebサイトやWebアプリで考えると、</p>
+
+<p><span class="keiko_blue">HTMLはマークアップ言語ですが、JavaScriptはプログラミング言語</span>です。</p>
+
+<p>マークアップ言語は文章の意味合いの分類、そして文章の構造化に使われます。</p>
+
+<p>プログラミング言語のような計算処理は行われず、書かれた内容をそのままコンピューターが読み込むのがポイントです。</p>
+
+<p>そのため、動きのない静的な言語になっています。</p>
+
+<p><span class="keiko_red">動きのある処理(動的な処理)とは、ユーザーのアクションによって、配信されるHTMLの記述内容が変化するような処理をすること</span>です。</p>
+
+<p>わかりやすいように、Amazonでのショッピングを考えてみましょう。</p>
+
+<ol><li>ユーザーの新規登録やログイン処理をする</li><li>ユーザーがカートに入れた商品データを使って、カート内の金額を自動で計算する</li><li>ユーザーが購入したデータやお気に入り登録したデータをデータベースに保存するための通信処理をする</li></ol>
+
+<p>などなど、これらはユーザーの入力情報によって、動的にWebページをUpdateしたり、バックエンドにあるServerやDatabaseとやり取りをしたりします。</p>
+
+<p>上記のような<span class="keiko_blue">マークアップ言語では実現できない「動的な処理」を実装できるのがプログラミング言語</span>です。</p>
+
+<p>テキスト情報をブラウザなどのシステムに伝えるために定義できるようにしている「静的な言語」が「マークアップ言語」であり、</p>
+
+<p><span class="keiko_red">複雑な計算処理や通信処理など「動的な処理」をする言語が「プログラミング言語」</span>だと理解しておくといいと思います。</p>
+
+<p>マークアップ言語だけでも静的なWebサイトは作れますが、モダンなWebサイトやWebアプリを開発するためには動的なプログラミング言語が必要です。</p>
+
+<h3>マークアップ言語とマークダウン言語の違いとは？</h3>
+
+<p>「マークアップ言語」をより簡単に記述できるようにした「マークダウン言語」というものがあります。</p>
+
+<p><span class="keiko_blue">「マークダウン言語」は「マークアップ言語」より記述がシンプルになるように設計</span>されています。</p>
+
+<p>例えば、、、</p>
+
+<ol><li>最初に # を記述すると見出しになる</li><li>半角スペースを2個入力で改行する</li></ol>
+
+<p>といったように、マークアップ言語よりシンプルな記述で文章に意味合いを持たせられるようになっているのがポイントです。</p>
+
+<p>ただ<span class="keiko_red">「マークダウン言語」で記載した言語は構文変換されて、最終的に「マークアップ言語」の記述に変換</span>されて読み込まれています。</p>
+
+<p>そのため、<span class="keiko_red">マークアップ言語との併用も可能</span>で、必要な部分はマークアップ言語を混ぜて記述を行うといった操作も可能です。</p>
+
+<h2>Webページの構成要素(HTML, CSS, JavaScript)</h2>
+
+<p>Webページはたいていの場合、次の3つで作られています。</p>
+
+<ol><li>HTML: コンピュータが解読するための文章構造</li><li>CSS: 人間がわかりやすいような見た目を作る</li><li>JavaScript: Webページに動きを与える(動的な処理を実装)</li></ol>
+
+<p>HTMLとCSSは「本」で例えられるたりします。</p>
+
+<p>HTMLは、タイトル, 目次, 見出し, 段落などの文章構造を定義する言語であり、</p>
+
+<p>CSSは、表紙のデザインや中身の文章の配置(レイアウト)などの見た目を調整する・整える言語という関係性があります。</p>
+
+<h2>HTMLの実行準備・環境構築をする</h2>
+
+<h3>HTMLを閲覧するもの(ブラウザ)</h3>
+
+<p><span class="keiko_red">作ったHTMLを確認するためには、ブラウザが必要</span>です。</p>
+
+<p>ブラウザは、Edge, Safari, Google Chrome, Fire Foxなどがあります。</p>
+
+<p>お好きなものを準備してください。</p>
+
+<p>個人的には、Google Chromeが一番好きです。</p>
+
+<h3>エディター(HTMLを書くもの)</h3>
+
+<p><span class="keiko_blue">HTMLを記述するには、エディターが必要</span>です。</p>
+
+<p>Visual Studio Code、サクラエディタ、Atom、メモ帳、などエディターはいろいろありますが、</p>
+
+<p>使いやすく、拡張機能も充実しているVSCodeが一番のおすすめです。</p>
+
+<p>こちらの記事で、HTMLの実行方法・画面プレビューについてまとめています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./html-css-dev.html
+</div><figcaption>【 HTMLの実行方法 】</figcaption></figure>
+
+<h2>HTMLの開発で困ったら、まずは「MDN」</h2>
+
+<p><a href="https://developer.mozilla.org/">MDN</a> がHTMLやCSS、JavaScriptの公式リファレンスとなります。</p>
+
+<p>HTMLの開発で困ったときは、MDNを見たり、Google検索で情報を調べて解決策を見つけみましょう。</p>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Glossary/HTML">MDN: HTML</a></li><li><a href="https://developer.mozilla.org/ja/docs/Glossary/Hypertext">MDN: Hypertext (ハイパーテキスト)</a></li><li><a href="https://e-words.jp/w/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88.html">ハイパーテキストとは - 意味をわかりやすく - IT用語辞典 e-Words</a></li><li><a href="https://e-words.jp/w/%E3%83%8F%E3%82%A4%E3%83%91%E3%83%BC%E3%83%AA%E3%83%B3%E3%82%AF.html">ハイパーリンクとは - 意味をわかりやすく - IT用語辞典 e-Words</a></li><li><a href="https://developer.mozilla.org/ja/docs/Glossary/markup">MDN: markup (マークアップ)</a></li><li><a href="https://hnavi.co.jp/knowledge/blog/markup-language/">マークアップ言語とは？プログラミング言語との違いやマークダウン言語も解説</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

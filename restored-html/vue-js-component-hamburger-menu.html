@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue.js・Nuxt.js でハンバーガーメニューを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Vue.js・Nuxt.js でハンバーガーメニューを作成する方法</h1>
+<p class="post-meta">公開: 2023-07-02｜最終更新: 2023-07-02</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Vue.js・Nuxt.jsでハンバーガーメニューを作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Vue.js・Nuxt.js でハンバーガーメニューを作成する方法</h2>
+
+<p>実務で、Vue.js・Nuxt.js でハンバーガーメニューを作成する機会があったので、</p>
+
+<p>Vue.js・Nuxt.js でハンバーガーメニューを作成する方法をまとめていきます。</p>
+
+<h3 class="wp-block-heading">ハンバーガーメニューの要件定義</h3>
+
+<p>今回作成するハンバーガーメニューの要件定義は、次のとおり。</p>
+
+<ol><li>Mobile版の Headerにのみ表示する。</li>
+
+<li>ハンバーガーメニューを Clickすると、Menuの画面を表示する。</li>
+</ol>
+
+<p>次のような ハンバーガーメニューを作成します。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/07/mobileHeader.png" alt="" class="wp-image-3061" width="460" height="99"/></figure>
+
+<p>ハンバーガーメニューを Clickすると、Menuの画面を表示する。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/07/hamburger-833x1024.png" alt="" class="wp-image-3062" width="492" height="605"/></figure>
+
+<h3 class="wp-block-heading">Vue.js・Nuxt.js でハンバーガーメニューを作成する SampleCode</h3>
+
+<p>Vue.js・Nuxt.js でハンバーガーメニューを作成する SampleCodeは、次のようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="MobileHeader.vue" data-lang="HTML"><code>&lt;!-- Mobile専用_Header_HambergerMenu --&gt;
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;!-- Logo_Imgae --&gt;
+    &lt;header class=&quot;mobile_header_wrapper&quot;&gt;
+      &lt;div class=&quot;mobile_header_logo_wrapper&quot;&gt;Robotama Project🔥&lt;/div&gt;
+      &lt;div class=&quot;mobile_header_btn_block_wrapper&quot;&gt;
+        &lt;!-- User Icon : MyPageに移動する --&gt;
+        &lt;button class=&quot;user_icon&quot; @click=&quot;goToMyPage&quot;&gt;
+          &lt;img
+            src=&quot;~/assets/image/mobile/header/user_icon.svg&quot;
+            alt=&quot;User Icon&quot;
+          /&gt;
+        &lt;/button&gt;
+        &lt;!-- ハンバーガーメニュー・Open_Btn --&gt;
+        &lt;button class=&quot;hamburger&quot; @click=&quot;clickMenu&quot;&gt;
+          &lt;!-- ハンバーガーメニューのボタン --&gt;
+          &lt;div class=&quot;hamburger_btn&quot;&gt;
+            &lt;span class=&quot;line line_01&quot; :class=&quot;{ btn_line01: activeMenu }&quot;&gt;
+            &lt;/span&gt;
+            &lt;span class=&quot;line line_02&quot; :class=&quot;{ btn_line02: activeMenu }&quot;&gt;
+            &lt;/span&gt;
+            &lt;span class=&quot;line line_03&quot; :class=&quot;{ btn_line03: activeMenu }&quot;&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/button&gt;
+        &lt;!-- サイドバー --&gt;
+        &lt;transition name=&quot;menu&quot;&gt;
+          &lt;div class=&quot;menu&quot; v-show=&quot;activeMenu&quot;&gt;
+            &lt;ul&gt;
+              &lt;li&gt;
+                &lt;!-- ✖️ Icon : 閉じる_Btn --&gt;
+                &lt;div&gt;
+                  &lt;button class=&quot;close_btn&quot; @click=&quot;clickMenu&quot;&gt;
+                    &lt;img
+                      src=&quot;~/assets/image/mobile/header/icon_cross_wh.svg&quot;
+                      alt=&quot;Menu&quot;
+                    /&gt;
+                  &lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/li&gt;
+              &lt;li @click=&quot;clickMenu&quot;&gt;
+                &lt;nuxt-link to=&quot;/&quot;&gt;
+                  &lt;div class=&quot;nav_tab_container&quot;&gt;
+                    &lt;span class=&quot;title&quot;&gt;HOME&lt;/span&gt;
+                    &lt;span class=&quot;sub_title&quot;&gt;ホーム&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/nuxt-link&gt;
+              &lt;/li&gt;
+              &lt;li @click=&quot;clickMenu&quot;&gt;
+                &lt;nuxt-link to=&quot;/robotama&quot;&gt;
+                  &lt;div class=&quot;nav_tab_container&quot;&gt;
+                    &lt;span class=&quot;title&quot;&gt;ROBOTAMA&lt;/span&gt;
+                    &lt;span class=&quot;sub_title&quot;&gt;ロボ玉&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/nuxt-link&gt;
+              &lt;/li&gt;
+              &lt;li @click=&quot;clickMenu&quot;&gt;
+                &lt;nuxt-link to=&quot;/maritama&quot;&gt;
+                  &lt;div class=&quot;nav_tab_container&quot;&gt;
+                    &lt;span class=&quot;title&quot;&gt;MARITAMA&lt;/span&gt;
+                    &lt;span class=&quot;sub_title&quot;&gt;まり玉&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/nuxt-link&gt;
+              &lt;/li&gt;
+              &lt;li @click=&quot;clickMenu&quot;&gt;
+                &lt;nuxt-link to=&quot;/hakutou&quot;&gt;
+                  &lt;div class=&quot;nav_tab_container&quot;&gt;
+                    &lt;span class=&quot;title&quot;&gt;HAKUTOU&lt;/span&gt;
+                    &lt;span class=&quot;sub_title&quot;&gt;白桃さん&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/nuxt-link&gt;
+              &lt;/li&gt;
+              &lt;li @click=&quot;clickMenu&quot;&gt;
+                &lt;nuxt-link to=&quot;/momo&quot;&gt;
+                  &lt;div class=&quot;nav_tab_container&quot;&gt;
+                    &lt;span class=&quot;title&quot;&gt;MOMO&lt;/span&gt;
+                    &lt;span class=&quot;sub_title&quot;&gt;ももちゃん&lt;/span&gt;
+                  &lt;/div&gt;
+                &lt;/nuxt-link&gt;
+              &lt;/li&gt;
+            &lt;/ul&gt;
+          &lt;/div&gt;
+        &lt;/transition&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+    &lt;!-- Fixed によって、隠れる問題の対応 --&gt;
+    &lt;div class=&quot;header_fixed_height_div&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;script&gt;
+export default {
+  name: &quot;MobileHeader&quot;,
+  components: {},
+  data() {
+    return {
+      activeMenu: false,
+    };
+  },
+  methods: {
+    goToMyPage() {
+      this.$router.push(&quot;/my-page&quot;);
+    },
+    clickMenu() {
+      // 真偽値を反転する =&gt; Open / Close
+      this.activeMenu = !this.activeMenu;
+    },
+  },
+};
+&lt;/script&gt;
+&lt;style lang=&quot;scss&quot; scoped&gt;
+/* -------------- COMMON -------------- */
+
+/* Btn_Default_Style を無効化する */
+@mixin disable_default_button_style {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  padding: 0;
+  appearance: none;
+}
+
+/* -------------- SECTIONS -------------- */
+
+/* Header_全体を包み込む_Wrapper */
+.mobile_header_wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  height: 64px;
+  padding-top: 16px;
+  vertical-align: middle;
+  width: 100%;
+  background-color: white;
+  // 上部に固定する
+  // z-index: $z-index-high;
+  z-index: 998;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.mobile_header_logo_wrapper {
+  cursor: pointer;
+}
+
+/* User_Icon & Menu Block_Wrapper */
+.mobile_header_btn_block_wrapper {
+  position: absolute;
+  right: 20px;
+  margin-bottom: 12px;
+
+  /* User Icon */
+  .user_icon {
+    // Btn_Default_Style を無効化する
+    @include disable_default_button_style;
+    margin-right: 12px;
+    margin-left: -15px;
+  }
+
+  /* Hamberger Icon */
+  .hamberger {
+    @include disable_default_button_style;
+  }
+}
+
+/* ハンバーガーボタン */
+.hamburger_btn {
+  width: 18px;
+  height: 37px;
+  cursor: pointer;
+
+  .line {
+    position: absolute;
+    top: 0;
+    left: 20px;
+    width: 25px;
+    height: 2px;
+    background: #333333;
+    text-align: center;
+  }
+
+  .line_01 {
+    top: 16px;
+    transition: 0.4s ease;
+  }
+  .line_02 {
+    top: 26px;
+    transition: 0.4s ease;
+  }
+  .line_03 {
+    top: 36px;
+    transition: 0.4s ease;
+  }
+
+  /* ハンバーガー・Menu の 3つの Line */
+  .btn_line01 {
+    transform: translateY(10px) rotate(-45deg);
+    transition: 0.4s ease;
+    color: #fff;
+  }
+  .btn_line02 {
+    transition: 0.4s ease;
+    opacity: 0;
+    color: #fff;
+  }
+  .btn_line03 {
+    transform: translateY(-10px) rotate(45deg);
+    transition: 0.4s ease;
+    color: #fff;
+  }
+}
+
+/* メニュー画面 */
+.menu {
+  /* background-color: rgba(197, 197, 197, 0.671); */
+  background: #000000;
+  /* 画面全体を覆います */
+  // z-index: $z-index-highest;
+  z-index: 999;
+  width: 100%;
+  height: 100%;
+  padding: 2rem 1rem;
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  /* 閉じるBtn */
+  .close_btn {
+    @include disable_default_button_style; // Btn_Default_Style を無効化する
+
+    position: absolute;
+    right: 20px;
+  }
+
+  li {
+    list-style: none;
+    line-height: 1;
+  }
+  ul {
+    margin: 1rem;
+    padding: 0;
+  }
+  // a {
+  //   color: #fff;
+  //   text-decoration: none;
+  //   font-size: 1.2rem;
+  //   padding: 0 2rem;
+  // }
+
+  /* Nav_Tab: 1つの項目の Container */
+  .nav_tab_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: #fff;
+
+    .title {
+      font-size: 22px;
+      font-weight: lighter;
+      color: #fff;
+    }
+
+    .sub_title {
+      font-size: 12px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+  }
+}
+
+/* Fixed によって、隠れる問題の対応 */
+.header_fixed_height_div {
+  height: 80px;
+}
+&lt;/style&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">SVG素材</h2>
+
+<p>SVG素材の表示は、こちらの <a href="https://www.svgviewer.dev/">SVGViewer</a> で確認することができます。</p>
+
+<h3 class="wp-block-heading">× マーク・Icon ( 白色 )</h3>
+
+<p>× マーク・Icon ( 白色 )で、ハンバーガーメニューを開いた後に表示する Close_Btnとして使用しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="icon_cross_wh.svg" data-lang="HTML"><code>&lt;svg width=&quot;35&quot; height=&quot;35&quot; viewBox=&quot;0 0 35 35&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M24.6094 10.3906L10.3906 24.6094M10.3906 10.3906L24.6094 24.6094&quot; stroke=&quot;white&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;/svg&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">× マーク・Icon ( 黒色 )</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="icon_cross_bk.svg" data-lang="HTML"><code>&lt;svg width=&quot;21&quot; height=&quot;20&quot; viewBox=&quot;0 0 21 20&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M20.0469 1.02344L0.953125 19.0315M0.953125 1.02344L20.0469 19.0315&quot; stroke=&quot;#666666&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;
+&lt;/svg&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">User Icon</h3>
+
+<p>User Icon の SVG素材です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="user_icon.svg" data-lang="HTML"><code>&lt;svg width=&quot;25&quot; height=&quot;24&quot; viewBox=&quot;0 0 25 24&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M22.8887 19.6874C21.5498 17.4315 19.4591 15.6737 16.9531 14.6971C18.1993 13.7998 19.1198 12.5489 19.5843 11.1215C20.0487 9.69412 20.0336 8.16262 19.541 6.74395C19.0484 5.32527 18.1033 4.09135 16.8396 3.21697C15.5759 2.34259 14.0577 1.87207 12.5 1.87207C10.9423 1.87207 9.42403 2.34259 8.16034 3.21697C6.89665 4.09135 5.95158 5.32527 5.45898 6.74395C4.96639 8.16262 4.95125 9.69412 5.41571 11.1215C5.88017 12.5489 6.80069 13.7998 8.04686 14.6971C5.54093 15.6737 3.45023 17.4315 2.11132 19.6874C2.02835 19.8154 1.97306 19.9582 1.94872 20.1072C1.92438 20.2562 1.9315 20.4084 1.96964 20.5547C2.00778 20.701 2.07618 20.8384 2.17076 20.9588C2.26534 21.0792 2.38417 21.1802 2.5202 21.2556C2.65622 21.3311 2.80666 21.3795 2.96257 21.398C3.11847 21.4165 3.27667 21.4047 3.42774 21.3634C3.57882 21.322 3.71969 21.252 3.84199 21.1573C3.96428 21.0626 4.06551 20.9453 4.13964 20.8124C5.90917 17.8761 9.03417 16.1249 12.5 16.1249C15.9658 16.1249 19.0908 17.8771 20.8603 20.8124C21.021 21.0604 21.2758 21.2387 21.5709 21.3096C21.866 21.3805 22.1783 21.3385 22.4417 21.1924C22.7051 21.0463 22.899 20.8076 22.9824 20.5267C23.0658 20.2458 23.0322 19.9449 22.8887 19.6874ZM7.42186 8.99988C7.42186 8.0357 7.71969 7.09317 8.27768 6.29148C8.83567 5.48979 9.62877 4.86495 10.5567 4.49597C11.4846 4.12699 12.5056 4.03045 13.4907 4.21855C14.4757 4.40666 15.3806 4.87096 16.0908 5.55274C16.801 6.23452 17.2846 7.10316 17.4805 8.04882C17.6765 8.99447 17.5759 9.97467 17.1916 10.8655C16.8072 11.7563 16.1563 12.5176 15.3212 13.0533C14.4862 13.589 13.5043 13.8749 12.5 13.8749C11.1537 13.8734 9.86292 13.3593 8.91093 12.4454C7.95893 11.5315 7.42342 10.2924 7.42186 8.99988Z&quot; fill=&quot;#666666&quot;/&gt;
+&lt;/svg&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">ハンバーガー・メニューの Icon</h3>
+
+<p>今回は、CSSで、ハンバーガー・メニューの Iconを作成している( 開閉のアニメーションもある )ので、</p>
+
+<p>使用していませんが、SVGアイコンで、ハンバーガー・メニューを表現する方法もあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="hamburger.svg" data-lang="HTML"><code>&lt;svg width=&quot;21&quot; height=&quot;22&quot; viewBox=&quot;0 0 21 22&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;g clip-path=&quot;url(#clip0_109_2215)&quot;&gt;
+&lt;path d=&quot;M0 1.90479H21M0 10H21M0 18.0953H21&quot; stroke=&quot;#666666&quot; stroke-width=&quot;2.5&quot;/&gt;
+&lt;/g&gt;
+&lt;defs&gt;
+&lt;clipPath id=&quot;clip0_109_2215&quot;&gt;
+&lt;rect width=&quot;21&quot; height=&quot;22&quot; fill=&quot;white&quot;/&gt;
+&lt;/clipPath&gt;
+&lt;/defs&gt;
+&lt;/svg&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/helloworld193/items/9aed3870be1e739c3ad2">Vue.jsで頑張るハンバーガーメニュー</a></li>
+</ol>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Linux】ShellScriptの基本文法 (変数, 日付, 演算, 条件分岐, ループ処理) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Linux】ShellScriptの基本文法 (変数, 日付, 演算, 条件分岐, ループ処理)</h1>
+<p class="post-meta">公開: 2023-01-12｜最終更新: 2023-01-12</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、ShellScriptの基本文法 (変数, 日付, 演算, 条件分岐, ループ処理)についてまとめて解説していきます。</p>
+
+<h2>ShellScriptの基本文法まとめ (変数, 日付, 演算, 条件分岐, ループ処理など)</h2>
+
+<h3>ShellScriptファイルの実行</h3>
+
+<p>ShellScriptファイルの実行方法は、<strong>絶対パス</strong> or <strong>相対パス</strong> で ShellScriptファイルにアクセスするだけです。</p>
+
+<p>作業ディレクトリで、次の一文だけの <strong>sample.sh </strong>ファイルを作成します。</p>
+
+<p>ちなみに、拡張子shは、ShellScriptのファイルであることを示します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="sample.sh" data-lang="Bash"><code>echo &#39;Hello Robotama&#39;</code></pre></div>
+
+<p>作成した <strong>sample.sh</strong> ファイルを実行する場合は、次のようにします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 相対パスで指定して、ShellScriptファイルを実行する
+./sample.sh</code></pre></div>
+
+<h3>ShellScriptファイルの実行権限を解放する</h3>
+
+<p>ShellScriptファイルを実行しようとして、次のようなエラーがでる場合は、Permission設定を変える必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>zsh: permission denied: ./sample.sh</code></pre></div>
+
+<p>実行権限だけの解放は、次のようにすればOKです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>chmod +x sample.sh</code></pre></div>
+
+<p>Permission設定に関する細かい説明は、以前の記事にて解説しています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-chmod.html
+</div></figure>
+
+<h3>標準出力</h3>
+
+<p>Linuxコマンド、ShellScript での標準出力には、echoコマンドを使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>echo &#39;Hello World&#39;
+# Hello World</code></pre></div>
+
+<p>echo コマンドに関する細かい使い方は、以前の記事にて解説しています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-cli-echo.html
+</div></figure>
+
+<h3>変数にデータを格納する &amp; 変数を展開する</h3>
+
+<p>変数にデータを格納する際は 、<strong>変数名=値  </strong>と記述します。</p>
+
+<p><span class="keiko_blue">「 = 」の前後にスペースを入れてはいけないので注意</span>です。</p>
+
+<p>変数を展開・使用する際は、<strong>$変数名</strong> や <strong>"$変数名"</strong> 、<strong>"${変数名}"</strong>とします。</p>
+
+<p>また、ダブル・クオーテーションではなく、シングル・クオーテーションにすると変数展開ができないので注意です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>## 1. 変数にデータを格納する =&gt; 「 = 」の前後にスペースを入れてはいけない
+robotama=&quot;ロボ玉&quot;
+
+## 2. 変数からデータを取り出す
+echo $robotama
+# ロボ玉
+
+echo &quot;$robotama&quot;
+# ロボ玉
+
+echo &quot;${robotama}&quot;
+# ロボ玉
+
+## 3. 変数の中身ではなく文字列として表示されてしまうので注意！
+echo &#39;$robotama&#39;
+# $robotama</code></pre></div>
+
+<h3>バック・クオーテーションは、コマンドが実行できる</h3>
+
+<p>シングル・クオーテーションは、すべてを文字列として取り扱い、ダブル・クオーテーションは、変数だけは展開してくれます。</p>
+
+<p>コマンドを展開・実行してもらいたい時は、バック・クオーテーションを使用すると変数およびコマンドを展開・実行してくれます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama=ロボ玉
+
+# 1. シングル・クオーテーションは、すべてを文字列として取り扱う！
+echo &#39;echo $robotama&#39;
+
+# 2. ダブル・クオーテーションは、変数だけは展開する！
+echo &quot;echo $robotama&quot;
+
+# 3. バック・クオーテーションは、変数を展開するだけでなく、コマンドも実行できる！
+echo `echo $robotama`
+
+### 実行結果 ###
+# echo $robotama
+# echo ロボ玉
+# ロボ玉</code></pre></div>
+
+<h3>定数の定義</h3>
+
+<p>定数(読み取り専用)を定義する場合は、<strong>readonly</strong> を変数名の前に付与します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>## 1. 定数(読み取り専用)を定義する
+readonly gunmar=&#39;神聖グンマー帝国&#39;
+
+echo ${gunmar}
+# 神聖グンマー帝国
+
+## 2. 定数なので、再代入しようとするとエラーがでる
+gunmar=ゴンさん
+# [エラー] gunmar: readonly variable</code></pre></div>
+
+<h3>文字列の連結</h3>
+
+<p>文字列の連結には、「 + 」などの記号は必要ありません。</p>
+
+<p>ただ、並べるだけで連結されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>echo &#39;ゴンさん&#39;
+# ゴンさん
+
+## 1. 文字列の連結
+echo &#39;Hunter&#39;&#39; × &#39;&#39;Hunter&#39;
+# Hunter × Hunter
+
+robotama=&quot;ロボ玉&quot;
+echo $robotama&#39; × &#39;$robotama
+# ロボ玉 × ロボ玉
+
+echo &quot;$robotama And $robotama&quot;
+# ロボ玉 And ロボ玉
+
+echo &quot;${robotama}は、グンマー帝国出身です&quot;
+# ロボ玉は、グンマー帝国出身です</code></pre></div>
+
+<h3>四則演算</h3>
+
+<p><strong>expr</strong> コマンドによる計算は書き方が面倒なので、数値計算には、<strong> $(( ... )) </strong>を使用するのがオススメです。</p>
+
+<p>ちなみに似たような機能で <strong>let</strong> コマンドや <strong>((...))</strong> がありますが、どの環境でも使えるのは <strong>$((...))</strong> だけです。</p>
+
+<p>bash だけではなく、すべての POSIX 準拠のシェルで使うことができる点で考えても、<strong> $(( ... )) </strong>を使った方がよさそうです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>x=10
+
+## 1. 通常、数値を格納しても文字列として取り扱われる。
+echo $x+2
+# 10+2
+
+## 2. 数値を計算する場合は、$((計算式))と記述する
+echo $(($x+2))
+# 12
+
+echo $((($x+5) * 2))
+# 30</code></pre></div>
+
+<h3>配列の取り扱い</h3>
+
+<p>ShellScriptでは、<strong>()と半角スペースで配列を定義</strong>します。</p>
+
+<p>配列の中の特定の要素を取り出すには、<strong>${配列名[index]} </strong>で取り出します。</p>
+
+<p>配列の中身をすべて取り出すには、<strong>${配列名[@]} </strong>とします。</p>
+
+<p>また、<strong>${#配列名[@]}</strong> で、配列の長さ・要素数を取得することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>### 配列の定義 ###
+
+## 1. ()と半角スペースで配列を定義する
+array=(2 4 6)
+
+### 配列のデータを取得する ###
+
+## 2. 配列名だけで変数展開すると最初の要素が表示される
+echo $array
+# 2
+
+## 3. 指定して中身を取り出すには、${配列名[index]} で取り出す
+echo ${array[0]}
+# 2
+
+## 3. 指定して中身を取り出すには、${配列名[index]} で取り出す
+echo ${array[1]}
+# 4
+
+# 4. ${} で変数展開しないと、最初の要素と文字列を連結した文字列になる・・・
+echo $array[1]
+# 2[1]
+
+## 5. 配列の中身をすべて取り出すには、${配列名[@]} とする
+echo ${array[@]}
+# 2 4 6
+
+## 6. ${#配列名[@]} で、配列の長さ・要素数を取得することができる
+echo ${#array[@]}
+# 3
+
+### 配列にデータを追加する ###
+
+## 7. 配列の指定Indexに値を代入する
+array[2]=10 
+echo ${array[@]}
+# 2 4 10
+
+## 7. 配列の指定Indexに値を代入する
+array[3]=20
+echo ${array[@]}
+# 2 4 10 20
+
+## 8. 配列に値を、まとめて追加する
+array+=(30 40)
+echo ${array[@]}
+# 2 4 10 20 30 40</code></pre></div>
+
+<h3>日付・時間の操作</h3>
+
+<p>Linuxでの日付・時間の操作は、dateコマンドを使います。</p>
+
+<p>ちなみに、Macのdateコマンドは、使い方が違うので注意です。詳細は、次の記事を参照。</p>
+
+<p><a href="https://ryjkmr.com/mac-date-bsd-how-to/">【備忘録】macのdateコマンド（BSD系）で日付を出力、計算する</a></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>##### 日付の取得・操作 #####
+
+# 1. 今日の日時情報
+date
+# 2023年 1月12日 木曜日 07時40分28秒 JST
+
+# 2. `date`は日付や曜日を要素とした配列になっている。
+d=(`date`)
+
+echo $d
+# 2023年 1月12日 木曜日 07時40分28秒 JST
+
+echo ${d[@]}
+# 2023年 1月12日 木曜日 07時40分28秒 JST
+
+# 3. ループで取り出す。
+for i in ${d[@]}
+do
+    echo $i
+done
+## 出力結果 ##
+# 2023年
+# 1月12日
+# 木曜日
+# 07時26分30秒
+# JST
+
+
+### 過去・未来の日時を取得する ###
+
+# 2日前の日付を取得する
+date -d &#39;2 days ago&#39;
+
+# 現在の月を取得する
+date &#39;+%m&#39;
+# 10
+
+# Nヶ月前の月を取得する
+date -d &quot;`date &#39;+%Y-%m-01&#39;` 1 months ago&quot; &#39;+%m&#39;
+
+# 現在日時から10秒前の日時を求める
+date -d &#39;10 seconds ago&#39;
+
+# 現在日時から10秒後の日時を求める
+date -d &#39;10 seconds&#39;
+
+# 現在日時から10分前の日時を求める
+date -d &#39;10 minutes ago&#39;
+
+# 現在日時から10分後の日時を求める
+date -d &#39;10 minutes&#39;
+
+# 現在日時から10時間前の日時を求める
+date -d &#39;10 hours ago&#39;
+
+# 現在日時から10時間後の日時を求める
+date -d &#39;10 hours&#39;
+
+# 現在日時から10日前の日時を求める
+date -d &#39;10 days ago&#39;
+
+# 現在日時から10日後の日時を求める
+date -d &#39;10 days&#39;
+
+# 現在日時から10ヶ月前の日時を求める
+date -d &#39;10 months ago&#39;
+
+# 現在日時から10ヶ月後の日時を求める
+date -d &#39;10 months&#39;
+
+# 現在日時から10年前の日時を求める
+date -d &#39;10 years ago&#39;
+
+# 現在日時から10年後の日時を求める
+date -d &#39;10 years&#39;
+
+
+### 日付のフォーマットを指定して実行する ###
+# 上記のコマンドはそれぞれフォーマットを指定して実行することも可能
+
+date -d &#39;12 hours ago&#39; &#39;+%Y-%m-%d [%H:%M:%S]&#39;
+
+### 指定した日時で実行する ###
+
+# date コマンドで表示される日時を現在日時ではなく、
+# 次のように指定した日時で date コマンドを実行することも可能である。
+
+# 現在日時を「2006/01/01 12:13:14」としてコマンドを実行する
+date -d &#39;2006/01/01 12:13:14&#39;
+
+# フォーマットの指定も可能
+date -d &#39;2006/01/01 12:13:14&#39; &#39;+%Y %m %d - %H %M %S&#39;</code></pre></div>
+
+<h3>条件式の評価の基本ルール</h3>
+
+<ol><li>正常終了は0が返ってくる。異常終了は1が返ってくる。</li>
+
+<li>testコマンドで条件式を評価できる（testコマンドは<code>[]</code>で置き換え可能）</li>
+
+<li><code>$?</code>で、<span class="keiko_blue">直前に終了した命令が正常終了したかどうか</span>を評価できる</li>
+</ol>
+
+<h3>数値の比較演算子</h3>
+
+<ul><li>-eq ： equal</li>
+
+<li>-ne ： not equal</li>
+
+<li>-gt ： greater than (◯◯より大きい)</li>
+
+<li>-ge ： greater than or equal (◯◯以上)</li>
+
+<li>-lt ： less than (◯◯より小さい)</li>
+
+<li>-le ： less than or equal (◯◯以下)</li>
+</ul>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>## 比較演算子 ##
+
+# 1. testコマンド or [ ] で、条件式を記述する
+
+# 2. $? =&gt; 0は正常(true)/1は異常(false)
+
+test 1 -eq 2
+echo $?
+# 1
+
+# testコマンドではなく、[] を使っても条件式を記述することができる。
+[ 1 -eq 2 ]
+echo $?
+# 1
+
+test 1 -eq 1
+echo $?
+# 0 
+
+# 「 ; 」区切りで、インラインで(1行で)実行できる
+test 1 -eq 2; echo $?
+# 1
+
+test 1 -eq 1; echo $? 
+# 0 </code></pre></div>
+
+<h3><strong>文字列の比較演算子</strong></h3>
+
+<ul><li>= ： equal</li>
+
+<li>!= ： not equal</li>
+</ul>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>[ robotama = robotama ]
+echo $?
+# 0
+
+[ robotama != robotama ]
+echo $?
+# 1</code></pre></div>
+
+<h3><strong>ファイルの比較演算子</strong></h3>
+
+<ul><li>-nt ： newer than(より新しいかどうか)</li>
+
+<li>-ot ： older than(より古いかどうか)</li>
+
+<li>-e ： exist (存在しているかどうか)</li>
+
+<li>-d ： directory (ディレクトリかどうか)</li>
+</ul>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ShellScript-関連 % ls -l
+total 40
+-rwxr-xr-x    1 robotama  staff   270  1  9 16:14 Gunmar.sh
+-rwxr-xr-x    1 robotama  staff   429  1 12 07:54 Puru.sh
+-rwxrwxrwx    1 robotama  staff  6246  1 12 08:00 robotama.sh
+-rwxrwxrwx    1 robotama  staff     2  1 12 22:25 sample.sh</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>test Gunmar.sh -nt robotama.sh; echo $?
+# 1
+
+test Gunmar.sh -ot Puru.sh; echo $?
+# 0
+
+test -e Gunmar.sh; echo $?
+# 0
+
+[ -d Puru.sh ]; echo $?
+# 1</code></pre></div>
+
+<h3>論理演算子</h3>
+
+<ul><li>-a ： and</li>
+
+<li>-o ： or</li>
+
+<li>! ： is not</li>
+</ul>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ファイルが存在するかどうか
+test -e hello.sh -o -e Gunmar.sh; echo $?
+# 1
+
+# 1 = 1 && 2 == 2 
+test 1 -eq 1 -a 2 -eq 2; echo $?
+# 0
+
+# 5 != 5
+test ! 5 -eq 5; echo $?
+# 1</code></pre></div>
+
+<h3>条件分岐・if文</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>### 条件分岐・if文 ###
+
+x=21
+
+if [ $x -ge 60 ]
+    then
+    echo &quot;60以上の数値 (greater than or equal 60 : 60以上)&quot;
+elif [ $x -ge 40 ]
+    then
+    echo &quot;40以上の数値 (greater than or equal 40 : 40以上)&quot;
+elif [ $x -ge 20 ]
+    then
+    echo &quot;20以上の数値 (greater than or equal 20 : 20以上)&quot;
+else 
+    echo &quot;19以下の数値&quot;
+fi 
+    echo &quot;必ず呼び出される finally処理&quot;
+
+
+## 実行結果 ##
+# 20以上の数値 (greater than or equal 20 : 20以上)
+# 必ず呼び出される finally処理</code></pre></div>
+
+<h3>条件分岐・case文</h3>
+
+<ol><li>caseの値に合致したときに処理は ) から ;; まで実行する</li>
+
+<li>何にも当てはまらない時の条件は *) で指定する</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>signal=&quot;red&quot;
+case $signal in
+ &quot;red&quot;)
+  echo &quot;stop!&quot;
+  ;;
+ &quot;yellow&quot;)
+  echo &quot;caution!&quot;
+  ;;
+ &quot;green&quot;)
+  echo &quot;go!&quot;
+  ;;
+ *)
+  echo &quot;...&quot;
+  ;;
+esac
+
+## 実行結果 ##
+# stop!</code></pre></div>
+
+<h3>while文</h3>
+
+<p>条件式の間だけdoとdoneの間の処理をする。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>i=0
+while [ $i -lt 12 ]
+do
+    i=`expr $i + 1`
+    echo $i
+done</code></pre></div>
+
+<h3>continue文・break文</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>i=0
+
+# :を使うと常に0(正常終了)を返すので、無限ループになる
+while :
+do
+    i=$(($i + 1))
+
+    # 3 &lt;= $i &lt;= 10 の時は、何も処理せずにループ続行する
+    if [ $i -ge 3 -a $i -le 10 ]; then
+        continue
+    fi
+
+    # $iが13以上になったらループ終了
+    if [ $i -ge 13 ]; then
+        break
+    fi  
+    echo $i
+done
+
+## 実行結果 ##
+# 1
+# 2
+# 11
+# 12</code></pre></div>
+
+<h3>for文</h3>
+
+<p>inに続くスペース区切りの値を入れていきdoとdoneの間の処理を実行</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>for i in 1 2 3 4 5
+do
+    echo $i
+done
+
+# 配列を使いたい時
+a=(1 2 3 4 5)
+for i in ${a[@]}
+do
+    echo $i
+done</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># continue文・break文の使い方は、while文と同様
+numList=(1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+for i in ${numList[@]}
+do
+    if [ $i -ge 3 -a $i -le 10 ]; then
+        continue
+    fi
+
+    # $iが13以上になったらループ終了
+    if [ $i -ge 13 ]; then
+        break
+    fi  
+    echo $i
+done</code></pre></div>
+
+<h3>コマンド引数の使い方</h3>
+
+<p>sample.shファイルを次の内容で作成する</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="sample.sh" data-lang="Bash"><code># ファイル名
+echo $0 
+
+# 1番目の引数
+echo $1
+
+# 2番めの引数
+echo $2 
+
+# 全ての引数
+echo $@ 
+
+# 引数の数
+echo $# </code></pre></div>
+
+<p>./sample.sh フィルに引数を渡して、実行する</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 1. sample.shファイルに3つ引数を渡して、実行する
+./sample.sh robotama purupuru nanoda
+
+### 実行結果 ###
+./sample.sh
+robotama
+purupuru
+robotama purupuru nanoda
+3</code></pre></div>
+
+<h3>ユーザーからの入力を受け付る</h3>
+
+<p>readコマンドを使って、ユーザーが入力した値を変数に格納できます。</p>
+
+<p>入力 &amp; Enterを待機するので、入力内容に応じた処理ができます。</p>
+
+<p>keyという変数にユーザーの入力した値を入れて処理しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="sample.sh" data-lang="Bash"><code># 「 while : 」は永続true =&gt; 無限ループ
+while : 
+do
+    # readコマンドを使って、ユーザーが入力した情報を変数に格納する =&gt; 入力 & Enterを待機する
+    read key
+    echo &quot;you pressed $key&quot;
+
+    # 「 end 」と入力した時だけ、終了する(無限ループから抜け出す)
+    if [ $key = &quot;end&quot; ]; then
+        break
+    fi
+done</code></pre></div>
+
+<p>sample.sh ファイルを実行して、入力 &amp; Enterを繰り返す。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>./sample.sh
+robotama
+you pressed robotama
+purupuru
+you pressed purupuru
+gunmar
+you pressed gunmar
+end
+you pressed end</code></pre></div>
+
+<h3>選択肢(option)から選ばせる</h3>
+
+<p>select というコマンドを使用することで、選択肢から選ばせることができる。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>select option in Gunma Saitama Tokyo
+do
+    echo &quot;you from $option&quot;
+    break;
+done</code></pre></div>
+
+<p>sample.sh ファイルを実行して、Gunmaを選択する。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>./sample.sh
+1) Gunma
+2) Saitama
+3) Tokyo
+#? 1
+you from Gunma</code></pre></div>
+
+<h3>ファイルから入力する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="Robotama.txt"><code>ロボ玉試作1号機
+ロボ玉試作2号機
+ロボ玉試作3号機
+</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="sample.sh" data-lang="Bash"><code>i=1
+
+# 変数lineに1行ずつ格納される
+while read line
+do
+    echo &quot;$i: $line&quot;
+    i=$(($i + 1))
+
+# ここで読み込むファイルを指定（引数）
+done &lt; $1</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain"><code>./sample.sh Robotama.txt
+
+## 実行結果 ##
+1: ロボ玉試作1号機
+2: ロボ玉試作2号機
+3: ロボ玉試作3号機</code></pre></div>
+
+<h3>関数の作成</h3>
+
+<p>関数内で作った変数は関数外でも使用できる。ローカル変数にしたい場合は local i=12 みたいにlocalを使用する。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># functionは省略可能
+function JoJo () {
+
+    echo &quot;$1・$2、みんな JoJoって呼ぶんだ&quot;
+
+    i=12
+    echo &quot;好きな数字は${i}&quot;
+}
+
+# 関数を実行する
+JoJo ジョニー ジョコビッチ
+
+## 実行結果 ##
+ジョニー・ジョコビッチ、みんな JoJoって呼ぶんだ
+好きな数字は12</code></pre></div>
+
+<h2>関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-cli-echo.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-command-curl.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-chmod.html
+</div></figure>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>Linux関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09Y49MS88&amp;linkId=8be7cc2c0ae721eadcd2006e6fd8c3ef"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B07SQ67RLG&amp;linkId=26461ec6c75c7983e89d3da1e19c3876"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297122677&amp;linkId=681d39a2064b1be54fd90cd4d46f2d14"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/katsukii/items/383b241209fe96eae6e7">シェルスクリプトの基礎知識まとめ</a></li>
+
+<li><a href="https://qiita.com/ko1nksm/items/46fa9df8031275c7dc0a">今どきのシェルスクリプトは数値計算にexprを使わない（POSIX準拠）</a></li>
+
+<li><a href="https://shellscript.sunone.me/date.html">日付を取得する | UNIX &amp; Linux コマンド・シェルスクリプトリファレンス</a></li>
+
+<li><a href="https://qiita.com/masato930/items/6031785e23d8fdbb1a5a">【Linux】echoコマンドの使用方法</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

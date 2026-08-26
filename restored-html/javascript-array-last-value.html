@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】配列の最後の要素(値)を取得する3つの方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】配列の最後の要素(値)を取得する3つの方法</h1>
+<p class="post-meta">公開: 2022-11-14｜最終更新: 2022-11-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptで配列の最後の要素(値)を取得する3つの方法について解説します。</p>
+
+<h2>配列の最後の要素(値)を取得する3つの方法</h2>
+
+<p>配列の最後の要素(値)を取得する3つの方法は、</p>
+
+<p><code>array.pop()</code> と <code>array[array.length -1]</code>、<code>array.slice(-1)[0] </code> です。</p>
+
+<p>それぞれ解説していきます。</p>
+
+<h3>array.pop() で配列の最後の要素(値)を取得する</h3>
+
+<p><code>array.pop()</code> は、配列から<strong>最後</strong>の要素を取り除き、その要素を返します。</p>
+
+<p>このメソッドは元の配列の長さを変化させる、破壊的メソッドです。</p>
+
+<p>ただメソッドとして、意味が明確かつ、メソッドチェーンで記述することができるので使いやすい方法です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const RobotamaArray = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+const popRobotama = RobotamaArray.pop();
+
+console.log(&#39;pop後のRobotamaArray: &#39;, RobotamaArray);
+// [ 実行結果 ]
+// pop後のRobotamaArray:  (2) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;]
+
+console.log(&#39;popRobotama: &#39;, popRobotama);
+// [ 実行結果 ]
+// popRobotama:  ロボ玉試作3号機</code></pre></div>
+
+<h3>array[array.length -1] で配列の最後の要素(値)を取得する</h3>
+
+<p><code>array[array.length - 1]</code> は、indexで最後の要素(値)を指定して取得する方法です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const RobotamaArray2 = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+const LastRobotama = RobotamaArray2[RobotamaArray2.length - 1]; 
+
+console.log(&#39;LastRobotama: &#39;, LastRobotama);
+// [ 実行結果 ]
+// LastRobotama:  ロボ玉試作3号機</code></pre></div>
+
+<h3>array.slice(-1)[0] で配列の最後の要素(値)を取得する</h3>
+
+<p><code>array.slice(-1)[0]</code> は、sliceメソッドで最後の要素(値)を取得して、</p>
+
+<p>その返り値(実行結果)である配列から目的となる最後の要素(値)を取り出す方法です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const RobotamaArray3 = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+const LastRobotamaSlice = RobotamaArray3.slice(-1)[0];
+
+console.log(&#39;LastRobotamaSlice: &#39;, LastRobotamaSlice);
+// [ 実行結果 ]
+// LastRobotamaSlice:  ロボ玉試作3号機</code></pre></div>
+
+<h2>SampleCode全文</h2>
+
+<p>SampleCodeの全文です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 配列の最後の要素を取得する3つの方法
+
+const RobotamaArray = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+const popRobotama = RobotamaArray.pop();
+
+console.log(&#39;pop後のRobotamaArray: &#39;, RobotamaArray);
+// [ 実行結果 ]
+// pop後のRobotamaArray:  (2) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;]
+
+console.log(&#39;popRobotama: &#39;, popRobotama);
+// [ 実行結果 ]
+// popRobotama:  ロボ玉試作3号機
+
+
+const RobotamaArray2 = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+const LastRobotama = RobotamaArray2[RobotamaArray2.length - 1]; 
+
+console.log(&#39;LastRobotama: &#39;, LastRobotama);
+// [ 実行結果 ]
+// LastRobotama:  ロボ玉試作3号機
+
+
+const RobotamaArray3 = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+const LastRobotamaSlice = RobotamaArray3.slice(-1)[0];
+
+console.log(&#39;LastRobotamaSlice: &#39;, LastRobotamaSlice);
+// [ 実行結果 ]
+// LastRobotamaSlice:  ロボ玉試作3号機
+
+</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/kerupani129/items/64ce1e80eb8efb4c2b21">JavaScript で配列の最後の要素を取得するもう一つの方法</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

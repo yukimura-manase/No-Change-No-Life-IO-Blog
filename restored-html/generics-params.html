@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】Generics(ジェネリクス)の型引数に制約をかける | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】Generics(ジェネリクス)の型引数に制約をかける</h1>
+<p class="post-meta">公開: 2022-07-21｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptでのGenericsの型引数に制約をかける方法について解説していきます。</p>
+
+<p>そもそもGenericsって何？と言う方は、ぜひ次の記事をCheckしてみてください！</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./generics.html
+</div><figcaption>【ジェネリクス(Generics)とは？】</figcaption></figure>
+
+<p>以前、Genericsについて解説して、そこでも型引数に制約をかける方法についても説明しましたが、実装の中で新しい方法を発見したのでご紹介します。</p>
+
+<h2>「extends」でGenericsの型引数に制約をかける</h2>
+
+<p><span class="keiko_blue">Genericsとは、型を汎用化・抽象化するための記法で、interfaceや関数、Classなどを「汎用パーツ」(Generics-Parts)にすることができます。</span></p>
+
+<p>Genericsの基本的な使い方や概念については、上記の『ジェネリクス(Generics)とは？』でCheckしてみてください！</p>
+
+<p>そんな「汎用パーツ」(Generics-Parts)を作ることができるGenericsですが、型引数に制約をかける方法は「2通り」あります。</p>
+
+<ol><li>「 extends 」で「型引数」に「継承-Type」を指定する方法</li><li>「 = 」で「型引数」に入るTypeを指定する方法</li></ol>
+
+<p>それでは、それぞれの使い方をCodeで確認していきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// Generics の型引数に制約をかける！
+
+// Generics =&gt; 汎用化・抽象化 =&gt; 汎用パーツ(Generics-Parts)にしている！
+
+// Generics の型引数に制約をかける方法は、2通りある！
+// 「 = 」または「 extends 」
+
+// &lt; extends-Pattern &gt;
+
+// 1. extends-Pattern =&gt; extends で「型引数」に「継承-Type」を指定する =&gt; 型引数に制約をかける！
+interface RobotamaType&lt;F, L extends string | number, R extends boolean | number &gt; {
+    firstName: F;       // string or number
+    lastName: L;        // string or number
+    robotamaFlag: R;    // boolean or number
+}
+
+// 2. Generics を具体化・実体化する！ =&gt; Generics-Instance(汎用パーツの実体化)
+const robotamaInstance: RobotamaType&lt;string, number, boolean&gt; = {
+    firstName: &#39;ロボ玉試作1号機&#39;,
+    lastName: 1,
+    robotamaFlag: true
+}</code></pre></div>
+
+<h2>「 = 」でGenericsの型引数に制約をかける</h2>
+
+<p>続いて「 = 」で「型引数」に入るTypeを指定する方法を見ていきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// Generics の型引数に制約をかける！
+
+// Generics =&gt; 汎用化・抽象化 =&gt; 汎用パーツ(Generics-Parts)にしている！
+
+// Generics の型引数に制約をかける方法は、2通りある！
+// 「 = 」または「 extends 」
+
+// &lt; 「 = 」Pattren &gt;
+
+// 1. 「 = 」Pattern =&gt; 「 = 」で「型引数」に入るTypeを指定する =&gt; 型引数に制約をかける！
+interface RobotamaType2&lt;F, L = string | number, R = boolean | number &gt; {
+    firstName: F;       // string or number
+    lastName: L;        // string or number
+    robotamaFlag: R;    // boolean or number
+}
+
+
+// 2. Generics を具体化・実体化する！ =&gt; Generics-Instance(汎用パーツの実体化)
+const robotamaInstance2: RobotamaType&lt;string, number, number&gt; = {
+    firstName: &#39;ロボ玉試作2号機&#39;,
+    lastName: 2,
+    robotamaFlag: 1
+}</code></pre></div>
+
+<h2>おまけ: より実践的な、Genericsの活用技</h2>
+
+<p>Literal-Union-Types で型に制約をかけることをよくすると思いますが、Genericsでももちろん使用できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; おまけ: より実践的な、Genericsの活用技 &gt;
+
+// 1. Literal-Union-Types を作成する！
+const specialSkills = [&#39;ロボ玉ビーム&#39;, &#39;ロボ玉バズーカ&#39;, &#39;ロボ玉サーベル&#39;] as const;
+
+type SpecialSkills = typeof specialSkills[number];
+
+
+// 2. Literal-Union-Types のみを受け付ける「型変数」を設定 & Generics-Type である「Robotama-Type」も継承している！
+interface SuperRobotamaParams&lt;S = SpecialSkills&gt; extends RobotamaType&lt;string, string, boolean&gt; {
+    power: number;
+    defense: number;
+    special: S;
+}
+
+// 3. special に設定できるのは、制約をかけている「SpecialSkills」(Literal-Union-Types)のみ！
+const superRobotama: SuperRobotamaParams = {
+    firstName: &#39;グンマー帝国のロボ・&#39;,
+    lastName: &#39;ロボ玉&#39;,
+    robotamaFlag: true,
+    power: 1000,
+    defense: 1000,
+    special: &#39;ロボ玉ビーム&#39; // 「SpecialSkills」のどれかに制約
+}
+
+// --------------------------------------------------------------------------------------
+
+// Robotama-Typeの定義
+interface RobotamaType&lt;F, L extends string | number, R extends boolean | number &gt; {
+    firstName: F;       // string or number
+    lastName: L;        // string or number
+    robotamaFlag: R;    // boolean or number
+}
+
+const robotamaInstance: RobotamaType&lt;string, number, boolean&gt; = {
+    firstName: &#39;ロボ玉試作1号機&#39;,
+    lastName: 1,
+    robotamaFlag: true
+}</code></pre></div>
+
+<h2>まとめ: Sample-Code-全文</h2>
+
+<p>最後に、今回紹介したCodeの全文を掲載しておきます。</p>
+
+<p>ぜひ活用してみてください！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// Generics の型引数に制約をかける！
+
+// Generics =&gt; 汎用化・抽象化 =&gt; 汎用パーツ(Generics-Parts)にしている！
+
+// Generics の型引数に制約をかける方法は、2通りある！
+// 「 = 」または「 extends 」
+
+
+// &lt; extends-Pattern &gt;
+
+// 1. extends-Pattern =&gt; extends で「型引数」に「継承-Type」を指定する =&gt; 型引数に制約をかける！
+interface RobotamaType&lt;F, L extends string | number, R extends boolean | number &gt; {
+    firstName: F;       // string or number
+    lastName: L;        // string or number
+    robotamaFlag: R;    // boolean or number
+}
+
+// 2. Generics を具体化・実体化する！ =&gt; Generics-Instance(汎用パーツの実体化)
+const robotamaInstance: RobotamaType&lt;string, number, boolean&gt; = {
+    firstName: &#39;ロボ玉試作1号機&#39;,
+    lastName: 1,
+    robotamaFlag: true
+}
+
+// --------------------------------------------------------------------------------------
+
+// &lt; 「 = 」Pattren &gt;
+
+// 1. 「 = 」Pattern =&gt; 「 = 」で「型引数」に入るTypeを指定する =&gt; 型引数に制約をかける！
+interface RobotamaType2&lt;F, L = string | number, R = boolean | number &gt; {
+    firstName: F;       // string or number
+    lastName: L;        // string or number
+    robotamaFlag: R;    // boolean or number
+}
+
+
+// 2. Generics を具体化・実体化する！ =&gt; Generics-Instance(汎用パーツの実体化)
+const robotamaInstance2: RobotamaType&lt;string, number, number&gt; = {
+    firstName: &#39;ロボ玉試作2号機&#39;,
+    lastName: 2,
+    robotamaFlag: 1
+}
+
+// --------------------------------------------------------------------------------------
+
+// &lt; おまけ: より実践的な、Genericsの活用技 &gt;
+
+// 1. Literal-Union-Types を作成する！
+const specialSkills = [&#39;ロボ玉ビーム&#39;, &#39;ロボ玉バズーカ&#39;, &#39;ロボ玉サーベル&#39;] as const;
+
+type SpecialSkills = typeof specialSkills[number];
+
+
+// 2. Literal-Union-Types のみを受け付ける「型変数」を設定 & Generics-Type である「Robotama-Type」も継承している！
+interface SuperRobotamaParams&lt;S = SpecialSkills&gt; extends RobotamaType&lt;string, string, boolean&gt; {
+    power: number;
+    defense: number;
+    special: S;
+}
+
+// 3. special に設定できるのは、制約をかけている「SpecialSkills」(Literal-Union-Types)のみ！
+
+const superRobotama: SuperRobotamaParams = {
+    firstName: &#39;グンマー帝国のロボ・&#39;,
+    lastName: &#39;ロボ玉&#39;,
+    robotamaFlag: true,
+    power: 1000,
+    defense: 1000,
+    special: &#39;ロボ玉ビーム&#39; // 「SpecialSkills」のどれかに制約
+}</code></pre></div>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

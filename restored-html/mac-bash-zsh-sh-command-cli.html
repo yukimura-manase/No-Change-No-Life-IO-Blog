@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macでbashかzshかを確認する方法と切り替える方法(sh, bash, zshとは？) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Macでbashかzshかを確認する方法と切り替える方法(sh, bash, zshとは？)</h1>
+<p class="post-meta">公開: 2023-05-04｜最終更新: 2023-05-04</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Macでbashかzshかを確認する方法と切り替える方法(sh, bash, zshとは？)についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">Macでbashかzshかを確認する方法と切り替える方法</h2>
+
+<h3 class="wp-block-heading">MacのShell確認をする： echo $SHELL</h3>
+
+<p><code>echo $SHELL</code>で、MacのShellを確認することができます。</p>
+
+<p>通常は、zsh か bash かのどちらかになります。</p>
+
+<p>ちなみに、<span class="keiko_blue">MacOS Catalina以降からデフォルトのシェルが<code>bash</code>から<code>zsh</code>に置き換えられました。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code># MacのShellの確認
+echo $SHELL
+
+# [ 実行結果 ]
+/bin/zsh</code></pre></div>
+
+<h3 class="wp-block-heading">変更可能なShellの確認： cat /etc/shells</h3>
+
+<p>次のコマンドで、お使いのMac環境で設定が可能なシェルの一覧を確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>cat /etc/shells
+# List of acceptable shells for chpass(1).
+# Ftpd will not allow users to connect who are not using
+# one of these shells.
+
+/bin/bash
+/bin/csh
+/bin/dash
+/bin/ksh
+/bin/sh
+/bin/tcsh
+/bin/zsh</code></pre></div>
+
+<h3 class="wp-block-heading">ターミナルで使用するデフォルトのShellを変更する</h3>
+
+<p>ターミナルで使用するデフォルトのShellを変更するには、次のような<code>chsh</code>コマンドを実行します。</p>
+
+<p>ちなみに<code>chsh</code>は、change shell の略です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>chsh -s /bin/zsh</code></pre></div>
+
+<p>上記コマンドを実行して、Shellを変更した後は、ターミナルを再起動します。</p>
+
+<h3 class="wp-block-heading">デフォルトのShellを変更しなくても、Shellと対話することはできる</h3>
+
+<p>先ほどのコマンドでは、デフォルトのShellを変更して、ターミナルでコマンドを動かすShellを固定で変えていますが、</p>
+
+<p>一時的にShellを使用したいだけなら、そのShellをコマンドで、呼び出すという手段もあります。</p>
+
+<p><code>zsh</code>がデフォルトShellのMacで、<code>bash</code>コマンドを実行すると、<code>bash</code>と対話モードになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>% bash
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+
+bash-3.2$ </code></pre></div>
+
+<p>ただ、上記に記載ある英文のとおり、Default の対話Shellは<code>zsh</code>になっているので、この<code>bash</code>との対話モードは一時的なものです。</p>
+
+<p>Default の対話Shellそのものを変更したい場合は、先述の<code>chsh</code>コマンドを使用します。</p>
+
+<p>ちなみに、<code>bash</code>との一時的な対話モードから抜けるには、<code>exit</code>コマンドで、抜けることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>bash-3.2$ exit
+exit</code></pre></div>
+
+<h2 class="wp-block-heading">【おまけ】そもそもShell(シェル)とは？</h2>
+
+<p>そもそもShell(シェル)とは、何でしょうか？</p>
+
+<p>そのことについて、最後にまとめていきます。</p>
+
+<p>次のShell(シェル)の説明が、わかりやすかったので引用します。</p>
+
+<blockquote class="wp-block-quote"><p>そもそものところでシェル(Shell)とは、殻のことです。</p>
+
+<p>OSとアプリケーションの間に立ってユーザからの要求をシステムに伝えるためのユーザインターフェースで、</p>
+
+<p>要は<span class="keiko_blue">コマンドを入力することで動くプログラムのことをシェル</span>といいます。</p>
+
+<p>人間がOSのカーネル（核）を直接いじって致命的なエラーを出さないように、</p>
+
+<p><span class="keiko_blue">貝の殻のように『OSを包み込んで守る』という役割からシェルと呼ばれている</span>みたいです。</p>
+
+<p>ちなみに、よく聞く『シェルスクリプト』とは<em><strong>シェルが解釈できるコマンドを並べたファイルのこと</strong></em>を言い、</p>
+
+<p>シェルとは別物なのでシェルスクリプトを省略してシェルと呼ばないように注意が必要です！</p>
+<cite>引用元:  <a href="https://mykii.blog/what-is-shell-bash-and-zsh/">シェルってなに？bashとzsh、自分のMacはどっちを使ってるの？</a></cite></blockquote>
+
+<p>つまり、人間がOSのカーネル（核）を直接いじって致命的なエラーを出さないように仲介して、動作するプログラムであり、</p>
+
+<p>コマンドをOSのカーネル（核）に伝えるプログラムだと言えます。</p>
+
+<h3 class="wp-block-heading">sh, bash, zshとは？</h3>
+
+<p>Shell(シェル)にも、さまざまな種類がありますが、Macでよく登場するのは、<code>sh</code>, <code>bash</code>, <code>zsh</code> などだと思います。</p>
+
+<p><code>sh</code>, <code>bash</code>, <code>zsh</code>の関係性についてまとめると、次のとおりです。</p>
+
+<ol><li>sh: オリジナルのUnixシェルで、一番古いShellです。<ul><li>1970年代にSteven Bourne氏によって開発されたため、Bourne Shellとも呼ばれます。</li>
+</ul>
+</li>
+
+<li>bash: shに拡張機能を追加した、一番有名なShellです。<ul><li>Linuxなど多くのオペレーティングシステムでデフォルトのShellとして採用されています。</li>
+
+<li>機能が多く移植性に優れています。</li>
+</ul>
+</li>
+
+<li>zsh: z(ゼット) Shell とも呼ばれ、bashから派生したシェルです。<ul><li>bashよりも多くの機能と拡張機能を持ち、カスタマイズ性が高く、シンタックスハイライトなどの機能が備わっています</li>
+
+<li>MacOS Catalina以降からデフォルトのシェルが<code>bash</code>から<code>zsh</code>に置き換えられました。</li>
+</ul>
+</li>
+</ol>
+
+<p>基本的に、今現在のShellでは、<code>bash</code>や<code>zsh</code>などの<code>sh</code>の後継シェルが広く使われています。</p>
+
+<p>また、<code>sh</code>と<code>bash</code>は同じコマンドとして扱われる場合があるものの、</p>
+
+<p><code>bash</code>の方が機能が多く移植性に優れているため、現在のLinux環境でシェルスクリプトを作成する場合は<code>bash</code>や<code>zsh</code>が推奨されます。</p>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://hirooooo-lab.com/development/change-mac-shell/">Macのターミナル(シェル)でbashやzsh を切り替える方法</a></li>
+
+<li><a href="https://mykii.blog/what-is-shell-bash-and-zsh/">シェルってなに？bashとzsh、自分のMacはどっちを使ってるの？</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Apache】Apache(Webサーバー)でスマホ判定をして、スマホ専用ページにリダイレクトさせる方法 | .htaccess | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Apache】Apache(Webサーバー)でスマホ判定をして、スマホ専用ページにリダイレクトさせる方法 | .htaccess</h1>
+<p class="post-meta">公開: 2022-10-27｜最終更新: 2022-11-26</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Apache(Webサーバー)でスマホ判定をして、スマホ専用ページにリダイレクトさせる方法を解説していきます。</p>
+
+<h2>Apache(Webサーバー)でスマホ判定をしてスマートフォン専用のWebページに移動</h2>
+
+<p>まずは、完成形の設定を観てみましょう。</p>
+
+<p>それぞれの意味は、別途解説します。</p>
+
+<p>次のSampleでは、Apacheでスマホの場合だけ判定して、スマホ専用の Members Only Page に案内しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file=".htaccess" data-lang="Bash"><code>&lt;IfModule mod_rewrite.c&gt;
+	RewriteEngine on
+	RewriteBase /
+
+  ### ここから、スマホ判定 & スマホ専用ページ移動の処理
+  RewriteCond %{HTTP_USER_AGENT} (iPhone|Android.*Mobile) [NC]
+  RewriteCond %{QUERY_STRING} !mode=pc
+  RewriteRule ^members-only-page$ /members-contents/members-top/members-only-smart-phone/ [R,L]
+  ### ここまでが、スマホ判定 & スマホ専用ページ移動の処理
+
+&lt;/IfModule&gt;</code></pre></div>
+
+<h3>HTTP_USER_AGENTを使って、スマホ判定をする</h3>
+
+<p><strong>RewriteCond</strong>を使うことで、<strong>RewriteRule</strong>による「URL書き換え」処理を実行する条件を指定できます。</p>
+
+<p><strong><strong>RewriteCond</strong></strong>の基本構文は、次のとおりです。</p>
+
+<p><strong>RewriteCond %{変数名} (一致パターン) [フラグ]</strong></p>
+
+<p>今回は、変数名に<strong>「HTTP_USER_AGENT」</strong>を指定しており、この変数にはアクセス端末のユーザエージェント名が入ってきます。</p>
+
+<p>一致パターンでは<span class="keiko_red">「iPhone」または「Android + Mobile」という文字列が存在する場合という意味の正規表現</span>(パターン)にしています。</p>
+
+<p>フラグでは、<strong>[NC] フラグ</strong>を使い「大文字・小文字を区別しない」ようにしています。</p>
+
+<p><strong>[NC] フラグ</strong>によって、一致パターンに「Android」と書いておけば、</p>
+
+<p>実際にユーザエージェント名に含まれる文字列が「android」でも「ANDROID」でも同じだとみなされます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file=".htaccess" data-lang="Bash"><code>#『「iPhone」または「Android + Mobile」という文字列が存在する場合』という条件指定
+# [NC] フラグで「大文字・小文字を区別しない」
+RewriteCond %{HTTP_USER_AGENT} (iPhone|Android.*Mobile) [NC]</code></pre></div>
+
+<h3>スマホ側でPCモード(PC版サイト)を選択しているかどうかを確認</h3>
+
+<p>こちらは、<strong><strong>RewriteCond</strong></strong>を使って、<span class="keiko_blue">URLの末尾に「?mode=pc」という文字列</span>が付加されていない場合だけを対象にしています。</p>
+
+<p>この<strong>「?mode=pc」</strong>というQueryParamaterは、スマホ側でPCモード(PC版サイト)を選択している際に付与されるものです。</p>
+
+<p>PC版サイトを閲覧するモードにしている場合は、それを邪魔する必要はないですから条件を入れて除外しておきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file=".htaccess" data-lang="Bash"><code># URLの末尾に「?mode=pc」という文字列が付加されていない場合だけを対象にする
+RewriteCond %{QUERY_STRING} !mode=pc</code></pre></div>
+
+<h3>RewriteRuleでPC版のWebページURLをスマホ版のWebページURLに書き換える</h3>
+
+<p>先述した<strong>RewriteCond</strong>を使うことで、対象を絞り込んだら最終的に<strong>RewriteRule</strong>で「URL書き換え」処理を実行していきます。</p>
+
+<p><strong>RewriteRule</strong>を使うことで、指定した<strong>正規表現にマッチしたURLを書き換え</strong>られます。</p>
+
+<p><strong>RewriteRule</strong>の基本構文は、次のとおりです。</p>
+
+<p><strong>RewriteRule (一致パターン) (置換先) [フラグ]</strong></p>
+
+<p>一致パターンには「.htaccess」ファイルのある場所(ディレクトリ)からの相対パスで対象を指定します。</p>
+
+<p>この<span class="keiko_blue">一致パターンでは、正規表現を使用して、書き換える対象を判定する</span>ようにします。</p>
+
+<p>置換先には、相対パス(＝ファイル名などで始まる記述方法)でも、</p>
+
+<p>絶対パス(＝「/」記号で始まる記述方法)でも、絶対URI(＝「https://」などで始まる記述方法)でも書くことができます。</p>
+
+<p>フラグには、[R,L] を指定しています。</p>
+
+<p><span class="keiko_blue">「R」は「リダイレクトする」という意味で、URLを書き換えてページ移動させる</span>ので必須です。</p>
+
+<p><span class="keiko_red">「L」は書き換え規則の最終行である</span>ことを示しており、これ以降のRewriteRuleは無視されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file=".htaccess" data-lang="Bash"><code># RewiteCondの条件を満たす時、[ members-only-page ] のURLの部分を
+# [ /members-contents/members-top/members-only-smart-phone/ ] に書き換えて、リダイレクトする
+RewriteRule ^members-only-page$ /members-contents/members-top/members-only-smart-phone/ [R,L]</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Apache関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844333399&amp;linkId=2f19d5079a9a7b28e5a29c8a1b51ce76"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297100703&amp;linkId=87e04f787822f86c4102aeea180fc0bd"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B01AXQNTJE&amp;linkId=7d4825988f6ad1a1bdee6409188c364b"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B00BIRRRW8&amp;linkId=c433112ebf036aa3cd4939fa16750c01"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797388811&amp;linkId=4935f6ccace907fe76e2d2121d1f68b9"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://allabout.co.jp/gm/gc/386483/3/">PC版とスマートフォン版サイトを自動で切り替える方法(3ページ目)</a></li>
+
+<li><a href="https://www.rintemablog.com/divide-htaccess-pc-sp/">[.htaccess] PC用とスマホ用で振り分けをする</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

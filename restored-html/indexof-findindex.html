@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】indexOf()とfindIndex()の違いは？ | 配列のindex検索 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】indexOf()とfindIndex()の違いは？ | 配列のindex検索</h1>
+<p class="post-meta">公開: 2022-07-17｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptの配列-MethodであるindexOf()とfindIndex()の違いについて解説して行きます。</p>
+
+<p>前回、indexOf() と lastIndexOf() の違いについて解説しました。</p>
+
+<p>興味がある方は、ぜひこちらもCheckしてみてください！</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./indexof-lastindexof.html
+</div><figcaption>【 indexOf() と lastIndexOf() の違い 】</figcaption></figure>
+
+<h2>indexOf() と findIndexOf() の違いと使い分け方</h2>
+
+<p>まずはindexOfメソッドとfindIndexOf()の違いについてみて行きましょう。</p>
+
+<blockquote class="wp-block-quote"><p>主な違いはこれらの関数のパラメータです。</p><p>Array.prototype.indexOf() は最初のパラメータとして値を期待します。</p><p>これは、 プリミティブ型 （string、number、またはbooleanなど）の配列でインデックスを見つけるのに適しています。</p><p>Array.prototype.findIndex() は最初のパラメータとしてコールバックを期待します。</p><p>非プリミティブ型（オブジェクトなど）の配列のインデックスが必要な場合、</p><p>または検索条件が単なる値よりも複雑な場合は、これを使用してください。</p><cite>引用元： <a href="https://www.web-dev-qa-db-ja.com/ja/javascript/indexof%E3%81%A8%E9%85%8D%E5%88%97%E3%81%AEfindindex%E9%96%A2%E6%95%B0%E3%81%AE%E9%81%95%E3%81%84/828705753/">indexOfと配列のfindIndex関数の違い</a></cite></blockquote>
+
+<p>上記の引用にある通り、<span class="keiko_blue">2つのよく似たメソッドの違いは、「引数」(Parameter)</span>でした。</p>
+
+<p><span class="keiko_red">Array.prototype.indexOf() のParameter(引数)はプリミティブ型(Primitive-Type)の値</span>であるのに対して、</p>
+
+<p><span class="keiko_blue">Array.prototype.findIndex() のParameter(引数)はCallBackFunction(コールバック関数)</span>になります。</p>
+
+<p>また、この引用元にはこの2つの関数の使い分けのポイントも示してくれています。</p>
+
+<p><span class="keiko_blue">単純なPrimitive型のデータではなく「</span><span class="keiko_blue">O</span><span class="keiko_blue">b</span><span class="keiko_blue">j</span><span class="keiko_blue">e</span><span class="keiko_blue">c</span><span class="keiko_blue">t</span><span class="keiko_blue">の配列」</span><span class="keiko_blue">や「多次元配列」などの構造になっている配列である場合は、CallBackFunction内で条件文を作成して検索処理ができるfindIndexメソッド</span>の方が適しています。</p>
+
+<p>それでは、次にそれぞれのメソッドを細かくみて行きましょう。</p>
+
+<h2>Array.prototype.indexOf() の解説</h2>
+
+<p><span class="keiko_red">indexOfは、引数の値で配列内を検索して「最初」に発見した要素のindex番号を返してくれるメソッド</span>です。</p>
+
+<blockquote class="wp-block-quote"><p>indexOf() メソッドは引数に与えられた内容と同じ内容を持つ最初の配列要素の添字を返します。</p><p>存在しない場合は -1 を返します。</p><cite>引用元：&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf" target="_blank" rel="noreferrer noopener">MDN: Array.prototype.indexOf()</a></cite></blockquote>
+
+<p>MDNを元に、indexOfメソッドの基本的な機能をまとめると次のようなものになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.indexOf() – 基本的な使い方</span><pre><code>構文: array.indexOf(searchElement, fromIndex);
+
+引数: searchElement, fromIndex(省略可)
+1. searchElement: 検索する配列要素
+2. fromIndex: 検索を始める位置 => 「どの位置から検索するのか？」 = 「Start-Index」の指定
+
+実行結果(返り値): 見つかった「最初」の配列要素のindex番号を返す。見つからなかった場合は -1 を返す。</code></pre></div>
+
+<p>ポイントは、<span class="keiko_red">検索して見つかった「最初」のTargetのindex番号を返してくれる点</span>と、</p>
+
+<p><span class="keiko_blue">第二引数のindexは「どの位置から検索するのか？」と言う「検索を始める位置」(Start-Index)である</span>という点の2点です。</p>
+
+<p>それでは、実際にCodeで確認して行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; indexOf Sample-Code &gt;
+
+// 1. ロボ玉が、3匹います。
+const robotamaArray = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 2. indexOfは、引数の値で配列内を検索して「最初」に発見した要素のindex番号を返す！
+const foundFirstIndex = robotamaArray.indexOf(&#39;ロボ玉&#39;);
+console.log({foundFirstIndex});
+// {foundFirstIndex: 0}
+
+// 3. 第二引数にindex番号を指定すると「その位置から検索」して「最初」に見つけた要素のindex番号を返す！
+const foundFirstIndexFrom1 = robotamaArray.indexOf(&#39;ロボ玉&#39;, 1);
+console.log({foundFirstIndexFrom1});
+// {foundFirstIndexFrom1: 2}</code></pre></div>
+
+<h2>Array.prototype.findIndex() の解説</h2>
+
+<p><span class="keiko_red">findIndexは、引数のCallBackFunction(コールバック関数)内の条件文でtrueになる「最初」の要素のindex番号を返してくれるメソッド</span>です。</p>
+
+<blockquote class="wp-block-quote"><p>findIndex() メソッドは、配列内の指定されたテスト関数に合格する最初の要素の位置を返します。</p><p>テスト関数に合格する要素がない場合を含め、それ以外の場合は -1 を返します。</p><cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex">MDN: Array.prototype.findIndex()</a></cite></blockquote>
+
+<p>MDNを元に、findIndexメソッドの基本的な機能をまとめると次のようなものになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.findIndex() – 基本的な使い方</span><pre><code>構文: array.findIndex( (element, index, array)=> { 条件文 } );
+
+引数: element, index(省略可), array(省略可)
+1. element: 配列内で現在処理されている要素
+2. index: 配列内で現在処理されている要素の位置
+3. array: findIndex() を呼び出した元の配列
+
+実行結果(返り値): 最初にテストに合格した配列の要素の位置を返す。それ以外の場合は -1 を返す。</code></pre></div>
+
+<p>ポイントは、<span class="keiko_red">CallBackFunction</span><span class="keiko_red">(コールバック関数)</span><span class="keiko_red">内のテスト(条件文)に「最初」の合格したTargetのindex番号を返してくれる点</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; findIndex Sample-Code &gt;
+
+const robotamaData = [
+    {name:&#39;ロボ玉試作0号機&#39;, power:1000,defense:1000,speed:1000, special:&#39;ロボ玉ダガー&#39;},
+    {name:&#39;ロボ玉試作1号機&#39;, power:2000,defense:2000,speed:3000, special:&#39;ロボ玉ビーム&#39;},
+    {name:&#39;ロボ玉試作2号機&#39;, power:3000,defense:3000,speed:1000, special:&#39;ロボ玉バズーカー&#39;},
+    {name:&#39;ロボ玉試作3号機&#39;, power:3000,defense:3000,speed:3000, special:&#39;ロボ玉ジャスティス！！&#39;}
+];
+
+// 1. findIndex() の引数は「 CallBackFunc 」
+// =&gt; CallBackFunc内で、条件文を記述して検索をする！
+const findIndex = robotamaData.findIndex( robotama =&gt; robotama.name === &#39;ロボ玉試作1号機&#39;);
+
+console.log({findIndex});
+// {findIndex: 1}
+
+robotamaData.splice(findIndex, 1);
+
+console.log({robotamaData});
+
+// [ 出力結果 ]
+// robotamaData: Array(3)
+    // 0: {name: &#39;ロボ玉試作0号機&#39;, power: 1000, defense: 1000, speed: 1000, special: &#39;ロボ玉ダガー&#39;}
+    // 1: {name: &#39;ロボ玉試作2号機&#39;, power: 3000, defense: 3000, speed: 1000, special: &#39;ロボ玉バズーカー&#39;}
+    // 2: {name: &#39;ロボ玉試作3号機&#39;, power: 3000, defense: 3000, speed: 3000, special: &#39;ロボ玉ジャスティス！！&#39;}
+    // length: 3</code></pre></div>
+
+<h2>まとめ</h2>
+
+<ol><li>indexOf() と findIndex() の違いは、Parameter(引数)</li><li>Parameterが違うから、できることも違う！</li><li>Array.prototype.indexOf() のParameter(引数)はプリミティブ型(Primitive-Type)の値</li><li>Array.prototype.findIndex() のParameter(引数)はCallBackFunction(コールバック関数)</li><li>複雑な構造の配列(Objectの配列など)の検索をしたい場合は、findIndex() が適している。</li></ol>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex">MDN: Array.prototype.findIndex()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf">MDN: Array.prototype.indexOf()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf">MDN: Array.prototype.lastIndexOf()</a></li><li><a href="https://daikiscabin.com/257/#:~:text=indexOf()%20%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AF%E3%80%81%E5%91%BC%E3%81%B3%E5%87%BA%E3%81%99,%E3%81%AF%20%2D1%20%E3%82%92%E8%BF%94%E3%81%97%E3%81%BE%E3%81%99%E3%80%82&amp;text=findIndex()%20%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89%E3%81%AF%E3%80%81%E9%85%8D%E5%88%97,%E3%81%AE%E4%BD%8D%E7%BD%AE%E3%82%92%E8%BF%94%E3%81%97%E3%81%BE%E3%81%99%E3%80%82">【GAS JavaScript】findIndexとindexOfの使い分け【配列の検索】</a></li><li><a href="https://www.web-dev-qa-db-ja.com/ja/javascript/indexof%E3%81%A8%E9%85%8D%E5%88%97%E3%81%AEfindindex%E9%96%A2%E6%95%B0%E3%81%AE%E9%81%95%E3%81%84/828705753/">indexOfと配列のfindIndex関数の違い</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

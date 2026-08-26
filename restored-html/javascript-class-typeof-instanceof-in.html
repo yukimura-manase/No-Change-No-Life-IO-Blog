@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで属するクラス名を取得する・データ型を調べる方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで属するクラス名を取得する・データ型を調べる方法</h1>
+<p class="post-meta">公開: 2023-04-04｜最終更新: 2023-04-04</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで属するクラス名を取得する・データ型を調べる方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptで属するクラス名を取得する・データ型を調べる方法</h2>
+
+<h3 class="wp-block-heading">JavaScriptでDataのクラス名(Prototype)を取得する：constructor.name</h3>
+
+<p><code>targetData.constructor.name</code> でDataのクラス名(Prototype)を取得することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const hakuotu = &#39;白桃さん&#39;;
+console.log(&#39;hakuotu-Class&#39;, hakuotu.constructor.name);
+// hakuotu-Class String
+
+const myCar = { make: &#39;Nissan&#39;, model: &#39;DAYZ&#39;, year: 2018 };
+console.log(&#39;myCar-Class&#39;, myCar.constructor.name);
+// myCar-Class Object
+
+class Roborovski {
+  constructor(name) {
+    this.name = name;
+  };
+  sayHi() {
+      console.log(`My name is ${this.name}`);
+  };
+};
+const robotama = new Roborovski(&quot;ロボ玉&quot;);
+console.log(&#39;robotama-Class&#39;, robotama.constructor.name);
+// robotama-Class Roborovski</code></pre></div>
+
+<h3 class="wp-block-heading">Objectが特定のClassに属しているかどうかを確認する：instanceof演算子</h3>
+
+<p><code>instanceof</code>演算子を使用することで、<code>Object</code>が特定の<code>Class</code>に属しているかどうかを確認することができます。</p>
+
+<p>また、継承元の親<code>Class</code>も判定することができます。</p>
+
+<p>注意点とすると、<code>Object</code>に対して属する<code>Class</code>判定をする演算子なので、PrimitiveTypeには使えないことです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. instanceof-演算子: instanceof 演算子でObjectが特定のClassに属しているかどうかを確認することができます。
+// また継承も考慮されます。
+
+// 構文: 「 Object instanceof Class 」
+// 実行結果(返り値): true/false
+
+const object = {
+    apple: &#39;りんご&#39;,
+    apple_panchi: &#39;りんごパンチ&#39;    
+};
+console.log(object instanceof Object); // true
+
+// Array-Classは、Object-Class(親Class)でもある。
+const array = [1, 2, 3];
+console.log(array instanceof Array); // true
+console.log(array instanceof Object); // true
+
+// Primitive-Typeは、判定できない。
+const boolean = true;
+console.log(boolean instanceof Boolean); // false
+console.log(boolean instanceof Object); // false
+
+function Car(make, model, year){
+    this.make = make;
+    this.model = model;
+    this.year = year;
+};
+
+const auto = new Car(&#39;Honda&#39;, &#39;Accord&#39;, 1998);
+
+console.log(auto instanceof Car); // true
+
+// Car-Classは、Object-Class(親Class)でもある。
+console.log(auto instanceof Object); // true</code></pre></div>
+
+<h3 class="wp-block-heading">データ型の判定・識別に使用する：typeof演算子</h3>
+
+<p>JavaScriptのtypeof演算子では<code>typeof 値</code> の形で、型の判定ができます。</p>
+
+<p>typeof演算子の実行結果は、型の<code>String</code>表記になります。</p>
+
+<p>なので、typeof演算子で型の判定をするときは、実行結果が型の<code>String</code>表記であることから文字列で判定することに注意してください。</p>
+
+<p>また<code>null</code>だけはtypeof演算子での型判定が特殊で<code>object</code>として判定されるので要注意です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; typeof-演算子: 型のCheck &gt;
+
+// 1. typeof-演算子(JavaScript): 「 typeof 値 」で型の判定ができる。
+// null だけ特殊な判定なので要注意！
+
+console.log(typeof &#39;&#39;); // string
+console.log(typeof true); // boolean
+console.log(typeof 12); // number
+
+console.log(typeof [&#39;apple&#39;, &#39;grape&#39;, &#39;orange&#39;]); // object
+console.log(typeof {apple: &#39;りんご&#39;, grape: &#39;ぶどう&#39;, orange: &#39;オレンジ&#39;}); // object
+
+console.log(typeof function momoChan (){ console.log(&#39;Myao&#39;) }); // function
+
+const Arrow = ()=&gt; { console.log(&#39;アロー関数&#39;) };
+console.log(typeof Arrow); // function
+
+console.log(typeof Symbol(&#39;ももちゃん&#39;)); // symbol
+console.log(typeof BigInt(123456789012345)); // bigint
+
+console.log(typeof undefined); // undefined
+console.log(typeof null); // object
+// nullは、typeof-演算子の判定が、objectなので要注意です！
+
+// 2. typeof-演算子で型の判定をするときは、文字列であることに注意！
+const robotama = &#39;ロボ玉&#39;;
+if (typeof robotama === &#39;string&#39;) console.log(&#39;文字列です&#39;);
+
+if (typeof Arrow === &#39;function&#39;) console.log(&#39;関数です&#39;);
+
+if (typeof null === &#39;object&#39;) console.log(&#39;nullは歴史的な経緯でObject扱いです&#39;);</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

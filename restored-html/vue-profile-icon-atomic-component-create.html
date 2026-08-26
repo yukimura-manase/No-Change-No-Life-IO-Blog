@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VueでProfileBar の Atomic Componentを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">VueでProfileBar の Atomic Componentを作成する方法</h1>
+<p class="post-meta">公開: 2023-06-03｜最終更新: 2023-06-03</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、VueでProfileBarの Atomic Componentを作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">VueでProfileBarの Atomic Componentを作成する方法</h2>
+
+<h3 class="wp-block-heading" id="i-1">ProfileBar・Component の要件定義</h3>
+
+<p>今回、作成するProfileBar・Component の要件定義をまとめると、次のとおりです。</p>
+
+<ol><li>Propsで、UserIcon, UserName, mailAddress を表示できる。</li>
+
+<li>UserIconが、Setされていない場合は、SVGで、No_Image_User_Iconを表示する。</li>
+
+<li>UserIconをFileInputによって、Upload(DomにSet)できる。</li>
+</ol>
+
+<h3 class="wp-block-heading">ProfileBar・Component の SampleCodeと実行イメージ</h3>
+
+<p>今回作成した、ProfileBar・Componentでは、ImageIconをSetする前は、次のような表示になります。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/06/No_Image.png" alt="" class="wp-image-2933" width="324" height="97"/></figure>
+
+<p>また、ImageIconを選択して、setすると次のような表示になります。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/06/Image_Set.png" alt="" class="wp-image-2934" width="321" height="95"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="ProfileBar.vue" data-lang="HTML"><code>&lt;template&gt;
+  &lt;div class=&quot;profile_banner_wrapper&quot;&gt;
+    &lt;!-- Icon_Uploader --&gt;
+    &lt;div&gt;
+      &lt;label for=&quot;user_profile_icon&quot;&gt;
+        &lt;div&gt;
+          &lt;!-- User_Set_Icon --&gt;
+          &lt;img
+            v-if=&quot;isSetIcon&quot;
+            :src=&quot;iconPath&quot;
+            alt=&quot;User Profile Icon&quot;
+            class=&quot;set_user_icon&quot;
+          /&gt;
+          &lt;!-- User_No_Set_Icon --&gt;
+          &lt;img
+            v-else
+            src=&quot;~/assets/image/icon/icon_user.svg&quot;
+            alt=&quot;User Profile Icon&quot;
+            class=&quot;user_icon_img&quot;
+          /&gt;
+          &lt;!-- Camera_Icon --&gt;
+          &lt;div class=&quot;camera_icon_block&quot;&gt;
+            &lt;img
+              src=&quot;~/assets/image/icon/icon_camera.svg&quot;
+              alt=&quot;Camera Icon&quot;
+              class=&quot;camera_icon_img&quot;
+            /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;!-- File_Input --&gt;
+        &lt;input
+          type=&quot;file&quot;
+          id=&quot;user_profile_icon&quot;
+          class=&quot;icon_upload&quot;
+          accept=&quot;image/*&quot;
+          @change=&quot;handleFileChange&quot;
+          ref=&quot;user_icon&quot;
+        /&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+    &lt;!-- UserName & MailAddress --&gt;
+    &lt;div class=&quot;user_profile_info_block&quot;&gt;
+      &lt;div v-text=&quot;userName&quot;&gt;&lt;/div&gt;
+      &lt;div v-text=&quot;mailAddress&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;script&gt;
+export default {
+  name: &quot;ProfileBar&quot;,
+  components: {},
+  props: {
+    userIcon: {
+      type: String,
+      default: &quot;&quot;,
+    },
+    userName: {
+      type: String,
+      default: &quot;&quot;,
+      required: true,
+    },
+    mailAddress: {
+      type: String,
+      default: &quot;&quot;,
+      required: true,
+    },
+  },
+  data() {
+    return {
+      iconPath: this.userIcon,
+    };
+  },
+  computed: {
+    // Icon_Image_Set_Flag
+    isSetIcon() {
+      if (this.iconPath === &quot;&quot;) return false;
+      else return true;
+    },
+  },
+  methods: {
+    handleFileChange(event) {
+      const file = event.target.files[0];
+      // File情報から、Blob_Path_Create
+      this.iconPath = URL.createObjectURL(file);
+    },
+  },
+};
+&lt;/script&gt;
+&lt;style scoped&gt;
+/* Default_FileInput_Style_None */
+input[type=&quot;file&quot;] {
+  display: none;
+}
+/* Component_Wrapper */
+.profile_banner_wrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 25px;
+}
+/* Setされている User_Icon */
+.set_user_icon {
+  object-fit: cover;
+  width: 62px;
+  height: 62px;
+  border-radius: 31px;
+}
+/* User_Icon_Image */
+.user_icon_img {
+  width: 70px;
+  height: 70px;
+}
+.user_icon_img:hover,
+.set_user_icon:hover {
+  cursor: pointer;
+  color: rgb(189, 189, 189);
+}
+/* Camera_Icon_Block */
+.camera_icon_block {
+  position: relative;
+  top: -23px;
+  left: 45px;
+  width: 25px;
+  height: 25px;
+  border-radius: 12px;
+  text-align: center;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+/* Camera_Icon_Image */
+.camera_icon_img {
+  cursor: pointer;
+  position: relative;
+  top: 4px;
+  left: 3.5px;
+}
+/* UserName_MailAddress_Block */
+.user_profile_info_block {
+  color: gray;
+  margin-bottom: 20px;
+}
+&lt;/style&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">実装ポイント①： FileInputの処理のために、$refs or $eventを利用する</h3>
+
+<p>Vueでは、FileInputの処理のためには、<code>$refs</code> or <code>$event</code>を利用する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// $refs or $event　から File情報を取得する
+
+// 1. Event情報から、file情報を取得する
+const file = event.target.files[0]
+
+// 2. $refs で、Vue_DOM 上の user_icon (id名) から file情報を取得する
+console.log(this.$refs.user_icon.files[0])</code></pre></div>
+
+<h3 class="wp-block-heading">実装ポイント②： URL.createObjectURL(file) で、ファイルの一時的なURLを作成する</h3>
+
+<p>今回は、FileInputで選択されてSetされた<span class="keiko_blue">image画像をプレビュー表示するので、ファイルの表示URLを作成する</span>必要があります。</p>
+
+<p>そんなプレビュー機能を実装する際に役に立つのが、<code>URL.createObjectURL(file)</code> です。</p>
+
+<p><code>createObjectURL</code>を使用すると、ブラウザ上でファイルの一時的なURLを生成することができます。</p>
+
+<p>これにより、画像や動画などのメディアファイルをプレビューとして表示できます。</p>
+
+<p>また、<code>createObjectURL</code>を使用すると、ブラウザ上で一時的なURLを生成するため、</p>
+
+<p>ファイルの実際のパスや内容を直接公開することがありません。</p>
+
+<p>これにより、ユーザーのプライバシーやセキュリティが向上します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// File情報から、Blob_Path_Create
+this.iconPath = URL.createObjectURL(file);</code></pre></div>
+
+<h3 class="wp-block-heading">SVGのアイコン素材について</h3>
+
+<p>SVGのアイコン素材については、以前の記事で取得する方法などを紹介しています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./svg-data-list-css-web-design.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./web-svg-file-image-check.html
+</div></figure>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】最後までスクロールが必要な利用規約と同意・登録機能を実装する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】最後までスクロールが必要な利用規約と同意・登録機能を実装する</h1>
+<p class="post-meta">公開: 2022-09-07｜最終更新: 2022-09-07</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで最後までスクロールが必要な利用規約と同意・登録機能を実装する方法について解説します。</p>
+
+<h2>最後までスクロールが必要な利用規約と同意・登録機能の要件と実装ロジック</h2>
+
+<p>最後までスクロールが必要な利用規約と同意するのチェックボックスは、よく見ますね。</p>
+
+<p>今回は、それを実装していきます。</p>
+
+<p>要件定義と実装ロジックは次のとおりです。</p>
+
+<h3>要件定義</h3>
+
+<ol><li>最後までスクロールをしたら同意するにCheckができるようになる。</li><li>同意するにCheckがついていないと登録ボタンは押せない。</li></ol>
+
+<h3>実装ロジック</h3>
+
+<ol><li>最後までスクロールをしたら「同意するCheckBox」のdisabledをfalseにする。</li><li>「同意するCheckBox」にCheckedになったら「登録するボタン」のdisabledをfalseにする。</li><li>スクロールBoxを最後までScrollしたかの判定は、scrollHeight, clientHeight, scrollTopの計算で実施する。</li></ol>
+
+<p><span class="keiko_red">スクロールBoxを最後までScrollしたかの判定は、scrollHeight, clientHeight, scrollTopの計算で実施する。</span></p>
+
+<p>に関しては、別途、解説します。</p>
+
+<h2>SampleCode全文とHTML実行イメージ</h2>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Scroll-All-Image-1024x582.jpg" alt="" class="wp-image-978"/><figcaption>【 最後までスクロールが必要な利用規約と同意・登録機能を実装する 】<br></figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Scroll-Box-Test🔥&lt;/title&gt;
+    &lt;style&gt;
+        #privacy-policy {
+            height: 300px;
+            border: 1px solid;
+            overflow-y: scroll;
+        }
+        #policy-checkbox {
+            margin: 20px 20px 20px 40px;
+            transform: scale(2);
+        }
+        .policy-accept{
+            font-size: 20px;
+        }
+        #register{
+            margin: 10px;
+            width: 300px;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #68779a;
+            background: white;
+            cursor: pointer;
+        }
+        #register:hover{
+            background: #136bca;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Scroll-Box の Testをするロボ玉🔥&lt;/h1&gt;
+
+    &lt;h2&gt;最後までスクロールが必要な利用規約と同意するを実装する&lt;/h2&gt;
+
+    &lt;h2&gt;最後までスクロールされたかを判定する&lt;/h2&gt;
+
+    &lt;p&gt;判定方法&lt;/p&gt;
+
+    &lt;p&gt;clientHeight + scrollTop = scrollHeight&lt;/p&gt;
+
+    &lt;p&gt;onscroll でスクロールした時のイベント情報を取得できます&lt;/p&gt;
+
+    &lt;div id=&quot;privacy-policy&quot;&gt;
+        &lt;h2&gt;&lt;b&gt;プライバシーポリシー&lt;/b&gt;&lt;/h2&gt;
+
+        &lt;h3&gt;&lt;b&gt;1. 個人情報の利用目的&lt;/b&gt;&lt;/h3&gt;
+        &lt;p&gt;当ブログでは、お問い合わせや記事へのコメントの際、名前やメールアドレス等の個人情報を入力いただく場合がございます。&lt;/p&gt;
+        &lt;p&gt;取得した個人情報は、お問い合わせに対する回答や必要な情報を電子メールなどをでご連絡する場合に利用させていただくものであり、これらの目的以外では利用いたしません。&lt;/p&gt;
+
+        &lt;h3&gt;&lt;b&gt;2. アクセス解析ツールについて&lt;/b&gt;&lt;/h3&gt;
+        &lt;p&gt;当ブログでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。&lt;/p&gt;
+        &lt;p&gt;このGoogleアナリティクスはトラフィックデータの収集のためにクッキー（Cookie）を使用しております。&lt;/p&gt;
+        &lt;p&gt;トラフィックデータは匿名で収集されており、個人を特定するものではありません。&lt;/p&gt;
+
+        &lt;h3&gt;&lt;b&gt;3. 免責事項&lt;/b&gt;&lt;/h3&gt;
+        &lt;p&gt;当ブログからのリンクやバナーなどで移動したサイトで提供される情報、サービス等について一切の責任を負いません。&lt;/p&gt;
+        &lt;p&gt;また当ブログのコンテンツ・情報について、できる限り正確な情報を提供するように努めておりますが、正確性や安全性を保証するものではありません。情報が古くなっていることもございます。&lt;/p&gt;
+        &lt;p&gt;当サイトに掲載された内容によって生じた損害等の一切の責任を負いかねますのでご了承ください。&lt;/p&gt;
+
+        &lt;h3&gt;&lt;b&gt;4. 著作権について&lt;/b&gt;&lt;/h3&gt;
+        &lt;p&gt;当ブログで掲載している文章や画像などにつきましては、無断転載することを禁止します。&lt;/p&gt;
+        &lt;p&gt;当ブログは著作権や肖像権の侵害を目的としたものではありません。&lt;/p&gt;
+        &lt;p&gt;著作権や肖像権に関して問題がございましたら、お問い合わせフォームよりご連絡ください。迅速に対応いたします。&lt;/p&gt;
+        
+        &lt;h3&gt;&lt;b&gt;5. リンクについて&lt;/b&gt;&lt;/h3&gt;
+        &lt;p&gt;当ブログは基本的にリンクフリーです。リンクを行う場合の許可や連絡は不要です。&lt;/p&gt;
+        &lt;p&gt;ただし、インラインフレームの使用や画像の直リンクはご遠慮ください。&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;label for=&quot;policy-checkbox&quot;&gt;
+            &lt;input type=&quot;checkbox&quot; id=&quot;policy-checkbox&quot; disabled&gt;
+            &lt;span class=&quot;policy-accept&quot;&gt;同意する&lt;/span&gt;
+        &lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;button id=&quot;register&quot; type=&quot;button&quot; onclick=&quot;RegisterProcess()&quot; disabled&gt;登録する&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;h3&gt;参考・引用&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://qiita.com/buntafujikawa/items/fcf48a25146808e0542f&quot; target=&quot;_blank&quot;&gt;JavaScriptで最後までスクロールしないとチェックできない規約を作る&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event&quot; target=&quot;_blank&quot;&gt;MDN: Element: scroll event&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight&quot; target=&quot;_blank&quot;&gt;MDN: Element.clientHeight&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop&quot; target=&quot;_blank&quot;&gt;MDN: Element.scrollTop&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight&quot; target=&quot;_blank&quot;&gt;MDN: Element.scrollHeight&lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;script&gt;
+
+        // 1. 同意するCheckBox
+        const policyCheckBox = document.getElementById(&#39;policy-checkbox&#39;);
+        console.log({policyCheckBox});
+
+        // 2. 登録するボタン
+        const registerButton = document.getElementById(&#39;register&#39;);
+        console.log({registerButton});
+
+        // 3. CheckBoxのChangeイベントで発火するDisabled-Switch
+        function RegisterOK (){
+            // 4. 同意するCheckが入ったら、登録するボタンが押せるようになる
+            if (policyCheckBox.checked) {
+                registerButton.disabled = false;
+            } else {
+                registerButton.disabled = true;
+            }
+            console.log({RegisterDisabled: registerButton.disabled});
+        }
+
+        // 5. 登録するボタンを押したときの実行処理-Function
+        function RegisterProcess() {
+
+            console.log(&#39;プライバシーポリシーに同意！登録ボタンが押されたロボ玉🔥&#39;);
+
+            // 本来は、ここに通信処理などを記述する
+        }
+
+        // 6. CheckBoxにEventを追加する =&gt; CheckBoxのON/OFFイベントを検知する
+        policyCheckBox.addEventListener(&#39;change&#39;, RegisterOK);
+
+        const privacyPolicy = document.getElementById(&#39;privacy-policy&#39;);
+
+        console.log({privacyPolicy});
+
+        // [ 7. スクロールイベントの際の処理 ]
+
+        // 1. onscroll =&gt; スクロール時のEventを取得する
+        privacyPolicy.onscroll = (event) =&gt; {
+
+            console.log({event});
+
+            // 2. Scrollが発生した要素
+            const target = event.target;
+            console.log({target});
+
+            // 3. element.scrollHeight
+            // =&gt; overflow-y によって画面に描画されていないコンテンツも含むheightを測定する
+            console.log({scrollHeight: target.scrollHeight});
+
+            // 4. element.clientHeight
+            // =&gt; 指定したElementのheightを測定する
+            console.log({clientHeight: target.clientHeight});
+
+            // 5. element.scrollTop
+            // =&gt; 指定したElementを垂直にScrollしたピクセル数を取得する
+            console.log({scrollTop: target.scrollTop});
+
+            console.log(`scrollHeight = clientHeight + scrollTop`);
+            console.log(`${target.scrollHeight} = ${target.clientHeight} + ${target.scrollTop}`);
+
+            // 6. プライバシーポリシーのScrollBoxが最後までScrollされたら「同意ボタン」が押せるようになる！
+            if (Math.abs(target.scrollHeight - target.clientHeight - target.scrollTop) &lt; 1) {
+                policyCheckBox.disabled = false;
+            } 
+
+        };
+
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>【実装ポイント】スクロールイベントの際の処理</h2>
+
+<p>今回の実装のポイントである「スクロールイベント」の際の処理について解説していきます。</p>
+
+<p>まず要点をピックアップすると次のとおりです。</p>
+
+<ol><li>Element.onscroll は、スクロール要素がスクロールされるとEventが発生します。</li><li>id名「privacy-policy」は「overflow-y: scroll;」でスクロール要素になっています。</li><li>element.scrollHeight は、画面に描画されていないコンテンツも含むheightを測定します。</li><li>element.clientHeight は、指定したElementのheightを測定します。</li><li>element.scrollTop は、指定したElementを垂直にScrollしたピクセル数を取得します。</li></ol>
+
+<p>混乱しやすいのは、次の3つでしょう。</p>
+
+<p>scrollHeight(見えてない部分も含むスクロールBox全体の高さ)</p>
+
+<p>clientHeight(画面に見えている高さ)</p>
+
+<p>scrollTop(スクロールしたpx・Scrollした高さ)</p>
+
+<p>これは<span class="keiko_blue">「 scrollHeight = clientHeight + scrollTop 」と言う関係性</span>です。</p>
+
+<p><span class="keiko_red">画面に見えている高さとScrollした高さをプラスすると、見えてない部分も含むスクロールBox全体の高さ</span>になります。</p>
+
+<p>ただし、厳密性を求めて計算式は次のものを適用します。</p>
+
+<blockquote class="wp-block-quote"><p><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight#determine_if_an_element_has_been_totally_scrolled">要素が完全にスクロールされたかどうかを判断する</a></p><p><code>scrollTop</code>は丸められていない数値ですが、<code>scrollHeight</code>と<code>clientHeight</code>は丸められます。</p><p>したがって、スクロール領域が一番下までスクロールされているかどうかを判断する唯一の方法は、スクロール量がしきい値に十分近いかどうかを確認することです (この例では<code>1</code>)。</p><p>Math.abs(element.scrollHeight - element.clientHeight - element.scrollTop) &lt; 1</p><p>以下は、小数を含む可能性があるため、常に機能するとは<em>限りません。</em><code>scrollTop</code></p><p>element.scrollHeight - Math.abs(element.scrollTop) === element.clientHeight</p><cite>引用元： <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight">MDN: Element.scrollHeight</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ 7. スクロールイベントの際の処理 ]
+
+// 1. onscroll =&gt; スクロール時のEventを取得する
+privacyPolicy.onscroll = (event) =&gt; {
+
+    console.log({event});
+
+    // 2. Scrollが発生した要素
+    const target = event.target;
+    console.log({target});
+
+    // 3. element.scrollHeight
+    // =&gt; overflow-y によって画面に描画されていないコンテンツも含むheightを測定する
+    console.log({scrollHeight: target.scrollHeight});
+
+    // 4. element.clientHeight
+    // =&gt; 指定したElementのheightを測定する
+    console.log({clientHeight: target.clientHeight});
+
+    // 5. element.scrollTop
+    // =&gt; 指定したElementを垂直にScrollしたピクセル数を取得する
+    console.log({scrollTop: target.scrollTop});
+
+    console.log(`scrollHeight = clientHeight + scrollTop`);
+    console.log(`${target.scrollHeight} = ${target.clientHeight} + ${target.scrollTop}`);
+
+    // 6. プライバシーポリシーのScrollBoxが最後までScrollされたら「同意ボタン」が押せるようになる！
+    if (Math.abs(target.scrollHeight - target.clientHeight - target.scrollTop) &lt; 1) {
+        policyCheckBox.disabled = false;
+    } 
+
+};</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/buntafujikawa/items/fcf48a25146808e0542f">JavaScriptで最後までスクロールしないとチェックできない規約を作る</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scroll_event">MDN: Element: scroll event</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/clientHeight">MDN: Element.clientHeight</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollTop">MDN: Element.scrollTop</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/scrollHeight">MDN: Element.scrollHeight</a></li></ol>
+
+<h2>【おすすめ関連記事】</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-auto-page-scroll.html
+</div><figcaption>【 指定した画面の位置まで自動スクロール 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-cookie-popup.html
+</div><figcaption>【 Cookieの利用同意と拒否のバナーを作る 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-cookie.html
+</div><figcaption>【 Cookieの取得・追加・更新・削除・有効期限の設定 】</figcaption></figure>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

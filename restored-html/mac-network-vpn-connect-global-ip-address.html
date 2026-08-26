@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MacでVPN接続する方法と、VPN接続してもグローバルIPが変わらない問題を解決する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">MacでVPN接続する方法と、VPN接続してもグローバルIPが変わらない問題を解決する方法</h1>
+<p class="post-meta">公開: 2023-06-25｜最終更新: 2023-06-25</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、MacでVPN接続する方法と、VPN接続してもグローバルIPが変わらない問題を解決する方法についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">MacでVPN接続する方法と、VPN接続してもグローバルIPが変わらない問題を解決する方法</h2>
+
+<h3 class="wp-block-heading">VPNとは？</h3>
+
+<p>VPNとは、<span class="keiko_blue">認証が必須な (プライベート) 仮想的なネットワーク回線</span>のことです。</p>
+
+<p>つまり、公共Wi-Fi (Free-Wi-Fi)とは違い、認証が必須なプラベートネットワークになります。</p>
+
+<blockquote class="wp-block-quote"><p>「<strong>VPN</strong>」は「<strong>Virtual Private Network</strong>」の略で、日本語では「仮想専用線」と呼ばれます。</p>
+
+<p>送信側、受信側にそれぞれに設置した機器で「カプセル化」と呼ばれる処理を行うことで、</p>
+
+<p>第三者には見えない仮想的なトンネルを形成して通信する仕組みです（「トンネリング」）。</p>
+
+<p>また、通信時には正規の利用者であることを確認するために認証を行う、</p>
+
+<p>万一トンネルに侵入された場合に備えて通信内容は暗号化して送信する、</p>
+
+<p>などの技術を併せて採用することで、さらに通信の安全性を高めています。</p>
+
+<p>これらの技術により、拠点間をいわば仮想の専用線で結び、安全に情報をやり取りすることができるわけです。</p>
+<cite>引用元: <a href="https://www.nttpc.co.jp/column/network/whats_vpn.html">VPN接続とは？VPNの基本とメリット・デメリットを紹介</a></cite></blockquote>
+
+<p>ここでは、詳しく説明はしませんが、VPNにも種類があります。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/06/VPN_Image.jpeg" alt="" class="wp-image-3017" width="840" height="556"/></figure>
+
+<p>引用元: <a href="https://www.nttpc.co.jp/column/network/whats_vpn.html">VPN接続とは？VPNの基本とメリット・デメリットを紹介</a></p>
+
+<h3 class="wp-block-heading">VPNのメリット</h3>
+
+<p>VPNには、いくつものメリットがあります。</p>
+
+<p>まとめると次のとおり。</p>
+
+<ol><li>デジタルセキュリティの確保<ul><li>VPNは、中間者攻撃、パケットスニッフィング、危険なWi-Fiネットワークなどのサイバー脅威から保護します。</li>
+
+<li>公共Wi-Fi上でも、通信を保護することができます。</li>
+</ul>
+</li>
+
+<li>オンラインプライバシーの確保<ul><li>IPアドレスを変更したり、仮想ロケーションを隠したり、接続の暗号化により、オンラインでの匿名性を高めることができます。</li>
+</ul>
+</li>
+
+<li>インターネットプロバイダーによる追跡を阻止します。</li>
+
+<li>自由なインターネット活動<ul><li>VPNを利用することで、ネット上の検閲や規制を回避し、自由でオープンなインターネットを楽しむことができます。</li>
+</ul>
+</li>
+
+<li>安全なデータ共有をすることができる。<ul><li>VPNは接続を暗号化するので、ネット上でやり取りするデータを盗み見られることはありません。</li>
+</ul>
+</li>
+</ol>
+
+<p>基本的には、仕事でもプライベートでも使わない手はありません。</p>
+
+<h3 class="wp-block-heading">MacでVPN接続するための設定を追加する</h3>
+
+<p>MacでVPN接続するための設定を追加するには、次のようにシステム設定のネットワークから VPN構成を追加を選択します。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/06/VPN-1024x698.jpg" alt="" class="wp-image-3016" width="747" height="509"/></figure>
+
+<p>ここに VPNの設定情報を追加していきます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/06/VPN_Config-1024x896.jpg" alt="" class="wp-image-3015" width="731" height="640"/></figure>
+
+<h3 class="wp-block-heading">MacでVPN接続してもグローバルIPが変わらない問題を解決する方法</h3>
+
+<p>MacでVPN接続してもグローバルIPが変わらない問題は、よく発生する問題です。</p>
+
+<p>解決策はシンプルで、接続するNetwork・サービスの優先順位・順序の設定を変えるだけです。</p>
+
+<p>次のようにシステム設定のネットワークから「サービスの順序を設定」を選択します。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/06/VPN_Order-1024x728.jpg" alt="" class="wp-image-3012" width="701" height="498"/></figure>
+
+<p>次に、画像のように、ドラッグして優先順位をつけていきます。</p>
+
+<p>今回は、VPN を先頭に、次にWi-Fi という順序に修正しました。</p>
+
+<p>これで、VPNに接続している際は、VPNの グローバルIPアドレスが使用されることになります。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/06/VPN_Order2-1024x939.jpg" alt="" class="wp-image-3014" width="703" height="644"/></figure>
+
+<p>ちなみに、グローバルIPアドレスを確認するには、次の記事にあるように <a href="https://www.cman.jp/network/support/go_access.cgi" target="_blank" rel="noreferrer noopener">CMAN</a> にアクセスするのが簡単です。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./mac-ip-address-command-cli.html
+</div></figure>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://nordvpn.com/ja/what-is-a-vpn/nord-site/">VPNとは</a></li>
+
+<li><a href="https://www.nttpc.co.jp/column/network/whats_vpn.html">VPN接続とは？VPNの基本とメリット・デメリットを紹介</a></li>
+
+<li><a href="https://www.gate02.ne.jp/media/it/column_30/?gad=1&amp;gclid=Cj0KCQjw1rqkBhCTARIsAAHz7K39e-t5o43V7eGfh4_Beh2yUiN4WhpXdEBJywsCiI5NEyBpQaHCZYkaAmLuEALw_wcB">VPNの意味や目的とは？VPNの基礎知識と仕組みについて解説</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

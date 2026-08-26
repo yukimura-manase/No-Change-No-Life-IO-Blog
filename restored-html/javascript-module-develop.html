@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】よく使用する処理をまとめてメソッド化してみる (プチ・モジュール開発) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】よく使用する処理をまとめてメソッド化してみる (プチ・モジュール開発)</h1>
+<p class="post-meta">公開: 2022-11-14｜最終更新: 2022-11-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptでよく使用する処理をまとめてメソッド化してみる (プチ・モジュール開発)する方法について解説します。</p>
+
+<h2>よく使用する処理をまとめてメソッド化してみる (プチ・モジュール開発)</h2>
+
+<p>今回、JavaScriptでよく使用する処理をまとめてメソッド化してみたのは、次のようなものになります。</p>
+
+<ol><li>CookieのSet・Get・Delete</li>
+
+<li>LocalStorageのSet・Get・Delete</li>
+
+<li>SessionStorageのSet・Get・Delete</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>
+const RobotamaModule = {
+    log: (...target) =&gt; { 
+        console.log(...target);
+    },
+
+    // &lt; Cookie-Method &gt;
+    setCookie: (key, val) =&gt; {
+        document.cookie = `${key}=${val}`;
+    },
+    getCookie: (key) =&gt; {
+        const cookieData = document.cookie;
+
+        // Cookie を綺麗に分割するために「&#39;; &#39;」(セミコロン&半角スペース)で区切る！
+        const cookieDataList = cookieData.split(&#39;; &#39;);
+
+        for (const cookie of cookieDataList) {
+            
+            const cookieSplit = cookie.split(&#39;=&#39;);
+        
+            // key名を指定して、Cookie-Valueを取り出します。
+            if (cookieSplit[0] === key) {
+                console.log(&#39;getCookie&#39;, cookieSplit[1]);
+                return cookieSplit[1];
+            }
+        }
+    },
+    removeCookie: (key) =&gt; {
+        // document.cookie = &quot;削除対象のkey名=; max-age=0&quot;; で削除できる。
+        document.cookie = `${key}=; max-age=0`;
+    },
+
+    // &lt; LocalStorage-Method &gt;
+    setLocalStorage: (key, val) =&gt; {
+        localStorage.setItem(key, val);
+    },
+    getLocalStorage: (key) =&gt; {
+        const item =  localStorage.getItem(key);
+        console.log(&#39;getLocalStorage&#39;, item);
+    },
+    removeLocalStorage: (key) =&gt; {
+        localStorage.removeItem(key);
+    },
+
+    // &lt; SessionStorage-Method &gt;
+    setSessionStorage: (key, val) =&gt; {
+        sessionStorage.setItem(key, val);
+    },
+    getSessiionStorage: (key) =&gt; {
+        const item = sessionStorage.getItem(key);
+        console.log(&#39;getSessiionStorage&#39;, item);
+    },
+    removeSessionStorage: (key) =&gt; {
+        sessionStorage.removeItem(key);
+    },
+
+};
+</code></pre></div>
+
+<h3>作ったModuleを実行してみる</h3>
+
+<p>作ったModuleを実行してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; JavaScriptでよく使うパターンを搭載した独自Moduleを開発する🔥 &gt;
+
+const RobotamaModule = {
+    log: (...target) =&gt; { 
+        console.log(...target);
+    },
+
+    // &lt; Cookie-Method &gt;
+    setCookie: (key, val) =&gt; {
+        document.cookie = `${key}=${val}`;
+    },
+    getCookie: (key) =&gt; {
+        const cookieData = document.cookie;
+
+        // Cookie を綺麗に分割するために「&#39;; &#39;」(セミコロン&半角スペース)で区切る！
+        const cookieDataList = cookieData.split(&#39;; &#39;);
+
+        for (const cookie of cookieDataList) {
+            
+            const cookieSplit = cookie.split(&#39;=&#39;);
+        
+            // key名を指定して、Cookie-Valueを取り出します。
+            if (cookieSplit[0] === key) {
+                console.log(&#39;getCookie&#39;, cookieSplit[1]);
+                return cookieSplit[1];
+            }
+        }
+    },
+    removeCookie: (key) =&gt; {
+        // document.cookie = &quot;削除対象のkey名=; max-age=0&quot;; で削除できる。
+        document.cookie = `${key}=; max-age=0`;
+    },
+
+    // &lt; LocalStorage-Method &gt;
+    setLocalStorage: (key, val) =&gt; {
+        localStorage.setItem(key, val);
+    },
+    getLocalStorage: (key) =&gt; {
+        const item =  localStorage.getItem(key);
+        console.log(&#39;getLocalStorage&#39;, item);
+    },
+    removeLocalStorage: (key) =&gt; {
+        localStorage.removeItem(key);
+    },
+
+    // &lt; SessionStorage-Method &gt;
+    setSessionStorage: (key, val) =&gt; {
+        sessionStorage.setItem(key, val);
+    },
+    getSessiionStorage: (key) =&gt; {
+        const item = sessionStorage.getItem(key);
+        console.log(&#39;getSessiionStorage&#39;, item);
+    },
+    removeSessionStorage: (key) =&gt; {
+        sessionStorage.removeItem(key);
+    },
+
+};
+
+
+RobotamaModule.log(&#39;Robotama-Run-Start・・・&#39;, &#39;Nanoda🔥&#39;);
+
+
+// -------------------------------- Cookie --------------------------------
+RobotamaModule.setCookie(&#39;Robotama&#39;, &#39;Gunmar&#39;);
+
+const cookie = RobotamaModule.getCookie(&#39;Robotama&#39;);
+
+RobotamaModule.setCookie(&#39;Cookie-Monster&#39;, &#39;Cookie食べたい🔥&#39;);
+
+const cookieMonster = RobotamaModule.getCookie(&#39;Cookie-Monster&#39;);
+
+RobotamaModule.removeCookie(&#39;Cookie-Monster&#39;);
+
+
+// -------------------------------- LocalStorage --------------------------------
+RobotamaModule.setLocalStorage(&#39;PuruPuruFlag&#39;, true);
+
+const puruPuruRobotama = RobotamaModule.getLocalStorage(&#39;PuruPuruFlag&#39;);
+
+
+RobotamaModule.setLocalStorage(&#39;GunmarFlag&#39;, true);
+
+RobotamaModule.removeLocalStorage(&#39;GunmarFlag&#39;);
+
+
+// -------------------------------- SessionStorage --------------------------------
+
+RobotamaModule.setSessionStorage(&#39;ロボ玉&#39;, &#39;ロボロフスキー・ハムスター&#39;);
+
+const Robotama = RobotamaModule.getSessiionStorage(&#39;ロボ玉&#39;);
+
+
+RobotamaModule.setSessionStorage(&#39;ProtoType-1&#39;, &#39;ロボ玉試作1号機&#39;);
+
+const RobotamaProtoType1 = RobotamaModule.getSessiionStorage(&#39;ProtoType-1&#39;);
+
+RobotamaModule.removeSessionStorage(&#39;ProtoType-1&#39;);
+
+// [ 実行結果 ]
+// Robotama-Run-Start・・・ Nanoda🔥
+// getCookie Gunmar
+// getCookie Cookie食べたい🔥
+// getLocalStorage true
+// getSessiionStorage ロボロフスキー・ハムスター
+// getSessiionStorage ロボ玉試作1号機
+</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

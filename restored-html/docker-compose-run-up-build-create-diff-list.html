@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>docker-compose run, up, build, create, start の違いと使い方まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">docker-compose run, up, build, create, start の違いと使い方まとめ</h1>
+<p class="post-meta">公開: 2023-05-24｜最終更新: 2023-05-24</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、docker-compose run, up, build, create, start の違いと使い方についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">docker-compose run, up, build, create, start の違いと使い方</h2>
+
+<p>Docker Compose の run コマンドと、upコマンドの違いがわからなかったので、調べてまとめてみました。</p>
+
+<p>また、他の docker-compose コマンドについてもまとめています。</p>
+
+<h3 class="wp-block-heading">docker-compose up とは？</h3>
+
+<p><code>docker-compose up</code> コマンドは<code>docker-compose.yml</code>で定義した<span class="keiko_blue">すべてのServiceのDocker Container の作成 &amp; 起動 ( or 再起動 )をします。</span></p>
+
+<p>ちなみに、Imageが存在しなければ、Docker Imageから作成してくれますが、</p>
+
+<p>Imageをすでにある場合は、Imageを作り直さない(ImageがUpdate)されない点に注意です。</p>
+
+<p><code>docker-compose up</code> コマンドの特徴をまとめると、次のとおりです。</p>
+
+<ol><li><code>depends_on</code>や<code>links</code>で紐づいているコンテナもまとめて起動する。<ul><li>サービスを一括でまとめて起動したい場合に使用する。</li>
+</ul>
+</li>
+
+<li></li>
+
+<li>デフォルトは「アタッチド」(attached) モードであり、全てのコンテナのログが画面上に表示される。</li>
+
+<li>「デタッチド」(detached) モード（ -d ）では、Compose はコンテナを実行すると終了するが、コンテナはバックグラウンドで動き続ける。</li>
+</ol>
+
+<p><code>docker-compose up</code> コマンドは、Docker Composeに紐づくServiceを一括でまとめて起動したい場合に使用します。</p>
+
+<h3 class="wp-block-heading">docker-compose run とは？</h3>
+
+<p><code>docker-compose run</code>コマンドは<code>docker-compose.yml</code>で定義した、1つのServiceを指定して、Docker Container の作成 &amp; 起動をします。</p>
+
+<p>こちらも、Imageをすでにある場合は、Imageを作り直さない(ImageがUpdate)されない点に注意です。</p>
+
+<p><code>docker-compose run</code>コマンドの特徴をまとめると、次のとおりです。</p>
+
+<ol><li>実行するには、Service名の指定が必要であり、特定の Service のコンテナを起動し、かつ依存関係のあるコンテナも起動する。</li>
+
+<li>テストの実行であったり、データ・ボリューム・コンテナに対するデータの追加・削除といったTaskのために実行することが多い。</li>
+
+<li>run コマンドは実際には<code> docker run -ti</code><ul><li>コンテナに対してインタラクティブなターミナルを開き、コンテナのプロセスが終了すると、その時点の該当する終了コードを返す。</li>
+</ul>
+</li>
+</ol>
+
+<p><code>docker-compose run</code> コマンドは、Docker Compose の 1つのServiceを指定して、Container を起動して、何か特定のTaskを実行したい時に使用します。<a href="https://qiita.com/mom0tomo/items/f536e6759d3f42d58ffc#docker-compose-start"></a></p>
+
+<h3 class="wp-block-heading">docker-compose run, up, build, create, start の役割</h3>
+
+<p><a href="https://prograshi.com/platform/docker/difference-among-docker-compose-run-up-build-and-create/">【初心者向け】docker-compose run, up, build, createの違い</a> の docker-compose のコマンドの役割をまとめた対応表がわかりやすいので、引用します。</p>
+
+<p>docker-compose run, up, build, create, start の役割は次の表のようになっています。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>コマンド</th><th>処理内容</th><th>備考</th></tr></thead><tbody><tr><td>run</td><td>イメージ＆コンテナ作成&amp;起動</td><td>docker-composeで設定している1つのServiceのみ。<br>（１つのServiceに対して1つのコマンドのみ）</td></tr><tr><td>up</td><td>イメージ＆コンテナ作成＆起動</td><td>depends_onやlinksで紐づいているコンテナもまとめて起動。<br>サービスを一括でまとめて起動したい場合に使用する。</td></tr><tr><td>build</td><td>イメージの作成</td><td>–</td></tr><tr><td>create</td><td>コンテナの作成</td><td>–</td></tr><tr><td>start</td><td>コンテナの起動</td><td>–</td></tr></tbody></table></figure>
+
+<h3 class="wp-block-heading" id="処理の流れをコマンドで見る">処理の流れ(Docker Compose の 処理フロー)をコマンドで見る</h3>
+
+<p><a href="https://prograshi.com/platform/docker/difference-among-docker-compose-run-up-build-and-create/">【初心者向け】docker-compose run, up, build, createの違い</a> の docker-compose の処理の流れをまとめた対応表がわかりやすいので、引用します。</p>
+
+<p>処理の流れをコマンドでまとめると次の表のようになります。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>イメージ作成</th><th>コンテナ作成</th><th>コンテナ起動</th><th>内容</th></tr></thead><tbody><tr><td>build</td><td>create</td><td>start</td><td>１つ１つ個別に実行</td></tr><tr><td>run</td><td>→</td><td>→</td><td>１つのサービスだけ起動</td></tr><tr><td>up</td><td>→</td><td>→</td><td>Docker Composeに定義・紐づくServiceをまとめて起動</td></tr></tbody></table></figure>
+
+<p><code>docker-compose up</code>または<code>docker-compose run</code>を実行する際に、</p>
+
+<p><span class="keiko_blue">イメージが既にある場合は、既存のイメージをそのまま使用することには、注意が必要です。</span></p>
+
+<p>パッケージを追加したなどで、<span class="keiko_red">再度イメージを作り直したい場合は、別途 <code>docker-compose build</code>を実行</span>して、</p>
+
+<p>その後で<code>docker-compose up</code>または<code>docker-compose run</code>を実行する必要があります。</p>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://prograshi.com/platform/docker/difference-among-docker-compose-run-up-build-and-create/">【初心者向け】docker-compose run, up, build, createの違い。</a></li>
+
+<li><a href="http://docker-compose &quot;up&quot; &quot; run&quot; &quot;start&quot; コマンド 違い">docker-compose "up" " run" "start" コマンド 違い</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】Download機能の実装 aタグのdownload 属性とDOM操作で実装する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】Download機能の実装 aタグのdownload 属性とDOM操作で実装する</h1>
+<p class="post-meta">公開: 2022-09-28｜最終更新: 2022-09-29</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでDownload機能の実装 aタグのdownload 属性とDOM操作について解説していきます。</p>
+
+<h2>HTMLのaタグのdownload属性でDownload機能を実装する</h2>
+
+<p>HTML5 では aタグに <strong>download 属性</strong>が追加されました。</p>
+
+<p>download 属性が設定された a タグをクリックした場合、</p>
+
+<p>ブラウザはユーザーをそのコンテンツのページに移動するのではなく、 コンテンツをファイルに保存(Download)します。</p>
+
+<p>つまり、<span class="keiko_blue">download属性を付与すると、href</span><span class="keiko_blue">属性</span><span class="keiko_blue">に設定したFilePathにあるFileをDownloadするLinkになります。</span></p>
+
+<p>また download 属性に名前を設定すると、その名前でFileをDownloadするLinkになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>aタグに「download」属性を付与する2パターン</span><pre><code>&lt;!-- 1. download属性を付与すると、hrefに設定したFilePathにあるFileをDownloadするLinkになる -->
+&lt;a href="./robotama.jpg" download>ぷるぷるロボ玉🔥&lt;/a>
+
+
+&lt;!-- 2. download属性に名前を設定すると、その名前でFileをDownloadするLinkになる  -->
+&lt;a href="./robotama.jpg" download="purupuru-robotama.jpg">ぷるんぷるんロボ玉🔥&lt;/a>
+</code></pre></div>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Download-Test🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Download-機能を実装するロボ玉🔥&lt;/h1&gt;
+
+    &lt;h1&gt;ぷるぷるロボ玉をDownloadするぜ🐹&lt;/h1&gt;
+    
+    &lt;h2&gt;
+        &lt;!-- 1. download属性を付与すると、hrefに設定したFilePathにあるFileをDownloadするLinkになる --&gt;
+        &lt;a href=&quot;./robotama.jpg&quot; download&gt;ぷるぷるロボ玉🔥&lt;/a&gt;
+        &lt;!-- 「 robotama.jpg 」と言う名前で Downloadされる  --&gt;
+    &lt;/h2&gt;
+
+    &lt;h3&gt;上のコードでは、HTMLファイルのアンカー（anchor）要素を作成し、そのhref属性にダウンロードされるファイルのリンク（パス）を指定しています。&lt;/h3&gt;
+
+    &lt;h3&gt;リソースまでのファイルのパスをしっかりと指定するのがポイント🔥&lt;/h3&gt;
+
+    &lt;h2&gt;
+        &lt;!-- 2. download属性に名前を設定すると、その名前でFileをDownloadするLinkになる  --&gt;
+        &lt;a href=&quot;./robotama.jpg&quot; download=&quot;purupuru-robotama.jpg&quot;&gt;ぷるんぷるんロボ玉🔥&lt;/a&gt;
+        &lt;!-- 「 purupuru-robotama.jpg 」と言う名前で Downloadされる  --&gt;
+    &lt;/h2&gt;
+
+    &lt;h3&gt;download=&quot;別名&quot; という形で、Download時の名前を設定することができます🔥&lt;/h3&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>DOM操作(JavaScript)でDownload機能を実装する</h2>
+
+<p>DOM操作でDownload機能を動的に作成することももちろん可能です。</p>
+
+<p>次のSampleCodeでは、JavaScriptのDOM操作でDownload機能を実装しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Download-Test🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Download-機能を実装するロボ玉🔥&lt;/h1&gt;
+
+    &lt;h1&gt;ぷるぷるロボ玉をDownloadするぜ🐹&lt;/h1&gt;
+
+    &lt;script&gt;
+
+        function DownloadFunc(fileName, filePath){
+
+            // 1. aタグを作成する
+            const anchor = document.createElement(&#39;a&#39;);
+
+            // 2. 「 download=fileName 」の属性情報を aタグに追加する
+            anchor.download = fileName;
+            
+            // 3. Textを作成する
+            const textnode = document.createTextNode(&quot;Download Robotama🐹&quot;); 
+
+            // 4. HTML-Body に一番最後の要素に、aタグを追加する
+            document.body.appendChild(anchor);
+
+            // 5. Textを aタグに追加する
+            anchor.appendChild(textnode);
+
+            // 6. href属性に、FilePathをSetする
+            anchor.href = filePath;
+        }
+
+        DownloadFunc(&quot;GunmaRobotama&quot;,&quot;./robotama.jpg&quot;);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>SampleCode全文 &amp; HTML実行イメージ</h2>
+
+<p>SampleCodeの全文を掲載しておきます。</p>
+
+<p>実行すると、3つのDownload-Linkがあるので、それぞれ実行すると、名前が違う画像ファイルをDownloadできます。</p>
+
+<p>今回は、すべて『No Change No Life I/O』のマスコットキャラクター<a href="../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg">『ロボ玉』</a>の画像をDownloadするようになっています。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Download-html-1-1024x786.jpg" alt="" class="wp-image-1262"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Download-Test🔥&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Download-機能を実装するロボ玉🔥&lt;/h1&gt;
+
+    &lt;h1&gt;ぷるぷるロボ玉をDownloadするぜ🐹&lt;/h1&gt;
+    
+    &lt;h2&gt;
+        &lt;!-- 1. download属性を付与すると、hrefに設定したFilePathにあるFileをDownloadするLinkになる --&gt;
+        &lt;a href=&quot;./robotama.jpg&quot; download&gt;ぷるぷるロボ玉🔥&lt;/a&gt;
+        &lt;!-- 「 robotama.jpg 」と言う名前で Downloadされる  --&gt;
+    &lt;/h2&gt;
+
+    &lt;h3&gt;上のコードでは、HTMLファイルのアンカー（anchor）要素を作成し、そのhref属性にダウンロードされるファイルのリンク（パス）を指定しています。&lt;/h3&gt;
+
+    &lt;h3&gt;リソースまでのファイルのパスをしっかりと指定するのがポイント🔥&lt;/h3&gt;
+
+    &lt;h2&gt;
+        &lt;!-- 2. download属性に名前を設定すると、その名前でFileをDownloadするLinkになる  --&gt;
+        &lt;a href=&quot;./robotama.jpg&quot; download=&quot;purupuru-robotama.jpg&quot;&gt;ぷるんぷるんロボ玉🔥&lt;/a&gt;
+        &lt;!-- 「 purupuru-robotama.jpg 」と言う名前で Downloadされる  --&gt;
+    &lt;/h2&gt;
+
+    &lt;h3&gt;download=&quot;別名&quot; という形で、Download時の名前を設定することができます🔥&lt;/h3&gt;
+
+
+    &lt;h3&gt;参考・引用&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://javascript.keicode.com/newjs/download-files.php&quot; target=&quot;_blank&quot;&gt;ファイルをダウンロード保存する方法&lt;/a&gt;
+        &lt;/li&gt;
+
+        &lt;li&gt;
+            &lt;a href=&quot;https://www.keicode.com/script/html5-download.php&quot; target=&quot;_blank&quot;&gt;HTML5 a タグの download 属性&lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;script&gt;
+
+        function DownloadFunc(fileName, filePath){
+
+            // 1. aタグを作成する
+            const anchor = document.createElement(&#39;a&#39;);
+
+            // 2. 「 download=fileName 」の属性情報を aタグに追加する
+            anchor.download = fileName;
+            
+            // 3. Textを作成する
+            const textnode = document.createTextNode(&quot;Download Robotama🐹&quot;); 
+
+            // 4. HTML-Body に一番最後の要素に、aタグを追加する
+            document.body.appendChild(anchor);
+
+            // 5. Textを aタグに追加する
+            anchor.appendChild(textnode);
+
+            // 6. href属性に、FilePathをSetする
+            anchor.href = filePath;
+        }
+
+        DownloadFunc(&quot;GunmaRobotama&quot;,&quot;./robotama.jpg&quot;);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://javascript.keicode.com/newjs/download-files.php">ファイルをダウンロード保存する方法</a></li><li><a href="https://www.keicode.com/script/html5-download.php">HTML5 a タグの download 属性</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

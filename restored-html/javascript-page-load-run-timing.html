@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ページ(HTML)の表示・読み込み(load)時に実行されるJavaScriptのイベントまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">ページ(HTML)の表示・読み込み(load)時に実行されるJavaScriptのイベントまとめ</h1>
+<p class="post-meta">公開: 2022-08-27｜最終更新: 2022-08-28</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、ページ(HTML)の表示・読み込み(load)時に実行されるJavaScriptのイベントについて解説していきます。</p>
+
+<h2>scriptタグの該当関数まで到達したらすぐに実行する関数</h2>
+
+<h3>即時関数: (()=&gt;{・・・処理内容・・・})();</h3>
+
+<p><span class="keiko_blue">即時関数は、記述されているscriptタグまで、読み込みが到達した時点で即座に実行されます。</span></p>
+
+<p>アロー関数バージョンの記述は頑張ると1行で記述できてカッコいいです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code> // 1. 即時関数
+(function (){
+　　console.log(&#39;すぐに実行される-即時関数🔥&#39;);
+})();
+
+// 2. 即時関数 Ver. Arrow-Function
+( ()=&gt; console.log(&#39;すぐに実行される-即時関数 Ver. Arrow-Function🔥&#39;) )();</code></pre></div>
+
+<h2>HTMLが読み込み完了したら実行する関数</h2>
+
+<h3>document.addEventListener('DOMContentLoaded', ()=&gt; {・・・処理内容・・・})</h3>
+
+<p>document.addEventListener('DOMContentLoaded') は、HTMLが読み込まれた時点で実行されます。</p>
+
+<p><span class="keiko_red">ただし、画像などは待ちません。</span>ここがポイントです。</p>
+
+<p>基本のHTMLができあがった段階で何か処理をしておきたい場合は、これを使います。</p>
+
+<p>また、複数の記述がある場合はすべて実行されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. document.addEventListener(&#39;DOMContentLoaded&#39;)
+// HTMLが読み込まれた時点で実行される。（画像などは待たない）
+document.addEventListener(&#39;DOMContentLoaded&#39;,()=&gt; {
+// HTMLが読み込まれた時点で実行したい処理を記述する！
+
+  console.log(&#39;HTMLが読み込まれた時点で実行する、だが、画像、お前は待たない🔥&#39;);
+  console.log(&#39;document.addEventListener(DOMContentLoaded, 無名関数&#39;);
+});</code></pre></div>
+
+<h2>HTMLや画像など、すべてのデータの読み込みが完了したら実行される関数</h2>
+
+<h3>window.onload = ()=&gt; {・・・処理内容・・・}</h3>
+
+<p><span class="keiko_red">window.onload() は、HTMLや画像など他のすべてのデータの読み込みが完了した時に実行</span>されます。</p>
+
+<p>複数ある場合は、最後の処理が実行されるので注意が必要です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. window.onload() : HTMLや画像など他のすべてのデータの読み込みが完了した時に実行される。
+window.onload = ()=&gt; {
+  console.log(&#39;すべての読み込み完了！ window.onload() First🔥&#39;);
+};
+
+// 2. window.onload() : 複数ある場合は、最後の処理が実行される。
+window.onload = ()=&gt; {
+  console.log(&#39;すべての読み込み完了！ window.onload() Last🔥&#39;);
+
+  console.log(&#39;複数ある場合は、最後に登録された「 window.onload() 」処理が実行される🔥&#39;);
+};</code></pre></div>
+
+<h3>document.body.onload = ()=&gt; {・・・処理内容・・・}</h3>
+
+<p>基本的にwindow.onloadと同じ挙動のようです。</p>
+
+<p>ただし、<span class="keiko_blue">ブラウザによって挙動が違う場合があるとのことなので、こちらよりwindow.onloadを使用する方がよさそうです。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>document.body.onload = function() {
+    console.log(&#39;すべての読み込み完了！ document.body.onload()&#39;);
+};</code></pre></div>
+
+<h3>window.addEventListener('load', ()=&gt; {・・・処理内容・・・})</h3>
+
+<p>window.addEventListener(load) は、HTMLや画像など他のすべてのデータの読み込みが完了した時に実行されます。</p>
+
+<p>ここまでは、window.onload() や document.body.onload()と一緒ですが、1つ重要な違いがあります。</p>
+
+<p>それは、<span class="keiko_red">複数ある場合はすべて実行される</span>点です。</p>
+
+<p>なので、すべてのデータの読み込みが完了した時に複数のEvent処理を設定する場合は、window.addEventListener(load) を使用するのがよさそうです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. window.addEventListener(load)
+// HTMLや画像など他のすべてのデータの読み込みが完了した時に実行される。
+
+window.addEventListener(&#39;load&#39;, ()=&gt; {
+  console.log(&#39;すべての読み込み完了！ window.addEventListener(load) First🔥&#39;);
+});
+
+// 2. window.addEventListener(load) : 複数ある場合はすべて実行される。
+window.addEventListener(&#39;load&#39;, ()=&gt; {
+  console.log(&#39;すべての読み込み完了！ window.addEventListener(load) Last🔥&#39;);
+
+  console.log(&#39;複数ある場合はすべて実行されるのが「 window.onload() 」との違い🔥&#39;);
+});</code></pre></div>
+
+<h2>Sample-Code-全文</h2>
+
+<p>Sample-Code全文を掲載します。コンソールで実行するとこんな感じです。ぜひ試してみてください。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/08/page-load-js-1024x478.jpg" alt="" class="wp-image-883"/><figcaption>ページ読み込み系統の関数のTest</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;RunTiming-Test🔥&lt;/title&gt;
+    &lt;script&gt;
+
+        // 1. window.onload() : HTMLや画像など他のすべてのデータの読み込みが完了した時に実行される。
+        window.onload = ()=&gt; {
+            console.log(&#39;すべての読み込み完了！ window.onload() First🔥&#39;);
+        };
+
+        // 2. window.onload() : 複数ある場合は、最後の処理が実行される。
+        window.onload = ()=&gt; {
+            console.log(&#39;すべての読み込み完了！ window.onload() Last🔥&#39;);
+
+            console.log(&#39;複数ある場合は、最後に登録された「 window.onload() 」処理が実行される🔥&#39;);
+        };
+
+        // 3. window.addEventListener(load) : HTMLや画像など他のすべてのデータの読み込みが完了した時に実行される。
+        window.addEventListener(&#39;load&#39;, ()=&gt; {
+            console.log(&#39;すべての読み込み完了！ window.addEventListener(load) First🔥&#39;);
+        });
+
+        // 4. window.addEventListener(load) : 複数ある場合はすべて実行される。
+        window.addEventListener(&#39;load&#39;, ()=&gt; {
+            console.log(&#39;すべての読み込み完了！ window.addEventListener(load) Last🔥&#39;);
+
+            console.log(&#39;複数ある場合はすべて実行されるのが「 window.onload() 」との違い🔥&#39;);
+        });
+        
+        // 5. document.addEventListener(&#39;DOMContentLoaded) : HTMLが読み込まれた時点で実行される。（画像などは待たない）
+        document.addEventListener(&#39;DOMContentLoaded&#39;,()=&gt; {
+            // HTMLが読み込まれた時点で実行したい処理を記述する！
+
+            console.log(&#39;HTMLが読み込まれた時点で実行する、だが、画像、お前は待たない🔥&#39;);
+            console.log(&#39;document.addEventListener(DOMContentLoaded, 無名関数&#39;);
+        });
+
+        // 6. 即時関数
+        (function (){
+            console.log(&#39;すぐに実行される-即時関数🔥&#39;);
+        })();
+
+        // 7. 即時関数 Ver. Arrow-Function
+        ( ()=&gt; console.log(&#39;すぐに実行される-即時関数 Ver. Arrow-Function🔥&#39;) )();
+
+
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;JavaScript の実行タイミング-Test-Robotama🔥&lt;/h1&gt;
+
+    &lt;h2&gt;JavaScript のページ読み込み時の実行関数を比較するZE✨&lt;/h2&gt;
+
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;h3&gt;window.onload = ()=&gt; {・・・処理内容・・・}&lt;/h3&gt;
+            &lt;p&gt;
+                HTMLや画像など他のすべてのデータの読み込みが完了した時に実行される。
+                &lt;br&gt;
+                複数ある場合は、最後の処理が実行される。
+            &lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;h3&gt;document.body.onload = ()=&gt; {・・・処理内容・・・}&lt;/h3&gt;
+            &lt;p&gt;
+                window.onloadと同じ。（ブラウザによって挙動が違う場合あり）
+            &lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;h3&gt;document.addEventListener(&#39;DOMContentLoaded&#39;, ()=&gt; {・・・処理内容・・・})&lt;/h3&gt;
+            &lt;p&gt;
+                HTMLが読み込まれた時点で実行される。（画像などは待たない）
+                &lt;br&gt;
+                複数ある場合はすべて実行される。
+            &lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;h3&gt;window.addEventListener(&#39;load&#39;, ()=&gt; {・・・処理内容・・・})&lt;/h3&gt;
+            &lt;p&gt;
+                HTMLや画像など他の全てのデータの読み込みが完了した時に実行される。
+                &lt;br&gt;
+                複数ある場合はすべて実行される。
+            &lt;/p&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;h3&gt;(()=&gt;{・・・処理内容・・・})();&lt;/h3&gt;
+            &lt;p&gt;
+                即時関数
+                &lt;br&gt;
+                HTMLの準備を待たずに実行する。
+            &lt;/p&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;参考・引用&lt;/h2&gt;
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://brainlog.jp/programming/javascript/post-470/&quot; target=&quot;_blank&quot;&gt;
+                ページ読み込み後に実行する関数の違い一覧（JavaScriptとjQuery）
+            &lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://brainlog.jp/programming/javascript/post-470/">ページ読み込み後に実行する関数の違い一覧（JavaScriptとjQuery）</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

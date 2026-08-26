@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuxt.jsでDom系のエラーの対応方法(ReferenceError: document is not defined) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Nuxt.jsでDom系のエラーの対応方法(ReferenceError: document is not defined)</h1>
+<p class="post-meta">公開: 2023-06-07｜最終更新: 2023-09-08</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Nuxt.jsでDom系のエラー対応の方法(ReferenceError: document is not defined など)について解説していきます。</p>
+
+<h2 class="wp-block-heading">Nuxt.jsでDom系のエラーの対応方法 (ReferenceError: document is not defined)</h2>
+
+<h3 class="wp-block-heading">なぜ document is not defined などの Dom系の ReferenceError エラー が発生するのか？</h3>
+
+<p>実務上で、Nuxt.jsを使用している際に、ReferenceError: document is not defined に遭遇しました。</p>
+
+<p>なぜ <code>document is not defined</code>などの Dom系の ReferenceError エラー が発生するのか？</p>
+
+<p>それは Nuxt.js の SSR（サーバーサイドレンダリング）利用するComponentなどで、</p>
+
+<p>DOM系などのWebブラウザ(FrontEnd・ClientSide)上のDataにアクセスしようとしているからです。</p>
+
+<p>なので、今回のような <code>document</code> に限らず、SSRでレンダリングするComponentなどでは、</p>
+
+<p>Serverで処理している段階のCode上では、Webブラウザ系の Object・プロパティへのアクセスができません。</p>
+
+<h3 class="wp-block-heading"> 解決方法1: no-ssrタグを利用する</h3>
+
+<p>解決方法はシンプルで、DOMを利用したい場合は、DOMを利用するComponentを次のように、<code>&lt;no-ssr&gt;</code>タグで囲むことです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="cart.vue" data-lang="HTML"><code>&lt;template&gt;
+  &lt;div&gt;
+    &lt;!-- document is not defined などの SSR_Error を防止する: no-ssrタグ --&gt;
+    &lt;no-ssr&gt;
+      &lt;CartItems :cartItemList=&quot;cartItemList&quot; /&gt;
+    &lt;/no-ssr&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre></div>
+
+<p><code>&lt;no-ssr&gt;</code>タグで囲ってあげることで、ブラウザ上では表示するが、</p>
+
+<p>サーバーサイドレンダリングのタイミングでは動作させないようにすることでエラーを防ぐことができます。</p>
+
+<h3 class="wp-block-heading">解決方法2: process.client を利用する</h3>
+
+<p><code>process.client</code>を利用することで、クライアントサイドでのレンダリング時でのみ処理するようにさせることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>if (process.client) {
+  return window.location.origin;
+}</code></pre></div>
+
+<h3 class="wp-block-heading">解決方法3: SSRに対応していない pluginを使っている場合は、ssr:falseを追加する</h3>
+
+<p>先述の解決方法1や、2で解決できない場合は、SSRに対応していない pluginを使っていることが原因の可能性があります。</p>
+
+<p><code>nuxt.config.js</code> の<code>plugins</code>のプロパティDataをチェックします。</p>
+
+<p>例えば、<code>plugins</code>内の<code>util.js</code>が<code>localStorage</code> を使用している場合は、次のように<code>ssr: false</code>のkey: valueを追加します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="nuxt.config.js" data-lang="JavaScript"><code>  plugins: [
+    &#39;~/plugins/vue-swal&#39;,
+    &#39;~/plugins/vue-cookie-accept-decline&#39;,
+    &#39;~/plugins/common&#39;,
+    &#39;~/plugins/route&#39;,
+    &#39;~/plugins/axios&#39;,
+    &#39;~/plugins/message&#39;,
+    &#39;~/plugins/clickOutside&#39;,
+    &#39;~/plugins/authUtil&#39;,
+    // NOTE: util.js 内では、localStorage を使用しているので、SSR を falseに設定する。
+    {
+      src: &#39;~/plugins/util&#39;,
+      ssr: false,
+    },
+  ],</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://crieit.net/posts/Nuxt-document-is-not-defined">Nuxtでdocument is not definedエラー</a></li>
+
+<li><a href="https://hapicode.com/javascript/nuxt-ssr-localstorage-error.html">localStorage is not defined に遭遇した時の対応</a></li>
+
+<li><a href="https://v2.nuxt.com/docs/configuration-glossary/configuration-mode/">The mode property</a></li>
+
+<li><a href="https://v2.nuxt.com/docs/configuration-glossary/configuration-ssr/">The ssr property</a></li>
+
+<li><a href="https://devsakaso.com/nuxt-config-js-plugins/">Nuxt.config.jsのpluginsを使ってコンポーネントをグローバルで使う方法</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

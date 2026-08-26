@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSIインジェクション対応する際のApacheの設定(脆弱性対策) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">SSIインジェクション対応する際のApacheの設定(脆弱性対策)</h1>
+<p class="post-meta">公開: 2022-11-02｜最終更新: 2022-11-26</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、脆弱性対策として、SSIインジェクション対応する際のApacheの設定方法について解説していきます。</p>
+
+<p>今回の実装Sampleでは「httpd.conf」に設定をしていきます。</p>
+
+<p>SSI と SSIインジェクションについても解説しますが、手っ取り早くApacheでの実装方法を知りたい方は、</p>
+
+<p>『SSIインジェクション対応する際のApacheの設定』の項目をご覧ください。</p>
+
+<h2>SSI (Server Side Include) とは？</h2>
+
+<p>SSI (Server Side Include)とは、ApacheなどのWebサーバー側でHTMLファイルにプログラムを埋め込む技術です。</p>
+
+<p>HTML文書中に <code>#exec</code> などの特別な記法のコメントを挿入すると、</p>
+
+<p>指定された内容で処理した結果でコメントを置換してくれます。</p>
+
+<p>次の解説がわかりやすいので、引用します。</p>
+
+<blockquote class="wp-block-quote"><p>SSI とは、HTMLファイルに特定の書式で処理を記述することで、</p>
+
+<p>サーバ側でその処理を実施してからクライアント側に応答を返す技術のことです。</p>
+
+<p>「Server Side Includes」を何となく日本語にすると「サーバ側で含める」となります。</p>
+
+<p></p>
+
+<p>HTMLファイルでちょっとしたプログラムっぽいことをやるために出てきた技術がSSIです。</p>
+
+<p>SSIは、HTMLファイルの中にプログラムっぽい処理が書けます。</p>
+
+<p>Webサーバーは、その処理を実行してから、見る人のコンピュータにHTMLファイルを送ってくれます。</p>
+
+<p></p>
+
+<p>「JavaScriptみたいなもの？」と思う人がいるかもしれませんが、似て非なるものです。</p>
+
+<p>JavaScriptは見る人のコンピュータ上であれこれ動きます。</p>
+
+<p>それに対し、SSIはサーバ上で動きます。</p>
+
+<p></p>
+
+<p>SSIは、どちらかと言えばPHPさんとかPerlさんのお仲間ですね。</p>
+
+<p>SSIを使うためには、サーバ側で設定しなくてはいけません。</p>
+
+<p>また、SSIを埋め込むことによって、ページの表示が遅くなったりします。</p>
+
+<p>余計なお仕事が増えますからね。</p>
+
+<p></p>
+
+<p>さらに、わざわざSSIを使わなくてもPHPとかで似たようなことができてしまいます。</p>
+
+<p>そのため、現在ではあまり使われていない技術だと思います。</p>
+<cite>引用元:<a href="https://wa3.i-3-i.info/word11962.html"> SSIとは？</a> </cite></blockquote>
+
+<p>上記にあるように、PHPやPerlに近いもので、ただしWebサーバーで実行するという点がポイントです。</p>
+
+<p>ただ、今ではSSIを使わなくてもPHPとかで似たようなことができるので、現在ではあまり使われていない技術です。</p>
+
+<h2>SSIインジェクションとは？</h2>
+
+<blockquote class="wp-block-quote"><p>SSIインジェクションとは、入力フォームなどに悪意あるSSIコマンドを入力し、</p>
+
+<p>Webアプリケーション宛に送信し実行させることで、外部からOSのコマンドを実行したり、</p>
+
+<p>ファイルの閲覧が可能になると言った脆弱性を突いたサイバー攻撃のことです。</p>
+<cite>引用元: <a href="https://internet.watch.impress.co.jp/cda/news/2005/04/19/7346.html">SSIインジェクションやCSRFなどの新たな問題も～IPAの脆弱性届出状況</a></cite></blockquote>
+
+<p>SSIの脆弱性を突いたサイバー攻撃である<strong>「SSIインジェクション」</strong>は、</p>
+
+<p><span class="keiko_blue">ブラウザ側の入力を元にWebページを生成する環境で発生する可能性</span>があります。</p>
+
+<p>入力にOSコマンドを実行するSSIやシステムファイル名をSSIに埋め込んだ場合に、OS側で処理が実行され結果がブラウザに表示される仕組みを利用しています。</p>
+
+<p>これを回避するには、サーバー側で「SSIインジェクション対策」の設定をする必要があります。</p>
+
+<h2>SSIインジェクション対応する際のApacheの設定</h2>
+
+<p>httpd.conf の Optionsにて以下のように設定するとexecを除き、SSIを使用することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="httpd.conf" data-lang="Bash"><code>Options +IncludesNOEXEC</code></pre></div>
+
+<p>実際に「httpd.conf」の Directoryディレクティブに設定してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="httpd.conf" data-lang="Bash"><code>&lt;Directory &quot;${SRVROOT}\htdocs\Robotama&quot;&gt;
+
+    Options +IncludesNOEXEC
+&lt;/Directory&gt;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Apache関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844333399&amp;linkId=2f19d5079a9a7b28e5a29c8a1b51ce76"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297100703&amp;linkId=87e04f787822f86c4102aeea180fc0bd"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B01AXQNTJE&amp;linkId=7d4825988f6ad1a1bdee6409188c364b"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B00BIRRRW8&amp;linkId=c433112ebf036aa3cd4939fa16750c01"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797388811&amp;linkId=4935f6ccace907fe76e2d2121d1f68b9"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://wa3.i-3-i.info/word11962.html">SSIとは？</a></li>
+
+<li><a href="https://e-words.jp/w/SSI.html">SSI 【Server Side Include】</a></li>
+
+<li><a href="https://securitychecklist.net/security/cyber-attack/SSL-injection.html">SSIインジェクションとは | サイバー攻撃大辞典</a></li>
+
+<li><a href="https://internet.watch.impress.co.jp/cda/news/2005/04/19/7346.html">SSIインジェクションやCSRFなどの新たな問題も～IPAの脆弱性届出状況</a></li>
+
+<li><a href="https://www.javadrive.jp/apache/ini/index24.html">Optionsディレクティブ：ディレクトリで使用可能な機能を設定する</a></li>
+
+<li><a href="https://news-nknskn.hatenablog.com/entry/2017/02/01/053630">例えばこんなSSI</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

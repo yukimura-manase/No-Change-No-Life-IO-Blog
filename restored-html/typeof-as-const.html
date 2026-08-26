@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】配列から型を生成する方法 | typeof &amp; as const | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】配列から型を生成する方法 | typeof &amp; as const</h1>
+<p class="post-meta">公開: 2022-06-09｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、まさにょんです。</p>
+
+<p>今日は、TypeScriptで「配列から型を生成する4-Pattern」について共有します。</p>
+
+<p>今回、共有するのは以下の4つです。</p>
+
+<p>『サバイバルTypeScript』の「<a href="https://typescriptbook.jp/tips/generates-type-from-array">配列から型を生成する</a>」で学んだまんまですがoutput大事なので紹介します！</p>
+
+<ol><li>typeof演算子でArrayの構造を抽出する</li><li>as const &amp; typeof演算子でLiteral型を保有した配列を抽出する</li><li>特定のLiteral型を抽出する( as const &amp; typeof &amp; [index] )</li><li>すべてのLiteral型を抽出する( as const &amp; typeof &amp; [number] = Union型 )</li></ol>
+
+<p>それでは、1つずつ見て行きましょう。</p>
+
+<h2>1. typeof-演算子で配列から型を抽出する</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 1. 配列から型を生成する =&gt; typeof-演算子を使用する。
+const robotamaDevelopList = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;];
+
+type robotamaType = typeof robotamaDevelopList;
+// &lt; 作成された型 &gt; type robotamaType = string[]</code></pre></div>
+
+<p><span class="keiko_blue">TypeScriptのtypeof-演算子で配列の構造(型)を抽出することができます。</span></p>
+
+<p>この場合の型の抽出結果は、抽象的な string[] になっています。</p>
+
+<h2>2. as const &amp; typeof-演算子でLiteral型を保有した配列を抽出する</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 2. 配列からリテラル型の型配列を作成する =&gt; as const & typeof を使用する =&gt; 定数値として値を取得する。
+const robotamaDevelopList2 = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;] as const;
+
+type robotamaType2 = typeof robotamaDevelopList2;
+// &lt; 作成された型 &gt; 
+const robotamaDevelopList2: readonly [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;]</code></pre></div>
+
+<p><span class="keiko_red">as constで配列を型的に定数化(readonlyに)して、その後にtypeof-演算子で型を抽出すると、Literal型を保有した配列を抽出できます。</span></p>
+
+<p>as const を使用すると、配列をreadonlyにする・定数値として扱うという宣言になります。</p>
+
+<p>よって、抽象的なstring[] から 具体的で定まった Literal型を保有した配列を抽出できることになります。</p>
+
+<h2>3. 特定のLiteral型を抽出する( as const &amp; typeof &amp; [index] )</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 3. 特定のリテラル型が欲しい場合
+const robotamaDevelopList3 = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;] as const;
+
+type robotamaType3 = typeof robotamaDevelopList3[2];
+// &lt; 作成された型 &gt; type robotamaType3 = &quot;robotama3&quot;</code></pre></div>
+
+<p>特定のLiteral型を抽出したい場合は、as const &amp; typeof-演算子の後にブラケット記法で欲しいLiteral型のindex番号を指定します。</p>
+
+<p>そうすることで、指定したLiteral型を取得することができます。</p>
+
+<h2>4. すべてのLiteral型を抽出する( as const &amp; typeof &amp; [number] = Union型 )</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 4. すべてのリテラル型が欲しい場合
+const robotamaDevelopList4 = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;] as const;
+
+type robotamaType4 = typeof robotamaDevelopList4[number];
+/*
+ &lt; 作成された型 &gt; 
+  type robotamaType4 = &quot;robotama1&quot; | &quot;robotama2&quot; | &quot;robotama3&quot; | &quot;robotama4&quot; | &quot;robotama5&quot;
+
+  配列は、number型のインデックスに要素を代入しているオブジェクトなので、
+  [number] を使うことで、Array[number]に紐づくvalueのリテラル型を取得できます。
+*/</code></pre></div>
+
+<p>すべてのLiteral型を抽出したい場合は、先ほどの考え方から発展してブラケット記法で渡すものを工夫すればいいのです。</p>
+
+<blockquote class="wp-block-quote"><p>配列はnumber型のインデックスに要素を代入しているオブジェクトなのでこのリテラル型のインデックスの代わりにnumberを使うことによって、希望のユニオン型を取得できます。</p><cite>引用元：『サバイバルTypeScript』<a href="https://typescriptbook.jp/tips/generates-type-from-array">配列から型を生成する</a></cite></blockquote>
+
+<p>この通り、Arrayの[number]をtypeofすると、すべてのLiteral型をUnion型で取得できるわけです。</p>
+
+<h2>Sample-Code-まとめ</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; 配列から型を生成したい-Sample-Code &gt;
+
+// 1. 配列から型を生成する =&gt; typeof-演算子を使用する。
+const robotamaDevelopList = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;];
+type robotamaType = typeof robotamaDevelopList;
+// &lt; 作成された型 &gt; type robotamaType = string[]
+
+// 2. 配列からリテラル型の型配列を作成する =&gt; as const & typeof を使用する =&gt; 定数値として値を取得する。
+const robotamaDevelopList2 = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;] as const;
+type robotamaType2 = typeof robotamaDevelopList2;
+// &lt; 作成された型 &gt; const robotamaDevelopList2: readonly [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;]
+
+
+// 3. 特定のリテラル型が欲しい場合
+const robotamaDevelopList3 = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;] as const;
+type robotamaType3 = typeof robotamaDevelopList3[2];
+// &lt; 作成された型 &gt; type robotamaType3 = &quot;robotama3&quot;
+
+// 4. すべてのリテラル型が欲しい場合
+const robotamaDevelopList4 = [&quot;robotama1&quot;, &quot;robotama2&quot;, &quot;robotama3&quot;, &quot;robotama4&quot;, &quot;robotama5&quot;] as const;
+type robotamaType4 = typeof robotamaDevelopList4[number];
+
+/*
+ &lt; 作成された型 &gt; 
+  type robotamaType4 = &quot;robotama1&quot; | &quot;robotama2&quot; | &quot;robotama3&quot; | &quot;robotama4&quot; | &quot;robotama5&quot;
+
+  配列は、number型のインデックスに要素を代入しているオブジェクトなので、
+  [number] を使うことで、Array[number]に紐づくvalueのリテラル型を取得できます。
+*/</code></pre></div>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>参考・引用</h2>
+
+<p> 1. <a href="https://typescriptbook.jp/tips/generates-type-from-array">配列から型を生成する</a></p>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

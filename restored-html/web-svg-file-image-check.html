@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVGファイルの画像イメージを確認したり、入手する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">SVGファイルの画像イメージを確認したり、入手する方法</h1>
+<p class="post-meta">公開: 2023-04-30｜最終更新: 2023-05-31</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、SVGファイルの画像イメージを確認したり、入手する方法について解説します。</p>
+
+<h2 class="wp-block-heading">SVGファイルの画像イメージを確認したり、入手する方法</h2>
+
+<p>SVGファイルの画像イメージを確認するには、ファイルPathをブラウザに読み込ませるか、</p>
+
+<p><a href="https://www.svgviewer.dev/">SVGViewer</a> というWebツールを使用します。</p>
+
+<h3 class="wp-block-heading">ファイルPathをブラウザに読み込ませて、画像イメージを確認する</h3>
+
+<p>SVGファイルも他の画像ファイルやHTMLファイル同様に、ファイルPathをWebブラウザに読み込ませれば、表示させることができます。</p>
+
+<p>SVGファイルのPathをCopyして、次のような手順でWebブラウザに読み込ませます。</p>
+
+<ol><li>ブラウザを開きます（Google Chrome、Mozilla Firefox、Microsoft Edgeなど）</li>
+
+<li>ブラウザのアドレスバーに、ファイルパスを入力します。<ul><li>たとえば、「file://C:/Users/UserName/Desktop/image.svg」といった具合に。</li>
+</ul>
+</li>
+
+<li>ファイルパスを入力したら、Enterキーを押します。</li>
+</ol>
+
+<p>上記手順で、SVGファイルで作成した画像イメージが表示されます。</p>
+
+<h3 class="wp-block-heading"><a href="https://www.svgviewer.dev/">SVGViewer</a>で、SVGファイルの画像イメージを確認する</h3>
+
+<p><a href="https://www.svgviewer.dev/">SVGViewer</a> を使用することで、SVGファイルの画像イメージを確認だけでなく、</p>
+
+<p>SVGファイルの編集・確認や、新しいSVGファイルを取得することができます。</p>
+
+<h4 class="wp-block-heading">CheckマークのSVGファイル</h4>
+
+<p>CheckマークのSVGファイルのSampleCodeは、次のとおり。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="check_circle.svg" data-lang="HTML"><code>&lt;svg data-name=&quot;check_circle_black_24dp (2)&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;96.128&quot; height=&quot;96.128&quot; viewBox=&quot;0 0 96.128 96.128&quot;&gt;
+    &lt;path data-name=&quot;パス 645&quot; d=&quot;M0 0h96.128v96.128H0z&quot; style=&quot;fill:none&quot;/&gt;
+    &lt;path data-name=&quot;パス 646&quot; d=&quot;M42.053 2a40.053 40.053 0 1 0 40.054 40.053A40.068 40.068 0 0 0 42.053 2zM31.2 59.236 16.82 44.857a3.993 3.993 0 0 1 5.648-5.648l11.575 11.536L61.6 23.188a3.993 3.993 0 0 1 5.648 5.648l-30.4 30.4a3.989 3.989 0 0 1-5.648 0z&quot; transform=&quot;translate(6.011 6.011)&quot; style=&quot;fill:#397ef5&quot;/&gt;
+&lt;/svg&gt;</code></pre></div>
+
+<p>CheckマークのSVGファイルのSampleCodeを<a href="https://www.svgviewer.dev/">SVGViewer</a> で確認すると、次のとおり。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/04/check_circle-1024x593.jpg" alt="" class="wp-image-2616"/></figure>
+
+<h4 class="wp-block-heading">注意アラート・マークのSVGファイル</h4>
+
+<p>注意アラート・マークのSVGファイルのSampleCodeは、次のとおり。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="exclamation_triangle" data-lang="HTML"><code>&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; enable-background=&quot;new 0 0 24 24&quot; viewBox=&quot;0 0 24 24&quot;&gt;
+  &lt;path fill=&quot;#FF0000&quot; d=&quot;M22.7,17.5l-8.1-14c-0.8-1.4-2.7-1.9-4.1-1.1C10,2.7,9.6,3.1,9.4,3.5l-8.1,14c-0.8,1.4-0.3,3.3,1.1,4.1c0.5,0.3,1,0.4,1.5,0.4h16.1c1.7,0,3-1.4,3-3C23.1,18.4,22.9,17.9,22.7,17.5z M12,18c-0.6,0-1-0.4-1-1s0.4-1,1-1s1,0.4,1,1S12.6,18,12,18z M13,13c0,0.6-0.4,1-1,1s-1-0.4-1-1V9c0-0.6,0.4-1,1-1s1,0.4,1,1V13z&quot;/&gt;
+&lt;/svg&gt;</code></pre></div>
+
+<p>注意アラート・マークのSVGファイルのSampleCodeを<a href="https://www.svgviewer.dev/">SVGViewer</a> で確認すると、次のとおり。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/04/exclamation_triangle-1024x593.jpg" alt="" class="wp-image-2617"/></figure>
+
+<h2 class="wp-block-heading">SVG素材の収集Webサイト</h2>
+
+<h3 class="wp-block-heading"><a href="https://tabler-icons.io/">Tabler-icons.io</a></h3>
+
+<p><a href="https://tabler-icons.io/">Tabler-icons.io</a> は、商用利用が可能で無料なSVGアイコンのフリー素材サイトです。</p>
+
+<h3 class="wp-block-heading"><a href="https://icooon-mono.com/12064-svg%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3/">アイコン素材ダウンロードサイト『ICOON MONO』</a></h3>
+
+<p><a href="https://icooon-mono.com/12064-svg%E3%82%A2%E3%82%A4%E3%82%B3%E3%83%B3/">『ICOON MONO』</a>も無料なアイコンのフリー素材サイトです。</p>
+
+<h2 class="wp-block-heading">SVGの加工に役立つWebツール</h2>
+
+<h3 class="wp-block-heading"><a href="https://www.iloveimg.com/ja/resize-image/resize-svg#resize-options,pixels">SVGのサイズ変更: I love Img</a></h3>
+
+<p>SVGのサイズ変更をしたい時に役立つのがこのWebツールです。</p>
+
+<h2 class="wp-block-heading">おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

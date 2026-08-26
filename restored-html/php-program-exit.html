@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPでプログラムを強制終了させるexitの使い方(ステータスかエラー文を出力) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPでプログラムを強制終了させるexitの使い方(ステータスかエラー文を出力)</h1>
+<p class="post-meta">公開: 2023-01-23｜最終更新: 2023-01-23</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPでプログラムを強制終了させるexitの使い方について解説していきます。</p>
+
+<h2>PHPでプログラムを強制終了させるexitの使い方</h2>
+
+<h3>PHPのexit関数とは？</h3>
+
+<p><code>exit()</code>は、何かしらの理由でプログラムを強制終了させたいときに使用するPHPの関数です。</p>
+
+<p>次の説明にあるとおり、引数には文字列か数値(0-254まで)を渡せます。</p>
+
+<p>また、<code>exit()</code>では、0は正常終了扱い、0以上の数値は異常終了扱いになっています。</p>
+
+<blockquote class="wp-block-quote"><p><strong>exit — メッセージを出力し、現在のスクリプトを終了する</strong></p>
+
+<p><strong>[ 説明 ]</strong></p>
+
+<p><strong>exit</strong>(string <code>$status</code> = ?): void</p>
+
+<p><strong>exit</strong>(int <code>$status</code>): void</p>
+
+<p>スクリプトの実行を終了します。 </p>
+
+<p><a href="https://www.php.net/manual/ja/function.register-shutdown-function.php">シャットダウン関数</a> や <a href="https://www.php.net/manual/ja/language.oop5.decon.php#language.oop5.decon.destructor">オブジェクトのデストラクタ</a> は、<code>exit</code> がコールされた場合にも実行されます。</p>
+
+<p><code>exit</code> は言語構造です。 <code>status</code> を指定しない場合は括弧なしでコールできます。</p>
+
+<p><strong>[ パラメーター ]</strong></p>
+
+<ol><li>status</li>
+</ol>
+
+<p><code>status</code> が文字列の場合は、この関数は終了直前に <code>status</code> を表示します。</p>
+
+<p><code>status</code> が int の場合は その値が終了ステータスとして使われ、表示はされません。</p>
+
+<p>終了ステータスは 0 から 254 までの値でなければなりません。</p>
+
+<p>終了ステータス 255 は PHP に予約されており、使用してはいけません。</p>
+
+<p>ステータス 0 は、 プログラムを正常終了させる際に使用します。</p>
+
+<p><strong>[ 戻り値 ]</strong></p>
+
+<p>値を返しません。</p>
+<cite>引用元: <a href="https://www.php.net/manual/ja/function.exit.php">PHP-Manual: exit</a></cite></blockquote>
+
+<h3>exit(文字列)で、プログラムを強制終了&amp;コンソールに文字列を出力する</h3>
+
+<p><code>exit(文字列)</code> で文字列を引数にした場合は、コンソール画面に渡した文字列を出力することができます。</p>
+
+<p>強制終了させるだけでなくエラーメッセージなどを表示させられるので、エラーの理由を表示させたい時に役立ちます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// プログラムを強制終了させたいときに、役立ちます！
+
+echo &#39;プログラム起動&#39; . &quot;\n&quot;;
+ 
+exit(&#39;プログラムを強制的に終了します&#39;);
+ 
+echo &#39;この部分は出力されない・・・&#39; . &quot;\n&quot;;
+
+// [ 実行結果 ]
+// プログラム起動
+// プログラムを強制的に終了します</code></pre></div>
+
+<p>ちなみに、Macのターミナル画面で、<code>echo $?</code>を使用すると<code>0</code>が帰ってくるので、</p>
+
+<p>文字列を渡した場合は、正常終了扱いであることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="mac-zsh" data-lang="Bash"><code>echo $?
+0</code></pre></div>
+
+<h3>exit(数値)で、プログラムを強制終了&amp;Statusの数値を返す</h3>
+
+<p><code>exit()</code>では、0は正常終了扱い、0以外の数値は異常終了扱いになっています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 正常終了・系統
+exit;
+exit();
+exit(0);
+exit(&#39;正常終了しました&#39;);
+
+// 異常終了・系統 =&gt; 0以外の数値
+exit(1);
+exit(7);
+
+?&gt;</code></pre></div>
+
+<p>また、<code>exit()</code> に数値を渡した場合は、Status番号として扱われており、出力すると渡した数値が表示されるようになっています。</p>
+
+<p>まずは次のPHPファイルを実行してみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="test.php" data-lang="PHP"><code>&lt;?php
+
+$value = 25;
+ 
+if ($value &lt; 20){
+    exit(0);
+
+} else {
+    exit(7);
+}</code></pre></div>
+
+<p>上記のPHPファイルの実行結果を<code>echo $?</code>を使用して確認すると<code>7</code>が出力されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="mac-zsh" data-lang="Bash"><code>echo $?         
+7</code></pre></div>
+
+<h3>ステータス・ナンバーを返して処理を強制終了する</h3>
+
+<p>exitの具体的な使い方として、処理のエラーハンドリングとして異常系を検出した場合、</p>
+
+<p>予め定義しておいた<strong>エラーコード(ステータス・ナンバー)をコントロール側に返してプログラムを終了</strong>するといった使い方もできます。</p>
+
+<p><span class="keiko_blue">何番のエラーコード(ステータス・ナンバー)は、こういう意味とあらかじめ決めておけばどこでどんなエラーが起きたのか見極めやすくなります。</span></p>
+
+<p><a href="https://www.sejuku.net/blog/23857">【PHP入門】プログラムを終了する方法(exit/die) から引用する</a> のステータスを指定する処理をするSampleCodeがわかりやすいので引用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>//ファイル読み込み処理
+function FileRead($pass){
+
+    //ファイルオープン
+    if (!fopen($pass, &#39;r&#39;)){
+        echo &quot;ファイル[{$pass}]を正常に読み込めません&quot;. &quot;\n&quot;;
+        return 1;
+    }
+
+    /* 成功時の処理・・・ */
+}
+
+//ファイルパスを指定して関数を呼び出す
+$file = &#39;sample/pass/sample-file.txt&#39;;
+$ret = FileRead($file);
+
+//ステータスが0以外だったら終了処理
+if ($ret != 0){
+    echo &quot;異常終了：[{$ret}]&quot;. &quot;\n&quot;;
+    exit($ret);
+}</code></pre></div>
+
+<h3>die() と exit() の違い</h3>
+
+<p>ちなみに、<code>die()</code>は、<code>exit()</code>と同じくメッセージを出力してプログラムを終了するときに使用します。</p>
+
+<p>言語仕様的に違いはなく、PHP-Manualにも次のとおり記載があります。</p>
+
+<blockquote class="wp-block-quote"><p><strong>注意</strong>: この言語構造は、<a href="https://www.php.net/manual/ja/function.die.php">die()</a> と等価です。</p>
+<cite>引用元: <a href="https://www.php.net/manual/ja/function.exit.php">PHP-Manual: exit</a></cite></blockquote>
+
+<p>記述方法も同様なので、好きな方を使いましょう。</p>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.exit.php">PHP-Manual: exit</a></li>
+
+<li><a href="https://www.sejuku.net/blog/23857">【PHP入門】プログラムを終了する方法(exit/die) から引用する</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

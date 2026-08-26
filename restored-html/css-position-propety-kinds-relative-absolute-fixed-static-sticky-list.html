@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS の positionプロパティとは？ positionの種類一覧と使い方・relative, absolute, fixed, sticky の使い分け方まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">CSS の positionプロパティとは？ positionの種類一覧と使い方・relative, absolute, fixed, sticky の使い分け方まとめ</h1>
+<p class="post-meta">公開: 2023-06-02｜最終更新: 2023-06-02</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、CSS の positionプロパティの種類一覧と使い方や、relative, absolute, fixed, sticky の使い分け方についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">positionプロパティの種類一覧と、relative, absolute, fixed, sticky の使い分け方</h2>
+
+<h3 class="wp-block-heading">CSS の positionプロパティとは？</h3>
+
+<p><code>position</code>プロパティとは、<code>position</code>を<span class="keiko_blue">設定した要素に対して、基準位置(基準要素)からの配置位置を指定する</span>ときに用いられるプロパティです。</p>
+
+<p>headerやSideBarなどの要素の表示位置を固定したいときや、要素の上に要素を重ねて配置(表示)したい時などに使用します。</p>
+
+<h3 class="wp-block-heading">positionプロパティの種類・一覧</h3>
+
+<p>まずは、<code>position</code>プロパティの種類・一覧をまとめると、次のとおりです。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td><strong>static</strong></td><td>通常の位置で配置される (Default設定)</td></tr><tr><td><strong>relative</strong></td><td>通常の位置を基準に「相対位置」を指定できるようになる</td></tr><tr><td><strong>absolute</strong></td><td>親要素を基準に「絶対位置」を指定できるようになる</td></tr><tr><td><strong>fixed</strong></td><td>Windowを基準に「絶対位置」を指定できるようになる</td></tr><tr><td><strong>sticky</strong></td><td>スクロールに応じて要素の「絶対位置」指定を適用する</td></tr></tbody></table><figcaption class="wp-element-caption">引用： <a href="https://www.asobou.co.jp/blog/web/css-position">positionプロパティを身に着けよう！基本的な知識と使い方を解説！（基礎編）</a></figcaption></figure>
+
+<p>以上5つがpositionに入る値となります。</p>
+
+<p>今回はこのうちの<code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code> , <code>sticky</code>の5つについて、それぞれ解説していきます。</p>
+
+<h3 class="wp-block-heading"><strong>表示位置を指定するプロパティ</strong></h3>
+
+<p>positionを指定する際は、<code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code> の4つの位置を指定するプロパティを使用して、</p>
+
+<p>表示位置を設定していきます。</p>
+
+<p>4つすべてを指定する必要はなく、topとleft、bottomとright、topのみなど、必要なものだけを指定していきます。</p>
+
+<p>位置は、px や % で指定することができ、マイナス指定で、逆方向に調整することもできます。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/06/css-position.webp" alt="" class="wp-image-2905" width="771" height="450"/></figure>
+
+<p>引用： <a href="https://www.asobou.co.jp/blog/web/css-position">positionプロパティを身に着けよう！基本的な知識と使い方を解説！（基礎編）</a></p>
+
+<h3 class="wp-block-heading">position: static は、Default値</h3>
+
+<p><code>static</code>は<code>position</code>の初期値で、値を入力しなくても適用されます。</p>
+
+<p><code>top</code>や<code>left</code> などを入力しても位置を変更することはできず、また<code>z-index</code>も適用されません。</p>
+
+<p>要素に指定した<code>position</code>設定を上書きで、打ち消して通常の配置位置に戻したい場合には使用することがあります。</p>
+
+<h3 class="wp-block-heading">position: relative は、通常の位置を基準に「相対位置」を指定できる</h3>
+
+<p><code>position: relative</code> は、通常の位置を基準に「相対位置」を指定するために使用します。</p>
+
+<p>つまり、<span class="keiko_blue">通常配置される位置を基準として、位置を指定して配置を移動させる</span>ことができます。</p>
+
+<p>また、<code>static</code>とは違い<code>z-index</code>の指定も可能なので、<strong>重なり順を変更することも可能</strong>です。</p>
+
+<p><code>z-index</code>を指定しない場合は、通常配置の要素の上に重なるように配置されます。</p>
+
+<h3 class="wp-block-heading">position: absolute は、親要素を基準に「絶対位置」を指定できる</h3>
+
+<p><code>position: absolute</code>は、<span class="keiko_red">親要素を基準に「絶対位置」を指定するために使用</span>します。</p>
+
+<p><code>absolute</code>は親要素に<code>position: static;</code>以外を指定した場合、その親要素を基準に絶対位置を指定します。</p>
+
+<h3 class="wp-block-heading">position: fixed は、Windowを基準に「絶対位置」を指定できる</h3>
+
+<p>position: fixed は、Windowを基準に「絶対位置」を指定するために使用します。</p>
+
+<p><code>fixed</code>は、<code>absolute</code>とは違って、Window全体を基準に絶対位置を指定します。</p>
+
+<p>そして、Windowを基準にして配置しているので、スクロールしてもそこに固定され続けるのが<code>fixed</code>の特徴です。</p>
+
+<h3 class="wp-block-heading">position: sticky は、画面スクロールに応じて要素の「絶対位置」指定を適用する</h3>
+
+<p>画面スクロールに応じて要素の「絶対位置」指定を適用するために使用します。</p>
+
+<p><code>position: sticky;</code> は、<code>position: fixed;</code> より簡単かつ直感的に、Header や SideNavなどの固定ができます。</p>
+
+<h2 class="wp-block-heading">position を活用した HTML・SampleCodeの実行イメージ</h2>
+
+<h3 class="wp-block-heading">position の活用イメージ①：『Headerの固定』</h3>
+
+<p>Header などのHTML要素を固定して、画面をスクロールしても、HTML要素が固定されてついてくるようにするなどは、よくある<code>position</code>の活用法だと思います。</p>
+
+<p>次の動画のSampleCodeは、後ほど紹介しますが、このHeaderの固定には <code>position: sticky;</code> を使用しています。</p>
+
+<figure class="wp-block-video"><video controls src="../wp-content/uploads/2023/06/Position.mov"></video></figure>
+
+<h3 class="wp-block-heading">position の活用イメージ②：『画像の上にTextを重ねる』</h3>
+
+<p>画像の上にTextを重ねるなど、HTML要素の上にHTML要素を重ねる際にも、<code>position</code>は活躍します。</p>
+
+<p>この画像にTextを重ねるHTML要素の配置には <code>position: relative;</code> を使用しています。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/06/Text_Overray-1024x672.jpg" alt="" class="wp-image-2922" width="640" height="420"/></figure>
+
+<h3 class="wp-block-heading">SampleCode</h3>
+
+<p>先述の動画のSampleCodeを紹介しますので、ぜひ<code>position</code>の練習に使ってみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="position.html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;Position_練習🔥&lt;/title&gt;
+    &lt;style&gt;
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        font-family: &quot;Times New Roman&quot;, Times, serif;
+        font-size: 14px;
+      }
+      /* 1. Headerは、最上部に固定する */
+      /* Position: fixed と Position: sticky の違い */
+      .header_area {
+        /* position: fixed; */
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        height: 120px;
+        width: 100%;
+        background-color: #5050e1;
+        opacity: 0.7;
+      }
+      .title_wrapper {
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .title {
+        font-size: 45px;
+      }
+      .sub_title {
+        font-family: &quot;Times New Roman&quot;, Times, serif;
+        font-weight: lighter;
+        font-size: 22px;
+      }
+      .main_container {
+        width: 85%;
+        margin: 0 auto;
+      }
+      /* グラビア生写真_Area の Wrapper */
+      .photo_area_wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 20px;
+      }
+      .photo_container {
+        object-fit: cover;
+      }
+      .section_title {
+        font-size: 32px;
+      }
+      /* 2. 写真に、Textを重ねる */
+      .text_overray {
+        position: relative;
+        top: 80px;
+        left: 120px;
+        /* Textが、上部に重ねて見える z-index */
+        z-index: 2;
+        /* Text_見えなくなる z-index */
+        /* z-index: -2; */
+      }
+      .footer_area {
+        width: 100%;
+        height: 70px;
+        margin-top: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;!-- 1. Headerは、固定します：「 position: sticky; 」を活用する --&gt;
+    &lt;header class=&quot;header_area&quot;&gt;
+      &lt;h1 class=&quot;title_wrapper&quot;&gt;
+        &lt;span class=&quot;title&quot;&gt;Robotama開発計画&lt;/span&gt;
+        &lt;span class=&quot;sub_title&quot;&gt;Robotama is Beautiful🔥&lt;/span&gt;
+      &lt;/h1&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+      &lt;div class=&quot;main_container&quot;&gt;
+        &lt;!-- What&#39;s Robotama_Section --&gt;
+        &lt;section&gt;
+          &lt;!-- 2. 写真に、Textを重ねる：「 position: relative; 」を活用する --&gt;
+          &lt;h2 class=&quot;section_title text_overray&quot;&gt;What&#39;s Robotama?&lt;/h2&gt;
+          &lt;div&gt;
+            &lt;img
+              src=&quot;../wp-content/uploads/2022/11/d86f450b53c3f637a992b2a5433348c7-1024x768.jpg&quot;
+              alt=&quot;Robotama_1&quot;
+              width=&quot;500&quot;
+              height=&quot;350&quot;
+            /&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;!-- Gravure Photo Section --&gt;
+        &lt;section class=&quot;section_title&quot;&gt;
+          &lt;h2 class=&quot;section_title&quot;&gt;Robotama gravure photo collection&lt;/h2&gt;
+          &lt;div class=&quot;photo_area_wrapper&quot;&gt;
+            &lt;div class=&quot;photo_container&quot;&gt;
+              &lt;img
+                src=&quot;../wp-content/uploads/2022/11/robotama-kawaii-1024x768.jpg&quot;
+                alt=&quot;Robotama_2&quot;
+                width=&quot;500&quot;
+                height=&quot;350&quot;
+              /&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;photo_container&quot;&gt;
+              &lt;img
+                src=&quot;../wp-content/uploads/2022/11/robotama-2-1024x768.jpg&quot;
+                alt=&quot;Robotama_3&quot;
+                width=&quot;500&quot;
+                height=&quot;350&quot;
+              /&gt;
+            &lt;/div&gt;
+            &lt;div class=&quot;photo_container&quot;&gt;
+              &lt;img
+                src=&quot;../wp-content/uploads/2022/11/purupuru-robotama-1024x768.jpg&quot;
+                alt=&quot;Robotama_4&quot;
+                width=&quot;500&quot;
+                height=&quot;350&quot;
+              /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+        &lt;!-- アピール・Section --&gt;
+        &lt;section class=&quot;section_title&quot;&gt;
+          &lt;h2 class=&quot;section_title&quot;&gt;Robotama&#39;s appeal point🔥&lt;/h2&gt;
+          &lt;ol&gt;
+            &lt;li&gt;コスパがいい！(養うのにコストがかからない！)&lt;/li&gt;
+            &lt;li&gt;お世話が楽ちんで、手間がかからない！&lt;/li&gt;
+            &lt;li&gt;とにかく可愛い！&lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/section&gt;
+        &lt;!-- お値段・Section --&gt;
+        &lt;section class=&quot;section_title&quot;&gt;
+          &lt;h2 class=&quot;section_title&quot;&gt;How much Robotama?&lt;/h2&gt;
+          &lt;div&gt;本体価格は、数千円(1~3千円)位で、コスパが超いいです！&lt;/div&gt;
+        &lt;/section&gt;
+      &lt;/div&gt;
+    &lt;/main&gt;
+    &lt;footer class=&quot;footer_area&quot;&gt;
+      &lt;div&gt;
+        &lt;small&gt;© 2023 ロボ玉先端技術研究所 All rights reserved.&lt;/small&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre></div>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://www.asobou.co.jp/blog/web/css-position">positionプロパティを身に着けよう！基本的な知識と使い方を解説！（基礎編）</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

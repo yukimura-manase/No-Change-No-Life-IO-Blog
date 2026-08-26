@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】print_r、var_dump、var_export の違いと使い方 | 出力関数・デバッグ方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】print_r、var_dump、var_export の違いと使い方 | 出力関数・デバッグ方法</h1>
+<p class="post-meta">公開: 2022-09-15｜最終更新: 2022-09-15</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPでの開発・デバッグに役立つ出力系統の関数について解説していきます。</p>
+
+<p><span class="keiko_blue">取り上げるのは、print_r, var_dump, var_export の3つのメソッド</span>です。</p>
+
+<p>この3つの違いと使い方について解説していきます。</p>
+
+<p>ぜひこれらを使い分けて開発・デバッグを進めていきましょう！</p>
+
+<p>また以前に、PHPの標準出力機能である echo と printの違いと使い方について解説しました。</p>
+
+<p>気になる方は、こちらもぜひCheckしてみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./php-echo-print.html
+</div><figcaption>【echo と printの違いと使い方について解説】</figcaption></figure>
+
+<h2>print_rとは?</h2>
+
+<p>PHP-Manualでそれぞれの関数に関する情報を確認していきます。</p>
+
+<p>まずは、print_r() から確認していきます。</p>
+
+<blockquote class="wp-block-quote"><p>print_r — 指定した変数に関する情報を解りやすく出力する</p><p><strong>print_r</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a> <code>$value</code>, bool <code>$return</code> = <strong><code>false</code></strong>): string|bool</p><p><strong>print_r()</strong> は、 変数の値に関する情報を解り易い形式で表示します。</p><p><strong>print_r()</strong>、<a href="https://www.php.net/manual/ja/function.var-dump.php">var_dump()</a> および <a href="https://www.php.net/manual/ja/function.var-export.php">var_export()</a> は、オブジェクトの protected および private のプロパティも表示します。 static が付いたクラスメンバーは表示されません。</p><p><strong>[ パラメータ ]</strong></p><p><strong>value</strong> : 表示したい式。</p><p><strong>return</strong> : <span class="keiko_blue"><strong>print_r()</strong> の結果を取得したい場合には <code>return</code> 引数を使います。 </span></p><p><span class="keiko_blue">この引数が <strong><code>true</code></strong> の場合には、 <strong>print_r()</strong> は情報を表示するかわりに情報を返します。</span></p><p><strong>[ 戻り値 ]</strong></p><p>string、int, float を指定した場合はその値が出力されます。 </p><p>array を指定した場合、キーと要素を表す形式で値が 表示されます。</p><p>object に関しても同様の表示形式となります。</p><p><code>return</code> パラメータが <strong><code>true</code></strong> の場合は、 この関数は string を返します。</p><p>それ以外の場合の戻り値は <strong><code>true</code></strong> です。</p><cite>引用元: <a href="https://www.php.net/manual/ja/function.print-r.php">print_r - Manual - PHP</a></cite></blockquote>
+
+<p><br>ポイントは、<span class="keiko_red">第二引数に「 true 」(returnパラメータ)を設定すると、出力の代わりに戻り値が返される</span>点です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+// 1. 第二引数に「 true 」(returnパラメータ)を設定
+$print_return = print_r($array, true);
+
+echo &#39;print_r() の return文字列を出力します&#39;. &quot;\n&quot;;
+
+echo $print_return . &quot;\n&quot;;
+
+// 2. 第二引数は設定せずに標準出力する
+print_r($array2);
+echo &quot;\n&quot;;
+
+
+// [ 実行結果 ]
+
+// print_r() の return文字列を出力します
+// Array
+// (
+//     [0] =&gt; robotama
+//     [1] =&gt; ロボ玉
+//     [2] =&gt; ロボ玉試作1号機
+// )
+
+// Array
+// (
+//     [type] =&gt; robotama
+//     [value] =&gt; ロボ玉試作1号機
+//     [power] =&gt; 1000
+//     [robotama_flag] =&gt; 1
+// )</code></pre></div>
+
+<h2>var_exportとは？</h2>
+
+<p>次に、var_export() の情報を確認していきます。</p>
+
+<p>第二引数に「 true 」(returnパラメータ)を設定すると、出力の代わりに戻り値が返される点は、print_r()と共通です。</p>
+
+<p>ただprint_r() と違う点は、<span class="keiko_blue">返される値が有効なPHPコードである</span>点です。</p>
+
+<p>また、<span class="keiko_red">var_export()の有効なPHPコードであると言う特性により、出力される結果が実際のPHPデータの形のままでわかりやすい</span>点も特徴です。</p>
+
+<p>個人的には、より簡単にデータ構造を確認したい時は、var_export() を使って、さらに細かい情報を知りたい時は、後述する var_dump() を使用するようにしています。</p>
+
+<blockquote class="wp-block-quote"><p>var_export — 変数の文字列表現を出力または返す</p><p><strong>var_export</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a> <code>$value</code>, bool <code>$return</code> = <strong><code>false</code></strong>): ?string</p><p><strong>var_export()</strong> は、 渡された変数に関する構造化された情報を返します。</p><p>この関数は <a href="https://www.php.net/manual/ja/function.var-dump.php">var_dump()</a> に似ていますが、 <span class="keiko_red">返される表現が有効な PHP コードであるところが異なります</span>。</p><p>[ パラメータ ]</p><p><strong>value</strong> : エクスポートしたい変数</p><p><strong>return</strong> : 使用されかつ <strong><code>true</code></strong><span class="keiko_blue"> </span>に設定された場合、<strong>var_export()</strong> は変数表現を出力する代わりに返します。</p><p>[ 戻り値 ]</p><p><code>return</code> パラメータが使用され <strong><code>true</code></strong> と評価される場合、 変数表現を返します。</p><p>そうでない場合、この関数は <strong><code>null</code></strong> を返します。</p><cite>引用元: <a href="https://www.php.net/manual/ja/function.var-export.php">var_export - Manual - PHP</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+// 1. 第二引数に「 true 」(returnパラメータ)を設定
+$export_value = var_export($array, true);
+
+echo &#39;var_export() の return文字列を出力します&#39;. &quot;\n&quot;;
+echo $export_value . &quot;\n&quot;;
+
+// 2. 第二引数は設定せずに標準出力する
+var_export($array2);
+echo &quot;\n&quot;;
+
+
+// [ 実行結果 ]
+
+// var_export() の return文字列を出力します
+// array (
+//   0 =&gt; &#39;robotama&#39;,
+//   1 =&gt; &#39;ロボ玉&#39;,
+//   2 =&gt; &#39;ロボ玉試作1号機&#39;,
+// )
+
+// array (
+//     &#39;type&#39; =&gt; &#39;robotama&#39;,
+//     &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+//     &#39;power&#39; =&gt; 1000,
+//     &#39;robotama_flag&#39; =&gt; true,
+//   )</code></pre></div>
+
+<h2>var_dumpとは？</h2>
+
+<p>最後に var_dump() の情報を確認していきます。</p>
+
+<blockquote class="wp-block-quote"><p>var_dump&nbsp;—&nbsp;変数に関する情報をダンプする</p><p><strong>var_dump</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a>&nbsp;<code>$value</code>,&nbsp;<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a>&nbsp;<code>...$values</code>):&nbsp;void</p><p>この関数は、指定した式に関してその型や値を含む構造化された情報を 返します。</p><p>配列の場合、その構造を表示するために各値について再帰的に 探索されます。</p><p>オブジェクトのすべての public、private および protected なプロパティが出力されます。</p><p>ただし、そのオブジェクトが&nbsp;<a href="https://www.php.net/manual/ja/language.oop5.magic.php#language.oop5.magic.debuginfo">__debugInfo()</a>&nbsp;メソッド を実装している場合は、その限りではありません。</p><p>[ パラメータ ]</p><p><strong>value</strong> : ダンプしたい変数。</p><p><strong>values</strong> : ダンプしたい追加の変数。</p><p>[ 戻り値 ]</p><p><span class="keiko_blue">値を返しません。</span></p><cite>引用元: <a href="https://www.php.net/manual/ja/function.var-dump.php">var_dump - Manual - PHP</a></cite></blockquote>
+
+<p><span class="keiko_blue">print_r() や var_export() と違って var_dump() は戻り値を返しません。</span></p>
+
+<p>var_dump() はデータの情報を詳しく確認するのに適した関数です。</p>
+
+<p>次のSampleCodeを見ても分かるとおり、print_r() や var_export() とは違って、</p>
+
+<p><span class="keiko_red">データの型の情報や配列のlengthなども記載されており、出力される情報量が多い</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+var_dump($array);
+
+var_dump($array2);
+
+// [ 実行結果 ]
+
+// array(3) {
+//     [0]=&gt;
+//     string(8) &quot;robotama&quot;
+//     [1]=&gt;
+//     string(9) &quot;ロボ玉&quot;
+//     [2]=&gt;
+//     string(22) &quot;ロボ玉試作1号機&quot;
+//   }
+
+// array(4) {
+//     [&quot;type&quot;]=&gt;
+//     string(8) &quot;robotama&quot;
+//     [&quot;value&quot;]=&gt;
+//     string(22) &quot;ロボ玉試作1号機&quot;
+//     [&quot;power&quot;]=&gt;
+//     int(1000)
+//     [&quot;robotama_flag&quot;]=&gt;
+//     bool(true)
+//   }</code></pre></div>
+
+<h2>print_r と var_dump と var_export の出力結果の違いを比較する</h2>
+
+<p>3つの出力関数の出力結果の違いを並べてみると、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+print_r($array2);
+
+// 1. print_r 出力結果
+// Array
+// (
+//     [type] =&gt; robotama
+//     [value] =&gt; ロボ玉試作1号機
+//     [power] =&gt; 1000
+//     [robotama_flag] =&gt; 1
+// )
+
+
+var_export($array2);
+
+// 2. var_export 出力結果
+// array (
+//     &#39;type&#39; =&gt; &#39;robotama&#39;,
+//     &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+//     &#39;power&#39; =&gt; 1000,
+//     &#39;robotama_flag&#39; =&gt; true,
+// )
+
+// 2-1. 出力可能な形で
+
+var_dump($array2);
+
+// 3. var_dump 出力結果
+// array(4) {
+//     [&quot;type&quot;]=&gt;
+//     string(8) &quot;robotama&quot;
+//     [&quot;value&quot;]=&gt;
+//     string(22) &quot;ロボ玉試作1号機&quot;
+//     [&quot;power&quot;]=&gt;
+//     int(1000)
+//     [&quot;robotama_flag&quot;]=&gt;
+//     bool(true)
+// }
+
+// [ Point ]
+// 3-1. 配列の要素数やデータ型などの詳細も出力される！</code></pre></div>
+
+<h2>print_r と var_dump と var_export の使い分けポイント</h2>
+
+<p>次にこの3つのメソッドの使い分けのポイントを見ていきましょう。</p>
+
+<ol><li>データ型や配列の要素数などを細かく確認したい場合は var_dump</li><li>シンプルに配列のkey&amp;valueだけを確認したい場合は、var_export か print_r</li><li>変数に代入したい場合は var_export か print_r</li></ol>
+
+<p>個人的には、<span class="keiko_red">基本的なデータの確認は、var_export() を使用して、データの詳細を知りたい場合は、var_dump() を使用する方針</span>でいます。</p>
+
+<h3>ログファイルに出力する場合は、var_export() か print_r()</h3>
+
+<p>もちろん、<span class="keiko_blue">標準出力の代わりに変数に値を返却できるvar_export() と print_r() は、それを外部ファイルに出力するような実装</span>をすることができます。</p>
+
+<p>PHPの標準関数のerror_log関数を利用して次のように実装することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+//var_exportの場合
+error_log(var_export($array2, true), 3, &quot;./debug.txt&quot;);
+
+//print_rの場合
+error_log(print_r($array2, true), 3, &quot;./debug.txt&quot;);</code></pre></div>
+
+<h2>print_r の配列, 連想配列, Objectの出力結果</h2>
+
+<p>3つのメソッドの違いがわかったところで、ここからは各メソッドの出力結果を細かくみていきます。</p>
+
+<p>print_r での配列, 連想配列, Objectでの出力結果を見てみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ print_r-基本構文 ] print_r(mixed $value, bool $return = false): string|bool
+
+// Sample-Data-1: 配列
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+// Sample-Data-2: 連想配列
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+// Sample-Data-3: CastしたObject (stdClass)
+$object = (object)[
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+// Sample-Data-4: 自前で用意したClassから作成したObject
+$robotamaInstance = new Robotama;
+
+// それぞれ出力してみます。
+print_r($array);
+
+print_r($array2);
+
+print_r($object);
+
+print_r($robotamaInstance);</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>コマンドライン・実行結果</span><pre><code>Array
+(
+    &#91;0] => robotama
+    &#91;1] => ロボ玉
+    &#91;2] => ロボ玉試作1号機
+)
+
+Array
+(
+    &#91;type] => robotama
+    &#91;value] => ロボ玉試作1号機
+    &#91;power] => 1000
+    &#91;robotama_flag] => 1
+)
+
+stdClass Object
+(
+    &#91;type] => robotama
+    &#91;value] => ロボ玉試作1号機
+    &#91;power] => 1000
+    &#91;robotama_flag] => 1
+)
+
+Robotama Object
+(
+    &#91;name] => ロボ玉
+    &#91;robotama_flag] => 1
+)</code></pre></div>
+
+<h2>var_dump の配列, 連想配列, Objectの出力結果</h2>
+
+<p>var_dump での配列, 連想配列, Objectでの出力結果を見てみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// [ var_dump-基本構文 ] var_dump(mixed $value, mixed ...$values): void
+
+// Sample-Data-1: 配列
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+// Sample-Data-2: 連想配列
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+// Sample-Data-3: CastしたObject (stdClass)
+$object = (object)[
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+// Sample-Data-4: 自前で用意したClassから作成したObject
+$robotamaInstance = new Robotama;
+
+// それぞれ出力してみます。
+var_dump($array);
+
+var_dump($array2);
+
+var_dump($object);
+
+var_dump($robotamaInstance);</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>コマンドライン・実行結果</span><pre><code>array(3) {
+  &#91;0]=>
+  string(8) "robotama"
+  &#91;1]=>
+  string(9) "ロボ玉"
+  &#91;2]=>
+  string(22) "ロボ玉試作1号機"
+}
+
+array(4) {
+  &#91;"type"]=>
+  string(8) "robotama"
+  &#91;"value"]=>
+  string(22) "ロボ玉試作1号機"
+  &#91;"power"]=>
+  int(1000)
+  &#91;"robotama_flag"]=>
+  bool(true)
+}
+
+object(stdClass)#1 (4) {
+  &#91;"type"]=>
+  string(8) "robotama"
+  &#91;"value"]=>
+  string(22) "ロボ玉試作1号機"
+  &#91;"power"]=>
+  int(1000)
+  &#91;"robotama_flag"]=>
+  bool(true)
+}
+
+object(Robotama)#2 (2) {
+  &#91;"name"]=>
+  string(9) "ロボ玉"
+  &#91;"robotama_flag"]=>
+  bool(true)
+}</code></pre></div>
+
+<h2>var_export の配列, 連想配列, Objectの出力結果</h2>
+
+<p>var_export での配列, 連想配列, Objectでの出力結果を見てみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// [ var_export-基本構文 ] var_export(mixed $value, bool $return = false): ?string
+
+// Sample-Data-1: 配列
+$array = [&#39;robotama&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;];
+
+// Sample-Data-2: 連想配列
+$array2 = [
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+// Sample-Data-3: CastしたObject (stdClass)
+$object = (object)[
+    &#39;type&#39; =&gt; &#39;robotama&#39;,
+    &#39;value&#39; =&gt; &#39;ロボ玉試作1号機&#39;,
+    &#39;power&#39; =&gt; 1000,
+    &#39;robotama_flag&#39; =&gt; true,
+];
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+// Sample-Data-4: 自前で用意したClassから作成したObject
+$robotamaInstance = new Robotama;
+
+// それぞれ出力してみます。
+var_export($array);
+
+var_export($array2);
+
+var_export($object);
+
+var_export($robotamaInstance);</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>コマンドライン・実行結果</span><pre><code>array (
+  0 => 'robotama',
+  1 => 'ロボ玉',
+  2 => 'ロボ玉試作1号機',
+)
+
+array (
+  'type' => 'robotama',
+  'value' => 'ロボ玉試作1号機',
+  'power' => 1000,
+  'robotama_flag' => true,
+)
+
+(object) array(
+   'type' => 'robotama',
+   'value' => 'ロボ玉試作1号機',
+   'power' => 1000,
+   'robotama_flag' => true,
+)
+
+Robotama::__set_state(array(
+   'name' => 'ロボ玉',
+   'robotama_flag' => true,
+))</code></pre></div>
+
+<h2>【おまけ】PHPでconsole.log()を使用する(JavaScript活用事例)</h2>
+
+<p>ここからは、おまけ編です。</p>
+
+<p>JavaScript使いには馴染みの深いconsole.log()をPHPで使用したいときに次のようなCodeが使えます！</p>
+
+<p>ポイントは、<span class="keiko_blue">引数に渡されるデータを出力するために「json_encode()」でJSON形式に変換しているところです。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>&lt;?php
+
+// &lt; おまけ: PHPでconsole.log()を使用する(JavaScript活用事例) &gt;
+
+// 1. 自前で console_log関数を作る！
+function console_log($data){
+
+ // 2. 中身は、script-Tag & PHP から JavaScriptにデータを受け渡すためのJSON文字列
+  echo &#39;&lt;script&gt;&#39;;
+  echo &#39;console.log(&#39; . json_encode($data) . &#39;)&#39;;
+  echo &#39;&lt;/script&gt;&#39;;
+}
+ 
+$array = array(&#39;ロボ玉&#39;, &#39;ももちゃん&#39;, &#39;白桃&#39;);
+console_log($array);</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">型宣言 - Manual - PHP</a></li><li><a href="https://www.php.net/manual/ja/function.print-r.php">print_r - Manual - PHP</a></li><li><a href="https://www.php.net/manual/ja/function.var-dump.php">var_dump - Manual - PHP</a></li><li><a href="https://www.php.net/manual/ja/function.var-export.php">var_export - Manual - PHP</a></li><li><a href="https://qiita.com/yasumodev/items/4b0e5a0d2d1ec3b3177b">[PHP] print_r、var_dump、var_export のちがい</a></li><li><a href="https://qiita.com/awesam86/items/1103079594fefc8e9f3f">var_dump、var_export、print_r、デバッグ時に使うのがベストなのはどれ！？</a></li><li><a href="https://www.sejuku.net/blog/21969">【PHP入門】配列の中身を表示する｜var_dump・print_r・var_export</a></li><li><a href="https://webukatu.com/wordpress/blog/34512/">【PHP】console.logを使ってデバッグログを出力する方法</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

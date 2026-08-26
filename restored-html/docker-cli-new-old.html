@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Docker入門】docker container / image コマンド | Docker-CLIの新旧コマンドを比較 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Docker入門】docker container / image コマンド | Docker-CLIの新旧コマンドを比較</h1>
+<p class="post-meta">公開: 2022-08-04｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerの新旧CLIを比較しながら解説していきます。</p>
+
+<h2>Docker-CLIの新旧コマンドとは？</h2>
+
+<p>ここ最近知ったのですが、どうやら<span class="keiko_red">Docker-CLIには新型と旧型がある</span>ようです。</p>
+
+<p>以前から、<span class="keiko_blue">docker container ls や docker image ls </span>の存在は何となく知っていましたが、あまり気にせず docker ps や docker images を使っていたので、ちゃんと調べてみて衝撃を受けました、、、</p>
+
+<blockquote class="wp-block-quote"><p>2017年1月18日にリリースされた Docker&nbsp;<code>v1.13</code>&nbsp;以降（今日現在の&nbsp;<code>v17.03.0-ce</code>&nbsp;）は、&nbsp;</p><p><code>docker</code>&nbsp;<strong>コマンドラインの命令体系が再編成</strong>されました。</p><p>新しいコマンド体系の導入に至ったのは、docker のトップレベル・コマンド群が 40 を越える状況（当時）となったためです。</p><p>コマンドには頻繁に使うものもあれば、使わないものもあり、再編成されることになりました。</p><p>v1.13から論理オブジェクト単位にコマンドが再編成されました。</p><p>これは、「何」（コンテナやイメージ、ネットワーク）を、「どうするか」（作成、一覧、起動、停止）で扱います。</p><p>そのため、従来よりもコマンドの利用目的が分かりやすくなります。</p><p>たとえば、コンテナを管理する docker container サブコマンド群や、</p><p>イメージを管理する docker image サブコマンド群の下で、これまでのコマンドが使えるようになります。</p><p>[ 例 ]</p><p>  1. docker ps は docker container ls （コンテナの一覧）</p><p>  2. docker images は docker image ls （イメージの一覧）</p><p>  3. docker history は docker image history （イメージの履歴）</p><p>そして、これらの新コマンドは従来のコマンドと互換性があり、サポートは続いています。</p><p>しかし、v1.13 以降、Docker は新しいコマンド体系の採用を推奨しています。</p><cite>引用元：<a href="https://qiita.com/zembutsu/items/6e1ad18f0d548ce6c266">docker container / image コマンド新旧比較</a></cite></blockquote>
+
+<p>上記に記載があるとおり<span class="keiko_red">「docker 〜」と言うDocker-CLIのトップレベル・コマンドが増えすぎたため、よりわかりやすくするためにCLIを再編成</span>したという経緯があるようです。</p>
+
+<p>そして、再編成によって<span class="keiko_blue">「何」（コンテナやイメージ、ネットワーク）を、「どうするか」（作成、一覧、起動、停止）で取り扱うようにCLIの順序が構成</span>されて、コマンドの利用目的が分かりやすくなるように体系化されています。</p>
+
+<p>再編成された中でも、今回紹介するDocker-Container操作は「 docker container 」のコマンド直下に配置され、Docker-Imageの操作は「 docker image 」のコマンド直下に配置されたと言うわけです。</p>
+
+<p>また、Docker は新しいコマンド体系の採用を推奨していますが、旧型のDocker-CLIも依然として使用できます。</p>
+
+<h2>新体系コマンドのメリット/デメリット</h2>
+
+<p>新型CLIのメリットは、</p>
+
+<ol><li>「 docker 対象(target) 操作 オプション 」という形で使用するため、論理的でわかりやすい。</li></ol>
+
+<p>この1点に尽きます。</p>
+
+<p>例えば、<span class="keiko_red">旧コマンドの「 docker ps 」(psはprocessの略)は、新コマンドでは「 docker container&nbsp;ls 」</span>に変わりました。</p>
+
+<p>上記を比較すれば分かるとおり、「 docker ps 」(docker に process中のものを表示させる)から、</p>
+
+<p>「 docker container&nbsp;ls 」(docker に container の一覧を表示させる)に変わっています。</p>
+
+<p><span class="keiko_blue">docker の次に 操作対象の target の指定が来ているので「何を、どうするのか？」が論理的な流れでわかりやすい</span>です。</p>
+
+<p>逆にデメリットは、</p>
+
+<ol><li>記述がどうしても長くなりがちになること。</li><li>旧型CLIの情報の方が多いこと。</li></ol>
+
+<p>この2点があります。</p>
+
+<p>「 docker 対象(target) 操作 オプション 」という形でコマンドを入力するため、論理的でわかりやすいですが、記述が長くなってしまいます。</p>
+
+<p>また、<span class="keiko_red">新型CLI導入以前からのDocker利用者の発信情報など、ネット上には旧型CLI体系の情報の方が多い状況</span>です。</p>
+
+<p>(2022年現時点でも、旧型CLI体系の情報の方が多いような印象を受けます、、、)</p>
+
+<h2>Docker初心者には、どちらがおすすめなのか？</h2>
+
+<p>Docker初心者には、新型CLIの方がおすすめです！</p>
+
+<p>なぜなら、「 docker 対象(target) 操作 オプション 」という形が論理的で覚えやすいからです。</p>
+
+<p>ただ、<span class="keiko_blue">ネット情報は旧型CLIの方が多いので、旧型CLIの情報は、新型CLIに置き換えて考えながら(変換しながら)実践学習していくのがいいと思います。</span></p>
+
+<p>また、旧型CLIが、そのうち新型CLIに統合される可能性もあるので、新型CLIを覚えておいた方がいいと点もあります。</p>
+
+<h2>docker container コマンドはコンテナを管理する新型Docker-CLI</h2>
+
+<p><a href="https://qiita.com/zembutsu/items/6e1ad18f0d548ce6c266">docker container / image コマンド新旧比較</a> から「新旧のDocker-CLI比較 Ver. docker container」を引用します。</p>
+
+<p><span class="keiko_red">新型コマンドでは「 docker container 操作 option 」と言う順序で記述</span>していきます。</p>
+
+<p>この表にプラスDockerの公式リファレンスのoption項目を確認すれば格段にコマンド操作が楽になります。</p>
+
+<figure class="wp-block-table is-style-regular"><table><tbody><tr><td><strong>新コマンド</strong></td><td><strong>旧コマンド</strong></td><td><strong>説明</strong></td></tr><tr><td>docker container attach</td><td>docker attach</td><td>実行中のコンテナにアタッチ</td></tr><tr><td>docker container commit</td><td>docker commit</td><td>コンテナに対する変更から新しいイメージを作成</td></tr><tr><td>docker container cp</td><td>docker cp</td><td>コンテナとローカル間でファイルとディレクトリのコピー</td></tr><tr><td>docker container create</td><td>docker</td><td>新しいコンテナの作成</td></tr><tr><td>docker container diff</td><td>docker diff</td><td>イメージとコンテナの変更情報を調べる</td></tr><tr><td>docker container exec</td><td>docker exec</td><td>実行中のコンテナ内でコマンド実行</td></tr><tr><td>docker container export</td><td>docker export</td><td>コンテナのファイルシステムをtarアーカイブ化</td></tr><tr><td>docker container inspect</td><td>docker container inspect</td><td>コンテナの詳細情報を表示</td></tr><tr><td>docker container kill</td><td>docker kill</td><td>コンテナのプロセスを停止(kill)</td></tr><tr><td>docker container logs</td><td>docker logs</td><td>コンテナのログを表示</td></tr><tr><td>docker container&nbsp;ls<br>または<br>docker container ps</td><td>docker&nbsp;ps</td><td>コンテナ一覧の表示</td></tr><tr><td>docker container pause</td><td>docker pause</td><td>コンテナのプロセスを一時停止(pause)</td></tr><tr><td>docker container port</td><td>docker port</td><td>コンテナが使用しているポート情報の表示</td></tr><tr><td>docker container prune</td><td>(v1.13～)</td><td>停止中の全コンテナを削除</td></tr><tr><td>docker container rename</td><td>docker rename</td><td>コンテナの名称を変更</td></tr><tr><td>docker container restart</td><td>docker restart</td><td>コンテナを再起動</td></tr><tr><td>docker container rm</td><td>docker rm</td><td>コンテナの削除</td></tr><tr><td>docker container run</td><td>docker run</td><td>新しいコンテナを実行</td></tr><tr><td>docker container start</td><td>docker start</td><td>停止中のコンテナを起動</td></tr><tr><td>docker container stats</td><td>docker stats</td><td>コンテナのリソース使用状況を表示</td></tr><tr><td>docker container stop</td><td>docker stop</td><td>実行中のコンテナを停止</td></tr><tr><td>docker container top</td><td>docker top</td><td>コンテナが実行しているプロセスを表示</td></tr><tr><td>docker container unpause</td><td>docker unpause</td><td>一時停止中のコンテナを再開</td></tr><tr><td>docker container update</td><td>docker update</td><td>コンテナの（リソース）設定を変更</td></tr><tr><td>docker container wait</td><td>docker wait</td><td>コンテナが停止するまで待機</td></tr></tbody></table><figcaption>【 docker container コマンド 】</figcaption></figure>
+
+<h2>docker image コマンドはイメージを管理する新型Docker-CLI</h2>
+
+<p><a href="https://qiita.com/zembutsu/items/6e1ad18f0d548ce6c266">docker container / image コマンド新旧比較</a> から「新旧のDocker-CLI比較 Ver. docker image」を引用します。</p>
+
+<p><span class="keiko_blue">新型コマンドでは「 docker image 操作 option 」と言う順序で記述</span>していきます。</p>
+
+<p>この表にプラスDockerの公式リファレンスのoption項目を確認すれば格段にコマンド操作が楽になります。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td><strong>新コマンド</strong></td><td><strong>旧コマンド</strong></td><td><strong>説明</strong></td></tr><tr><td>docker image build</td><td>docker build</td><td>Dockerfile からイメージを構築（ビルド）</td></tr><tr><td>docker image history</td><td>docker history</td><td>イメージの履歴を表示</td></tr><tr><td>docker image import</td><td>docker import</td><td>tar 形式のファイルを読み込み、イメージを作成</td></tr><tr><td>docker image inspect</td><td>docker inspect</td><td>イメージの詳細情報を表示</td></tr><tr><td>docker image load</td><td>docker load</td><td>tar 形式または標準入力からイメージを読み込む</td></tr><tr><td>docker image&nbsp;ls<br>または<br>docker image list</td><td>docker&nbsp;images</td><td>イメージ一覧表示</td></tr><tr><td>docker image prune</td><td>(v1.13～)</td><td>使用していないイメージを削除</td></tr><tr><td>docker image pull</td><td>docker pull</td><td>イメージをレジストリから取得</td></tr><tr><td>docker image push</td><td>docker push</td><td>イメージをレジストリに送信</td></tr><tr><td>docker image&nbsp;<strong>rm</strong></td><td>docker&nbsp;<strong>rmi</strong></td><td>イメージを削除</td></tr><tr><td>docker image save</td><td>docker save</td><td>イメージを tar 形式または標準出力にストリーム</td></tr><tr><td>docker image tag</td><td>docker tag</td><td>イメージを参照する新しいタグを付ける</td></tr></tbody></table><figcaption>【 docker image コマンド 】</figcaption></figure>
+
+<h2>Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/zembutsu/items/6e1ad18f0d548ce6c266">docker container / image コマンド新旧比較</a></li><li><a href="https://linuc.spa-miz.com/2020/12/07/should-you-be-able-to-learn-a-docker-command-or-a-new-one/#%E8%BF%BD%E8%A8%98%EF%BC%9ALPI-Japan%E3%81%8B%E3%82%89%E3%81%AE%E5%9B%9E%E7%AD%94">Dockerコマンド、新旧どちらを覚えるべきか？</a></li><li><a href="https://www.web-dev-qa-db-ja.com/ja/docker/%E3%80%8Cdocker-ps%E3%80%8D%E3%81%A8%E3%80%8Cdocker-container-ls%E3%80%8D%E3%81%AB%E9%81%95%E3%81%84%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%EF%BC%9F/833042969/">「docker ps」と「docker container ls」に違いはありますか？</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

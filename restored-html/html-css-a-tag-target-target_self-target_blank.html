@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML&amp;CSS】aタグのtarget属性の使い方とセキュリティ上の注意点 (target=&quot;_self&quot;, target=&quot;_blank&quot;) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML&amp;CSS】aタグのtarget属性の使い方とセキュリティ上の注意点 (target=&quot;_self&quot;, target=&quot;_blank&quot;)</h1>
+<p class="post-meta">公開: 2022-11-13｜最終更新: 2022-11-13</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、aタグのtarget属性の使い方とセキュリティ上の注意点について解説していきます。</p>
+
+<h2>aタグのtarget属性の使い方</h2>
+
+<p>aタグのtarget属性である<code>target="_self"</code>と<code>target="_blank"</code>について解説します。</p>
+
+<h3>target="_self": 同じタブで開く</h3>
+
+<p><code>target="_self" </code>は<span class="keiko_blue">aタグによるLinkを同じタブで開く設定 (Defaultの設定)</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;a href=&quot;https://masanyon.com/&quot; target=&quot;_self&quot;&gt;『No Change No Life I/O』&lt;/a&gt;</code></pre></div>
+
+<p><code>target="_self" </code>はaタグのDefault設定なので、省略しても問題ありません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;a href=&quot;https://masanyon.com/&quot;&gt;『No Change No Life I/O』&lt;/a&gt;</code></pre></div>
+
+<h3>target="_blank": 新規タブで開く</h3>
+
+<p><code>target="_blank"</code>は<span class="keiko_red">aタグによるLinkを新規タブで開く設定</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;a href=&quot;https://masanyon.com/&quot; target=&quot;_blank&quot;&gt;『No Change No Life I/O』&lt;/a&gt;</code></pre></div>
+
+<h2>target="_blank"の問題点: セキュリティ上の脆弱性（セキュリティ上のリスク）</h2>
+
+<p><code>target="_blank"</code> を使用する際は、<strong>セキュリティ上の脆弱性（セキュリティ上のリスク）</strong>に注意する必要があります。</p>
+
+<p><code>target="_blank"</code>のリンクは別タブ（別Window）で開かれるため、</p>
+
+<p><span class="keiko_blue">リンク元のページとリンク先のページの両方が1つのブラウザ内に存在している</span>ことになります。</p>
+
+<p>また、リンク先はリンク元の情報を参照できたりしてしまいます。</p>
+
+<p>そのため、もしリンク先のページに、攻撃するためのJavaScriptが記載されていたら、</p>
+
+<p>リンク元であるページを改ざんできてしまう可能性が考えられるのです。</p>
+
+<p>実際にブラウザのObject機能である<code>window.opener</code>を使用することで、親Windowのオブジェクトにアクセスを行ったり、</p>
+
+<p><code>window.opener.location = newURL </code>によって親ページのURLを書き換えることができてしまいます。</p>
+
+<h2>target="_blank"のセキュリティ問題の解決方法</h2>
+
+<p>先述のような<code>target="_blank"</code>のセキュリティ問題の解決方法は、2つの属性をaタグに追加することでできます。</p>
+
+<h3>noopenerの指定</h3>
+
+<p><strong>noopener</strong> を指定することで、リンク先から<code>window.opener</code>を使ってリンク元が参照できなくなります。</p>
+
+<p>これにより、<code>Window.opener</code> による改ざんができないようになります。</p>
+
+<p>詳細は、MDNから引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>リンク種別: noopener</strong></p>
+
+<p><strong><code>noopener</code></strong>&nbsp;キーワードを&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/a"><code>&lt;a&gt;</code></a>,&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/area"><code>&lt;area&gt;</code></a>,&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/form"><code>&lt;form&gt;</code></a>&nbsp;の各要素の&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Attributes/rel"><code>rel</code></a>&nbsp;属性に指定すると、</p>
+
+<p><span class="keiko_blue">ターゲットリソースへ移動する際、開いた元の文書へのアクセスを新しい閲覧コンテキストに許可しないことをブラウザーに指示</span>します。</p>
+
+<p>開かれたウィンドウの&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/API/Window/opener"><code>Window.opener</code></a>&nbsp;プロパティは設定されません (<code>null</code>&nbsp;を返します)。</p>
+
+<p></p>
+
+<p>これは、信頼されていないリンクを開くときに特に有効で、&nbsp;</p>
+
+<p><a href="https://developer.mozilla.org/ja/docs/Web/API/Window/opener"><code>Window.opener</code></a>&nbsp;<span class="keiko_red">プロパティを介して発信元の文書を改ざんできないようにするため</span>です </p>
+
+<p>(詳細は&nbsp;<a href="https://mathiasbynens.github.io/rel-noopener/">rel=noopener について</a>を参照してください)。</p>
+
+<p>ただし、 HTTP の&nbsp;<code>Referer</code>&nbsp;ヘッダーは (<code>noreferrer</code>&nbsp;を同時に使用しない限り) 提供されます。</p>
+
+<p></p>
+
+<p>なお、&nbsp;<code>noopener</code>&nbsp;を使用した場合、ターゲット名に&nbsp;<code>_top</code>,&nbsp;<code>_self</code>,&nbsp;<code>_parent</code>&nbsp;以外の空でない名前を使用すると、</p>
+
+<p>新しいウィンドウやタブを開くかどうかの判断において、すべて&nbsp;<code>_blank</code>&nbsp;と同様に扱われます。</p>
+
+<p></p>
+
+<p><strong>メモ:</strong>&nbsp;<code>target="_blank"</code>&nbsp;を&nbsp;<code>&lt;a&gt;</code>&nbsp;要素に設定すると、</p>
+
+<p>暗黙的に&nbsp;<code>rel</code>&nbsp;の動作が&nbsp;<code>rel="noopener"</code>&nbsp;を設定した場合と同様、&nbsp;</p>
+
+<p><code>window.opener</code>&nbsp;を設定しないようになりました。</p>
+
+<p>対応状況については<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/a#browser_compatibility">ブラウザーの互換性</a>を参照してください。</p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Link_types/noopener">MDN: リンク種別: noopener</a> </cite></blockquote>
+
+<h3>noreferrerの指定</h3>
+
+<p>ブラウザによっては、noopenerがサポートされていないため、</p>
+
+<p><strong>noopener</strong> と <strong>norefferer</strong>、<span class="keiko_red">両方をrel属性に指定する</span>といいです。</p>
+
+<p>noreffererを指定することで、リンク先にリンク元のリンク情報が送られないようになるため、 </p>
+
+<p>noopenerと同じくリンク先からの参照ができなくなります。</p>
+
+<h3>結論:「target="_blank" を使用する際は rel="noopener noreferrer"を追加する」</h3>
+
+<p>aタグのtarget属性で<code>target="_blank" </code> (Linkを別タブで開く設定)を使用する際は、</p>
+
+<p><span class="keiko_blue">セキュリティ上の安全性を確保するため</span>に、<code>rel="noopener noreferrer"</code> を追加した方がいいです。</p>
+
+<p>つまり、次のような aタグになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;!-- target=&quot;_blank&quot; を使用する際は、セキュリティにも考慮して、 rel=&quot;noopener noreferrer&quot; をSetする！ --&gt;
+&lt;a href=&quot;https://masanyon.com/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;『No Change No Life I/O』&lt;/a&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://wwg.co.jp/blog/3807">実はヤバい？aタグと別タブで開く（target=”_blank”）の使い方</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/HTML/Link_types/noopener">MDN: リンク種別: noopener</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

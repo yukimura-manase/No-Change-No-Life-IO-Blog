@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSSのメディアクエリで最小値と最大値の範囲指定を比較演算子でする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">CSSのメディアクエリで最小値と最大値の範囲指定を比較演算子でする方法</h1>
+<p class="post-meta">公開: 2022-12-08｜最終更新: 2022-12-08</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、CSSのメディアクエリで最小値と最大値の範囲指定を比較演算子でする方法について解説します。</p>
+
+<h2>メディアクエリで最小値と最大値の範囲指定を比較演算子でする</h2>
+
+<p>CSSのメディアクエリでは、<code>min-width: 400px</code> などと最小値を指定して、400px 以上の画面幅ならスタイルを適用するという直感的とは言いがたい範囲指定でした・・・</p>
+
+<p>それが今回のCSSの機能のバージョンアップにより、メディアクエリの範囲指定で<strong>比較演算子( >=, &lt;=, >, &lt; ) </strong>を使用できるようになりました。</p>
+
+<p>比較のために、旧バージョンと新バージョンを並べると後述するようなCSSの書き方になります。</p>
+
+<p>今回は、メディアクエリの範囲指定を新旧比較していきます。</p>
+
+<h3>指定した画面幅(最小値)以上の場合にスタイルを適用する</h3>
+
+<p>指定した画面幅(最小値)以上の場合にスタイルを適用するには、次のように記述します。</p>
+
+<p>比較演算子だと、400pxを含む「以上」というのも分かりやすいですね。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>/* 旧-Version */
+@media (min-width: 400px) {
+  /* 画面幅が400ピクセル以上のスタイル適用内容 */
+}
+
+/* 新-Version: 比較演算子を使用できます。 */
+@media (400px &lt;= width) {
+  /* 画面幅が400ピクセル以上のスタイル適用内容 */
+}</code></pre></div>
+
+<h3>指定した画面幅(最大値)以下の場合にスタイルを適用する</h3>
+
+<p>指定した画面幅(最大値)以下の場合にスタイルを適用するには、次のように記述します。</p>
+
+<p>比較演算子だと、767pxを含む「以下」というのも分かりやすいですね。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>/* 旧-Version */
+@media (max-width: 767px) {
+  /* 幅が767px以上のスタイル */
+}
+
+/* 新-Version: 比較演算子を使用できます。 */
+@media (width &lt;= 767px) {
+  /* 幅が767px以上のスタイル */
+}</code></pre></div>
+
+<h3>指定した画面幅の範囲内(最小値~最大値)の場合にスタイルを適用する</h3>
+
+<p>指定した画面幅の範囲内(最小値~最大値)の場合にスタイルを適用するには、次のように記述します。</p>
+
+<p>メディアクエリでの比較演算子は、2つの幅を定義する時により効率化されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>/* 旧-Version */
+@media (min-width: 400px) and (max-width: 600px) {
+  /* 400px〜600pxの範囲内でのスタイル */
+}
+
+/* 新-Version: 比較演算子を使用できます。 */
+@media (400px &lt;= width &lt;= 600px )  {
+  /* 400px〜600pxの範囲内でのスタイル */
+}</code></pre></div>
+
+<h3>メディアクエリの範囲指定で比較演算子を使用するメリット</h3>
+
+<p>メディアクエリの範囲指定で比較演算子を使用するメリットとして、次の2点が挙げられるでしょう。</p>
+
+<ol><li>記述が直感的にわかりやすくなる。<ul><li>min-width(最小値・以上) とmax-width(最大値・以下) は、直感的には扱いづらい。</li>
+
+<li>( 最小値 &lt;= width &lt;= 最大値 ) の方が記述として、わかりやすい。</li>
+
+<li>以上・以下の関係性が、より直感的にわかる。</li>
+</ul>
+</li>
+
+<li>メディアクエリの冗長性を減らす。<ul><li>(min-width: 400px) and (max-width: 600px) と書くよりも、(400px &lt;= width &lt;= 600px )と書く方が簡潔。</li>
+</ul>
+</li>
+</ol>
+
+<h3>PC・タブレット・スマホ画面サイズのメディアクエリSampleCode</h3>
+
+<p>PC・タブレット・スマホ画面サイズのメディアクエリのSampleCodeになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Media-Query-Test🔥&lt;/title&gt;
+&lt;style&gt;
+
+/* Media-Sizeに関係なく適用させるCSS */
+.box1 {
+    width:200px;
+    height:100px;
+}
+
+.box2 {
+    width:200px;
+    height:100px;
+}
+
+.box3 {
+    width:200px;
+    height:100px;
+}
+
+/* PC-Size */
+@media (1201px &lt;= width) {
+    .box1 {
+        background-color: red;
+    }
+
+    .box2 {
+        background-color: blue;
+    }
+
+    .box3 {
+        background-color: chartreuse;
+    }
+        
+}
+
+/* Middle-Size */
+@media (768px &lt;= width &lt;= 1200px) {
+    .box1 {
+        background-color: rgb(255, 0, 119);
+    }
+
+    .box2 {
+        background-color: skyblue;
+    }
+
+    .box3 {
+        background-color: rgb(0, 255, 174);
+    }
+        
+}
+    
+/* SmartPhone-Size */
+@media (width &lt;= 767px) {
+
+    .box1 {
+        background-color: orange;
+    }
+
+    .box2 {
+        background-color: aquamarine;
+    }
+
+    .box3 {
+        background-color: gray;
+    }
+
+}
+
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;CSSのメディアクエリで最小値と最大値の範囲指定の方法(比較演算子)&lt;/h1&gt;
+    &lt;div class=&quot;box1&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;box2&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;box3&quot;&gt;&lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://coliss.com/articles/build-websites/operation/css/media-query-range-syntax.html">これは朗報！ CSSのメディアクエリの範囲指定で、比較演算子を使用できるようになります</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

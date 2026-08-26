@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで日付や時間の取得・計算をする方法・Dateオブジェクトやタイムスタンプの使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで日付や時間の取得・計算をする方法・Dateオブジェクトやタイムスタンプの使い方</h1>
+<p class="post-meta">公開: 2023-01-15｜最終更新: 2023-01-15</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで日付や時間の取得・計算をする方法・Dateオブジェクトやタイムスタンプの使い方について解説していきます。</p>
+
+<h2>日付や時間の取得・操作をするDateオブジェクトの使い方</h2>
+
+<h3>Dateインスタンスを作成する</h3>
+
+<p>JavaScript で日付や時間操作をするのなら、基本的にはDateインスタンスを作成する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// JavaScript で日付や時間操作をするのなら、まずは、Dateインスタンスを作成する
+let date = new Date();
+
+console.log(&#39;date:&#39;, date);
+// date: Fri Jan 06 2023 10:16:00 GMT+0900 (日本標準時)</code></pre></div>
+
+<h3>西暦を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 西暦を取得する
+const year = new Date().getFullYear();
+console.log(&#39;year:&#39;, year);
+// year: 2023</code></pre></div>
+
+<h3>日付を取得する(月と日を取得する)</h3>
+
+<p>日付を取得するためには、次のように月と日をそれぞれ取得します。</p>
+
+<p>ちなみに<code>getMonth()</code>は、0-11の数字のいずれかを返すので注意が必要です。</p>
+
+<p>1月が0扱いなので、常に +1して使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; 日付を取得する &gt;
+
+let date = new Date();
+
+// 月を取得する
+const month = date.getMonth();
+console.log(&#39;month:&#39;, month);
+// month: 0
+
+// 日を取得する
+const today = date.getDate();
+console.log(&#39;today:&#39;, today);
+// today: 15
+
+console.log(`今日は、${month + 1}月${today}日です！`);
+// 今日は、1月15日です！</code></pre></div>
+
+<h3>時間を取得する</h3>
+
+<p>時間を取得するには、次のように時・分・秒をそれぞれ取得します。</p>
+
+<ol><li><code>getHours()</code>は、0-23の数字のいずれかを返す。<ul><li>24時が、0扱いなので注意！</li>
+</ul>
+</li>
+
+<li><code>getMinutes()</code>は、0-59の数字のいずれかを返す。<ul><li>60分が、0扱いなので注意！</li>
+</ul>
+</li>
+
+<li><code>getSeconds()</code>は、0-59の数字のいずれかを返す。<ul><li>60秒が、0扱いなので注意！</li>
+</ul>
+</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; 時間を取得する &gt;
+
+let date = new Date();
+
+const hour = date.getHours();
+console.log(&#39;hour:&#39;, hour);
+// hour: 13
+
+const minutes = date.getMinutes();
+console.log(&#39;minutes:&#39;, minutes);
+// minutes: 43
+
+
+const seconds = date.getSeconds();
+console.log(&#39;seconds:&#39;, seconds);
+// seconds: 51
+
+const ms = date.getMilliseconds();
+console.log(&#39;ms:&#39;, ms);
+// ms: 377
+
+console.log(`現在時刻は、${hour}時${minutes}分${seconds}秒です！`);
+// 現在時刻は、13時43分51秒です！</code></pre></div>
+
+<h3>午前と午後の判定をする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 午前と午後の判定をする
+
+let judgment = &#39;&#39;;
+
+let hour = new Date().getHours();
+
+if (hour &lt;= 12) {
+    judgment = &#39;午前&#39;;
+} else {
+    judgment = &#39;午後&#39;;
+    hour = hour - 12;
+}
+
+console.log(`現在は、${judgment} ${hour}です！`);</code></pre></div>
+
+<h3>曜日を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 曜日を取得する
+const dayNum = new Date().getDay();
+console.log(&#39;dayNum:&#39;, dayNum);
+// dayNum: 5
+
+const dayofweek = [ &#39;日&#39;, &#39;月&#39;, &#39;火&#39;, &#39;水&#39;, &#39;木&#39;, &#39;金&#39;, &#39;土&#39; ];
+
+console.log(`今日は、${dayofweek[dayNum]}曜日です！`);</code></pre></div>
+
+<h3>Localeの日時を取得する(利用者の言語環境にあわせた時刻表示をする)</h3>
+
+<p>利用者の言語環境にあわせた時刻表示が得られるメソッドたちが Dateクラスには用意されています。</p>
+
+<p>多言語の日付時刻表示をしたいときに、役立ちます！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>date = new Date();
+
+// Localeの日付を取得する =&gt; 利用者の言語環境にあわせた時刻表示が得られる
+const locale = date.toLocaleString();
+const localeDate = date.toLocaleDateString();
+const localeTime = date.toLocaleTimeString();
+
+console.log(&#39;locale:&#39;, locale);             // locale: 2023/1/6 19:38:07
+console.log(&#39;localeDate:&#39;, localeDate);     // localeDate: 2023/1/6
+console.log(&#39;localeTime:&#39;, localeTime);     // localeTime: 19:38:07</code></pre></div>
+
+<h2>タイムスタンプを使った、日付・時間の操作や計算をする</h2>
+
+<h3>日付文字列からタイムスタンプを取得する</h3>
+
+<p><code>Date.parse(日時文字列)</code>を日付文字列からタイムスタンプを取得することができます。</p>
+
+<p>逆に、<code>new Date(タイムスタンプ)</code>でタイムスタンプから日付文字列を取得することもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. Date.parse(日時文字列); =&gt; 日付文字列からタイムスタンプを取得する
+const timestanp_1 = Date.parse(&#39;2023/01/06&#39;);
+console.log({timestanp_1});
+
+// 2. new Date(タイムスタンプ); =&gt; タイムスタンプから日時文字列を取得する
+const toDate_From_timestanp_1 = new Date(timestanp_1);
+console.log({toDate_From_timestanp_1});
+// {toDate_From_timestanp_1: Fri Jan 06 2023 00:00:00 GMT+0900 (日本標準時)}
+
+const timestanp_2 = Date.parse(2023, 1, 6);
+console.log({timestanp_2});
+
+const toDate_From_timestanp_2 = new Date(timestanp_2);
+console.log({toDate_From_timestanp_2});
+// {toDate_From_timestanp_2: Sun Jan 01 2023 09:00:00 GMT+0900 (日本標準時)}</code></pre></div>
+
+<h3>現在日時をタイムスタンプで取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 2. 現在日時をタイムスタンプで取得する =&gt; Date.now()
+const now_timestanp = Date.now();
+
+console.log({now_timestanp});
+// {now_timestanp: 1673759960346}
+
+const toDate_From_timestanp = new Date(now_timestanp);
+console.log({toDate_From_timestanp});
+// {toDate_From_timestanp: Sun Jan 15 2023 14:19:20 GMT+0900 (日本標準時)}</code></pre></div>
+
+<h3>指定した日付や時刻を取得する Ver. コンストラクターで設定する方法</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// コンストラクターで設定する方法
+
+const date_1 = new Date(&#39;2023/02/22 12:00:00&#39;);
+
+console.log({date_1});
+// {date_1: Wed Feb 22 2023 12:00:00 GMT+0900 (日本標準時)}
+
+const date_2 = new Date(2023, 5, 5, 18, 30);
+
+console.log({date_2});
+// {date_2: Mon Jun 05 2023 18:30:00 GMT+0900 (日本標準時)}
+
+const timestanp_3 = Date.parse(&#39;2023/08/11&#39;);
+const date_3 = new Date(timestanp_3);
+
+console.log({date_3});
+// {date_3: Fri Aug 11 2023 00:00:00 GMT+0900 (日本標準時)}</code></pre></div>
+
+<h3>指定した日付や時刻を取得する Ver. メソッドで設定する方法</h3>
+
+<p>Set系のメソッドで日付・時刻をSetして取得する方法もあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const futureDate = new Date();
+
+futureDate.setFullYear(2025);
+futureDate.setMonth(0);
+futureDate.setDate(12);
+futureDate.setHours(12);
+futureDate.setMinutes(30);
+futureDate.setSeconds(50);
+
+console.log(`未来の日時: ${futureDate}`);
+// 未来の日時: Sun Jan 12 2025 12:30:50 GMT+0900 (日本標準時)</code></pre></div>
+
+<h3>指定した日付の 1ヶ月前を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const date = new Date(&#39;2023/08/11&#39;);
+
+// 指定した日付の 1ヶ月前を設定する
+date.setMonth(date.getMonth() - 1);
+console.log(date.toLocaleDateString()); // 2023/7/11</code></pre></div>
+
+<h3>指定した日付の100日後を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const date = new Date(&#39;2023/08/11&#39;);
+
+// 指定した日付の100日後を設定する
+date.setDate(date.getDate() + 100 );
+console.log(date.toLocaleDateString()); // 2023/10/19</code></pre></div>
+
+<h3>2つの日時の計算をする Ver.日数の差分を取得する</h3>
+
+<p>日付や時刻を計算する場合は、タイムスタンプ(時刻の数値)を使って計算します。</p>
+
+<p>Dataインスタンスで <code>getTime()</code>を使用するとタイムスタンプを取得することができます。</p>
+
+<p>日数の差分を知りたい場合は「 差分 / (24 * 60 * 60 * 1000) 」で計算します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const dateA = new Date(&#39;2022/05/05&#39;);
+const dateB = new Date(&#39;2022/04/05&#39;);
+
+console.log({dateA});
+console.log({dateB});
+
+// タイムスタンプで差分を取得する
+const diffMiSec = dateA.getTime() - dateB.getTime();
+console.log({diffMiSec});
+
+const diffDate = diffMiSec / (24 * 60 * 60 * 1000);
+
+console.log(`2つの日付の差分は、${diffDate}日です`);
+// 2つの日付の差分は、30日です</code></pre></div>
+
+<h3>2つの日時の計算をする Ver.時間の差分を取得する</h3>
+
+<p>時間の差分を知りたい場合は「 差分 / (60 * 60 * 1000) 」で計算します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const dateC = new Date(&#39;2022/05/07 12:00:00&#39;);
+const dateD = new Date(&#39;2022/05/05 12:00:00&#39;);
+
+// タイムスタンプで差分を取得する
+const diffMiSec2 = dateC.getTime() - dateD.getTime();
+
+const diffHour = diffMiSec2 / (60 * 60 * 1000);
+
+console.log(`2つの時間の差分は、${diffHour}時間です`);
+// 2つの時間の差分は、48時間です</code></pre></div>
+
+<h3>2つの日時の計算をする Ver.分の差分を取得する</h3>
+
+<p>分の差分を知りたい場合は「 差分 / (60 * 1000) 」で計算します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const dateE = new Date(&#39;2022/05/05 12:50:00&#39;);
+const dateF = new Date(&#39;2022/05/05 12:00:00&#39;);
+
+// タイムスタンプで差分を取得する
+const diffMiSec3 = dateE.getTime() - dateF.getTime();
+
+const diffMin = diffMiSec3 / (60 * 1000);
+
+console.log(`2つの分の差分は、${diffMin}分です`);
+// 2つの分の差分は、50分です</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

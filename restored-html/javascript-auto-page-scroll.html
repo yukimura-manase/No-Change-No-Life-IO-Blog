@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで指定した画面の位置までの自動スクロールを実装する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで指定した画面の位置までの自動スクロールを実装する</h1>
+<p class="post-meta">公開: 2022-08-28｜最終更新: 2022-08-28</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで指定した画面の位置までの自動スクロールを実装する方法を解説します。</p>
+
+<h2>ページの指定した位置まで自動スクロールする関数</h2>
+
+<p>ページの指定した位置まで自動スクロールする関数は、次のようなものです。</p>
+
+<p>ページをスクロールさせるためには、scrollTo() を使います。</p>
+
+<p><span class="keiko_blue">構文: scrollTo(x座標, y座標);</span></p>
+
+<p>scrollTo()は、絶対位置で座標を指定して、その地点までスクロールするメソッドです。</p>
+
+<p><span class="keiko_blue">第一引数に x座標, 第二引数に y座標のスクロール量(px単位)を指定</span>します。</p>
+
+<p>また指定要素の座標情報を取得するために、getBoundingClientRect() を使用します。</p>
+
+<p><span class="keiko_red">構文: element.getBoundingClientRect();</span></p>
+
+<p>上記の記述で、<span class="keiko_red">指定した要素の座標情報を取得</span>できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. 指定した座標まで自動で Scrollする関数
+function ScrollWindow(elem) {
+
+    // document.getElementById() =&gt; idで要素を取得
+    const element = document.getElementById(elem);
+    console.log({element});
+
+    // getBoundingClientRect() =&gt; 指定要素の座標情報を取得
+    const rect = element.getBoundingClientRect();
+    console.log({rect});
+
+    // 指定要素の頂点-座標をSetする
+    const elemtop = rect.top;
+    console.log({elemtop});
+
+    // scrollTo() =&gt; 絶対位置を指定して、スクロールする
+    scrollTo(0, elemtop);
+
+    // [ Point ]
+    // scrollTo()は、第一引数に x座標, 第二引数に y座標のスクロール量(px単位)を指定します。
+}</code></pre></div>
+
+<h2>ページの一番上まで自動スクロールする関数</h2>
+
+<p><span class="keiko_blue">ページの一番上までスクロールをする関数は、scrollToメソッドに「x座標: 0, y座標: 0」の引数を設定</span>するだけなので、かなり簡単です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 2. Page の最上部まで Scroll する関数
+function ScrollTop () {
+  scrollTo(0, 0);
+}</code></pre></div>
+
+<h2>指定した画面の位置までの自動スクロールするSample-Code-全文</h2>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/08/Auto-Scroll-1024x836.png" alt="" class="wp-image-901"/><figcaption>[ HTML実行イメージ ]</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Scroll-Test🔥&lt;/title&gt;
+    &lt;style&gt;
+    .section{
+      height:320px;
+      border:1px solid #ff6a00;
+    }
+    &lt;/style&gt;
+    &lt;script type=&quot;text/javascript&quot;&gt;
+
+        // 1. 指定した座標まで自動で Scrollする関数
+        function ScrollWindow(elem) {
+
+            // document.getElementById() =&gt; idで要素を取得
+            const element = document.getElementById(elem);
+            console.log({element});
+
+            // getBoundingClientRect() =&gt; 指定要素の座標情報を取得
+            const rect = element.getBoundingClientRect();
+            console.log({rect});
+
+            // 指定要素の頂点-座標をSetする
+            const elemtop = rect.top;
+            console.log({elemtop});
+
+            // scrollTo() =&gt; 絶対位置を指定して、スクロールする
+            scrollTo(0, elemtop);
+
+            // [ Point ]
+            // scrollTo()は、第一引数に x座標, 第二引数に y座標のスクロール量(px単位)を指定します。
+        }
+
+        // 2. Page の最上部まで Scroll する関数
+        function ScrollTop () {
+            scrollTo(0, 0);
+        }
+
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;JavaScript で Page 自動スクロールを実装する🔥&lt;/h1&gt;
+
+    &lt;div id=&quot;section1&quot; class=&quot;section&quot;&gt;
+        Section1&lt;br /&gt;
+        &lt;a id=&quot;link_section2&quot; href=&quot;javascript:void(0);&quot; onclick=&quot;ScrollWindow(&#39;section2&#39;);&quot;&gt;Section2&lt;/a&gt;&lt;br /&gt;
+        &lt;a id=&quot;link_section3&quot; href=&quot;javascript:void(0);&quot; onclick=&quot;ScrollWindow(&#39;section3&#39;);&quot;&gt;Section3&lt;/a&gt;&lt;br /&gt;
+        &lt;a id=&quot;link_section4&quot; href=&quot;javascript:void(0);&quot; onclick=&quot;ScrollWindow(&#39;section4&#39;);&quot;&gt;Section4&lt;/a&gt;&lt;br /&gt;
+        &lt;a id=&quot;link_section5&quot; href=&quot;javascript:void(0);&quot; onclick=&quot;ScrollWindow(&#39;section5&#39;);&quot;&gt;Section5&lt;/a&gt;&lt;br /&gt;
+        &lt;a id=&quot;link_section6&quot; href=&quot;javascript:void(0);&quot; onclick=&quot;ScrollWindow(&#39;section6&#39;);&quot;&gt;Section6&lt;/a&gt;&lt;br /&gt;
+        &lt;a id=&quot;link_section7&quot; href=&quot;javascript:void(0);&quot; onclick=&quot;ScrollWindow(&#39;section7&#39;);&quot;&gt;Section7&lt;/a&gt;&lt;br /&gt;
+        &lt;a id=&quot;link_section8&quot; href=&quot;javascript:void(0);&quot; onclick=&quot;ScrollWindow(&#39;section8&#39;);&quot;&gt;Section8&lt;/a&gt;&lt;br /&gt;
+    &lt;/div&gt;
+
+    &lt;div id=&quot;section2&quot; class=&quot;section&quot;&gt;Section2
+        &lt;button type=&quot;button&quot; onclick=&quot;ScrollTop()&quot; &gt;Topに戻る🔥&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;section3&quot; class=&quot;section&quot;&gt;Section3
+        &lt;button type=&quot;button&quot; onclick=&quot;ScrollTop()&quot; &gt;Topに戻る🔥&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;section4&quot; class=&quot;section&quot;&gt;Section4
+        &lt;button type=&quot;button&quot; onclick=&quot;ScrollTop()&quot; &gt;Topに戻る🔥&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;section5&quot; class=&quot;section&quot;&gt;Section5
+        &lt;button type=&quot;button&quot; onclick=&quot;ScrollTop()&quot; &gt;Topに戻る🔥&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;section6&quot; class=&quot;section&quot;&gt;Section6
+        &lt;button type=&quot;button&quot; onclick=&quot;ScrollTop()&quot; &gt;Topに戻る🔥&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;section7&quot; class=&quot;section&quot;&gt;Section7
+        &lt;button type=&quot;button&quot; onclick=&quot;ScrollTop()&quot; &gt;Topに戻る🔥&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;section8&quot; class=&quot;section&quot;&gt;Section8
+        &lt;h2&gt;参考・引用&lt;/h2&gt;
+        &lt;ol&gt;
+            &lt;li&gt;
+                &lt;a href=&quot;https://www.ipentec.com/document/javascript-scroll-element-on-screen#:~:text=JavaScript%E3%81%A7%E6%8C%87%E5%AE%9A%E3%81%97%E3%81%9F%E4%BD%8D%E7%BD%AE,%E3%81%A6%E3%80%81%E3%81%9D%E3%81%AE%E5%80%A4%E3%82%92%20document.&quot; 
+                target=&quot;_blank&quot;&gt;
+                    指定した要素の位置へスクロールする (JavaScript プログラミング)
+                &lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li&gt;
+                &lt;a href=&quot;https://www.ipentec.com/document/javascript-get-element-absolute-position&quot;
+                target=&quot;_blank&quot;&gt;
+                    指定した要素のページ内での位置(絶対位置)を取得する (JavaScript プログラミング)
+                &lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/ol&gt;
+        &lt;button type=&quot;button&quot; onclick=&quot;ScrollTop()&quot; &gt;Topに戻る🔥&lt;/button&gt;
+    &lt;/div&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.ipentec.com/document/javascript-scroll-element-on-screen#:~:text=JavaScript%E3%81%A7%E6%8C%87%E5%AE%9A%E3%81%97%E3%81%9F%E4%BD%8D%E7%BD%AE,%E3%81%A6%E3%80%81%E3%81%9D%E3%81%AE%E5%80%A4%E3%82%92%20document.">指定した要素の位置へスクロールする (JavaScript プログラミング)</a></li><li><a href="https://www.ipentec.com/document/javascript-get-element-absolute-position">指定した要素のページ内での位置(絶対位置)を取得する (JavaScript プログラミング)</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

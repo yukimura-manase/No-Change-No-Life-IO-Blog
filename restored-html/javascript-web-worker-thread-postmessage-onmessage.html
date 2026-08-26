@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptのWeb Workerとは？ Web Workerの使い方・マルチスレッド処理(並列処理) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptのWeb Workerとは？ Web Workerの使い方・マルチスレッド処理(並列処理)</h1>
+<p class="post-meta">公開: 2022-12-16｜最終更新: 2022-12-16</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで並列処理をする・別スレッドを呼び出す Web-Workerの使い方・マルチスレッド処理について解説していきます。</p>
+
+<h2>Web Workerとは？</h2>
+
+<p><strong>Web Worker</strong>とは、JavaScriptでバックグラウンドでのマルチスレッド処理(並列処理)を実行するための機能です。</p>
+
+<p>詳細な説明は、MDNから引用します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>ウェブワーカー</strong> (Web Worker) とは、</p>
+
+<p>ウェブアプリケーションにおけるスクリプトの処理をメインとは別のスレッドに移し、</p>
+
+<p>バックグラウンドでの実行を可能にする仕組みのことです。</p>
+
+<p>時間のかかる処理を別のスレッドに移すことが出来るため、</p>
+
+<p> UI を担当するメインスレッドの処理を中断・遅延させずに実行できるという利点があります。</p>
+
+<p></p>
+
+<p>ワーカーオブジェクトはコンストラクター（<a href="https://developer.mozilla.org/ja/docs/Web/API/Worker/Worker"><code>Worker()</code></a> など）を用いて生成され、</p>
+
+<p>名前を持つ JavaScript ファイルを実行します。</p>
+
+<p>このファイルにはワーカースレッドで実行されるコードが書かれています。</p>
+
+<p></p>
+
+<p>ワーカースレッドの中では、 <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript">JavaScript</a> の標準の一連の関数</p>
+
+<p>（<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String"><code>String</code></a>、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array"><code>Array</code></a>、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Object"><code>Object</code></a>、<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/JSON"><code>JSON</code></a>、など）に加え、任意のコードのほとんどを実行することができます。</p>
+
+<p>いくつかの例外があります。例えば、ワーカー内から直接 DOM を操作することはできません。</p>
+
+<p>また、 <a href="https://developer.mozilla.org/ja/docs/Web/API/Window"><code>window</code></a> オブジェクトの既定のメソッドやプロパティには使用できないものがあります。</p>
+
+<p></p>
+
+<p><span class="keiko_blue">ワーカーとメインスレッドとの間では、メッセージのシステムを通してデータがやり取りされます。</span></p>
+
+<p>両者は <code>postMessage()</code> メソッドを使ってメッセージを送信したり、</p>
+
+<p>受け取ったメッセージには <code>onmessage</code> イベントハンドラーで返信したりします。</p>
+
+<p>（メッセージは<a href="https://developer.mozilla.org/ja/docs/Web/API/Worker/message_event"><code>メッセージ</code></a>イベントの <code>data</code> 属性に格納されます）</p>
+
+<p><span class="keiko_red">なお、データは共有</span><span class="keiko_red">(</span><span class="keiko_red">s</span><span class="keiko_red">h</span><span class="keiko_red">a</span><span class="keiko_red">r</span><span class="keiko_red">e</span><span class="keiko_red">)</span><span class="keiko_red">されるのではなく複製(copy)</span>されます。</p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API">MDN: ウェブワーカー API</a></cite></blockquote>
+
+<p>上記に記載のある通り、Web Workerは、メインスレッドとは別の独立したスレッドとしてJavaScriptを実行します。</p>
+
+<p>JavaScriptの機能をほぼ使用することができますが、DOM操作やwindowオブジェクトなど一部の機能は使えません。</p>
+
+<p>また、メインスレッドとWeb Worker(サブスレッド)のやり取りは、</p>
+
+<p><code>postMessage() </code>でデータの送信、<code>onmessage</code>イベントハンドラーで返信の処理を定義します。</p>
+
+<blockquote class="wp-block-quote"><p><a href="https://developer.mozilla.org/ja/docs/Web/API/Worker/postMessage"><code>Worker.postMessage()</code></a></p>
+
+<p>ワーカーの内部スコープに、あらゆる JavaScript オブジェクトの形式のメッセージも送ることができます。</p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/API/Worker"><a href="https://developer.mozilla.org/ja/docs/Web/API/Worker">MDN: Worker</a></a></cite></blockquote>
+
+<p><strong>Worker message イベント</strong>は、<code>postMessage() </code>でデータの送信が実行されたときに発火します。</p>
+
+<blockquote class="wp-block-quote"><p><strong>Worker message イベント</strong></p>
+
+<p><code>message</code> イベントは <a href="https://developer.mozilla.org/ja/docs/Web/API/Worker"><code>Worker</code></a> オブジェクトで、ワーカーの親がワーカーからメッセージを受け取ったとき</p>
+
+<p>（すなわち、ワーカーが <a href="https://developer.mozilla.org/ja/docs/Web/API/DedicatedWorkerGlobalScope/postMessage"><code>DedicatedWorkerGlobalScope.postMessage()</code></a> を用いてメッセージを送信したとき）に発生します。</p>
+
+<p><strong>構文</strong></p>
+
+<p>このイベント名を <a href="https://developer.mozilla.org/ja/docs/Web/API/EventTarget/addEventListener"><code>addEventListener()</code></a> などのメソッドで使用するか、</p>
+
+<p>イベントハンドラープロパティを設定するかしてください。</p>
+
+<p><code>addEventListener('message', (event) => { });</code></p>
+
+<p><code>onmessage = (event) => { };</code></p>
+
+<p></p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/API/Worker/message_event">MDN: Worker: message イベント</a></cite></blockquote>
+
+<h2>Web Workerの使い方・マルチスレッド処理のサンプル</h2>
+
+<p><strong>Web Worker</strong>は、<span class="keiko_blue">JavaScriptでバックグラウンドでのマルチスレッド処理(並列処理)を実行するための機能</span>です。</p>
+
+<p>SampleCodeを実行して、動作を確認してみましょう。</p>
+
+<h3>index.html</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="index.html" data-lang="HTML"><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;script src=&quot;./main.js&quot;&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1 style=&quot;text-align: center&quot;&gt;Web-Worker-Test🔥&lt;/h1&gt;
+    &lt;div style=&quot;text-align: center&quot;&gt;
+        &lt;input type=&quot;text&quot; id=&quot;submitMsg&quot; value=&quot;送信メッセージ&quot; disabled=&quot;true&quot;&gt;
+        &lt;input type=&quot;text&quot; id=&quot;msgInput&quot; value=&quot;&quot;&gt;
+        &lt;input type=&quot;button&quot; id=&quot;submitBtn&quot; value=&quot;送信&quot;&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h3>worker.js: Web Workerのスレッドファイル(並列処理をするJavaScript)</h3>
+
+<p>Web Workerは、独立スレッドで実行するので、個別ファイルに記述します。</p>
+
+<p><code>onmessage</code> イベントハンドラーでメインスレッドからの呼び出しに対するレスポンス処理を定義できます。</p>
+
+<p>Web Worker で処理した結果を<code>postMessage()</code>でメインスレッドに返却します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="worker.js" data-lang="JavaScript"><code>// [ Web Worker によるバックグラウンド処理・並列処理を記述する ]
+
+// 1. onmessage イベントハンドラーでメインスレッドからの呼び出しに対するイベント処理を定義
+this.onmessage = (event) =&gt; {
+
+    // Parameter (引数)の取得
+    let params = event.data;
+
+    // ここで「バックグラウンド処理・並列処理」させたい重い処理を実行する
+    const response = `${params}なのだ！`;
+
+    // 2. Web-Worker で処理した結果を返す(Postする)
+   this.postMessage(response);
+};</code></pre></div>
+
+<h3>main.js: メインスレッドのJavaScriptファイル</h3>
+
+<p>メインスレッドでは、worker.js のPathを渡して Web Worker のインスタンスを作成します。</p>
+
+<p>また、Web Workerによるバックグラウンド処理の結果のレスポンスを取得して、処理するイベントを登録しておきます。</p>
+
+<p>あとは必要なタイミングで<code>postMessage()</code>を使って、Web-Worker にデータを送信して Worker側の <code>onmessage</code> イベントを動かします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="main.js" data-lang="JavaScript"><code>
+document.addEventListener(&#39;DOMContentLoaded&#39;,() =&gt; {
+    
+    // 送信ボタン
+    const button = document.getElementById(&#39;submitBtn&#39;);
+
+    console.log({button});
+
+    const msgInput = document.getElementById(&#39;msgInput&#39;);
+
+    console.log({msgInput});
+
+    // Clickイベント
+    button.onclick = () =&gt; {
+
+        let inputMsg = msgInput.value;
+
+        console.log({inputMsg});
+
+        if (inputMsg === &#39;&#39;) {
+            window.alert(&#39;送信するメッセージを入力してください&#39;);
+            return;
+        }
+
+        // 1. Web-Worker のインスタンスを作成する
+        const worker = new Worker(&#39;./worker.js&#39;);
+
+        console.log({worker});
+
+        // 2. バックグラウンド処理の結果のレスポンスを取得して、処理するイベントを登録する
+        worker.onmessage = (event) =&gt; {
+            console.log(&#39;result: &#39;, event.data);
+            window.alert(event.data);
+        }
+
+        // 3. Web-Worker にリクエストを送信する(Postする)
+        worker.postMessage(inputMsg);
+    };
+
+});</code></pre></div>
+
+<h2>Web Workerには、アクセスできない機能がある</h2>
+
+<p>Web Workerには、アクセスできない機能があります。</p>
+
+<p><a href="https://note.com/npaka/n/nc930b61840ac">Web Workerの使い方</a> からアクセスできない機能の一覧を引用します。</p>
+
+<h3>Web Worker からアクセスできない機能</h3>
+
+<ol><li><strong>DOM</strong></li>
+
+<li><strong>window</strong></li>
+
+<li><strong>document</strong></li>
+
+<li><strong>parent</strong></li>
+</ol>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/API/Web_Workers_API">MDN: ウェブワーカー API</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/Worker">MDN: Worker</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/Worker/message_event">MDN: Worker: message イベント</a></li>
+
+<li><a href="https://qiita.com/qiiChan/items/5179a7e540257d38c181">javascriptのWebWorkerを使ってみた</a></li>
+
+<li><a href="https://note.com/npaka/n/nc930b61840ac">Web Workerの使い方</a></li>
+</ol>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

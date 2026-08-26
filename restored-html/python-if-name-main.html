@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pythonの if __name__ == &#x27;__main__&#x27; の意味と使い方・__name__ とは？ &#x27;__main__&#x27;とは？ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Pythonの if __name__ == &#x27;__main__&#x27; の意味と使い方・__name__ とは？ &#x27;__main__&#x27;とは？</h1>
+<p class="post-meta">公開: 2023-05-07｜最終更新: 2023-05-07</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Pythonのif __name__ == '__main__'の意味と使い方についてまとめて解説します。</p>
+
+<h2 class="wp-block-heading">Pythonの if __name__ == '__main__' の意味と使い方</h2>
+
+<p>この記事は、<a href="https://note.nkmk.me/python-if-name-main/">Pythonのif __name__ == '__main__'の意味と使い方</a> の記事を引用・参考しながらまとめました。</p>
+
+<h3 class="wp-block-heading"> <code>__name__</code> とは？</h3>
+
+<p>Pythonでは、モジュールをインポートするとその<code>__name__</code>属性にモジュールの名前が文字列として格納されます。</p>
+
+<p>また、モジュール名は<code>&lt;モジュール名>.__name__</code>で取得することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="test.py" data-lang="Python"><code>import math
+import pandas as pd
+import numpy as np
+
+print(math.__name__)
+print(pd.__name__)
+print(np.__name__)
+
+## [ 出力結果 ] ##
+# math
+# pandas
+# numpy</code></pre></div>
+
+<p>自作のモジュールでも同様に、<code>__name__</code>属性にモジュールの名前が文字列として格納されます。</p>
+
+<p>例として以下のようなモジュール<code>robotama</code>（<code>robotama.py</code>）を作成します。</p>
+
+<p>モジュール内では、<code>__name__</code>を出力する関数を定義しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="robotama.py" data-lang="Python"><code>def robotama_func():
+    print(&quot;My name is ロボ玉&quot;)
+    print(&#39;__name__ is&#39;, __name__)
+robotama_func()</code></pre></div>
+
+<p>続いて、自作の<code>robotama</code>モジュールを読み込んで、その<code>__name__</code>を出力するpyを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="test2.py" data-lang="Python"><code># importによって、中身がLoadされる =&gt; 中身が実行される
+import robotama
+
+print(&#39;Module Name&#39;, robotama.__name__)</code></pre></div>
+
+<p>ターミナルで、上記の <code>test2.py</code> を実行すると次のようにモジュール名<code>robotama</code>が出力されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="zsh" data-lang="Bash"><code>python test2.py
+
+## [ 実行結果 ] ##
+My name is ロボ玉
+__name__ is robotama
+Module Name robotama</code></pre></div>
+
+<h3 class="wp-block-heading"><code>'__main__'</code>とは？</h3>
+
+<p>先述のように、別のファイルからインポートされると<code>__name__</code>にはモジュール名が格納されます。</p>
+
+<p>一方、ファイルをコマンドラインからスクリプトとして実行すると<code>__name__</code>には<code>'__main__'</code>という文字列が格納されます。</p>
+
+<p>つまり、<code>__name__</code>は、ファイルの読み込み・実行状況によって、次のように変わります。</p>
+
+<ol><li>moduleとしてファイルをimportすると、<code>__name__</code>はファイル名(モジュール名)になる。</li>
+
+<li>ファイルをコマンドラインからスクリプトとして実行すると、<code>__name__</code>は<code>'__main__'</code>になる。</li>
+</ol>
+
+<p>上記を検証するための事例として、<code>test_module</code>というモジュール（<code>test_module.py</code>）を作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="test_module.py" data-lang="Python"><code>def func():
+    print(&#39;    This is func() in test_module.py&#39;)
+    print(&#39;    __name__ is&#39;, __name__)
+
+
+if __name__ == &#39;__main__&#39;:
+    print(&quot;Start if __name__ == &#39;__main__&#39;&quot;)
+    print(&#39;call func()&#39;)
+    func()</code></pre></div>
+
+<p>また、<code>test_module</code>を importして使用する<code>test_main.py</code>を作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="test_main.py" data-lang="Python"><code>import test_module
+
+print(&#39;This is test_main.py&#39;)
+print(&#39;test_module.__name__ is&#39;, test_module.__name__)
+
+print(&#39;-----------------------&#39;)
+print(&#39;call test_module.func()&#39;)
+
+test_module.func()</code></pre></div>
+
+<p>これでファイルの準備が完了したので、まずは、<code>test_main.py</code>を実行してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>python test_main.py
+
+## [ 実行結果 ] ##
+test_main.py 実行中
+test_module.__name__ is test_module
+-----------------------
+call test_module.func()
+    This is func() in test_module.py</code></pre></div>
+
+<p>moduleとしてファイルをimportしている<code>test_module.py</code>の<code>__name__</code>はファイル名(モジュール名)である<code>test_module</code>になっていることが確認できます。</p>
+
+<p>次に<code>test_module.py</code>を実行してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>python test_module.py
+
+## [ 実行結果 ] ##
+Start if __name__ == &#39;__main__&#39;
+call func()
+    This is func() in test_module.py
+    __name__ is __main__</code></pre></div>
+
+<p>今度は、<code>test_module.py</code>ファイルをコマンドラインからスクリプトとして実行しているので、</p>
+
+<p><code>__name__</code>が<code>'__main__'</code>になっていることが確認できました。</p>
+
+<h3 class="wp-block-heading"><code>if __name__ == '__main__'</code>の意味</h3>
+
+<p>まとめると、<code>__name__</code>に格納される値は次のとおりです。</p>
+
+<ol><li>他のファイルからインポートされたとき： <code>__name__</code>は <code>'&lt;モジュール名>'</code></li>
+
+<li>そのファイル自体が<code>python</code>コマンドでスクリプトとして実行されたとき： <code>__name__</code>は<code>'__main__'</code></li>
+</ol>
+
+<p>なので、<code>if __name__ == "__main__":</code> は、Python スクリプトが直接実行された場合にのみ特定のコードが実行されるようにするための条件文です。</p>
+
+<p>他のファイルからインポートされたときは、<code>if __name__ == "__main__":</code>以降の処理は実行されないということです。</p>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">Python関係書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4046057548&amp;linkId=ff1d35db08b8e93c240d01935d7e9451"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B0B3LQHK1L&amp;linkId=2f450d1906479d6542f84ad812c9f375"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798163643&amp;linkId=afd9c4bd4fe9a8094ff9c5d57cc06084"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295006327&amp;linkId=11484abceeb12a6e9564c46b4ab53353"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119324&amp;linkId=987538643e0634e37811e75b0e5b4d68"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://note.nkmk.me/python-if-name-main/">Pythonのif __name__ == '__main__'の意味と使い方</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】for-inとfor-ofの違いと使い分け | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】for-inとfor-ofの違いと使い分け</h1>
+<p class="post-meta">公開: 2022-07-30｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptのループ構文である「for-in-文」と「for-of-文」の違いと使い分けについて解説していきます。</p>
+
+<h2>for-in の使い方</h2>
+
+<p><span class="keiko_blue">for-in-文は、指定された連想配列(Object)から「key」を取り出して処理をするループ構文(Loop-Syntax)</span>です。</p>
+
+<p> for-in-文は、処理の順序が保証されていないことなどから、Object専用のkey取り出しループ構文として使用することをおすすめします。</p>
+
+<p>基本構文や特徴、注意点は、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>for-in-基本構文</span><pre><code>&#91; for-in-基本構文 ]
+
+for( 仮変数 in 連想配列（オブジェクト） ) { 
+     // 処理 
+ }
+
+&#91; 特徴 ]
+
+1. for-in-文は、指定された連想配列(Object)から「key」を取り出して処理をする！
+
+2. 列挙可能であれば、何でもループできる！
+
+&#91; 注意点 ]
+
+1. 取り出し順が、順不同であることに注意！
+
+2. for-in-文は、処理の順序が保証されていないから、普通の配列のループには、不向き。
+
+&#91; Point ]
+
+1. Objectのループ専用として使った方がいい！
+</code></pre></div>
+
+<p>それでは、実際にSample-Codeを見ていきましょう！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; for-in-文 &gt;
+
+// for-in-文は、指定された連想配列(Object)から「key」を取り出して処理をする！
+
+const robotamaInstance = {
+    value: &#39;ロボ玉試作1号機&#39;,
+    group_name: &#39;ロボ玉組&#39;,
+    from: &#39;グンマー帝国&#39;,
+    like: &#39;ひまたね&#39;,
+    age: 1,
+    robotama_flag: true,
+};
+
+
+// 1. Object に対して「for-in-文」を使用する！
+for (const key in robotamaInstance) {
+    console.log({key});
+}
+// &lt; 出力結果 &gt;
+    // {key: &#39;value&#39;}
+    // {key: &#39;group_name&#39;}
+    // {key: &#39;from&#39;}
+    // {key: &#39;like&#39;}
+    // {key: &#39;age&#39;}
+    // {key: &#39;robotama_flag&#39;}
+
+
+// 2. Object の value を1つずつ取り出して処理をしたい場合
+for (const key in robotamaInstance) {
+    const val = robotamaInstance[key];
+    console.log({val});
+}
+// &lt; 出力結果 &gt;
+    // {val: &#39;ロボ玉試作1号機&#39;}
+    // {val: &#39;ロボ玉組&#39;}
+    // {val: &#39;グンマー帝国&#39;}
+    // {val: &#39;ひまたね&#39;}
+    // {val: 1}
+    // {val: true}
+
+
+const devRobotama = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 3. Array に対して「for-in」を使用する！
+for (const key in devRobotama) {
+    console.log({key});
+}
+// &lt; 出力結果 &gt;
+    // {key: &#39;0&#39;}
+    // {key: &#39;1&#39;}
+    // {key: &#39;2&#39;}
+    // {key: &#39;3&#39;}</code></pre></div>
+
+<h2>for-of の使い方</h2>
+
+<p><span class="keiko_red">for-of-文は、指定された列挙可能なオブジェクト(Array, Map など)から「value」を</span><span class="keiko_red">(</span><span class="keiko_red">先頭から)順に取り出して処理</span>をします。</p>
+
+<p><span class="keiko_blue">「for-of-文」は「for-in-文」と違い、先頭から順に取り出して処理をすることと、「for-in-文は、keyを取り出す」のに対して「for-of-文は、valueを取り出す」</span>ことの2点がPointです。</p>
+
+<p>また、単体である Object に対して通常「for-of-文」は使えないので注意しましょう！</p>
+
+<p><span class="keiko_green">Objectに対して「for-of-文」を使いたい場合は、Object.keys や Object.values などの Object-Method を使って「Array」(列挙可能なObject)に変換</span>して使いましょう。</p>
+
+<p>基本構文や特徴、注意点は、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>for-of-基本構文</span><pre><code>&#91; for-of-基本構文 ]
+
+for( 仮変数 of 列挙可能なオブジェクト(ListであるArrayなど) ) { 
+     // 処理 
+ }
+
+&#91; 特徴 ]
+
+1. for-of-文は、指定された列挙可能なオブジェクト(Array, Map, String, NodeList など)から「value」を(先頭から)順に取り出して処理をする！
+
+2. 反復可能な要素をループできる！
+
+3. String, Array, Map, NodeList, HTMLCollection など様々なものをループできる！
+
+&#91; 注意点 ]
+
+1. Object のループはできない！ => Objectは、単体だから！
+
+&#91; Point ]
+
+1. Objectに対して、「for-of-文」を使いたい場合は、Object-Method を使って「Array」(列挙可能なObject)に変換する！</code></pre></div>
+
+<p>それでは、実際にSample-Codeを見ていきましょう！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; for-of-文 &gt;
+
+// for-of-文は、指定された列挙可能なオブジェクト(Array, Map など)から
+// 「value」を(先頭から)順に取り出して処理をする！
+
+const devRobotama2 = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 1. Array に対して「for-of」を使用する！
+for (const val of devRobotama2) {
+    console.log({val});
+}
+// &lt; 出力結果 &gt;
+    // {val: &#39;ロボ玉&#39;}
+    // {val: &#39;ロボ玉試作1号機&#39;}
+    // {val: &#39;ロボ玉試作2号機&#39;}
+    // {val: &#39;ロボ玉試作3号機&#39;}
+
+
+const robotamaInstance2 = {
+    value: &#39;ロボ玉試作1号機&#39;,
+    group_name: &#39;ロボ玉組&#39;,
+    from: &#39;グンマー帝国&#39;,
+    like: &#39;ひまたね&#39;,
+    age: 1,
+    robotama_flag: true,
+};
+
+
+// 単体である Object に対して通常「for-of-文」は使えない！
+
+// 2. Objectに対して、「for-of文」を使いたい場合は、、、
+// Object-Method を使って「Array」(列挙可能なObject)に変換する！
+
+for (const val of Object.values(robotamaInstance2)) {
+    console.log({val});
+}
+// &lt; 出力結果 &gt;
+    // {val: &#39;ロボ玉試作1号機&#39;}
+    // {val: &#39;ロボ玉組&#39;}
+    // {val: &#39;グンマー帝国&#39;}
+    // {val: &#39;ひまたね&#39;}
+    // {val: 1}
+    // {val: true}</code></pre></div>
+
+<h2>Object の操作をする Object-Method</h2>
+
+<p>以前の記事で、Object.keys()とObject.values()、Object.entries() について解説しています。</p>
+
+<p>ここでも軽くObject-Methodたちの紹介をしますが、詳細は次の記事にてCheckをお願いします。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./object-keys-values.html
+</div><figcaption>【 Object.keys()とObject.values()でObjectから配列を作成する 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./object-entries.html
+</div><figcaption>【 Object.entries()でObjectから配列を作成する 】</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Object の操作をする Object-Method たち &gt;
+
+const robotamaInstance3 = {
+    value: &#39;ロボ玉試作1号機&#39;,
+    group_name: &#39;ロボ玉組&#39;,
+    from: &#39;グンマー帝国&#39;,
+    like: &#39;ひまたね&#39;,
+    age: 1,
+    robotama_flag: true,
+};
+
+// 1. Object.keys()は、key-Array を作成できる！
+const ObjectKeys = Object.keys(robotamaInstance3);
+
+console.log({ObjectKeys});
+// ObjectKeys: (6) [&#39;value&#39;, &#39;group_name&#39;, &#39;from&#39;, &#39;like&#39;, &#39;age&#39;, &#39;robotama_flag&#39;]
+
+
+// 2. Object.values()は、value-Array を作成できる！
+const ObjectValues = Object.values(robotamaInstance3);
+
+console.log({ObjectValues});
+// ObjectValues: (6) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉組&#39;, &#39;グンマー帝国&#39;, &#39;ひまたね&#39;, 1, true]
+
+
+// 3. Object.entries()は、key-value-Array を作成できる！
+const ObjectKeyValues = Object.entries(robotamaInstance3);
+
+console.log({ObjectKeyValues});
+// &lt; 出力結果 &gt;
+// ObjectKeyValues: Array(6)
+    // 0: (2) [&#39;value&#39;, &#39;ロボ玉試作1号機&#39;]
+    // 1: (2) [&#39;group_name&#39;, &#39;ロボ玉組&#39;]
+    // 2: (2) [&#39;from&#39;, &#39;グンマー帝国&#39;]
+    // 3: (2) [&#39;like&#39;, &#39;ひまたね&#39;]
+    // 4: (2) [&#39;age&#39;, 1]
+    // 5: (2) [&#39;robotama_flag&#39;, true]
+    // length: 6</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

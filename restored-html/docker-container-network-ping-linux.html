@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerコンテナの中でping通信をする方法・コンテナ同士の通信をTestする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Dockerコンテナの中でping通信をする方法・コンテナ同士の通信をTestする方法</h1>
+<p class="post-meta">公開: 2023-05-07｜最終更新: 2023-05-07</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerコンテナの中でping通信をする方法・コンテナ同士の通信をTestする方法について解説します。</p>
+
+<h2 class="wp-block-heading">Dockerコンテナの中でping通信をする方法・コンテナ同士の通信をTestする方法</h2>
+
+<p>Docker Container 同士の通信ができるか確認するために、pingコマンドを使いたかったのですが、</p>
+
+<p><code>bash: ping: command not found</code> が発生して、pingが実行できなかったので、その対応のLogになります。</p>
+
+<h3 class="wp-block-heading">Dockerコンテナの中に入って、bashを実行する</h3>
+
+<p><code>docker container exec</code>コマンドを使用することで、実行中のDocker Container内でコマンドを実行することができます。</p>
+
+<p>次のコマンドで、<code>flask_api</code>&nbsp;という名前のContainerを指定して、bash Shell を起動しています。</p>
+
+<p>ここは、コンテナ名 or コンテナIDを指定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container exec -it flask_api /bin/bash</code></pre></div>
+
+<h3 class="wp-block-heading">Linux OSのディストリビューション・バージョンを確認する</h3>
+
+<p>無事にbashとの対話モードになったら、<code>cat /etc/os-release</code>コマンドを利用してOSのバージョンを表示します。</p>
+
+<p><strong>Debian GNU/Linux 10 (buster)</strong> だということがわかりました。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>root@1353d6af732b:/usr/src/app# cat /etc/os-release
+
+## [ 出力結果 ] ##
+PRETTY_NAME=&quot;Debian GNU/Linux 10 (buster)&quot;
+NAME=&quot;Debian GNU/Linux&quot;
+VERSION_ID=&quot;10&quot;
+VERSION=&quot;10 (buster)&quot;
+VERSION_CODENAME=buster
+ID=debian
+HOME_URL=&quot;https://www.debian.org/&quot;
+SUPPORT_URL=&quot;https://www.debian.org/support&quot;
+BUG_REPORT_URL=&quot;https://bugs.debian.org/&quot;</code></pre></div>
+
+<h3 class="wp-block-heading">pingコマンドをinstallする</h3>
+
+<p><strong>Debian</strong>では、デフォルトのパッケージ管理システムは<code>apt-get</code>なので、まず次のコマンドでUpdateします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>apt-get update</code></pre></div>
+
+<p>続いて、<code>ping</code>コマンドをinstallします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>apt-get install inetutils-ping</code></pre></div>
+
+<p>これで、<code>ping</code>コマンドは使えるようになりました。</p>
+
+<p>試しに、Googleに<code>ping</code>を投げてみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>ping google.com -c 3
+
+## [ 実行結果 ] ##
+PING google.com (172.217.31.174): 56 data bytes
+64 bytes from 172.217.31.174: icmp_seq=0 ttl=36 time=62.023 ms
+64 bytes from 172.217.31.174: icmp_seq=1 ttl=36 time=52.203 ms
+64 bytes from 172.217.31.174: icmp_seq=2 ttl=36 time=54.178 ms
+--- google.com ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max/stddev = 52.203/56.135/62.023/4.241 ms</code></pre></div>
+
+<h3 class="wp-block-heading">通信確認をしたいDocker Networkの状況・IPを確認する</h3>
+
+<p>それでは、本題のコンテナ同士の通信をTestする方法に入っていきます。</p>
+
+<p>まずは、ネットワーク一覧の確認からします。</p>
+
+<p>いくつかある中から、確認したいNetworkを確認しておきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network ls   
+
+## [ 出力結果 ] ##
+NETWORK ID     NAME                           DRIVER    SCOPE
+6905ce02f3e1   bridge                         bridge    local
+7d0ac1503226   docker-practice-network        bridge    local
+7d2a0edfd235   flask-api_default              bridge    local
+a99e9af11f39   host                           host      local
+026def818f56   insta_word_cloud_app_default   bridge    local
+83e651bc9f6c   insta_word_cloud_app_network   bridge    local</code></pre></div>
+
+<p>今回、Docker Container 同士の通信をTestしたいNetworkは<code>insta_word_cloud_app_network</code>になります。</p>
+
+<p><code>docker network inspect</code>コマンドで、Docker Networkの状況を確認します。</p>
+
+<p>ちなみに、inspectは検査するという意味の英単語です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network inspect insta_word_cloud_app_network
+
+## [ 出力結果 ] ##
+[
+    {
+        &quot;Name&quot;: &quot;insta_word_cloud_app_network&quot;,
+        &quot;Id&quot;: &quot;83e651bc9f6cdcbc7e0158dea081f62fd6fe95c07f6d051dd3860b41df3004fc&quot;,
+        &quot;Created&quot;: &quot;2023-05-07T09:53:08.519710555Z&quot;,
+        &quot;Scope&quot;: &quot;local&quot;,
+        &quot;Driver&quot;: &quot;bridge&quot;,
+        &quot;EnableIPv6&quot;: false,
+        &quot;IPAM&quot;: {
+            &quot;Driver&quot;: &quot;default&quot;,
+            &quot;Options&quot;: {},
+            &quot;Config&quot;: [
+                {
+                    &quot;Subnet&quot;: &quot;172.31.0.0/16&quot;,
+                    &quot;Gateway&quot;: &quot;172.31.0.1&quot;
+                }
+            ]
+        },
+        &quot;Internal&quot;: false,
+        &quot;Attachable&quot;: false,
+        &quot;Ingress&quot;: false,
+        &quot;ConfigFrom&quot;: {
+            &quot;Network&quot;: &quot;&quot;
+        },
+        &quot;ConfigOnly&quot;: false,
+        &quot;Containers&quot;: {
+            &quot;1353d6af732b88cb510c515ed8b9ed2f1eabbe494730ba1ee5fb7b255acdfce8&quot;: {
+                &quot;Name&quot;: &quot;flask_api&quot;,
+                &quot;EndpointID&quot;: &quot;417d0a98e24eb0d8888b2f050429519bf2b6514bab134637d2268badb3d59218&quot;,
+                &quot;MacAddress&quot;: &quot;02:42:ac:1f:00:02&quot;,
+                &quot;IPv4Address&quot;: &quot;172.31.0.2/16&quot;,
+                &quot;IPv6Address&quot;: &quot;&quot;
+            },
+            &quot;18e6b6ddbd91813f524fc48506b7c32cd0482c4488970042f999ec246f9e70b0&quot;: {
+                &quot;Name&quot;: &quot;insta_word_cloud_app-frontend-1&quot;,
+                &quot;EndpointID&quot;: &quot;5dabe23ec71c126ac244f30ee994fa33796c64d0793b2103d4bbe066c0c95f0a&quot;,
+                &quot;MacAddress&quot;: &quot;02:42:ac:1f:00:03&quot;,
+                &quot;IPv4Address&quot;: &quot;172.31.0.3/16&quot;,
+                &quot;IPv6Address&quot;: &quot;&quot;
+            }
+        },
+        &quot;Options&quot;: {},
+        &quot;Labels&quot;: {}
+    }
+]</code></pre></div>
+
+<p>同じDocker Network内に、2つのContainerがあることがわかりました。</p>
+
+<p>今回は<code>flask_api</code>から<code>insta_word_cloud_app-frontend-1</code>に対して<code>ping</code>で通信Testを実施したいので、</p>
+
+<p>次のようなコマンドを実行しました。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>root@1353d6af732b:/usr/src/app# ping 172.31.0.3 -c 5
+
+## [ 出力結果 ] ##
+PING 172.31.0.3 (172.31.0.3): 56 data bytes
+64 bytes from 172.31.0.3: icmp_seq=0 ttl=64 time=1.242 ms
+64 bytes from 172.31.0.3: icmp_seq=1 ttl=64 time=0.360 ms
+64 bytes from 172.31.0.3: icmp_seq=2 ttl=64 time=0.482 ms
+64 bytes from 172.31.0.3: icmp_seq=3 ttl=64 time=0.344 ms
+64 bytes from 172.31.0.3: icmp_seq=4 ttl=64 time=0.356 ms
+--- 172.31.0.3 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max/stddev = 0.344/0.557/1.242/0.346 ms</code></pre></div>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://mebee.info/2022/07/06/post-73171/">docker コンテナ内でpingを実行する</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

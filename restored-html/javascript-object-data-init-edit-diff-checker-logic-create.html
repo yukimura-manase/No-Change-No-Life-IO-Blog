@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptでObjectなどのDataの変更・編集を検知する方法・Logicを作成する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptでObjectなどのDataの変更・編集を検知する方法・Logicを作成する</h1>
+<p class="post-meta">公開: 2023-05-01｜最終更新: 2023-09-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでObjectなどのDataの変更・編集を検知する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">ObjectなどのDataの変更・編集を検知する方法・Logicを作成する</h2>
+
+<p>ObjectなどのDataの変更・編集を検知する方法の要件定義と、SampleCodeは、次のとおりです。</p>
+
+<h3 class="wp-block-heading">要件定義</h3>
+
+<ol><li>編集(変更)を検知して、保存ボタンの Disabledを解除するようなLogicを実装するために、ObjectなどのDataの変更を検知するLogicを作成する必要があった。</li>
+
+<li>初期のData (initData)と、編集後のData (editData) を比較して、値の変更を検知するLogicを作成する。</li>
+</ol>
+
+<h3 class="wp-block-heading">ObjectなどのDataの変更・編集を検知するSampleCode</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="object_diff_hecker.js" data-lang="JavaScript"><code>// 1. 最初の_Init_Data
+const existGroupData = {
+  id: 1,
+  group_id: 1,
+  image_url: &#39;&#39;,
+  group_description: {
+    title: &#39;&#39;,
+    content: &#39;&#39;,
+  },
+  group_memeber_config: {
+    member_num: 5,
+    admin_num: 1,
+  }
+};
+
+// 2. 編集によって、変更されている_Data
+const editGroupData = {
+  id: 1,
+  group_id: 1,
+  image_url: &#39;&#39;,
+  group_description: {
+    title: &#39;ロボ玉グループについて&#39;,
+    content: &#39;ロボ玉のファンクラブなのです！&#39;,
+  },
+  group_memeber_config: {
+    member_num: 7,
+    admin_num: 1,
+  }
+};
+
+// 3. まずは、再帰的に、keyListを作成する
+function getAllKeys(obj) {
+  let keys = [];
+  for (let key in obj) {
+    keys.push(key);
+    if (typeof obj[key] === &#39;object&#39;) {
+      keys = keys.concat(getAllKeys(obj[key]).map(subKey =&gt; `${key}.${subKey}`));
+    }
+  }
+  return keys;
+}
+
+// 4. group_description や group_memeber_config のような Objectに対する、Access_Keyも含まれる。
+const keyList = getAllKeys(existGroupData);
+console.log(&#39;keyList&#39;, keyList);
+// [ 出力結果 ]
+// [&#39;id&#39;, &#39;group_id&#39;, &#39;image_url&#39;, 
+// &#39;group_description&#39;, &#39;group_description.title&#39;, 
+// &#39;group_description.content&#39;, &#39;group_memeber_config&#39;, 
+// &#39;group_memeber_config.member_num&#39;, &#39;group_memeber_config.admin_num&#39;]
+
+// 5. keyList から group_description や group_memeber_config のような Objectに対する、Access_Key は削除する
+// Object同士の比較では、value_変更_Check ができない！
+const filteredKeyList = [];
+keyList.forEach(key =&gt; {
+  if (key.includes(&#39;.&#39;)) {
+    const splitList = key.split(&#39;.&#39;);
+    const mainKey = splitList[0];
+    const findIdx = filteredKeyList.findIndex(key =&gt; key === mainKey);
+    if (findIdx !== -1) {
+      filteredKeyList.splice(findIdx, 1);
+    }
+  }
+  filteredKeyList.push(key);
+});
+console.log(&#39;filteredKeyList&#39;, filteredKeyList);
+// [ 出力結果 ]
+// [&#39;id&#39;, &#39;group_id&#39;, &#39;image_url&#39;, 
+// &#39;group_description.title&#39;, &#39;group_description.content&#39;, 
+// &#39;group_memeber_config.member_num&#39;, &#39;group_memeber_config.admin_num&#39;]
+
+
+// 6. 差分を比較するために必要な Access_Key_List ができたので、それを使って、差分比較をする
+for (const key of filteredKeyList) {
+  console.log(&#39;key&#39;, key);
+  const splitList = key.split(&#39;.&#39;);
+  if (splitList.length === 1) {
+    existGroupData[key] === editGroupData[key] 
+    ? console.log(&#39;same&#39;)
+    : console.log(&#39;diff&#39;);
+  } else {
+    existGroupData[splitList[0]][splitList[1]] === editGroupData[splitList[0]][splitList[1]] 
+      ? console.log(&#39;same&#39;)
+      : console.log(&#39;diff&#39;);
+  }
+  console.log(&#39;----------------------------&#39;);
+}</code></pre></div>
+
+<h3 class="wp-block-heading">ChatGPTに質問してみた</h3>
+
+<p>今回のLogicを作成するにあたり、ChatGPTを活用しました。</p>
+
+<p>ChatGPTに対するプロンプトは、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>ChatGPTに対するプロンプト</span><pre><code>JavaScriptで、2つの同じkeyを持つObjectの値が、一致するかどうかを調べるCodeを作成してください。
+
+ただし、Objectの中には、Objectもあり、そのObjectの中にあるkeyに紐づいた値も再帰的に調べることができるCodeにしてください。</code></pre></div>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/05/diff_check-1024x713.jpg" alt="" class="wp-image-2646"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="ChatGPT_Answer.js" data-lang="JavaScript"><code>// [ ChatGPTに対するプロンプト ]
+
+// JavaScriptで、2つの同じkeyを持つObjectの値が、一致するかどうかを調べるCodeを作成してください。 
+// ただし、Objectの中には、Objectもあり、そのObjectの中にあるkeyに紐づいた値も再帰的に調べることができるCodeにしてください。
+
+function deepEqual(obj1, obj2) {
+  // 両方がオブジェクトであるかどうかをチェック
+  if (obj1 && obj2 && typeof obj1 === &quot;object&quot; && typeof obj2 === &quot;object&quot;) {
+    // オブジェクトのkeyを比較
+    const keys1 = Object.keys(obj1);
+    console.log(&#39;keys1&#39;, keys1);
+    const keys2 = Object.keys(obj2);
+    console.log(&#39;keys2&#39;, keys2);
+    if (keys1.length !== keys2.length) {
+      return false;
+    }
+    // keyが同じ場合は、再帰的に値を比較
+    for (let key of keys1) {
+      if (!keys2.includes(key) || !deepEqual(obj1[key], obj2[key])) {
+        return false;
+      }
+    }
+    return true;
+  } else {
+    // オブジェクトでない場合、単純に値を比較
+    return obj1 === obj2;
+  }
+}
+
+const obj1 = {
+  a: 1,
+  b: {
+    c: 2,
+    d: {
+      e: 3
+    }
+  }
+};
+console.log(Object.keys(obj1));
+
+const obj2 = {
+  a: 1,
+  b: {
+    c: 2,
+    d: {
+      e: 3
+    }
+  }
+};
+
+console.log(deepEqual(obj1, obj2)); // true
+
+const obj3 = {
+  a: 1,
+  b: {
+    c: 2,
+    d: {
+      e: 4
+    }
+  }
+};
+
+console.log(deepEqual(obj1, obj3)); // false
+</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

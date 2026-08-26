@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dockerコンテナの中に入って標準出力を実行する方法・確認する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Dockerコンテナの中に入って標準出力を実行する方法・確認する方法</h1>
+<p class="post-meta">公開: 2023-05-06｜最終更新: 2023-05-06</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Dockerコンテナの中に入って標準出力を実行する方法・確認する方法について解説します。</p>
+
+<h2 class="wp-block-heading">Dockerコンテナの中に入って標準出力を実行する方法・確認する方法</h2>
+
+<p>Dockerコンテナの中に入って標準出力を実行する方法と、Dockerコンテナの中に入って標準出力を確認する方法について、それぞれ分けて解説していきます。</p>
+
+<h3 class="wp-block-heading">Dockerコンテナの中に入って標準出力を実行する方法</h3>
+
+<p><code>docker container exec</code>コマンドを使用することで、実行中のDocker Container内でコマンドを実行することができます。</p>
+
+<p>次のコマンドで、<code>flask_api</code> という名前のContainerを指定して、bash Shell を起動しています。</p>
+
+<p>ここは、コンテナ名 or コンテナIDを指定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container exec -it flask_api /bin/bash</code></pre></div>
+
+<p>ちなみに、<code>-it</code>は、コマンドを対話的に実行するためのオプションです。</p>
+
+<p><code>i</code>は標準入力を有効にし、<code>t</code>はttyを使用してターミナルセッションを接続することを意味します。</p>
+
+<p>先述のコマンドで、Docker Container のなかに入れているはずなので、次のようにコマンドを実行することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>root@a405b5fe9634:/usr/src/app# ls -al
+total 28
+drwxr-xr-x 10 root root  320 Apr 23 23:59 .
+drwxr-xr-x  1 root root 4096 Apr 18 10:59 ..
+-rw-r--r--  1 root root  123 Apr 23 23:41 .env
+drwxr-xr-x  6 root root  192 May  6 01:49 __pycache__
+-rw-r--r--  1 root root 2179 May  6 01:49 app.py
+-rw-r--r--  1 root root 1314 Apr 23 23:54 logoutput.py
+drwxr-xr-x  6 root root  192 May  5 13:07 logs
+-rw-r--r--  1 root root   37 Apr 22 09:29 requirements.txt
+-rw-r--r--  1 root root  633 Apr 22 09:46 settings.py
+drwxr-xr-x  3 root root   96 Apr 22 08:59 templates</code></pre></div>
+
+<h3 class="wp-block-heading">Dockerコンテナの中に入って標準出力を確認する方法</h3>
+
+<p>Docker Container の標準出力を確認するには、<code>docker container logs</code>コマンドを使用します。</p>
+
+<p>先述の<code>flask_api</code> という名前のContainerのログを見るには、次のコマンドを実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container logs flask_api</code></pre></div>
+
+<p>上記コマンドにより、Docker Container が出力したすべての標準出力が表示されます。</p>
+
+<p>また、<code>-f</code>オプションを使用して、指定したDocker Containerの標準出力をリアルタイムで確認することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container logs -f flask_api</code></pre></div>
+
+<p>上記のコマンドだと、ターミナルの画面は占有されるので、<code>Ctrl+C</code>を押すことで、リアルタイム表示Modeを停止できます。</p>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

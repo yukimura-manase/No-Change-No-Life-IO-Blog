@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】findメソッドの使い方 | 配列から特定の値を取得する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】findメソッドの使い方 | 配列から特定の値を取得する方法</h1>
+<p class="post-meta">公開: 2022-07-23｜最終更新: 2022-07-23</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptの配列メソッドである findメソッドについて解説して行きます。</p>
+
+<p>findメソッドに名前の似ている、findIndexメソッドについては以前に解説しています。</p>
+
+<p>興味がある方は、ぜひCheckしてみてください！</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./indexof-findindex.html
+</div><figcaption>【 indexOf()とfindIndex()の違いは？ | 配列のindex検索 】</figcaption></figure>
+
+<h2>Array.prototype.find() の使い方</h2>
+
+<p><span class="keiko_blue">Array.prototype.find() は、引数のCallBackFunction内の条件文に合致するTarget-Array内の最初の要素(firstFindValue)を返却</span>してくれます。</p>
+
+<blockquote class="wp-block-quote"><p>find() メソッドは、提供されたテスト関数を満たす配列内の最初の要素を返します。 </p><p>テスト関数を満たす値がない場合は、 undefined を返します。</p><cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/find">MDN: Array.prototype.find()</a></cite></blockquote>
+
+<p>MDNを元に、findメソッドの基本的な機能をまとめると次のようなものになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.find() – 基本的な使い方</span><pre><code>構文: const firstFindValue = array.filter((element, index, arr)=> {・・・ 処理文 ・・・});
+
+引数: CallBackFunction: array の各要素に対して実行する関数です。
+この関数は、次の3つの引数を持ちます
+
+1. element: 現在処理中の要素の値(CurrentValue)です。
+2. index (省略可): 配列内の CurrentValue の index-番号です。
+3. arr (省略可): find() を呼び出した元の配列です。
+
+実行結果(返り値): CallBackFunction の条件を満たす最初の要素(firstFindValue)です。 見つからなかった場合は undefined を返します。</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Array.prototype.find() &gt;
+const prototypeRobo = [ &#39;白桃&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ももちゃん&#39;, &#39;ロボ玉試作2号機&#39; ];
+
+// 1. find() & 正規表現で「ロボ玉」に一致する最初の値を取得する！
+const firstFindrobotama = prototypeRobo.find(val =&gt; (/^ロボ玉/.test(val)));
+console.log({firstFindrobotama});
+// {firstFindrobotama: &#39;ロボ玉試作1号機&#39;}</code></pre></div>
+
+<h2>【応用技】map() &amp; find()でObject-Arrayの加工処理</h2>
+
+<p>より実践的なArray.prototype.find() と Array.prototype.map() を組み合わせたObject-Arrayの加工処理を見ていきましょう。</p>
+
+<p>Sample-Codeでは、既存の「projectList」と「userList」から Project を管理する UserList である「manageUserNameList」を作っていきます。</p>
+
+<p>まずは「projectList」に対して、Array.prototype.map() を使って、中身のObjectを1つずつ取り出します。</p>
+
+<p>そして、Array.prototype.find() で「userList」の id と「projectList」の manage_user_id が一致する Data を取得して、その id に Accessしています。</p>
+
+<p>このように<span class="keiko_red">Array.prototype.find() を使って、発見した要素にそのままAccessしてDataを取得しているのがPoint</span>です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; find を使って、発見した要素にそのまま Accessする！ &gt;
+
+const projectList = [
+    { id: 1, value: &#39;ロボ玉試作1号機&#39;, group_name: &#39;ロボ玉組&#39;, manage_user_id: 1 },
+    { id: 2, value: &#39;白桃&#39;, group_name: null, manage_user_id: 2 },
+    { id: 3, value: &#39;ロボ玉試作2号機&#39;, group_name: &#39;ロボ玉組&#39;, manage_user_id: 5 },
+    { id: 4, value: &#39;ももちゃん&#39;, group_name: &#39;ロボ玉組&#39;, manage_user_id: 3 },
+    { id: 5, value: &#39;ロボ玉試作3号機&#39;, group_name: null, manage_user_id: 4 },
+];
+
+const userList = [
+    { id: 1, name: &#39;まさにょん&#39;, from: &#39;グンマー帝国&#39;, like: &#39;サーモン&#39;, age: 26 },
+    { id: 2, name: &#39;マリにょん&#39;, from: &#39;ドイツ&#39;, like: &#39;チーズ&#39;, age: 28 },
+    { id: 3, name: &#39;玉次郎&#39;, from: &#39;アメリカ合衆国&#39;, like: &#39;ひまたね&#39;, age: 2 },
+    { id: 4, name: &#39;きのぴー&#39;, from: &#39;桐生&#39;, like: &#39;銀だこ&#39;, age: 100 },
+    { id: 5, name: &#39;ロボ玉&#39;, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39;, age: 1 },
+];
+
+// 1. Project を管理する UserList を作成する！
+const manageUserNameList = projectList.map(project =&gt; {
+
+    // 2. find() で、userList の id と projectList の manage_user_id が一致する Data を取得して、その id に Accessしている！
+    const manage_user_id = userList.find(user =&gt; user.id === project.manage_user_id)?.id ?? &#39;&#39;;
+    const manage_user = userList.find(user =&gt; user.id === project.manage_user_id)?.name ?? &#39;&#39;;
+    return { id: manage_user_id, name: manage_user};
+});
+
+console.log({manageUserNameList});
+// &lt; 出力結果 &gt;
+// manageUserNameList: Array(5)
+    // 0: {id: 1, name: &#39;まさにょん&#39;}
+    // 1: {id: 2, name: &#39;マリにょん&#39;}
+    // 2: {id: 5, name: &#39;ロボ玉&#39;}
+    // 3: {id: 3, name: &#39;玉次郎&#39;}
+    // 4: {id: 4, name: &#39;きのぴー&#39;}
+    // length: 5</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/find">MDN: Array.prototype.find()</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

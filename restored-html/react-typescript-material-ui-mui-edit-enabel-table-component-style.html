@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>React・TypeScript・Material-UI(MUI)で編集できる Table Componentを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">React・TypeScript・Material-UI(MUI)で編集できる Table Componentを作成する方法</h1>
+<p class="post-meta">公開: 2023-07-11｜最終更新: 2023-07-11</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、React・TypeScript・Material-UI(MUI)で編集できる Table Componentを作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Material-UI(MUI)で、TableのComponentを作成する方法</h2>
+
+<p>以前に、React・TypeScript・Material-UI(MUI)で、TableのComponentを作成する方法について解説しましたが、</p>
+
+<p>今回は、よりカスタマイズした編集(Edit)機能を持った Custom Table Componentを作成していきます。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./react-typescript_material_ui-mui-table-component-create.html
+</div></figure>
+
+<h3 class="wp-block-heading">Table Componentの要件定義とComponent導入イメージ</h3>
+
+<p>今回作成する Table Component の要件定義は、次のとおりになります。</p>
+
+<ol><li>1行目は、<code>thead</code>で、カラム名を表示する。</li>
+
+<li>2行目以降は、<code>tbody</code> で、RecodeData (TableData)を表示する。</li>
+
+<li>1列目は、編集対象となる Targetを表示する。</li>
+
+<li>2列目以降の Dataが、編集可能な設定データを表示する。</li>
+
+<li>編集可能な設定データは、◯ or ー で、<code>true/false</code> の設定をできる。 </li>
+
+<li>キャンセルボタンで、編集を取り消すことができる。</li>
+
+<li>反映ボタンで、編集を登録することができる。</li>
+</ol>
+
+<p>今回作成した、編集(Edit)機能を持った Table Component は、次のような TableList になります。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/07/EditTable-1024x298.png" alt="" class="wp-image-3124" width="758" height="220"/></figure>
+
+<p>右側の Editボタンを Clickすると、次のような EditModeになり、</p>
+
+<p>◯ or ー で、<code>true/false</code> の設定をできるので、設定変更などの Table表現に使えます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/07/EditTable2-1024x338.png" alt="" class="wp-image-3125" width="806" height="266"/></figure>
+
+<h3 class="wp-block-heading">編集(Edit)機能を持った Table Component のSampleCode</h3>
+
+<p>編集(Edit)機能を持った Table Component のSampleCode は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>import { Box, Grid, MenuItem, Select, Button } from &quot;@mui/material&quot;;
+import { useEffect, useMemo, useState } from &quot;react&quot;;
+import styled from &quot;styled-components&quot;;
+
+// IconButton関係
+import IconButton from &quot;@mui/material/IconButton&quot;;
+import EditIcon from &quot;@mui/icons-material/Edit&quot;;
+import AddIcon from &quot;@mui/icons-material/Add&quot;;
+import DeleteOutlineIcon from &quot;@mui/icons-material/DeleteOutline&quot;;
+
+/** 行(Row)のDataType */
+interface RowDataType {
+  target: string;
+  create: boolean;
+  read: boolean;
+  update: boolean;
+  delete: boolean;
+}
+
+/** Column_Types(Literal_Union_Types) */
+const rowConfigList = [&quot;Target&quot;, &quot;Create&quot;, &quot;Read&quot;, &quot;Update&quot;, &quot;Delete&quot;] as const;
+type ColumnTypes = (typeof rowConfigList)[number];
+
+/** Table_Data_Type */
+interface TableDataType {
+  id: number;
+  rows: RowDataType[];
+}
+
+// TODO: Propsを後から、導入する
+/** Propsの型定義 */
+interface PropsType {
+  columnKeyList: ColumnTypes[];
+  rowDataList: RowDataType[];
+}
+
+// TODO: Props を導入する =&gt; props: PropsType
+/** 設定を変えることのできる 設定_Customize_Table */
+const CustomSettingTable = () =&gt; {
+  // console.log(&quot;CustomSettingTable_Props&quot;, props);
+  // const columnKeyList = props.columnKeyList;
+  // const rowDataList = props.rowDataList;
+
+  /** Columns_Title_Data: Thead */
+  const columns: ColumnTypes[] = [
+    &quot;Target&quot;,
+    &quot;Create&quot;,
+    &quot;Read&quot;,
+    &quot;Update&quot;,
+    &quot;Delete&quot;,
+  ];
+
+  /** Table_Setting_Data: 設定データ_Object */
+  const tableSettingData: TableDataType = {
+    id: 1,
+    rows: [
+      {
+        target: &quot;Sランクユーザー&quot;,
+        create: true,
+        read: true,
+        update: true,
+        delete: true,
+      },
+      {
+        target: &quot;Aランクユーザー&quot;,
+        create: true,
+        read: true,
+        update: true,
+        delete: false,
+      },
+      {
+        target: &quot;Bランクユーザー&quot;,
+        create: true,
+        read: true,
+        update: false,
+        delete: false,
+      },
+      {
+        target: &quot;Cランクユーザー&quot;,
+        create: true,
+        read: false,
+        update: false,
+        delete: false,
+      },
+      {
+        target: &quot;Dランクユーザー&quot;,
+        create: false,
+        read: false,
+        update: false,
+        delete: false,
+      },
+    ],
+  };
+
+  /** Displayする TableData */
+  const [dispTableSettingData, setDispTableSettingData] = useState&lt;
+    TableDataType | undefined
+  &gt;(undefined);
+
+  /** キャンセルする際に、Setする 編集直前の Edit_Prev_Table_Data */
+  const [prevTableSettingData, setPrevTableSettingData] = useState&lt;
+    TableDataType | undefined
+  &gt;(undefined);
+
+  // 初回だけ起動する_useEffect =&gt; PrevDataをSetする
+  useEffect(() =&gt; {
+    /** 取得した TableData を DeepCopyして Display用のData と、Edit_CancelのためのPrev_Data として Setする */
+    const deepCopyTableData: TableDataType = JSON.parse(
+      JSON.stringify(tableSettingData)
+    );
+    console.log(&quot;初回_Set&quot;);
+    console.log(&quot;deepCopyTableData&quot;, deepCopyTableData);
+
+    setDispTableSettingData(deepCopyTableData);
+    setPrevTableSettingData(deepCopyTableData);
+  }, []);
+
+  /** 新規作成モード, 編集モード, 削除モードになっているときは、モード以外の Btnは、disable状態にする */
+  const [disableMode, setDisableMode] = useState&lt;{
+    isAdd: boolean;
+    isEdit: boolean;
+    isDelete: boolean;
+  }&gt;({ isAdd: false, isEdit: false, isDelete: false });
+
+  /** 編集モードの制御_Flag */
+  const [isEditMode, setIsEditMode] = useState&lt;boolean&gt;(false);
+  const handleEditClick = () =&gt; {
+    /** DeepCopyした TableData を Prev_Data として Setする */
+    const deepCopyTableData: TableDataType = JSON.parse(
+      JSON.stringify(prevTableSettingData)
+    );
+    setPrevTableSettingData(deepCopyTableData);
+    // 他のBtn_DisableMode
+    setDisableMode({ isAdd: true, isEdit: false, isDelete: true });
+    setIsEditMode(true);
+  };
+
+  /** Table-セルの Click-イベント =&gt; ○/- を Switchする */
+  const selectChangeTableCell = (
+    index: number,
+    type: &quot;create&quot; | &quot;read&quot; | &quot;update&quot; | &quot;delete&quot;
+  ) =&gt; {
+    console.log(&quot;Table-Select-Change&quot;);
+    console.log(&quot;index&quot;, index);
+    console.log(&quot;type&quot;, type);
+
+    // 編集をStateに反映させる。
+    if (dispTableSettingData) {
+      const deepCopyTableData: TableDataType = JSON.parse(
+        JSON.stringify(dispTableSettingData)
+      );
+      const rows = deepCopyTableData.rows;
+      console.log(&quot;rows&quot;, rows);
+
+      rows[index][type] = !rows[index][type];
+      console.log(&quot;rows_2&quot;, rows);
+
+      deepCopyTableData.rows = rows;
+
+      // DisplayData
+      setDispTableSettingData(deepCopyTableData);
+    }
+  };
+
+  /** 反映ボタンの実行処理 */
+  const onEditReflect = () =&gt; {
+    // 選択中の userCategoryTable をUpdateする
+    if (dispTableSettingData) {
+      // Prev に最新の TableData を Setする
+      setPrevTableSettingData(dispTableSettingData);
+
+      // MEMO: 本来であれば、ここで、BackEndに、UpdateしたDataを送信する
+    }
+    // 編集モードを終了する
+    setDisableMode({ isAdd: false, isEdit: false, isDelete: false });
+    setIsEditMode(false);
+  };
+
+  /** 編集モードのキャンセルボタンの処理 */
+  const onEditCancel = () =&gt; {
+    // Display_Data に Prev_Data を Setする =&gt; Edit_Cancel
+    setDispTableSettingData(prevTableSettingData);
+    setDisableMode({ isAdd: false, isEdit: false, isDelete: false });
+    setIsEditMode(false);
+  };
+
+  return (
+    &lt;CustomSettingTableWrapper&gt;
+      &lt;Grid
+        container
+        sx={{
+          padding: &quot;17px 0 30px 30px&quot;,
+        }}
+      &gt;
+        {/* Table構造 */}
+        &lt;div className=&quot;table_wrapper&quot;&gt;
+          &lt;table className=&quot;category_config_table&quot;&gt;
+            &lt;thead&gt;
+              {/* Column名 */}
+              &lt;tr&gt;
+                {columns.map((column: ColumnTypes, index: number) =&gt; {
+                  return &lt;th key={index}&gt;{column}&lt;/th&gt;;
+                })}
+              &lt;/tr&gt;
+            &lt;/thead&gt;
+            &lt;tbody&gt;
+              {/* tbody は、 dispTableSettingData から作成・表示する */}
+              {dispTableSettingData ? (
+                dispTableSettingData.rows.map(
+                  (row: RowDataType, index: number) =&gt; {
+                    return (
+                      &lt;tr key={index}&gt;
+                        {/* Target名_td */}
+                        &lt;td&gt;{row.target}&lt;/td&gt;
+
+                        {/* Create_td */}
+                        {isEditMode ? (
+                          &lt;td
+                            className={
+                              row.create
+                                ? &quot;table_td_select&quot;
+                                : &quot;table_td_select disabled_dash_td&quot;
+                            }
+                          &gt;
+                            &lt;Select
+                              labelId=&quot;category-config-select-label&quot;
+                              id=&quot;category-config-select&quot;
+                              value={row.create ? &quot;○&quot; : &quot;-&quot;}
+                              onChange={() =&gt;
+                                selectChangeTableCell(index, &quot;create&quot;)
+                              }
+                              className=&quot;table_td_select_selectbox&quot;
+                              sx={{
+                                position: &quot;absolute&quot;,
+                                top: &quot;0&quot;,
+                                left: &quot;0&quot;,
+                                width: &quot;100%&quot;,
+                                height: &quot;100%&quot;,
+                                opacity: &quot;0&quot;,
+                                &quot;&:focus&quot;: {
+                                  borderColor: &quot;green&quot;,
+                                  outline: &quot;none&quot;,
+                                  opacity: &quot;1&quot;,
+                                },
+                              }}
+                            &gt;
+                              &lt;MenuItem
+                                value=&quot;○&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;28px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;green&quot;,
+                                    outline: &quot;none&quot;,
+                                    opacity: &quot;1&quot;,
+                                  },
+                                }}
+                              &gt;
+                                ○
+                              &lt;/MenuItem&gt;
+                              &lt;MenuItem
+                                value=&quot;-&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;16px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;#00D4B2&quot;, // フォーカス時のボーダーの色
+                                  },
+                                }}
+                              &gt;
+                                ー
+                              &lt;/MenuItem&gt;
+                            &lt;/Select&gt;
+                            &lt;span
+                              style={{
+                                paddingLeft: &quot;45%&quot;,
+                              }}
+                            &gt;
+                              {row.create ? &quot;○&quot; : &quot;ー&quot;}
+                            &lt;/span&gt;
+                            &lt;span className=&quot;arrow&quot;&gt;▼&lt;/span&gt;
+                          &lt;/td&gt;
+                        ) : (
+                          &lt;td className={row.create ? &quot;circle&quot; : &quot;dash_solid&quot;}&gt;
+                            {row.create ? &quot;○&quot; : &quot;ー&quot;}
+                          &lt;/td&gt;
+                        )}
+
+                        {/* Read_td */}
+                        {isEditMode ? (
+                          &lt;td
+                            className={
+                              row.read
+                                ? &quot;table_td_select&quot;
+                                : &quot;table_td_select disabled_dash_td&quot;
+                            }
+                          &gt;
+                            &lt;Select
+                              labelId=&quot;category-config-select-label&quot;
+                              id=&quot;category-config-select&quot;
+                              value={row.read ? &quot;○&quot; : &quot;-&quot;}
+                              onChange={() =&gt;
+                                selectChangeTableCell(index, &quot;read&quot;)
+                              }
+                              className=&quot;table_td_select_selectbox&quot;
+                              sx={{
+                                position: &quot;absolute&quot;,
+                                top: &quot;0&quot;,
+                                left: &quot;0&quot;,
+                                width: &quot;100%&quot;,
+                                height: &quot;100%&quot;,
+                                opacity: &quot;0&quot;,
+                                &quot;&:focus&quot;: {
+                                  borderColor: &quot;green&quot;,
+                                  outline: &quot;none&quot;,
+                                  opacity: &quot;1&quot;,
+                                },
+                              }}
+                            &gt;
+                              &lt;MenuItem
+                                value=&quot;○&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;28px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;green&quot;,
+                                    outline: &quot;none&quot;,
+                                    opacity: &quot;1&quot;,
+                                  },
+                                }}
+                              &gt;
+                                ○
+                              &lt;/MenuItem&gt;
+                              &lt;MenuItem
+                                value=&quot;-&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;16px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;#00D4B2&quot;, // フォーカス時のボーダーの色
+                                  },
+                                }}
+                              &gt;
+                                ー
+                              &lt;/MenuItem&gt;
+                            &lt;/Select&gt;
+                            &lt;span
+                              style={{
+                                paddingLeft: &quot;45%&quot;,
+                              }}
+                            &gt;
+                              {row.read ? &quot;○&quot; : &quot;ー&quot;}
+                            &lt;/span&gt;
+                            &lt;span className=&quot;arrow&quot;&gt;▼&lt;/span&gt;
+                          &lt;/td&gt;
+                        ) : (
+                          &lt;td className={row.read ? &quot;circle&quot; : &quot;dash_solid&quot;}&gt;
+                            {row.read ? &quot;○&quot; : &quot;ー&quot;}
+                          &lt;/td&gt;
+                        )}
+
+                        {/* Update */}
+                        {isEditMode ? (
+                          &lt;td
+                            className={
+                              row.update
+                                ? &quot;table_td_select&quot;
+                                : &quot;table_td_select disabled_dash_td&quot;
+                            }
+                          &gt;
+                            &lt;Select
+                              labelId=&quot;category-config-select-label&quot;
+                              id=&quot;category-config-select&quot;
+                              value={row.update ? &quot;○&quot; : &quot;-&quot;}
+                              onChange={() =&gt;
+                                selectChangeTableCell(index, &quot;update&quot;)
+                              }
+                              className=&quot;table_td_select_selectbox&quot;
+                              sx={{
+                                position: &quot;absolute&quot;,
+                                top: &quot;0&quot;,
+                                left: &quot;0&quot;,
+                                width: &quot;100%&quot;,
+                                height: &quot;100%&quot;,
+                                opacity: &quot;0&quot;,
+                                &quot;&:focus&quot;: {
+                                  borderColor: &quot;green&quot;,
+                                  outline: &quot;none&quot;,
+                                  opacity: &quot;1&quot;,
+                                },
+                              }}
+                            &gt;
+                              &lt;MenuItem
+                                value=&quot;○&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;28px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;green&quot;,
+                                    outline: &quot;none&quot;,
+                                    opacity: &quot;1&quot;,
+                                  },
+                                }}
+                              &gt;
+                                ○
+                              &lt;/MenuItem&gt;
+                              &lt;MenuItem
+                                value=&quot;-&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;16px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;#00D4B2&quot;, // フォーカス時のボーダーの色
+                                  },
+                                }}
+                              &gt;
+                                ー
+                              &lt;/MenuItem&gt;
+                            &lt;/Select&gt;
+                            &lt;span
+                              style={{
+                                paddingLeft: &quot;45%&quot;,
+                              }}
+                            &gt;
+                              {row.update ? &quot;○&quot; : &quot;ー&quot;}
+                            &lt;/span&gt;
+                            &lt;span className=&quot;arrow&quot;&gt;▼&lt;/span&gt;
+                          &lt;/td&gt;
+                        ) : (
+                          &lt;td className={row.update ? &quot;circle&quot; : &quot;dash_solid&quot;}&gt;
+                            {row.update ? &quot;○&quot; : &quot;ー&quot;}
+                          &lt;/td&gt;
+                        )}
+
+                        {/* Delete */}
+                        {isEditMode ? (
+                          &lt;td
+                            className={
+                              row.delete
+                                ? &quot;table_td_select&quot;
+                                : &quot;table_td_select disabled_dash_td&quot;
+                            }
+                          &gt;
+                            &lt;Select
+                              labelId=&quot;category-config-select-label&quot;
+                              id=&quot;category-config-select&quot;
+                              value={row.delete ? &quot;○&quot; : &quot;-&quot;}
+                              onChange={() =&gt;
+                                selectChangeTableCell(index, &quot;delete&quot;)
+                              }
+                              className=&quot;table_td_select_selectbox&quot;
+                              sx={{
+                                position: &quot;absolute&quot;,
+                                top: &quot;0&quot;,
+                                left: &quot;0&quot;,
+                                width: &quot;100%&quot;,
+                                height: &quot;100%&quot;,
+                                opacity: &quot;0&quot;,
+                                &quot;&:focus&quot;: {
+                                  borderColor: &quot;green&quot;,
+                                  outline: &quot;none&quot;,
+                                  opacity: &quot;1&quot;,
+                                },
+                              }}
+                            &gt;
+                              &lt;MenuItem
+                                value=&quot;○&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;28px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;green&quot;,
+                                    outline: &quot;none&quot;,
+                                    opacity: &quot;1&quot;,
+                                  },
+                                }}
+                              &gt;
+                                ○
+                              &lt;/MenuItem&gt;
+                              &lt;MenuItem
+                                value=&quot;-&quot;
+                                className=&quot;table_td_select_option_data&quot;
+                                sx={{
+                                  width: &quot;100%&quot;,
+                                  fontSize: &quot;16px&quot;,
+                                  paddingLeft: &quot;45%&quot;,
+                                  &quot;&:focus&quot;: {
+                                    borderColor: &quot;#00D4B2&quot;, // フォーカス時のボーダーの色
+                                  },
+                                }}
+                              &gt;
+                                ー
+                              &lt;/MenuItem&gt;
+                            &lt;/Select&gt;
+                            &lt;span
+                              style={{
+                                paddingLeft: &quot;45%&quot;,
+                              }}
+                            &gt;
+                              {row.delete ? &quot;○&quot; : &quot;ー&quot;}
+                            &lt;/span&gt;
+                            &lt;span className=&quot;arrow&quot;&gt;▼&lt;/span&gt;
+                          &lt;/td&gt;
+                        ) : (
+                          &lt;td className={row.delete ? &quot;circle&quot; : &quot;dash_solid&quot;}&gt;
+                            {row.delete ? &quot;○&quot; : &quot;ー&quot;}
+                          &lt;/td&gt;
+                        )}
+                      &lt;/tr&gt;
+                    );
+                  }
+                )
+              ) : (
+                &lt;tr&gt;&lt;/tr&gt;
+              )}
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+          {/* 反映_Btn & キャンセル_Btn Block */}
+          {isEditMode ? (
+            &lt;div className=&quot;edit_btn&quot;&gt;
+              {/* キャンセル-Btn */}
+              &lt;Button
+                variant=&quot;contained&quot;
+                // color=&quot;primary&quot;
+                onClick={onEditCancel}
+                sx={{
+                  mt: 3,
+                  mb: -1.5,
+                  padding: 0.5,
+                  color: &quot;#707070;&quot;,
+                  width: &quot;150px&quot;,
+                  backgroundColor: &quot;rgba(0, 0, 0, 0.04)&quot;,
+                  fontWeight: &quot;bold&quot;,
+                  &quot;&:hover&quot;: {
+                    backgroundColor: &quot;#3c52b2&quot;,
+                    color: &quot;#fff&quot;,
+                  },
+                }}
+              &gt;
+                キャンセル
+              &lt;/Button&gt;
+
+              {/* 反映-Btn */}
+              &lt;Button
+                variant=&quot;contained&quot;
+                // color=&quot;inherit&quot;
+                onClick={onEditReflect}
+                sx={{
+                  mt: 3,
+                  mb: -1.5,
+                  padding: 0.5,
+                  width: &quot;150px&quot;,
+                  backgroundColor: &quot;#33dbae&quot;,
+                  fontWeight: &quot;bold&quot;,
+                  &quot;&:hover&quot;: {
+                    backgroundColor: &quot;#3c52b2&quot;,
+                    color: &quot;#fff&quot;,
+                  },
+                }}
+              &gt;
+                反映
+              &lt;/Button&gt;
+            &lt;/div&gt;
+          ) : (
+            &lt;span&gt;&lt;/span&gt;
+          )}
+        &lt;/div&gt;
+
+        {/* Icon_Btn */}
+        &lt;Box className=&quot;icon_wrapper&quot;&gt;
+          {/* Edit-Btn */}
+          &lt;IconButton
+            onClick={handleEditClick}
+            disabled={disableMode.isEdit}
+            className=&quot;icon_btn&quot;
+            sx={{
+              backgroundColor: &quot;rgba(0, 0, 0, 0.04)&quot;,
+              &quot;&:hover&quot;: {
+                color: &quot;#fff&quot;,
+                backgroundColor: &quot;#33dbae&quot;,
+              },
+            }}
+          &gt;
+            &lt;EditIcon /&gt;
+          &lt;/IconButton&gt;
+        &lt;/Box&gt;
+      &lt;/Grid&gt;
+    &lt;/CustomSettingTableWrapper&gt;
+  );
+};
+
+/** CustomSettingTable_Wrapper: Style定義 */
+const CustomSettingTableWrapper = styled.div`
+  /* ユーザーカテゴリ名-Font */
+  .font14 {
+    height: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    text-align: left;
+    color: #707070;
+  }
+
+  /* ユーザーカテゴリーのSelectBox-Wrapper */
+  .category_select_wrapper {
+    width: 400px;
+    margin-top: 20px;
+  }
+
+  /* ユーザーカテゴリーのSelectBox */
+  .category_select_box {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    border: solid 1px #e4e4e4;
+    background-color: #fff;
+    font-weight: 900;
+    color: #707070;
+  }
+
+  /* ユーザーカテゴリーの新規作成・編集の際の追加-Style */
+  .create_edit_mode {
+    padding: 16.5px 14px;
+  }
+
+  .disabled_field {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+
+  /* Icon_BtnのWrapper */
+  .icon_wrapper {
+    margin-top: 30px;
+    margin-left: 20px;
+  }
+
+  /* Icon_BtnのBaseStyle */
+  .icon_btn {
+    margin-right: 20px;
+    border-radius: 20px;
+  }
+
+  /* ユーザーカテゴリー設定のTable_Wrapper */
+  .table_wrapper {
+    width: 80%;
+    margin-top: 30px;
+    padding: 40px 30px;
+    background-color: #fff;
+    border: solid 1px #e4e4e4;
+    border-radius: 10px;
+    font-weight: 900;
+    color: #707070;
+  }
+
+  /* ユーザーカテゴリー設定のTable */
+  .category_config_table {
+    border-collapse: collapse;
+    border: solid 1px #e4e4e4;
+    table-layout: fixed;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  /* ユーザーカテゴリー設定のTableのセルに対して */
+  .category_config_table th,
+  td {
+    border: 1px solid #e4e4e4;
+    padding: 5px;
+    width: 25%;
+  }
+
+  /* thにだけ */
+  .category_config_table th {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  /* 制限がかかっているハイフンな td にだけ */
+  .disabled_dash_td {
+    background-color: rgba(0, 0, 0, 0.04);
+  }
+
+  /* 丸のスタイル */
+  .circle {
+    width: 25px;
+    height: 25px;
+    line-height: 25px;
+    border-radius: 50%;
+    text-align: center;
+    font-weight: 500;
+  }
+
+  /* ハイフンのスタイル */
+  .dash_solid {
+    background-color: rgba(0, 0, 0, 0.04);
+    text-align: center;
+    font-weight: 100;
+  }
+
+  /* 編集モードの際の td に対する Table-Cell-Style */
+  .table_td_select {
+    padding: 0px;
+    position: relative;
+  }
+
+  .table_td_select:focus {
+    outline: orange 2px solid;
+  }
+
+  /* 編集モードの際の SelectBox に対する Table-Cell-Style */
+  .table_td_select_selectbox {
+    width: 100%;
+    padding: 0px;
+    border: skyblue 2px inset;
+  }
+
+  .table_td_select_option_data {
+    padding: 0px;
+  }
+
+  /* 逆三角形のスタイル */
+  .arrow {
+    float: right;
+    font-size: 12px;
+    margin-left: -12px;
+    margin-right: 5px;
+  }
+
+  /* キャンセルと反映の Btn-Style */
+  .edit_btn {
+    display: flex;
+    flex-direction: row;
+    align-content: space-between;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .delete_dialog_icon_wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+`;
+
+export default CustomSettingTable;
+</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

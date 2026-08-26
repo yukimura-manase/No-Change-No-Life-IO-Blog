@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vue Router のナビゲーションガードとは？beforeRouteEnter, beforeRouteLeave などの使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Vue Router のナビゲーションガードとは？beforeRouteEnter, beforeRouteLeave などの使い方</h1>
+<p class="post-meta">公開: 2023-07-01｜最終更新: 2023-07-01</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Vue Router のナビゲーションガードの使い方について、まとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">Vue Router のナビゲーションガードの使い方まとめ</h2>
+
+<p>実務で、大規模なアプリを Vue・Nuxtで作成していますが、</p>
+
+<p>Vue Router の機能の1つであるナビゲーションガードを活用することが多いので、まとめておきます。</p>
+
+<h3 class="wp-block-heading">Vue Router のナビゲーションガードとは？</h3>
+
+<p>Vueのナビゲーションガード（Navigation Guard）は、Vue Routerで提供される機能の 1つです。</p>
+
+<p>ナビゲーションガードは、Vue Routerによって、Route の遷移が発生する前や後などに特定の処理を実行するために使用されます。</p>
+
+<p>特に使用されるケースは、認証を Checkしての処理や、リダイレクト、キャンセルによって遷移をガードするなどの使用方法があります。</p>
+
+<h3 class="wp-block-heading">ナビゲーションガード( Navigation Guard )の種類</h3>
+
+<p>ナビゲーションガード( Navigation Guard )には、次の3種類があります。</p>
+
+<ol><li>グローバル・ガード： <code>router.beforeEach</code> を使ってグローバル・ガードを登録できます。<ul><li>ルート遷移が始まる前の<code>beforeEach</code>、ルート遷移が完了した後の<code>afterEach</code>があります。</li>
+</ul>
+</li>
+
+<li>ルート単位ガード： 直接ルート設定オブジェクトの <code>beforeEnter</code> ガードを定義することができます。<ul><li>ルーター設定の際に、合わせて、ガードを登録することができます。</li>
+
+<li>ルート遷移が始まる前の<code>beforeEach</code>、ルート遷移が完了した後の<code>afterEach</code>があります。</li>
+</ul>
+</li>
+
+<li>コンポーネント内ガード： ルートコンポーネント(ルータ設定に渡されるもの)の内側でルートナビゲーションガードを直接定義することができます。<ul><li><code>beforeRouteEnter</code>, <code>beforeRouteUpdate</code>, <code>beforeRouteLeave</code> の3つがあります。</li>
+</ul>
+</li>
+</ol>
+
+<p>それぞれの詳しい説明は、こちら (<a href="https://v3.router.vuejs.org/ja/guide/advanced/navigation-guards.html#%E3%82%AF%E3%82%99%E3%83%AD%E3%83%BC%E3%83%8F%E3%82%99%E3%83%AB%E3%83%92%E3%82%99%E3%83%95%E3%82%A9%E3%83%BC%E3%82%AB%E3%82%99%E3%83%BC%E3%83%88%E3%82%99">Vue_Router_ナビゲーションガード</a>) がわかりやすいです。</p>
+
+<h3 class="wp-block-heading">3つの Component Nav Guard</h3>
+
+<p>今回紹介する Vue Router のナビゲーションガードは、Component 内の 3種類の Guardについてになります。</p>
+
+<p>つまり、<code>beforeRouteEnter</code>, <code>beforeRouteUpdate</code>, <code>beforeRouteLeave</code> の3つです。</p>
+
+<p>Vueでは、上記の 3つの Functionを利用することで、Component の Route に入る前 (Renderingに入る前) や、</p>
+
+<p>Component の Route の更新後、Routing移動で Componentから抜ける前などのタイミングに、</p>
+
+<p>任意の処理を実行するように設定することができます。</p>
+
+<p><code>beforeRouteEnter</code>, <code>beforeRouteUpdate</code>, <code>beforeRouteLeave</code> の3つをまとめると次のとおり。</p>
+
+<p>それぞれの解説は、この後します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// コンポーネント描画の Route に入る前や、更新前、抜ける前に呼び出される関数を定義できます。
+const SampleComponent = {
+  template: `&lt;h2&gt;SampleComponent&lt;/h2&gt;`,
+  data() {
+    return {
+      currentStep: 1,
+    }
+  },
+  // Component の Route に入る前に処理をする
+  beforeRouteEnter(to, from, next) {
+    console.log(&quot;[ENTER] To: &quot; + to.path, +&quot; From: &quot; + from.path)
+    next()
+  },
+  // Component の Route が更新された際に処理をする
+  beforeRouteUpdate(to, from, next) {
+    console.log(&quot;[UPDATE] To: &quot; + to.path, +&quot; From: &quot; + from.path)
+    next()
+  },
+  // Component の Route から抜ける前に処理をする
+  beforeRouteLeave(to, from, next) {
+    console.log(&quot;[LEAVE] To: &quot; + to.path, +&quot; From: &quot; + from.path)
+    next()
+  },
+};</code></pre></div>
+
+<h3 class="wp-block-heading">beforeRouteEnter で Component の Route に入る前に処理をする</h3>
+
+<p><code>beforeRouteEnter</code>は、ナビゲーション確立前のコンポーネントのインスタンスが作成される前に呼び出されます。</p>
+
+<p>もっと、簡単に言えば、Routingによって、このページに移動して入る前( Component Rendring 前 )に呼び出される処理ということです。</p>
+
+<p>そのため、 <code>this</code>に直接アクセスすることができない点に注意する必要があります。</p>
+
+<p>これに対する解決は、<code>next</code>に関数を渡して作成後のインスタンスを受け取って処理をすることでできます。</p>
+
+<p>ちなみに、<code>next</code> に<code>false</code>を渡すと、ナビゲーションの取り消しをすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>  // Routingによって、このページに、移動して入る際の処理 =&gt; Component_Rendring前
+  beforeRouteEnter(to, from, next) {
+    console.log(&#39;beforeRouteEnter_Call&#39;)
+    console.log(&#39;to_どこに行く？&#39;, to)
+    console.log(&#39;from_どこから？&#39;, from)
+
+    // 1. beforeRouteEnter は Componentの Instance が作成される前に呼び出されます。
+    // =&gt; this に直接アクセスすることができない点に注意する必要があります。
+    // =&gt; next に関数を渡して作成後のインスタンスを受け取って処理をすることでできます。
+    next((vm) =&gt; {
+      // 2. vm (Componentの Instance)に、プロパティとして、渡したいデータをSetする
+      vm.prevRoute = from.path
+    })
+    // ナビゲーションの取り消しをする
+    // next(false)
+  },</code></pre></div>
+
+<h3 class="wp-block-heading">beforeRouteLeave で Component の Route から抜ける前に処理をする</h3>
+
+<p><code>beforeRouteLeave</code>は、 で Component の Route から抜ける前に処理をするNav Guardです。</p>
+
+<p>このときは、まだコンポーネントのインスタンスが存在しているため、 <code>this</code> を使うことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>  // beforeRouteLeave で Component の Route から抜ける前に処理をする
+  beforeRouteLeave(to, from, next) {
+    console.log(&#39;beforeRouteLeave_Call&#39;)
+    console.log(&#39;to_どこに行く？&#39;, to)
+    console.log(&#39;from_どこから？&#39;, from)
+    // 次の Routeに移動する
+    next()
+    // ナビゲーションの取り消しをする
+    // next(false)
+  },</code></pre></div>
+
+<h3 class="wp-block-heading">beforeRouteUpdate で Component の Route が更新された際に処理をする</h3>
+
+<p><code>beforeRouteUpdate</code>は、<span class="keiko_blue">コンポーネントの再利用を行う際など( Routeの更新タイミング )に実行</span>されます。</p>
+
+<p>これは、先述の 2つの Component Nav Guard とは、違い。</p>
+
+<p>例えば<code>user/hoge/</code>から<code>user/fuga</code>に切り替える時には、コンポーネントはそのまま再利用され、</p>
+
+<p>Pathの一部だけ切り替えられます。</p>
+
+<p>このような場合には、<code>beforeRoutEnter</code>はCallされません。</p>
+
+<p>このようなコンポーネントの再利用による Path切り替えや、クエリパラメーターを切り替えた際に、</p>
+
+<p>何か処理をしたい場合は<code>beforeRouteUpdate</code> を設定することで対応ができます。</p>
+
+<p><code>beforeRouteUpdate</code>フックを使用することで、ルートが更新される直前に、コンポーネントで特定の処理を実行できます。</p>
+
+<p>これにより、新しいルートパラメータやクエリパラメータに基づいてデータを再取得したり、コンポーネントの状態をリセットしたりすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>  // beforeRouteUpdate で Component の Route が更新された際に処理をする
+  beforeRouteUpdate(to, from, next) {
+    // 1. beforeRouteUpdate は、同一コンポーネントのナビゲーションで呼ばれます。
+    // 2. Component を再利用される際にはこちらを使う必要がある点には注意が必要です。
+    // 3. インスタンスは生成済みのため、 this が利用できます。
+    // 4. フックの実行を継続するために必ずnext()を呼び出す
+    next()
+  },</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://v3.router.vuejs.org/ja/guide/advanced/navigation-guards.html#%E3%82%AF%E3%82%99%E3%83%AD%E3%83%BC%E3%83%8F%E3%82%99%E3%83%AB%E3%83%92%E3%82%99%E3%83%95%E3%82%A9%E3%83%BC%E3%82%AB%E3%82%99%E3%83%BC%E3%83%88%E3%82%99">Vue_Router_ナビゲーションガード</a></li>
+
+<li><a href="https://qiita.com/yoshiblog-space/items/a4eb02d1d05ba1fbf9b5">Vue Routerのナビゲーションガードについて</a></li>
+</ol>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

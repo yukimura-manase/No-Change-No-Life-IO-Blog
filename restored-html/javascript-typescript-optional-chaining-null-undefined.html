@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript・TypeScriptで見る ?.演算子 と ??演算子、||演算子の意味と使い方まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScript・TypeScriptで見る ?.演算子 と ??演算子、||演算子の意味と使い方まとめ</h1>
+<p class="post-meta">公開: 2023-04-22｜最終更新: 2023-04-22</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScript・TypeScriptで見る ?.演算子 と ??演算子、||演算子の意味と使い方についてまとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">?.演算子 と ??演算子、||演算子の意味と使い方まとめ</h2>
+
+<p>JavaScriptでは、null や undefined のkeyを参照するとエラーが発生します。</p>
+
+<p><code>?.</code>演算子は、<code>?.</code> に「先行する変数」や「後に続くkey」が、<code>null</code> or <code>undefined</code> の時は、</p>
+
+<p>そのkeyに対するAccessは実施されず(Error-回避されて) <code>undefined</code> が実行結果(Access結果)として返されます。</p>
+
+<p>つまり、<code>?.</code>を使ってKeyにAccessすると「Access元のObjectと、そのObjectのkey が、<code>null</code> or <code>undefined</code> でもErrorが発生しない！」と言うことです。</p>
+
+<p><code>??</code>演算子は、左側のオペランドが、 <code>null</code> または <code>undefined</code> である場合に、右側のオペランドを返します。</p>
+
+<p>つまり、左側の処理の結果が <code>null</code> or <code>undefined</code> なら、右側の処理結果を返すと言うことです。</p>
+
+<p><code>||</code>演算子は、左側のオペランドが<code>falsy</code>な場合に、右側のオペランドを返します。</p>
+
+<p>つまり、左側の処理の結果がfalse値なら、右側の処理結果を返すと言うことです。</p>
+
+<p>上記の内容をJavaScriptのSampleCodeで確認していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const robotama = {
+  name: &#39;ロボ玉&#39;,
+  from: &#39;グンマー帝国&#39;,
+  hamFlag: true,
+  power: 0,
+  tama: null,
+}
+
+// 1. 存在しないkeyにアクセスする場合
+console.log(robotama?.like); // undefined
+console.log(robotama?.like ?? &#39;??_Test_1&#39;); // ??_Test_1
+console.log(robotama?.like || &#39;||_Test_1&#39;); // ||_Test_1
+
+// 2. 存在するが、nullなDataにアクセスする場合
+console.log(robotama?.tama); // null
+console.log(robotama?.tama ?? &#39;??_Test_3&#39;); // ??_Test_3
+console.log(robotama?.tama || &#39;||_Test_3&#39;); // ||_Test_3
+
+// 3. 存在するが、falsyな値にアクセスする場合
+console.log(robotama?.power); // 0
+console.log(robotama?.power ?? &#39;??_Test_2&#39;); // 0
+console.log(robotama?.power || &#39;||_Test_2&#39;); // ||_Test_2</code></pre></div>
+
+<h3 class="wp-block-heading">まとめ</h3>
+
+<p>?.演算子 と ??演算子、||演算子の意味と使い方をまとめると次のとおりです。</p>
+
+<ol><li>?.演算子は、「先行する変数」(object)や「Access先のkey」(key) が null or undefined なら、undefined がAccess結果(参照結果)として返却される。</li>
+
+<li>??演算子は、左側のオペランドが、 null または undefined である場合に、右側のオペランドを返します。<ul><li>null or undefined の場合に対応したいのなら、??演算子</li>
+</ul>
+</li>
+
+<li>||演算子は、左側のオペランドがfalsyな場合に、右側のオペランドを返します。<ul><li>false値の場合に対応したいのなら、、||演算子</li>
+
+<li>JavaScriptで、false判定な値 : false, 0, “”, null, undefined</li>
+</ul>
+</li>
+</ol>
+
+<h2 class="wp-block-heading">関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./optional-chaining.html
+</div></figure>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

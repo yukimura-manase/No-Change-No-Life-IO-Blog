@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【随時更新】PHP・Laravel・Composer関係のコマンドまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【随時更新】PHP・Laravel・Composer関係のコマンドまとめ</h1>
+<p class="post-meta">公開: 2022-09-26｜最終更新: 2022-09-27</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHP・Laravel・Composer関係のコマンドについてまとめた記事になります。</p>
+
+<h2>PHPコマンド</h2>
+
+<h3>PHPのバージョン確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># phpのバージョン確認
+php -v</code></pre></div>
+
+<h3>PHPファイルの実行</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># phpファイルの実行確認
+# php PHPファイル名.php
+
+# robotama.php ファイルを実行する
+php robotama.php</code></pre></div>
+
+<h3>php.iniファイルの配置場所を探す！</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code># php.iniファイルの配置場所を探す！
+php --ini
+
+# または、、、
+find / -name php.ini</code></pre></div>
+
+<h2>Composerコマンド</h2>
+
+<h3>Composerのバージョン確認</h3>
+
+<p>composer は依存関係の管理をしてくれるパッケージ管理ツール(パッケージ・マネージャー)</p>
+
+<p>Node の npm や Pythonの pipと同じ立ち位置のもの。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># PHP アプリケーションのパッケージを管理する Composerのバージョン確認
+composer -V
+
+# または、、、
+composer --version
+
+# composer -v だとオプションなどの情報も表示される
+composer -v</code></pre></div>
+
+<h2>Laravel関係のコマンド</h2>
+
+<h3>Laravelプロジェクトの作成</h3>
+
+<p>composer create-project --prefer-dist laravel/laravel プロジェクト名 "6.*"</p>
+
+<p>上記のような形で、Laravelプロジェクトを作ることができます。</p>
+
+<p>プロジェクト名の記述の後にバージョン指定ができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># robotama-laravel と言う名前で、6系のLaravelプロジェクトを作成する
+composer create-project --prefer-dist laravel/laravel robotama-laravel &quot;6.*&quot;</code></pre></div>
+
+<h3>Laravelプロジェクトのバージョン確認</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 作成したLaravelプロジェクトに移動する
+cd Desktop\robotama-laravel
+
+# Laravelのバージョン確認 =&gt; Laravelプロジェクト(ディレクトリ)に移動して確認する
+php artisan --version
+# or
+php artisan -V
+
+\Desktop\robotama-laravel&gt;php artisan --version
+
+# 実行結果
+Laravel Framework 6.20.44</code></pre></div>
+
+<h3>Laravelの開発Serverの起動</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ローカル開発サーバーの起動コマンド
+php artisan serve
+
+# ポート番号を指定して、開発サーバー起動するコマンド
+php artisan serve --host=localhost --port=8000</code></pre></div>
+
+<h3>Laravelプロジェクトのルーティング定義の一覧を表示</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ルーティング定義の一覧を表示するコマンド
+php artisan route:list
+
+### 実行結果 ###
+Desktop\robotama-laravel&gt;php artisan route:list
++--------+----------+----------+------+---------+--------------+
+| Domain | Method   | URI      | Name | Action  | Middleware   |
++--------+----------+----------+------+---------+--------------+
+|        | GET|HEAD | /        |      | Closure | web          |
+|        | GET|HEAD | api/user |      | Closure | api,auth:api |
++--------+----------+----------+------+---------+--------------+
+
+# 作ったばかりなら、最低限のルーティングしかない登録されていない。</code></pre></div>
+
+<h3>Laravelプロジェクトで新しいコントローラーの作成</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 新しいコントローラーの作成
+php artisan make:controller RobotamaController</code></pre></div>
+
+<h3>Laravelのキャッシュクリア系・最適化コマンド</h3>
+
+<p>Laravelのキャッシュクリア系・最適化コマンドについては、別の記事にまとめています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./laravel-cache-clear.html
+</div></figure>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

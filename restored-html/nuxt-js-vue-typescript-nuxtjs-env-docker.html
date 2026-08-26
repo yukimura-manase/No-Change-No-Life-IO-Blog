@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Nuxt.js】Vue(2系)とNuxt.js・TypeScriptの環境をDockerで構築する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Nuxt.js】Vue(2系)とNuxt.js・TypeScriptの環境をDockerで構築する方法</h1>
+<p class="post-meta">公開: 2023-05-21｜最終更新: 2023-05-26</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Vue(2系)とNuxt.js・TypeScriptの環境をDockerで構築する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Vue(2系)とNuxt.js・TypeScriptの環境をDockerで構築する方法</h2>
+
+<p>プロジェクトで、Vue(2系)とNuxt.jsを使用しているのですが、そのTest環境がほしかったので、DockerでVue(2系)とNuxt.js・TypeScriptの環境を構築してみます。</p>
+
+<h3 class="wp-block-heading">今回作成するNuxt.jsプロジェクトのディレクトリ構造</h3>
+
+<p>今回作成するNuxt.jsプロジェクトのディレクトリ構造を<code>tree -L 2</code>で、2階層まで確認すると次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nuxt_test % tree -L 2
+.
+├── Dockerfile
+├── app
+│   ├── README.md
+│   ├── assets
+│   ├── components
+│   ├── jest.config.js
+│   ├── layouts
+│   ├── node_modules
+│   ├── nuxt.config.js
+│   ├── package.json
+│   ├── pages
+│   ├── static
+│   ├── store
+│   ├── test
+│   ├── tsconfig.json
+│   └── yarn.lock
+└── docker-compose.yml
+
+10 directories, 8 files</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-1">プロジェクト・ディレクトリの作成と移動</h3>
+
+<p>まずは、次のコマンドでプロジェクト・ディレクトリの作成と移動をします。</p>
+
+<p>プロジェクト・ディレクトリ名は、自由に決めてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir プロジェクト名 && cd プロジェクト名</code></pre></div>
+
+<h3 class="wp-block-heading">Nuxt.jsをinstallするディレクトリを作成する</h3>
+
+<p>Nuxt.jsでは、空のディレクトリにNuxtプロジェクトをinstallする必要があるため、<code>app</code>というディレクトリを作成しておきます。</p>
+
+<p>空じゃないと、Nuxt.jsプロジェクトをSet Upする際に、</p>
+
+<p>Could not create project in src because the directory is not empty.</p>
+
+<p>と注意されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir app</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-2">Dockerfileを作成する</h3>
+
+<p><code>Dockerfile</code>は、Dockerイメージをビルドするための設定ファイルです。</p>
+
+<p>次のコマンドで、<code>Dockerfile</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch Dockerfile && open Dockerfile</code></pre></div>
+
+<p>openした<code>Dockerfile</code>の内容は、次の内容をコピペしてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="Dockerfile" data-lang="Bash"><code># Base_Image
+FROM node:lts
+
+# 3000番のPortを解放
+EXPOSE 3000
+
+# HostマシンからのAccessを受け付ける
+ENV HOST 0.0.0.0
+
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    yarn global add @vue/cli && \
+    yarn global add @vue/cli-init && \
+    yarn global add nuxt create-nuxt-app
+
+# Docker Cotainer上の作業ディレクトリ
+WORKDIR /usr/src/app
+</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-3"><strong>docker-compose.yml</strong>&nbsp;を作成する</h3>
+
+<p><code>docker-compose.yml</code>&nbsp;は、Docker Composeを使用して、複数のDockerコンテナを定義し、それらを構成・連携するための設定ファイルです。</p>
+
+<p>次のコマンドで、<code>docker-compose.yml</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch docker-compose.yml && open docker-compose.yml</code></pre></div>
+
+<p><span style="color: rgb(37, 37, 37); font-size: 17.12px; white-space: normal;">openした</span><code style="white-space: normal; box-sizing: border-box; font-family: Menlo, Consolas, monaco, &quot;monospace&quot;, &quot;ＭＳ ゴシック&quot;, sans-serif;">docker-compose.yml</code><span style="color: rgb(37, 37, 37); font-size: 17.12px; white-space: normal;">の内容は、次の内容をコピペしてください。</span><p style="box-sizing: border-box; overflow-wrap: break-word; margin: 0px 0px 1.5em; line-height: 1.93; color: rgb(37, 37, 37); font-size: 17.12px; white-space: normal;">YAMLファイルは、JSONと違いコメントができるので、コメントを細かく記しています。</p></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="docker-compose.yml" data-lang="Bash"><code># versionは、3系
+version: &quot;3&quot;
+# Serviceを設定する
+services:
+  # Service名は、自由に決めていい
+  frontend:
+    # DockerfileまでのPath
+    build: .
+    # ホストマシン:コンテナ =&gt; ファイルを共有するための設定
+    volumes:
+      - ./app:/usr/src/app
+    # ホストマシンPort番号:コンテナのPost番号
+    ports:
+      - 3001:3000
+    # CLI画面の操作をできるようにする
+    tty: true</code></pre></div>
+
+<p>今回の<code>docker-compose.yml</code>&nbsp;の内容を解説します。</p>
+
+<ol><li><code>version</code>&nbsp;は、Docker Composeのバージョンを指定しています。</li>
+
+<li><code>services</code>&nbsp;は、構築するサービスを動かすための各要素をネストさせて定義します。<ul><li>最初にサービス名を定義して、続けて設定内容を記述していきます。</li>
+</ul>
+</li>
+
+<li><code>build</code>&nbsp;コマンドは、Dockerfileを使用してイメージをビルドするためのPath設定を行います。<ul><li><code>.</code>&nbsp;は、Dockerfileがあるディレクトリ(Path)を指定しています。</li>
+
+<li>今回の場合、Docker Composeは現在のディレクトリのDockerfileを使用してイメージを構築します。</li>
+</ul>
+</li>
+
+<li><code>volumes</code>&nbsp;コマンドは、ホストマシンとDockerコンテナの間でファイルを共有するために使用されます。<ul><li>ホストマシンの<code>./app</code> ディレクトリを、Dockerコンテナの&nbsp;<code>/usr/src/app</code>&nbsp;ディレクトリにマウントしています。</li>
+</ul>
+</li>
+
+<li><code>ports</code>&nbsp;コマンドは、Dockerコンテナとホストマシンのポートをマッピングするために使用されます。<ul><li>今回は、ホストマシンの3001番ポートをDockerコンテナの3000番ポートにマッピングしています。</li>
+</ul>
+</li>
+
+<li><code>tty</code>&nbsp;コマンドは、Dockerコンテナ内でTTYを有効にするために使用されます。<ul><li>最後の行のTTYを有効にすることで、CLIの標準入出力がLockされずに機能して、コンテナ内でコマンドが実行できるようになります。</li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading" id="i-5">docker-composeでDockerfileからimageをビルドする</h3>
+
+<p><code>docker-compose build</code>コマンドは、Dockerファイルから imageを作成してくれるコマンドです。</p>
+
+<p>コンテナは作成しないので、注意です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose build</code></pre></div>
+
+<p>このコマンドを実行すると、Dockerfileに従って各サービスのDockerイメージがビルドされ、イメージ名とタグ名が作成されます。</p>
+
+<p><code>docker image ls</code>&nbsp;で、buildされたimageを確認すると次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nuxt_test % docker image ls
+REPOSITORY            TAG       IMAGE ID       CREATED          SIZE
+nuxt_test-frontend    latest    995d9918ff4d   58 minutes ago   2.6GB</code></pre></div>
+
+<h3 class="wp-block-heading">Nuxt.js のAppを作成する</h3>
+
+<p>次のコマンドで、<code>frontend</code>&nbsp;サービス内で Nuxt.js のAppを作成するために必要なコマンドをDocker コンテナ内で実行させます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose run --rm frontend npx create-nuxt-app</code></pre></div>
+
+<p>上記のコマンドでは、Docker Composeによって定義された&nbsp;<code>frontend</code>&nbsp;サービス内で、一時的なコンテナを起動して、その中で指定されたコマンドを実行しています。</p>
+
+<p>詳細な説明は、次のとおりです。</p>
+
+<ol><li><code>docker-compose run</code>&nbsp;コマンドを使用して、<code>frontend</code>&nbsp;サービスを実行。</li>
+
+<li><code>--rm</code>&nbsp;オプションで、コマンドの実行が終了したらコンテナを自動的に削除されるように設定。</li>
+
+<li><code>npx create-nuxt-app</code>&nbsp;は一時的なコンテナ内で実行されるコマンドです。<ul><li>このコマンドは、Nuxt.js のAppを作成するために使用されます。</li>
+</ul>
+</li>
+</ol>
+
+<p>ちなみに、<code>npx create-nuxt-app</code> コマンドを実行すると、Nuxt.jsを立ち上げるためのいくつかの質問が聞かれます。</p>
+
+<p>これは、そのプロジェクトに合わせた設定を選択します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nuxt_test % docker-compose run --rm frontend npx create-nuxt-app
+[+] Running 1/1
+ ⠿ Network nuxt_test_default  Created                                                                                                                                                                                                    0.1s
+
+create-nuxt-app v5.0.0
+✨  Generating Nuxt.js project in .
+? Project name: app
+? Programming language: TypeScript
+? Package manager: Yarn
+? UI framework: Vuetify.js
+? Template engine: HTML
+? Nuxt.js modules: (Press &lt;space&gt; to select, &lt;a&gt; to toggle all, &lt;i&gt; to invert selection)
+? Linting tools: ESLint, Prettier
+? Testing framework: Jest
+? Rendering mode: Universal (SSR / SSG)
+? Deployment target: Server (Node.js hosting)
+? Development tools: 
+? Continuous integration: None
+? Version control system: Git
+yarn run v1.22.19
+
+$ prettier --write --list-different . && yarn lint:js --fix
+.eslintrc.js
+components/NuxtLogo.vue
+components/Tutorial.vue
+components/VuetifyLogo.vue
+jest.config.js
+layouts/default.vue
+layouts/error.vue
+nuxt.config.js
+package.json
+pages/index.vue
+pages/inspire.vue
+README.md
+tsconfig.json
+$ eslint --ext &quot;.js,.ts,.vue&quot; --ignore-path .gitignore . --fix
+Done in 7.16s.
+
+🎉  Successfully created project app
+
+  To get started:
+
+	yarn dev
+
+  To build & start for production:
+
+	yarn build
+	yarn start
+
+  To test:
+
+	yarn test
+
+
+  For TypeScript users. 
+
+  See : https://typescript.nuxtjs.org/cookbook/components/
+npm notice 
+npm notice New minor version of npm available! 9.5.1 -&gt; 9.6.7
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v9.6.7
+npm notice Run npm install -g npm@9.6.7 to update!
+npm notice </code></pre></div>
+
+<p>これで、Nuxt.jsプロジェクトは立ち上がりました。</p>
+
+<h3 class="wp-block-heading" id="i-7">Docker コンテナを実行する</h3>
+
+<p>次のコマンドで、Docker Composeファイルに定義されたサービスをバックグラウンドで起動できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose up -d</code></pre></div>
+
+<p><code>docker-compose up -d</code>&nbsp;コマンドは、Docker Composeファイルに定義されたサービスをバックグラウンドで起動するために使用されます。</p>
+
+<p>このコマンドを実行すると、Docker Composeファイルに定義されたすべてのサービスが起動し、Dockerイメージが必要に応じて自動的にダウンロードされます。</p>
+
+<h3 class="wp-block-heading">Nuxt.js のAppを起動する</h3>
+
+<p>Nuxt.js のAppを起動するために、<code>frontend</code> (今回のNuxt.jsアプリのDocker Composeでのサービス名) の Bashを起動します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose exec frontend bash</code></pre></div>
+
+<p>Bashを起動すると、WORKDIRとして設定した<code>/usr/src/app</code> からCurrentがStartするはずです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>nuxt_test % docker-compose exec frontend bash
+root@48762e70d917:/usr/src/app# </code></pre></div>
+
+<p><code>yarn dev</code> で、Local Serverを立ち上げます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>root@48762e70d917:/usr/src/app# yarn dev
+yarn run v1.22.19
+$ nuxt
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Nuxt @ v2.16.3                         │
+   │                                          │
+   │   ▸ Environment: development             │
+   │   ▸ Rendering:   server-side             │
+   │   ▸ Target:      server                  │
+   │                                          │
+   │   Listening: http://192.168.32.2:3000/   │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+ℹ Preparing project for development                                                                                                                                                                                                 12:26:51
+ℹ Initial build may take a while                                                                                                                                                                                                    12:26:51
+ℹ Discovered Components: .nuxt/components/readme.md                                                                                                                                                                                 12:26:51
+✔ Builder initialized                                                                                                                                                                                                               12:26:51
+✔ Nuxt files generated                                                                                                                                                                                                              12:26:52
+
+✔ Client
+  Compiled successfully in 9.86s
+
+✔ Server
+  Compiled successfully in 8.00s
+
+ℹ Waiting for file changes                                                                                                                                                                                                          12:27:04
+ℹ Memory usage: 373 MB (RSS: 563 MB)                                                                                                                                                                                                12:27:04
+ℹ Listening on: http://192.168.32.2:3000/                                                                                                                                                                                       12:27:04
+No issues found.                                                </code></pre></div>
+
+<h3 class="wp-block-heading" id="i-8">最終的な動作確認</h3>
+
+<p>Dockerコンテナの起動状況は<code>docker container ps</code>で確認できます。</p>
+
+<p>localhost: 3001 から Containerの3000番Portにコネクションがあることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container ps
+CONTAINER ID   IMAGE                 COMMAND                  CREATED          STATUS          PORTS                    NAMES
+48762e70d917   nuxt_test-frontend    &quot;docker-entrypoint.s…&quot;   27 seconds ago   Up 24 seconds   0.0.0.0:3001-&gt;3000/tcp   nuxt_test-frontend-1
+</code></pre></div>
+
+<p>今回は <a href="http://localhost:3001/">http://localhost:3001/</a> にアクセスして、次のような NuxtApp が立ち上がっていれば成功です。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/05/NuxtJS_app-1024x598.png" alt="" class="wp-image-2802"/></figure>
+
+<p><code>volume</code>&nbsp;マウントによる Docker ContainerとLocalのファイル共有もしているので、</p>
+
+<p>VSCodeで<code>app</code>のディレクトリの中を確認すると、次のような Nuxt.jsのプロジェクトができているはずです。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/05/NuxtJS_Directory-606x1024.png" alt="" class="wp-image-2801" width="392" height="663"/></figure>
+
+<h3 class="wp-block-heading">Nuxt.js (v2.16.3) のpackage.json を確認する</h3>
+
+<p>Nuxt.js (v2.16.3) のpackage.json を確認すると、Defaultで<code>"@nuxtjs/composition-api": "^0.33.1"</code> があったり、</p>
+
+<p>TypeScriptを選択して環境をSet Upしたので、<code>"@nuxt/types": "^2.15.8"</code> や<code>"@nuxt/typescript-build": "^2.1.0"</code> があることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="package.json" data-lang="JSON"><code>{
+  &quot;name&quot;: &quot;app&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;private&quot;: true,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;nuxt&quot;,
+    &quot;build&quot;: &quot;nuxt build&quot;,
+    &quot;start&quot;: &quot;nuxt start&quot;,
+    &quot;generate&quot;: &quot;nuxt generate&quot;,
+    &quot;lint:js&quot;: &quot;eslint --ext \&quot;.js,.ts,.vue\&quot; --ignore-path .gitignore .&quot;,
+    &quot;lint:prettier&quot;: &quot;prettier --check .&quot;,
+    &quot;lint&quot;: &quot;yarn lint:js && yarn lint:prettier&quot;,
+    &quot;lintfix&quot;: &quot;prettier --write --list-different . && yarn lint:js --fix&quot;,
+    &quot;test&quot;: &quot;jest&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@nuxtjs/composition-api&quot;: &quot;^0.33.1&quot;,
+    &quot;core-js&quot;: &quot;^3.25.3&quot;,
+    &quot;nuxt&quot;: &quot;^2.15.8&quot;,
+    &quot;vue&quot;: &quot;^2.7.10&quot;,
+    &quot;vue-server-renderer&quot;: &quot;^2.7.10&quot;,
+    &quot;vue-template-compiler&quot;: &quot;^2.7.10&quot;,
+    &quot;vuetify&quot;: &quot;^2.6.10&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@babel/eslint-parser&quot;: &quot;^7.19.1&quot;,
+    &quot;@nuxt/types&quot;: &quot;^2.15.8&quot;,
+    &quot;@nuxt/typescript-build&quot;: &quot;^2.1.0&quot;,
+    &quot;@nuxtjs/eslint-config-typescript&quot;: &quot;^11.0.0&quot;,
+    &quot;@nuxtjs/eslint-module&quot;: &quot;^3.1.0&quot;,
+    &quot;@nuxtjs/vuetify&quot;: &quot;^1.12.3&quot;,
+    &quot;@vue/test-utils&quot;: &quot;^1.3.0&quot;,
+    &quot;babel-core&quot;: &quot;7.0.0-bridge.0&quot;,
+    &quot;babel-jest&quot;: &quot;^29.1.2&quot;,
+    &quot;eslint&quot;: &quot;^8.24.0&quot;,
+    &quot;eslint-config-prettier&quot;: &quot;^8.5.0&quot;,
+    &quot;eslint-plugin-jest&quot;: &quot;^27.0.4&quot;,
+    &quot;eslint-plugin-nuxt&quot;: &quot;^4.0.0&quot;,
+    &quot;eslint-plugin-vue&quot;: &quot;^9.5.1&quot;,
+    &quot;jest&quot;: &quot;^29.1.2&quot;,
+    &quot;jest-environment-jsdom&quot;: &quot;^29.1.2&quot;,
+    &quot;prettier&quot;: &quot;^2.7.1&quot;,
+    &quot;ts-jest&quot;: &quot;^29.0.3&quot;,
+    &quot;vue-jest&quot;: &quot;^3.0.4&quot;
+  }
+}</code></pre></div>
+
+<h3 class="wp-block-heading">Docker Composeで建てた Docker Container を停止 &amp; 削除する</h3>
+
+<p><code>docker-compose down</code>&nbsp;コマンドを使用して、Docker Composeで建てたすべてのコンテナを停止し、削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose down</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/mtfuji_ksk/items/1393f5ae5f71333b6d80">docker-composeでNuxt.js環境構築</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

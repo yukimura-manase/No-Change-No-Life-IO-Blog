@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで、ObjectとObjectが同じ値かどうかの比較・判定方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで、ObjectとObjectが同じ値かどうかの比較・判定方法</h1>
+<p class="post-meta">公開: 2023-09-09｜最終更新: 2023-09-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで、ObjectとObjectが同じ値かどうかの比較・判定方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptで、ObjectとObjectが同じ値かどうかの比較・判定方法</h2>
+
+<p>JavaScriptで、ObjectとObjectが同じ値かどうかの比較・判定するのは、中々に困難です。</p>
+
+<p>次の SampleCodeを consoleで、実行してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const obj1 = { id: 1, val: &quot;Gunmar&quot; };
+
+const obj2 = { id: 1, val: &quot;Gunmar&quot; };
+
+// 1. 代入による 参照Copyと、その判定結果
+const copyRefObj1 = obj1;
+const result0 = obj1 === copyRefObj1;
+console.log(&quot;copyRefObj1&quot;, copyRefObj1); // copyRefObj1 {id: 1, val: &#39;Gunmar&#39;}
+console.log(&quot;result0&quot;, result0); // result0 true
+
+// 2. 中身の「key: value」は、同じ値だが、定義しているメモリが違うため、別の値と判定される
+const result1 = obj1 === obj2;
+console.log(&quot;result1&quot;, result1); // result1 false
+
+// 3. DeepCopy なので、別の値と判定される
+const copyObj1 = JSON.parse(JSON.stringify(obj1));
+const result2 = obj1 === copyObj1;
+console.log(&quot;copyObj1&quot;, copyObj1); // copyObj1 {id: 1, val: &#39;Gunmar&#39;}
+console.log(&quot;result2&quot;, result2); // result2 false
+
+// 4. スプレッド構文でも、別の値と判定される
+const obj3 = { id: 2, val: &quot;Saitamar&quot; };
+const copyObj3 = { ...obj3 };
+const result3 = obj3 === copyObj3;
+console.log(&quot;copyObj3&quot;, copyObj3); // copyObj3 {id: 2, val: &#39;Saitamar&#39;}
+console.log(&quot;result3&quot;, result3); // result3 false</code></pre></div>
+
+<p>実行結果は、次のとおりです。</p>
+
+<p>代入による メモリの参照Copyが、<code>true</code>というような判定になってしまうため、</p>
+
+<p>Objectや Array の中身の値が、同じかどうかを上記のような方法で、判定することはできません。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/09/obj.png" alt="" class="wp-image-3232"/></figure>
+
+<p>そこで、必要になるのが、再起的に Object の中身の値が、同じものかチェックする関数です。</p>
+
+<h3 class="wp-block-heading">再起的に JavaScriptのObjectやArrayの中身の値が、同じものかチェックする関数</h3>
+
+<p>先述の問題を解決するために、再起的に JavaScriptのObjectやArrayの中身の値が、同じものかチェックする関数を作成しました。</p>
+
+<p>SampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const obj1 = { id: 1, val: &quot;Gunmar&quot; };
+
+const obj2 = { id: 1, val: &quot;Gunmar&quot; };
+
+const obj3 = { id: 2, val: &quot;Saitamar&quot; };
+
+const arr1 = [
+  { id: 1, val: &quot;Gunmar&quot; },
+  { id: 2, val: &quot;Saitamar&quot; },
+];
+const arr2 = [
+  { id: 1, val: &quot;Gunmar&quot; },
+  { id: 2, val: &quot;Saitamar&quot; },
+];
+const arr3 = [
+  { id: 1, val: &quot;Gunmar&quot; },
+  { id: 3, val: &quot;Tokyo&quot; },
+];
+
+/**
+ * deepEqual =&gt; 再起的に、JavaScriptの変数の値が、同じものかを Checkする Func
+ */
+function deepEqual(obj1, obj2) {
+  // 両方がオブジェクトであるかどうかをチェック
+  if (obj1 && obj2 && typeof obj1 === &quot;object&quot; && typeof obj2 === &quot;object&quot;) {
+    // オブジェクトのkeyを比較
+    const keys1 = Object.keys(obj1);
+    const keys2 = Object.keys(obj2);
+    if (keys1.length !== keys2.length) {
+      return false;
+    }
+    // keyが同じ場合は、再帰的に値を比較
+    for (const key of keys1) {
+      if (!keys2.includes(key) || !this.deepEqual(obj1[key], obj2[key])) {
+        return false;
+      }
+    }
+    return true;
+  } else {
+    // オブジェクトでない場合、単純に値を比較
+    return obj1 === obj2;
+  }
+}
+
+console.group(&quot;DeepEqual_Object&quot;);
+console.log(deepEqual(obj1, obj2)); // true
+console.log(deepEqual(obj1, obj3)); // false
+console.groupEnd();
+
+console.group(&quot;DeepEqual_Array&quot;);
+console.log(deepEqual(arr1, arr2)); // true
+console.log(deepEqual(arr1, arr3)); // false
+console.groupEnd();</code></pre></div>
+
+<p>上記、SampleCodeの実行結果は、次のとおりです。</p>
+
+<p>ちゃんと、ObjectでもArrayでも中身のDataを比較Checkして、値が同じであることを確認しています。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2023/09/deepEqual.png" alt="" class="wp-image-3234"/></figure>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

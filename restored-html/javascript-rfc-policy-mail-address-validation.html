@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptでRFC違反ではないメールアドレスの構造とバリデーション実装方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptでRFC違反ではないメールアドレスの構造とバリデーション実装方法</h1>
+<p class="post-meta">公開: 2023-05-14｜最終更新: 2023-05-15</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでRFC違反ではないメールアドレスの構造とバリデーション実装方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptでRFC違反ではないメールアドレスの構造とバリデーション実装方法</h2>
+
+<h3 class="wp-block-heading">メールアドレスの構造を理解する</h3>
+
+<p>メールアドレスは、<code>@</code>より前の「ローカル部分」(local part)と、<code>@</code>より後の「ドメイン部分」(domain part)の2つのパーツに分けられます。</p>
+
+<p>つまり<span class="keiko_blue">「 ローカル部分@ドメイン部分 」という構造</span>でできています。</p>
+
+<p>また、ローカル部分は、ユーザー名やアカウント名などとも呼ばれ、メールアドレスを一意に識別するための重要な役割を果たします。</p>
+
+<p>次のメールアドレスは、<code>robotama</code>がローカル部分、<code>gmail.com</code>がドメイン部分です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="Email" data-lang="Bash"><code>ローカル部分@ドメイン部分
+robotama@gmail.com</code></pre></div>
+
+<h3 class="wp-block-heading">RFC違反メールアドレス とは？</h3>
+
+<p>RFC違反メールアドレスとは、電子メールアドレスがインターネットの標準的な仕様であるRFC（Request for Comments）に準拠していないことを指します。</p>
+
+<p>RFCは、インターネットのプロトコルや規格などを定める文書であり、</p>
+
+<p>RFCに準拠していない電子メールアドレスは、インターネット上で正しく処理されない可能性があります。</p>
+
+<p>例えば、RFC違反のメールアドレスとしては、ドメイン部分が無効であったり、ローカル部分に不正な文字が含まれていたりする場合があります。</p>
+
+<p><span class="keiko_blue">RFC違反メールアドレスを使用すると、メールが正しく配信されなかったり、迷惑メールとして処理されたりする可能性があります。</span></p>
+
+<p>なので、正しい形式のメールアドレスを使用することが重要です。</p>
+
+<p>RFC準拠でないとメールアドレスの登録ができないWebサイトなどもあります。</p>
+
+<p><a href="https://edwin-mall.jp/shop/pages/Faq_Member_RFC.aspx">使用可能なメールアドレスについて（RFC準拠）</a></p>
+
+<h3 class="wp-block-heading">RFCに基づくメールアドレスの仕様</h3>
+
+<p>RFCに基づくメールアドレスの仕様をまとめると、次のようになります。</p>
+
+<h4 class="wp-block-heading">最大文字数</h4>
+
+<p>ローカル部分、ドメイン部分、「ローカル部分@ドメイン部分」の全体で、それぞれ最大文字数が決まっています。</p>
+
+<ol><li>ローカル部分は、最大64文字。</li>
+
+<li>ドメイン部分は、最大253文字。</li>
+
+<li>ローカル部分@ドメイン部分の全体では、最大254文字。&nbsp;</li>
+</ol>
+
+<h3 class="wp-block-heading">ローカル部分に使える文字の種類</h3>
+
+<p><span class="keiko_blue">メールアドレスで、全角文字は使えません。すべて半角</span>になります。</p>
+
+<p>ローカル部分に使える文字の種類の一覧は、</p>
+
+<p><a href="https://qiita.com/yoshitake_1201/items/40268332cd23f67c504c">RFC 5322 &amp; 5321に沿ったメールアドレス（local-part）に使える文字まとめ</a> から引用します。</p>
+
+<blockquote class="wp-block-quote"><ol><li>無条件で使える: 81文字<ol><li>アルファベット（大文字 &amp; 小文字)52文字 → A~Z, a~z</li>
+
+<li>数字10文字 → 0~9</li>
+
+<li>記号19文字 →&nbsp;<code>!</code>&nbsp;<code>#</code>&nbsp;<code>$</code>&nbsp;<code>%</code>&nbsp;<code>&amp;</code>&nbsp;<code>'</code>&nbsp;<code>*</code>&nbsp;<code>+</code>&nbsp;<code>-</code>&nbsp;<code>/</code>&nbsp;<code>=</code>&nbsp;<code>?</code>&nbsp;<code>^</code>&nbsp;<code>_</code>&nbsp;<code>`</code>&nbsp;<code>{</code>&nbsp;<code>|</code>&nbsp;<code>}</code>&nbsp;<code>~</code></li>
+</ol>
+</li>
+
+<li>先頭と末尾以外、かつ連続しなければ使える（末尾=<code>@</code>の直前）: 1文字<ol><li>ドット →&nbsp;<code>.</code></li>
+</ol>
+</li>
+
+<li>ダブルクオートでくくると使える: 93文字<ol><li>無条件で使えるもの81文字</li>
+
+<li>ドット(連続しよう可) →&nbsp;<code>.</code></li>
+
+<li>記号10文字 →&nbsp;<code>(</code>&nbsp;<code>)</code>&nbsp;<code>,</code>&nbsp;<code>:</code>&nbsp;<code>;</code>&nbsp;<code>&lt;</code>&nbsp;<code>&gt;</code>&nbsp;<code>@</code>&nbsp;<code>[</code>&nbsp;<code>]</code></li>
+</ol>
+</li>
+
+<li>ダブルクオートでくくる &amp; バックスラッシュをつけると使える: 97文字<ol><li>ダブルクオートでくくると使えるもの93文字</li>
+
+<li>バックスラッシュと連続すると使える4文字(最後の2つは半角スペースとタブです) →&nbsp;<code>"</code>&nbsp;<code>\</code>&nbsp;<code>タブ</code></li>
+</ol>
+</li>
+</ol>
+<cite>引用元: <a href="https://qiita.com/yoshitake_1201/items/40268332cd23f67c504c">RFC 5322 &amp; 5321に沿ったメールアドレス（local-part）に使える文字まとめ</a></cite></blockquote>
+
+<h3 class="wp-block-heading">RFC違反メールアドレスのバリデーション実装の要件定義</h3>
+
+<p>今回のRFC違反ではないメールアドレスのバリデーション実装の要件定義は、次のとおりです。</p>
+
+<p>次のようなNGパターンのメールアドレスは、RFC違反としてバリデーションでErrorとします。</p>
+
+<ol><li><code>@</code>の前のローカル部分で、64文字以上になっている。</li>
+
+<li>ドメイン名が255文字以上の長さになっている。</li>
+
+<li>メールアドレス全体で256文字以上になっている。</li>
+
+<li><code>.</code>(ドット)が、ローカル部分で、2つ以上連続している。</li>
+
+<li><code>.</code>(ドット)を、ローカル部分の最初と最後(@の直前)に使っている。</li>
+
+<li><code>-</code>(ハイフン)が、ローカル部分の先頭または末尾にある。</li>
+
+<li><code>-</code>(ハイフン)が、ドメイン名の一番最後にある。</li>
+
+<li>ドメイン名が数字だけで構成されている。</li>
+
+<li>ユーザー名またはドメイン名に、RFCに定義されていない特殊文字が含まれている。<ul><li><code>(</code>&nbsp;<code>)</code>&nbsp;<code>,</code>&nbsp;<code>:</code>&nbsp;<code>;</code>&nbsp;<code>&lt;</code>&nbsp;<code>&gt;</code>&nbsp;<code>@</code>&nbsp;<code>[</code>&nbsp;<code>]</code></li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading">RFC違反メールアドレスのバリデーション実装のSampleCode</h3>
+
+<p>RFC違反メールアドレスのバリデーション実装のSampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="EmailValidation.js" data-lang="JavaScript"><code>function validateEmail(email) {
+  // メールアドレス全体で256文字以上になっている
+  if (256 &lt;= email.length) {
+    return false;
+  }
+
+  // ローカル部分とドメイン名に分割
+  const [local, domain] = email.split(&quot;@&quot;);
+
+  // @が含まれていない場合は無効なメールアドレス
+  if (!domain) {
+    return false;
+  }
+
+  // ローカル部分で、64文字以上になっている
+  if (64 &lt;= local.length) {
+    return false;
+  }
+
+  // ドメイン名が255文字以上の長さになっている
+  if (255 &lt;= domain.length) {
+    return false;
+  }
+
+  // .(ドット)が、ローカル部分で、2つ以上連続している
+  if (local.match(/\.{2,}/)) {
+    return false;
+  }
+
+  // .(ドット)を、ローカル部分の最初と最後(@の直前)に使っている
+  if (local.startsWith(&quot;.&quot;) || local.endsWith(&quot;.&quot;)) {
+    return false;
+  }
+
+  // -(ハイフン)が、ローカル部分 or ドメイン部分の先頭または末尾にある
+  if (
+    local.startsWith(&quot;-&quot;) ||
+    local.endsWith(&quot;-&quot;) ||
+    domain.startsWith(&quot;-&quot;) ||
+    domain.endsWith(&quot;-&quot;)
+  ) {
+    return false;
+  }
+
+  // ドメイン名が数字だけで構成されている
+  if (domain.match(/^\d+$/)) {
+    return false;
+  }
+
+  // ユーザー名またはドメイン名に、RFCに定義されていない特殊文字(( ) , : ; &lt; &gt; @ [ ])が含まれている
+  if (local.match(/[ (),:;&lt;&gt;@[\]]/) || domain.match(/[ (),:;&lt;&gt;@[\]]/)) {
+    return false;
+  }
+
+  // すべての条件を満たした場合は有効なメールアドレス
+  return true;
+}
+
+// [ 正常系ブロック ]
+console.log(validateEmail(&quot;robotama@gmail.com&quot;)); // true
+console.log(validateEmail(&quot;robotama@example.co.jp&quot;)); // true
+console.log(validateEmail(&quot;robotama@gmail.com&quot;)); // true
+console.log(validateEmail(&quot;robotama-name@gmail.com&quot;)); // true
+console.log(validateEmail(&quot;robotama.name@gmail.com&quot;)); // true
+console.log(&quot;-------------------------------------------------------&quot;);
+
+// [ Validate_Errorブロック ]
+// ローカル部分: 64文字
+let localLongMail =
+  &quot;robotamarobotamarobotamarobotamarobotamarobotamarobotamarobotama@gmail.com&quot;;
+console.log(validateEmail(localLongMail)); // false
+console.log(validateEmail(&quot;robotama&quot;)); // false
+console.log(validateEmail(&quot;..robotama@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;robotama..puru@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;.robotama@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;robotama.@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;robotama@gmail.com-&quot;)); // false
+console.log(validateEmail(&quot;-robotama@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;robotama-@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;robotama@12345&quot;)); // false
+console.log(validateEmail(&quot;robo[]tama@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;robo&lt;tama@gmail.com&quot;)); // false
+console.log(validateEmail(&quot;robo,tama@gmail.com&quot;)); // false</code></pre></div>
+
+<h3 class="wp-block-heading">RFC違反メールアドレスのバリデーション実装のSample (Error_MSGバージョン)</h3>
+
+<p>次のSampleCodeは、RFC違反メールアドレスのバリデーション実装のError_Messageを表示するためのバージョンです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-file="RFC.ts" data-lang="TypeScript"><code>// RFC違反_メールアドレス・バリデーション =&gt; false: 成功, Error_MSG: 失敗
+export function validatRfcEmail(email: string) {
+    // メールアドレス全体で256文字以上になっている
+    if (256 &lt;= email.length) {
+        return &#39;メールアドレス全体で256文字以上になっています&#39;;
+    }
+
+    // ローカル部分とドメイン名に分割
+    const [local, domain] = email.split(&#39;@&#39;);
+
+    // @が含まれていない場合は無効なメールアドレス
+    if (!domain) {
+        return &#39;@が含まれていない場合は無効なメールアドレスです&#39;;
+    }
+
+    // ローカル部分で、64文字以上になっている
+    if (64 &lt;= local.length) {
+        return &#39;@より前の部分が、64文字以上になっています&#39;;
+    }
+
+    // ドメイン名が255文字以上の長さになっている
+    if (255 &lt;= domain.length) {
+        return &#39;@より後の部分が255文字以上の長さになっています&#39;;
+    }
+
+    // .(ドット)が、ローカル部分で、2つ以上連続している
+    if (local.match(/\.{2,}/)) {
+        return &#39;.(ドット)が、@より前の部分で、2つ以上連続しています&#39;;
+    }
+
+    // .(ドット)を、ローカル部分の最初と最後(@の直前)に使っている
+    if (local.startsWith(&#39;.&#39;) || local.endsWith(&#39;.&#39;)) {
+        return &#39;.(ドット)を、ローカル部分の最初と最後(@の直前)に使っています&#39;;
+    }
+
+    // -(ハイフン)が、ローカル部分 or ドメイン部分の先頭または末尾にある
+    if (
+        local.startsWith(&#39;-&#39;) ||
+        local.endsWith(&#39;-&#39;) ||
+        domain.startsWith(&#39;-&#39;) ||
+        domain.endsWith(&#39;-&#39;)
+    ) {
+        return &#39;-(ハイフン)が先頭・末尾または、@の前後にあります&#39;;
+    }
+
+    // ドメイン名が数字だけで構成されている
+    if (domain.match(/^\d+$/)) {
+        return &#39;@より後の部分が、数字だけで構成されています&#39;;
+    }
+
+    // ユーザー名またはドメイン名に、RFCに定義されていない特殊文字(( ) , : ; &lt; &gt; @ [ ])が含まれている
+    if (local.match(/[ (),:;&lt;&gt;@[\]]/) || domain.match(/[ (),:;&lt;&gt;@[\]]/)) {
+        return &#39;RFCに定義されていない特殊文字(( ) , : ; &lt; &gt; @ [ ])が含まれています&#39;;
+    }
+    // すべての条件を満たした場合は有効なメールアドレス
+    return false;
+}</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/yoshitake_1201/items/40268332cd23f67c504c">RFC 5322 &amp; 5321に沿ったメールアドレス（local-part）に使える文字まとめ</a></li>
+
+<li><a href="https://edwin-mall.jp/shop/pages/Faq_Member_RFC.aspx">使用可能なメールアドレスについて（RFC準拠）</a></li>
+
+<li><a href="https://www.docomo.ne.jp/service/docomo_mail/rfc_add/">特殊な形式のアドレス（RFC違反アドレス）のご利用について</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

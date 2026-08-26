@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML入門】著作権表示の実装とcopyright表記のルール | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML入門】著作権表示の実装とcopyright表記のルール</h1>
+<p class="post-meta">公開: 2022-09-15｜最終更新: 2022-09-15</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、著作権表示の実装とcopyright表記のルールについて解説します。</p>
+
+<h2>copyright表記・著作権のルール</h2>
+
+<p><span class="keiko_red">日本では、著作物が発行された時点で著作権が有効になる「ベルヌ条約」に加盟しているため、copyrightは実はなくてもOK</span>です。</p>
+
+<h3>なぜ多くのサイトでcopyrightを書いているのか？</h3>
+
+<ol><li>著作権の侵害の抑止力になる</li><li>著作権の内容が明確になる</li><li>フッターにあった方が見栄えがよい。</li></ol>
+
+<p>などの理由から慣習的に行われているというのが実情です。</p>
+
+<h3>copyright(著作権表示)の正しい書き方</h3>
+
+<p>copyrightには最低限３つの項目を記載する必要があります。</p>
+
+<ol><li>©︎（コピーライトマーク）</li><li>著作物の発行年</li><li>著作権者の氏名や会社名など</li></ol>
+
+<h3>HTML内でのcopyright(著作権表示)の実装</h3>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>HTML内でのcopyright(著作権表示)の実装</span><pre><code>&lt;small>©️ 2022 神聖グンマー帝国 ロボ玉教団🔥&lt;/small></code></pre></div>
+
+<h2>【SampleCode】著作権表示の実装</h2>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Copyright-Sample-1024x852.jpg" alt="" class="wp-image-1090"/><figcaption>【 copyright表記のSample 】</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Copyright-Test&lt;/title&gt;
+    &lt;style&gt;
+        .robotama {
+            text-align: center;
+        }
+        .explanation {
+            text-align: center;
+            margin-top: 80px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;robotama&quot;&gt;
+        &lt;h1&gt;著作権表示-Test-Robotama🔥&lt;/h1&gt;
+
+        &lt;h2&gt;ロボ玉🔥&lt;/h2&gt;
+        &lt;img src=&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot; alt=&quot;ロボ玉&quot; width=&quot;550&quot; height=&quot;400&quot;&gt;
+        &lt;div&gt;
+            &lt;!-- smallタグで「copyright」を実装します --&gt;
+            &lt;small&gt;©️ 2022 神聖グンマー帝国 ロボ玉教団🔥&lt;/small&gt;
+        &lt;/div&gt;
+        
+    &lt;/div&gt;
+
+    &lt;div class=&quot;explanation&quot;&gt;
+        &lt;h2&gt;copyright(著作権)表示の情報&lt;/h2&gt;
+
+        &lt;h3&gt;著作物が発行された時点で著作権が有効になるため、copyrightは実はなくてもOKです。&lt;/h3&gt;
+        &lt;p&gt; =&gt; 作品をつくった時点で自動で著作権がつく「ベルヌ条約」に日本は加盟している。&lt;/p&gt;
+
+        &lt;p&gt;フッターにあった方が見栄えがよい&lt;/p&gt;
+        &lt;p&gt;copyrightがあった方が抑止力になる&lt;/p&gt;
+        &lt;p&gt;などの理由から慣習的に行われているというのが実情です。&lt;/p&gt;
+
+
+        &lt;h3&gt;2. なぜ多くのサイトでcopyrightを書いているの？&lt;/h3&gt;
+        &lt;p&gt;2-1. 著作権の侵害の抑止力になる&lt;/p&gt;
+        &lt;p&gt;2-2. 著作権の内容が明確になる&lt;/p&gt;
+
+        &lt;h3&gt;3. copyrightの正しい書き方&lt;/h3&gt;
+        &lt;p&gt;copyrightには最低限３つの項目を記載する必要があります。&lt;/p&gt;
+        &lt;p&gt;１つ目: ©︎（コピーライトマーク）&lt;/p&gt;
+        &lt;p&gt;2つ目: 著作物の発行年&lt;/p&gt;
+        &lt;p&gt;３つ目: 著作権者の氏名や会社名など&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div&gt;
+        &lt;h3&gt;参考・引用&lt;/h3&gt;
+        &lt;ol&gt;
+            &lt;li&gt;
+                &lt;a href=&quot;https://webliker.info/html/89678/&quot; target=&quot;_blank&quot;&gt;Copyright（コピーライト）を図解で解説！HTMLでの「©」の正しい書き方&lt;/a&gt;
+            &lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<p></p>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://webliker.info/html/89678/">Copyright（コピーライト）を図解で解説！HTMLでの「©」の正しい書き方</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

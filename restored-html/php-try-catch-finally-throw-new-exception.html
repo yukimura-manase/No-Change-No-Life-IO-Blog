@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPの例外処理 try-catch-finally文とthrow new Exceptionの使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPの例外処理 try-catch-finally文とthrow new Exceptionの使い方</h1>
+<p class="post-meta">公開: 2022-12-16｜最終更新: 2022-12-16</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの例外処理 try-catch-finally文とthrow new Exceptionの使い方について解説していきます。</p>
+
+<h2>PHPの例外処理 (try-catch-finally文とthrow new Exceptionの使い方)</h2>
+
+<p>PHPの例外処理 try-catch-finally文や throwの投げ方などは、基本の考え方を理解すれば簡単です。</p>
+
+<p>ポイントは、次のとおりです。</p>
+
+<ol><li>try-ブロックに通常の処理を記述する。<ul><li>try-ブロックの中で、失敗でエラーとして処理したい箇所では<code>throw new Exception()</code> を使用する！</li>
+</ul>
+</li>
+
+<li>catch-ブロックに異常系の処理を記述する。</li>
+
+<li>finally-ブロックに 処理の「成功/失敗」(Success/Error)に関わらず、実行する処理を記述する！</li>
+</ol>
+
+<p>上記の考え方をCodeで表現すると、次のとおりです。</p>
+
+<p>Postされてきた file_name でファイルを新規作成するPHPCodeで処理の途中で失敗した場合は、</p>
+
+<p><code>throw new Exception()</code> を使用して Error をスルーしています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="try_catch_finally.php" data-lang="PHP"><code>&lt;?php
+
+// [ PHPの例外処理 try-catch-finally-文と throw new Exception() の使い方 ]
+
+// 1. try-ブロック =&gt; 通常の処理を記述する
+try {
+
+    $file_name = null;
+    
+    // Postされてくる file_name
+    // $file_name = $_REQUEST[&#39;file_name&#39;] ? $_REQUEST[&#39;file_name&#39;] : null;
+
+    $data_dir = dirname(__FILE__) . &#39;/TestDir/&#39;;
+    
+    // 1-1. file_name が null の場合は、異常系として、error-throwする！
+    if (!$file_name) throw new Exception(&quot;Error file name not set.&quot;, 101);
+
+    $file_create_result = file_put_contents(&quot;{$data_dir}{$file_name}&quot;, &#39;Robotama-Nanoda&#39;);
+
+    // 1-2. ファイルの作成が失敗した場合は、異常系として、error-throwする！
+    if (!$file_create_result) throw new Exception(&quot;Error when creating file. Failed to create file {$target_file_path}.&quot;, 102);
+
+    $response = [
+        &#39;result&#39; =&gt; true,
+    ];    
+
+// 2. catch-ブロック =&gt; 異常系の処理インターファイスを記述する
+} catch(Exception $e) {
+      
+    $response = [
+        &#39;result&#39; =&gt; false,
+        &#39;error&#39; =&gt; $e-&gt;getMessage(),   // Error-Message(第一引数)を取得する
+        &#39;error_code&#39; =&gt; $e-&gt;getCode(), // Error-Code(第二引数)を取得する
+    ];
+
+// 3. finally-ブロック =&gt; Success か Error かに関わらず、実行する処理を記述する！
+// finally-ブロックの中に書いたコードは、 try および catch ブロックの後で常に実行されます。
+} finally {
+    
+    // Success か Error かに関わらず、Requestに対するResponseは、必ず返却する！
+    // =&gt; 今回は、Responseを返却する処理を finally に記述する！
+
+    // JSONデータを送信する
+    $json_response = json_encode($response);
+
+    var_export($json_response);
+    
+    return $json_response;
+};
+
+// [ 実行結果 ]
+// &#39;{&quot;result&quot;:false,&quot;error&quot;:&quot;Error file name not set.&quot;,&quot;error_code&quot;:101}&#39;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

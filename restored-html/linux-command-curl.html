@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curlコマンドの使い方 Get・Post・REST-API通信とオプションの使い方(HTTPリクエスト) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">curlコマンドの使い方 Get・Post・REST-API通信とオプションの使い方(HTTPリクエスト)</h1>
+<p class="post-meta">公開: 2022-09-23｜最終更新: 2022-10-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Linuxコマンドの1つであるcurlコマンドについて解説していきます。</p>
+
+<h2>curlコマンドとは？</h2>
+
+<p><strong>curl</strong>&nbsp;とは、<span class="keiko_red">サーバーにリクエストを送信し、レスポンスを受け取る</span>操作ができるLinuxコマンドです。</p>
+
+<p>HTTP以外でもプロトコルを指定することができ、インターネット上で使用されるプロトコルの多くに対応しています。</p>
+
+<p><span class="keiko_blue">正式名称は「client for URL」略して「curl」で、読み方は「カール」</span>です。</p>
+
+<blockquote class="wp-block-quote"><p>cURL&nbsp;【client for URL】 curlコマンド</p><p><strong>cURL</strong>とは、主にUNIX系OSでよく利用されるコマンドおよびプログラムの一つで、</p><p>様々なプロトコル（通信手順）を用いて<a href="https://e-words.jp/w/URL.html">URL</a>で示されるネットワーク上の場所との間でデータの送受信を行うもの。</p><p>オープンソースソフトウェアとして公開されている。</p><p></p><p>コマンドラインツールの一種で、<a href="https://e-words.jp/w/%E3%82%B7%E3%82%A7%E3%83%AB.html">シェル</a>などから “curl” というコマンドに続けて<a href="https://e-words.jp/w/%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89.html">ダウンロード</a>したいURLやオプションなどを記述して実行することで、</p><p>その場所からファイルを取得して表示したり、ファイルとして保存することができる。</p><p>URLで指定した場所にファイルを<a href="https://e-words.jp/w/%E3%82%A2%E3%83%83%E3%83%97%E3%83%AD%E3%83%BC%E3%83%89.html">アップロード</a>することもできる。</p><p></p><p>インターネット上で使用される主要なプロトコルの多くに対応しており、</p><p>HTTPや<a href="https://e-words.jp/w/FTP.html">FTP</a>、<a href="https://e-words.jp/w/Telnet.html">Telnet</a>、<a href="https://e-words.jp/w/SMTP.html">SMTP</a>、<a href="https://e-words.jp/w/POP.html">POP3</a>、<a href="https://e-words.jp/w/IMAP.html">IMAP</a>、<a href="https://e-words.jp/w/TFTP.html">TFTP</a>、<a href="https://e-words.jp/w/LDAP.html">LDAP</a>などと、</p><p>これらと<a href="https://e-words.jp/w/SSL.html">SSL</a>/<a href="https://e-words.jp/w/TLS.html">TLS</a>の組み合わせ（<a href="https://e-words.jp/w/HTTPS.html">HTTPS</a>、<a href="https://e-words.jp/w/FTPS.html">FTPS</a>、<a href="https://e-words.jp/w/SFTP.html">SFTP</a>、<a href="https://e-words.jp/w/POP3S.html">POP3S</a>、<a href="https://e-words.jp/w/IMAPS.html">IMAPS</a>、<a href="https://e-words.jp/w/LDAPS.html">LDAPS</a>など）が利用できる。</p><p></p><p>また、HTTPの<a href="https://e-words.jp/w/POST%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89.html">POSTメソッド</a>や<a href="https://e-words.jp/w/PUT%E3%83%A1%E3%82%BD%E3%83%83%E3%83%89.html">PUTメソッド</a>によるデータやファイルの送信、</p><p><a href="https://e-words.jp/w/Cookie.html">HTTP Cookie</a>の取得や送信、FTPアップロード、</p><p><a href="https://e-words.jp/w/%E3%83%97%E3%83%AD%E3%82%AD%E3%82%B7.html">プロキシ</a>を介した通信、<a href="https://e-words.jp/w/ID.html">ID</a>やパスワードによる認証、<a href="https://e-words.jp/w/%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E8%A8%BC%E6%98%8E%E6%9B%B8.html">デジタル証明書</a>（<a href="https://e-words.jp/w/X.509.html">X.509</a>形式）などにも対応している。</p><cite>引用元: <a href="https://e-words.jp/w/CURL.html">cURL（curlコマンド）とは&nbsp;</a></cite></blockquote>
+
+<h2>curlコマンドを実践する</h2>
+
+<p>それでは、実際にcurlコマンドを実践してみましょう。</p>
+
+<h3>curlコマンドのバージョン確認</h3>
+
+<p>curlコマンドのバージョン確認は、次のどちらかでできます。</p>
+
+<p>もし次のようなバージョン情報などの実行結果がでなかったら、curlコマンドをインストールしましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># curl のバージョン確認
+curl --version
+
+# curl のバージョン確認 Ver.省略形
+curl -V</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>curl 7.79.1 (x86_64-apple-darwin21.0) libcurl/7.79.1 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.11 nghttp2/1.45.1
+
+Release-Date: 2021-09-22
+
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp smb smbs smtp smtps telnet tftp 
+
+Features: alt-svc AsynchDNS GSS-API HSTS HTTP2 HTTPS-proxy IPv6 Kerberos Largefile libz MultiSSL NTLM NTLM_WB SPNEGO SSL UnixSockets</code></pre></div>
+
+<h3>GET通信 Ver.HTML取得編</h3>
+
+<p>curlの基本の形は、[ <strong>curl 通信するURL</strong> ]です。</p>
+
+<p>まずはシンプルなGET通信でHTMLを取得して、効果を確認していきましょう。</p>
+
+<p>ちなみに<span class="keiko_blue">curlコマンドでは、HTTPメソッドを指定しない場合、GET通信</span>とみなされます。</p>
+
+<p>それでは<a href="http://abehiroshi.la.coocan.jp/">『阿部 寛のホームページ』</a>とGET通信をしてみましょう。</p>
+
+<p>以下の両方ともGET通信をしています。</p>
+
+<p>もちろん「 -X 」(--request)オプションを使ってGET通信を指定することもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 『阿部 寛のホームページ』とGet通信 Ver. HTTPメソッド省略 =&gt; GET通信
+curl http://abehiroshi.la.coocan.jp/
+
+# 『阿部 寛のホームページ』とGet通信 Ver. HTTPメソッドを指定
+curl -X GET http://abehiroshi.la.coocan.jp/</code></pre></div>
+
+<p>上記コマンドを実行すると、シンプルで美しいHTMLが返却されてきました。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>&lt;html>
+&lt;head>
+&lt;meta http-equiv="Content-Type" content="text/html; charset=Shift_JIS">
+&lt;meta name="GENERATOR" content="JustSystems Homepage Builder Version 20.0.6.0 for Windows">
+&lt;meta http-equiv="Content-Style-Type" content="text/css">
+&lt;title>???????̃z?&#91;???y?&#91;?W&lt;/title>
+&lt;/head>
+&lt;frameset cols=18,82>
+  &lt;frame src="menu.htm" marginheight="0" marginwidth="0" scrolling="auto" name="left">
+  &lt;frame src="top.htm" marginheight="0" marginwidth="0" scrolling="auto" name="right">
+  &lt;noframes>
+  &lt;body>&lt;/body>
+  &lt;/noframes>
+&lt;/frameset>
+&lt;/html> </code></pre></div>
+
+<h3>GET通信 Ver. REST-APIを叩く編</h3>
+
+<p>次は、REST-APIとの通信Testをしてみましょう。</p>
+
+<p>REST-APIとの通信Testで役に立つのは、「<a href="https://jsonplaceholder.typicode.com/">{JSON} Placeholder</a>」や「<a href="http://httpbin.org/">httpbin.org</a>」です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># {JSON} Placeholder とのGET通信
+curl -X GET https://jsonplaceholder.typicode.com/todos/1</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}                                               </code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># httpbin.org とのGET通信
+curl -X GET http://httpbin.org/get</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>{
+  "args": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Host": "httpbin.org", 
+    "User-Agent": "curl/7.79.1", 
+    "X-Amzn-Trace-Id": "Root=1-632d06ef-2db4d7d33c3ce81b5abc2a9c"
+  }, 
+  "origin": "221.103.217.254", 
+  "url": "http://httpbin.org/get"
+}</code></pre></div>
+
+<h3>POST通信</h3>
+
+<p>GET通信の次は、POST通信を試してみましょう。</p>
+
+<p><span class="keiko_blue">POST通信をする際は「 -X POST 」のHTTPメソッド指定が必須</span>です。</p>
+
+<p>まずは、何も送信データなど設定せずにPostしてみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># POST通信
+curl -X POST http://httpbin.org/post</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>{
+  "args": {}, 
+  "data": "", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Host": "httpbin.org", 
+    "User-Agent": "curl/7.79.1", 
+    "X-Amzn-Trace-Id": "Root=1-632d07dd-355ecb130adddc4279c70583"
+  }, 
+  "json": null, 
+  "origin": "221.103.217.254", 
+  "url": "http://httpbin.org/post"
+}</code></pre></div>
+
+<h3>POST通信: 「-H」でRequest-Headerを追加</h3>
+
+<p>「-H」オプションでRequest-Headerを追加することができます。</p>
+
+<p>「 -H "headerKey: value" 」の形でRequest-Headerを追加できます。</p>
+
+<p>今回は、どのようなデータを受け取りたいのかを「 "accept: application/json" 」で指定しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># -H &quot;headerKey: value&quot; で Request-Headerを追加
+curl -X POST http://httpbin.org/post -H &quot;accept: application/json&quot;</code></pre></div>
+
+<p>実行結果のAcceptの欄が「"application/json"」に変わりました。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>{
+  "args": {}, 
+  "data": "", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "application/json", 
+    "Host": "httpbin.org", 
+    "User-Agent": "curl/7.79.1", 
+    "X-Amzn-Trace-Id": "Root=1-632d0932-0ef8f53334e3f4d931182d10"
+  }, 
+  "json": null, 
+  "origin": "221.103.217.254", 
+  "url": "http://httpbin.org/post"
+}</code></pre></div>
+
+<h3>POST通信: 「-d」でRequest-Bodyを追加 (JSONデータを送信)</h3>
+
+<p>今度はPOSTメソッドでJSONデータを送信します。</p>
+
+<p><span class="keiko_blue">JSONデータの送信なので、Request-Headerを「 "content-type: application/json" 」</span>にします。</p>
+
+<p><span class="keiko_red">POSTメソッドでデータを送信する時は「 -d 」オプションを付与して、その後に続けて送信データを設定</span>します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># httpbin.org とのPOST通信
+curl -X POST http://httpbin.org/post -H &quot;content-type: application/json&quot; -d &#39;{
+    &quot;robotama&quot;: &quot;kawaii&quot;,
+    &quot;from&quot;: &quot;gunma&quot;
+}&#39;</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>{
+  "args": {}, 
+  "data": "{\n    \"robotama\": \"kawaii\",\n    \"from\": \"gunma\"\n}", 
+  "files": {}, 
+  "form": {}, 
+  "headers": {
+    "Accept": "*/*", 
+    "Content-Length": "49", 
+    "Content-Type": "application/json", 
+    "Host": "httpbin.org", 
+    "User-Agent": "curl/7.79.1", 
+    "X-Amzn-Trace-Id": "Root=1-632d0c35-2eff95475cdda41c0cfb2d76"
+  }, 
+  "json": {
+    "from": "gunma", 
+    "robotama": "kawaii"
+  }, 
+  "origin": "221.103.217.254", 
+  "url": "http://httpbin.org/post"
+}</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># {JSON} Placeholder とのPOST通信
+curl -X POST https://jsonplaceholder.typicode.com/posts -H &quot;content-type: application/json&quot; -d &#39;{
+    &quot;robotama&quot;: &quot;kawaii&quot;,
+    &quot;from&quot;: &quot;gunma&quot;
+}&#39;</code></pre></div>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>実行結果</span><pre><code>{
+  "robotama": "kawaii",
+  "from": "gunma",
+  "id": 101
+}                                                                                                                                                                                                                      </code></pre></div>
+
+<h3>よく使うcurlのオプションの一覧</h3>
+
+<p>よく使うcurlのオプションの一覧です。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td>オプション(省略形)</td><td>オプション</td><td>オプションの効果</td></tr><tr><td>-X</td><td>--request</td><td>リクエストの種類を指定する</td></tr><tr><td>-H</td><td>--header</td><td>リクエストヘッダーを追加する</td></tr><tr><td>-d</td><td>--data</td><td>POSTリクエストで送信するデータを指定する</td></tr><tr><td>-F</td><td>--form</td><td>ファイルをアップロードする</td></tr><tr><td>-L</td><td>--location</td><td>リダイレクトがあったらリダイレクト先の情報を取る</td></tr><tr><td>-u</td><td>--user</td><td>ユーザー名とパスワードを指定する</td></tr><tr><td>-b</td><td>--cookie</td><td>実行時のクッキーを指定する</td></tr><tr><td>-I</td><td>--head</td><td>レスポンスヘッダーを表示する</td></tr><tr><td>-i</td><td>--include</td><td>レスポンスヘッダー・レスポンスボディを表示する</td></tr><tr><td>-v</td><td>--verbose</td><td>リクエストヘッダー・レスポンスヘッダー・レスポンスボディを表示する</td></tr><tr><td>-o</td><td>--output</td><td>レスポンスボディの出力先を指定する</td></tr><tr><td>-O</td><td>--remote-name</td><td>リクエスト先のファイル名で保存する</td></tr><tr><td>-s</td><td>--silent</td><td>実行中のメッセージを表示しない・余計な出力をしない</td></tr><tr><td>-S</td><td>--show-error</td><td>エラーメッセージを表示する</td></tr><tr><td>-f</td><td>--fail</td><td>失敗してもエラーメッセージを表示しない</td></tr><tr><td>-w</td><td>--write-out</td><td>出力フォーマットを指定する</td></tr><tr><td>-h</td><td>--help</td><td>ヘルプを表示する</td></tr></tbody></table><figcaption>【 curlのよく使うオプション一覧 】</figcaption></figure>
+
+<h3>通信の詳細情報をすべて出力する「-v」(Debugにも役立つ)</h3>
+
+<p>通信の詳細情報をすべて確認したい場合は「 -v 」オプションが最適です。</p>
+
+<p><span class="keiko_red">リクエストヘッダー・レスポンスヘッダー・レスポンスボディの情報を表示することができる</span>ので、Debugにも役立ちます。</p>
+
+<p>まず通信が成功する場合は、次のような感じです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>#『阿部 寛のホームページ』とGet通信「 -v 」
+curl -v http://abehiroshi.la.coocan.jp/
+
+### 実行結果 ###
+
+### リクエストヘッダー(Request-Header) ###
+*   Trying 222.158.205.72:80...
+* Connected to abehiroshi.la.coocan.jp (222.158.205.72) port 80 (#0)
+&gt; GET / HTTP/1.1
+&gt; Host: abehiroshi.la.coocan.jp
+&gt; User-Agent: curl/7.79.1
+&gt; Accept: */*
+&gt; 
+
+### レスポンスヘッダー(Response-Header) ###
+* Mark bundle as not supporting multiuse
+&lt; HTTP/1.1 200 OK
+&lt; Date: Fri, 23 Sep 2022 02:36:12 GMT
+&lt; Content-Type: text/html
+&lt; Content-Length: 538
+&lt; Connection: keep-alive
+&lt; Last-Modified: Thu, 27 Feb 2020 07:10:16 GMT
+&lt; ETag: &quot;21a-59f8969af8600&quot;
+&lt; Accept-Ranges: bytes
+&lt; Server: Apache
+&lt;
+
+### レスポンスボディ(Response-Body)  ###
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=Shift_JIS&quot;&gt;
+&lt;meta name=&quot;GENERATOR&quot; content=&quot;JustSystems Homepage Builder Version 20.0.6.0 for Windows&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Style-Type&quot; content=&quot;text/css&quot;&gt;
+&lt;title&gt;�������̃z�[���y�[�W&lt;/title&gt;
+&lt;/head&gt;
+&lt;frameset cols=18,82&gt;
+  &lt;frame src=&quot;menu.htm&quot; marginheight=&quot;0&quot; marginwidth=&quot;0&quot; scrolling=&quot;auto&quot; name=&quot;left&quot;&gt;
+  &lt;frame src=&quot;top.htm&quot; marginheight=&quot;0&quot; marginwidth=&quot;0&quot; scrolling=&quot;auto&quot; name=&quot;right&quot;&gt;
+  &lt;noframes&gt;
+  &lt;body&gt;&lt;/body&gt;
+  &lt;/noframes&gt;
+&lt;/frameset&gt;
+* Connection #0 to host abehiroshi.la.coocan.jp left intact
+&lt;/html&gt;%                                                          </code></pre></div>
+
+<p>リクエストヘッダーの部分を見ると「abehiroshi.la.coocan.jp (222.158.205.72) port 80」と「GET / HTTP/1.1通信」をしたことがわかります。</p>
+
+<p>またレスポンスヘッダーの部分では「HTTP/1.1 200 OK」で通信が成功したことや、</p>
+
+<p>レスポンスデータが「Content-Type: text/html」であることなどが読み取れます。</p>
+
+<p>続いて、通信が失敗するような場合は、次のような感じです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 通信エラーが発生するURLにcurlで通信してみる！
+curl -v http://httpbin.org/status/400
+
+### 実行結果 ###
+
+### リクエストヘッダー(Request-Header) ###
+*   Trying 18.207.88.57:80...
+* Connected to httpbin.org (18.207.88.57) port 80 (#0)
+&gt; GET /status/400 HTTP/1.1
+&gt; Host: httpbin.org
+&gt; User-Agent: curl/7.79.1
+&gt; Accept: */*
+&gt; 
+
+### レスポンスヘッダー(Response-Header) ###
+* Mark bundle as not supporting multiuse
+&lt; HTTP/1.1 400 BAD REQUEST
+&lt; Date: Fri, 23 Sep 2022 03:00:55 GMT
+&lt; Content-Type: text/html; charset=utf-8
+&lt; Content-Length: 0
+&lt; Connection: keep-alive
+&lt; Server: gunicorn/19.9.0
+&lt; Access-Control-Allow-Origin: *
+&lt; Access-Control-Allow-Credentials: true
+
+# クライエントエラーなのでレスポンスボディ(Response-Body)なし！</code></pre></div>
+
+<p>レスポンスヘッダー内のHTTPステータスコードが「HTTP/1.1 400 BAD REQUEST」になっており、Clientエラーで通信が失敗していることがわかります。</p>
+
+<h3>レスポンスヘッダー・レスポンスボディを表示する「 -i 」オプション</h3>
+
+<p>「 -i 」オプションは、レスポンスヘッダー(Response-Header)とレスポンスボディ(Response-Body)を表示するオプションです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>#『阿部 寛のホームページ』とGet通信の詳細情報「 -i 」
+curl -i http://abehiroshi.la.coocan.jp/
+
+### 実行結果 ###
+
+### レスポンスヘッダー(Response-Header) ###
+HTTP/1.1 200 OK
+Date: Fri, 23 Sep 2022 04:49:55 GMT
+Content-Type: text/html
+Content-Length: 538
+Connection: keep-alive
+Last-Modified: Thu, 27 Feb 2020 07:10:16 GMT
+ETag: &quot;21a-59f8969af8600&quot;
+Accept-Ranges: bytes
+Server: Apache
+
+
+### レスポンスボディ(Response-Body)  ###
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=Shift_JIS&quot;&gt;
+&lt;meta name=&quot;GENERATOR&quot; content=&quot;JustSystems Homepage Builder Version 20.0.6.0 for Windows&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Style-Type&quot; content=&quot;text/css&quot;&gt;
+&lt;title&gt;�������̃z�[���y�[�W&lt;/title&gt;
+&lt;/head&gt;
+&lt;frameset cols=18,82&gt;
+  &lt;frame src=&quot;menu.htm&quot; marginheight=&quot;0&quot; marginwidth=&quot;0&quot; scrolling=&quot;auto&quot; name=&quot;left&quot;&gt;
+  &lt;frame src=&quot;top.htm&quot; marginheight=&quot;0&quot; marginwidth=&quot;0&quot; scrolling=&quot;auto&quot; name=&quot;right&quot;&gt;
+  &lt;noframes&gt;
+  &lt;body&gt;&lt;/body&gt;
+  &lt;/noframes&gt;
+&lt;/frameset&gt;
+&lt;/html&gt;                                                           </code></pre></div>
+
+<h3>レスポンスヘッダーを表示する「 -I 」オプション</h3>
+
+<p>「 -I 」(アイ)オプションは、レスポンスヘッダー(Response-Header)を表示するオプションです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>#『阿部 寛のホームページ』とGet通信の詳細情報「 -I 」
+curl -I http://abehiroshi.la.coocan.jp/
+
+### 実行結果 ###
+
+### レスポンスヘッダー(Response-Header) ###
+HTTP/1.1 200 OK
+Date: Fri, 23 Sep 2022 04:50:10 GMT
+Content-Type: text/html
+Content-Length: 538
+Connection: keep-alive
+Last-Modified: Thu, 27 Feb 2020 07:10:16 GMT
+ETag: &quot;21a-59f8969af8600&quot;
+Accept-Ranges: bytes
+Server: Apache</code></pre></div>
+
+<h3>実行結果を指定したファイルへ出力する</h3>
+
+<p>[ curl http://対象のURL &gt; 出力先ファイルまでのPath ]</p>
+
+<p>または、</p>
+
+<p>[ curl -o 出力先ファイルまでのPath http://対象のURL ] </p>
+
+<p>の形で実行結果をファイルに出力することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># [ curl http://対象のURL &gt; 出力先ファイルまでのPath ] の形で実行結果をファイルに出力できる
+curl http://abehiroshi.la.coocan.jp/ &gt; /Users/Robotama/Desktop/curl-Robotama/abehirosi.html
+
+# [ curl -o 出力先ファイルまでのPath http://対象のURL ] の形で実行結果をファイルに出力できる
+curl -o /Users/Robotama/Desktop/curl-Robotama/abehirosi.html http://abehiroshi.la.coocan.jp/</code></pre></div>
+
+<h3>URLで指定したResourceを指定したファイル名でダウンロードする</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># curl-Robotamaディレクトリに移動する =&gt; Download先
+cd /Users/Robotama/Desktop/curl-Robotama
+
+# 「robotama.html」と言う名前で「http://abehiroshi.la.coocan.jp/」の情報をDownloadできる。
+curl -O http://abehiroshi.la.coocan.jp/robotama.html</code></pre></div>
+
+<h3>curlコマンドのhelpを表示する</h3>
+
+<p>curlコマンドのhelpを見たい時には、次のコマンドで確認できます。</p>
+
+<p>「 curl -h all 」ですべてのhelp情報を見たり「 curl -h カテゴリ名 」でカテゴリ毎のhelp情報を確認したりすることもできます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># helpを表示する
+curl --help
+
+# helpを表示する Ver.省略
+curl -h
+
+# help情報をすべて表示する
+curl -h all
+
+# httpカテゴリのhelp情報を表示する =&gt; [ curl -h カテゴリ名 ]
+curl -h http
+
+# ftpカテゴリのhelp情報を表示する =&gt; [ curl -h カテゴリ名 ]
+curl -h ftp</code></pre></div>
+
+<p>カテゴリのリストは、次のとおり。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>カテゴリのリスト</span><pre><code>here is a list of all categories:
+
+ auth        Different types of authentication methods
+ connection  Low level networking operations
+ curl        The command line tool itself
+ dns         General DNS options
+ file        FILE protocol options
+ ftp         FTP protocol options
+ http        HTTP and HTTPS protocol options
+ imap        IMAP protocol options
+ misc        Options that don't fit into any other category
+ output      Filesystem output
+ pop3        POP3 protocol options
+ post        HTTP Post specific options
+ proxy       All options related to proxies
+ scp         SCP protocol options
+ sftp        SFTP protocol options
+ smtp        SMTP protocol options
+ ssh         SSH protocol options
+ telnet      TELNET protocol options
+ tftp        TFTP protocol options
+ tls         All TLS/SSL related options
+ upload      All options for uploads
+ verbose     Options related to any kind of command line output of curl
+
+&#91; 翻訳 ]
+
+すべてのカテゴリのリストは次のとおりです。
+
+  auth さまざまな種類の認証方法
+  接続 低レベルのネットワーク操作
+  curl コマンドラインツール自体
+  dns 一般的な DNS オプション
+  ファイル FILE プロトコルのオプション
+  ftp FTP プロトコル オプション
+  http HTTP および HTTPS プロトコル オプション
+  imap IMAP プロトコル オプション
+  その他 他のどのカテゴリにも当てはまらないオプション
+  output ファイルシステム出力
+  pop3 POP3 プロトコルのオプション
+  post HTTP Post 固有のオプション
+  proxy プロキシに関連するすべてのオプション
+  scp SCP プロトコル オプション
+  sftp SFTP プロトコル オプション
+  smtp SMTP プロトコル オプション
+  ssh SSH プロトコル オプション
+  telnet TELNET プロトコル オプション
+  tftp TFTP プロトコル オプション
+  tls TLS/SSL 関連のすべてのオプション
+  アップロード アップロードのすべてのオプション
+  verbose curl のあらゆる種類のコマンド ライン出力に関連するオプション</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://e-words.jp/w/CURL.html">cURL（curlコマンド）とは&nbsp;</a></li><li><a href="http://abehiroshi.la.coocan.jp/">『阿部 寛のホームページ』</a></li><li><a href="https://qiita.com/akane_kato/items/34b408336f4ec372b139">curlコマンドでちょこっとHTTPリクエストを試すだけの記事</a></li><li><a href="https://qiita.com/ryuichi1208/items/e4e1b27ff7d54a66dcd9">よく使うcurlコマンドのオプション</a></li><li><a href="https://applis.io/posts/how-to-check-api-behavior">APIの動作を確認する方法: curlコマンドとPostman</a></li><li><a href="https://qiita.com/shtnkgm/items/45b4cd274fa813d29539">よく使うcurlコマンドのオプションまとめ（14個）</a></li></ol>
+
+<h2>Linux関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&bc1=000000&IS2=1&bg1=FFFFFF&fc1=000000&lc1=0000FF&t=yukimuramanas-22&language=ja_JP&o=9&p=8&l=as4&m=amazon&f=ifr&ref=as_ss_li_til&asins=B09Y49MS88&linkId=8be7cc2c0ae721eadcd2006e6fd8c3ef"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&bc1=000000&IS2=1&bg1=FFFFFF&fc1=000000&lc1=0000FF&t=yukimuramanas-22&language=ja_JP&o=9&p=8&l=as4&m=amazon&f=ifr&ref=as_ss_li_til&asins=B07SQ67RLG&linkId=26461ec6c75c7983e89d3da1e19c3876"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&bc1=000000&IS2=1&bg1=FFFFFF&fc1=000000&lc1=0000FF&t=yukimuramanas-22&language=ja_JP&o=9&p=8&l=as4&m=amazon&f=ifr&ref=as_ss_li_til&asins=4297122677&linkId=681d39a2064b1be54fd90cd4d46f2d14"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

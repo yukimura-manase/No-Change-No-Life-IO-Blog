@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Python】型定義(型宣言)と型の確認方法、型変換(キャスト)の方法まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Python】型定義(型宣言)と型の確認方法、型変換(キャスト)の方法まとめ</h1>
+<p class="post-meta">公開: 2022-09-30｜最終更新: 2023-04-23</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Pythonで型定義(型宣言)と型の確認、型変換(キャスト)の方法について解説します。</p>
+
+<h2 class="wp-block-heading">Pythonで型定義・型宣言と型の確認をする</h2>
+
+<p><span class="keiko_blue">Pythonは、JavaScriptやPHPと同様に「動的型付け」に分類されるプログラミング言語</span>です。</p>
+
+<p>なので、型を宣言・定義しなくても<strong>入ってきたデータによって動的に型が決まります。</strong></p>
+
+<p>ただ、<span class="keiko_red">JavaScriptにおけるTypeScriptしかり、動的な型付け言語にも「型安全」や「型による可読性」を求める動きが強まっている</span>今日、この頃です。</p>
+
+<p>Pythonでも型定義ができるので、活用していきましょう。</p>
+
+<p>Pythonでは<strong>「 変数: 型 」の形で型を宣言する</strong>ことができます。</p>
+
+<p>また、<span class="keiko_blue">Pythonにおけるデータ型の確認方法には、type関数</span>を使います。</p>
+
+<p>例えば、</p>
+
+<p><strong>type(targetData)</strong></p>
+
+<p>とすると targetData の型情報を取得することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>### Python での型宣言 & 型-Check
+
+import datetime
+
+# str型：文字列
+string: str = &#39;ロボ玉&#39;
+
+print(string) # ロボ玉
+print(type(string)) # &lt;class &#39;str&#39;&gt;
+
+# int型：整数
+integer: int = 12
+
+print(integer) # 12
+print(type(integer)) # &lt;class &#39;int&#39;&gt;
+
+# float型：小数点
+double: float = 12.34
+
+print(double) # 12.34
+print(type(double)) # &lt;class &#39;float&#39;&gt;
+
+
+# bool型：真偽値
+boolean: bool = True
+
+print(boolean) # True
+print(type(boolean)) # &lt;class &#39;bool&#39;&gt;
+
+# list型：リスト
+array: list = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+
+print(array) # [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+print(type(array)) # &lt;class &#39;list&#39;&gt;
+
+
+# tuple型：タプル =&gt; 定数-List
+tupleData: tuple = (&#39;robotama&#39;, &#39;hakutou&#39;, &#39;momo&#39;)
+
+print(tupleData) # (&#39;robotama&#39;, &#39;hakutou&#39;, &#39;momo&#39;)
+print(type(tupleData)) # &lt;class &#39;tuple&#39;&gt;
+
+
+# dict型：辞書
+dictionary: dict = {
+    &#39;robotama-1&#39;: &#39;ロボ玉試作1号機&#39;,
+    &#39;robotama-2&#39;: &#39;ロボ玉試作2号機&#39;,
+    &#39;robotama-3&#39;: &#39;ロボ玉試作3号機&#39;,
+}
+
+print(dictionary) # {&#39;robotama-1&#39;: &#39;ロボ玉試作1号機&#39;, &#39;robotama-2&#39;: &#39;ロボ玉試作2号機&#39;, &#39;robotama-3&#39;: &#39;ロボ玉試作3号機&#39;}
+print(type(dictionary)) # &lt;class &#39;dict&#39;&gt;
+
+
+date: datetime = datetime.datetime.now()
+
+print(date) # 2022-09-30 22:08:11.230120
+print(type(date)) # &lt;class &#39;datetime.datetime&#39;&gt;
+</code></pre></div>
+
+<h2 class="wp-block-heading">Pythonで型変換(キャスト)をする</h2>
+
+<p>Pythonで、型を変換(Cast)する方法は、次のような形になります。</p>
+
+<p><strong>型名(targetData)</strong></p>
+
+<p>ちなみに、targetData は型変換(キャスト)したいデータです。</p>
+
+<p>例えば<span class="keiko_blue">「 stringInt = '12' 」と言う文字列データをint型(整数型)のデータに変換したい場合</span>は、</p>
+
+<p><strong>int(stringInt)</strong></p>
+
+<p>とすることで、int型(整数型)に型変換(キャスト)できます。</p>
+
+<p>それでは、実際の使い方をSampleCodeで確認していきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-lang="Python"><code>### Python での型変換(Cast) ###
+
+import datetime
+
+# 文字列str型から整数int型への変換
+stringInt = &#39;12&#39;
+
+integer2 = int(stringInt)
+
+print(integer2, type(integer2))
+# 12 &lt;class &#39;int&#39;&gt;
+
+
+# 文字列str型から浮動小数点float型への変換
+stringDouble = &#39;12.34&#39;
+
+double2 = float(stringDouble)
+
+print(double2, type(double2)) 
+# 12.34 &lt;class &#39;float&#39;&gt;
+
+
+# 整数int型から文字列str型への変換
+
+num1 = 30
+
+str1 = str(num1)
+
+print(str1, type(str1))
+# 30 &lt;class &#39;str&#39;&gt;
+
+
+
+# 浮動小数点float型から文字列str型への変換
+
+num2 = 30.45
+
+str2 = str(num2)
+
+print(str2, type(str2))
+# 30.45 &lt;class &#39;str&#39;&gt;
+
+
+# 日付datetime型から文字列str型への変換
+
+date1 = datetime.datetime(2022,9,30,22,15,30)
+
+print(date1, type(date1))
+# 2022-09-30 22:15:30 &lt;class &#39;datetime.datetime&#39;&gt;
+
+
+strDate = date1.strftime(&quot;%Y/%m/%d %H:%M:%S&quot;)
+
+print(strDate, type(date1.strftime(&quot;%Y/%m/%d %H:%M:%S&quot;)))
+# 2022/09/30 22:15:30 &lt;class &#39;str&#39;&gt;
+
+
+# 文字列str型から日付datetime型への変換
+
+str1 = &#39;2022/09/30 22:15:30&#39;
+
+date2 = datetime.datetime.strptime(str1, &#39;%Y/%m/%d %H:%M:%S&#39;)
+
+print(date2, type(datetime.datetime.strptime(str1, &#39;%Y/%m/%d %H:%M:%S&#39;)))
+# 2022-09-30 22:15:30 &lt;class &#39;datetime.datetime&#39;&gt;</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">Python関係書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4046057548&amp;linkId=ff1d35db08b8e93c240d01935d7e9451"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B0B3LQHK1L&amp;linkId=2f450d1906479d6542f84ad812c9f375"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798163643&amp;linkId=afd9c4bd4fe9a8094ff9c5d57cc06084"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295006327&amp;linkId=11484abceeb12a6e9564c46b4ab53353"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119324&amp;linkId=987538643e0634e37811e75b0e5b4d68"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://ai-inter1.com/python-data_type/">図解！Python データ型を徹底解説！(確認・変換・指定方法と種類一覧)</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

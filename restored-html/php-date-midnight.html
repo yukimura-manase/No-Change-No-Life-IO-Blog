@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPで深夜の時間の判定する方法・深夜時間(真夜中)の計算 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPで深夜の時間の判定する方法・深夜時間(真夜中)の計算</h1>
+<p class="post-meta">公開: 2022-12-18｜最終更新: 2022-12-18</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPで深夜の時間の判定する方法・深夜時間の計算をする方法について解説していきます。</p>
+
+<h2>PHPで深夜の時間の判定する方法・深夜時間の計算をする</h2>
+
+<p>あたりまえですが、まずは深夜の定義を何時から何時にするかもあらかじめ決めておく必要があります。</p>
+
+<p>今回は、<span class="keiko_blue">22時から5時ぐらいまでを深夜として判定</span>をしていきます。</p>
+
+<p>また、4パータンの時刻の表記方法があるので「時刻の表記は、どれを採用するか？」も決めておきましょう。</p>
+
+<ol><li>H 時刻 24時間表記 (0あり) 08</li>
+
+<li>G 時刻 24時間表記 (0無し) 8</li>
+
+<li>h 時刻 12時間表記 (0あり) 08</li>
+
+<li>g 時刻 12時間表記 (0無し) 8</li>
+</ol>
+
+<p>そして、肝心の深夜判定ですが、PHPで深夜の時間の判定する方法・深夜時間の計算をするためには、</p>
+
+<p><code>date()</code>で指定時刻の文字列情報を取得して、それを<code>strtotime()</code>を使って、タイムスタンプ(時刻の数値)に変換する必要があります。</p>
+
+<p><code>strtotime()</code> を使用するのは、<span class="keiko_red">タイムスタンプ(時刻の数値)を取得して、時間の比較(数値の比較)</span>をできるようにするためです。</p>
+
+<p>タイムスタンプ(時刻の数値)をすべて用意できたら「"22:00:00" &lt; nowtime &lt; "05:00:00"」と現在時刻が深夜の判定時間内かどうかをタイムスタンプで比較計算します。</p>
+
+<p>深夜の判定のSampleCodeは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="midnight.php" data-lang="PHP"><code>// [ 深夜の判定-Sample ]
+
+// 1. 現在の時刻の文字列を取得する
+$nowtime = date(&quot;H:i:s&quot;);   // 「H	時刻 24時間表記 (0-埋め)	09」を採用！
+
+// 2. 時刻文字列を計算可能なタイムスタンプに変換する
+$num_nowtime = strtotime($nowtime);
+
+echo $nowtime . &quot;\n&quot;;     
+echo &quot;数値化: $num_nowtime&quot; . &quot;\n&quot;;
+// 15:38:50
+// 数値化: 1671086330
+
+// 3. 深夜の開始時刻の日付文字列を取得する
+$midnight_start = date(&quot;22:00:00&quot;);
+
+// 4. 深夜の開始時刻を計算可能なタイムスタンプに変換する
+$num_midnight_start = strtotime($midnight_start);
+
+echo($midnight_start). &quot;\n&quot;;
+echo(&quot;数値化: $num_midnight_start&quot;). &quot;\n&quot;;
+// 22:00:00
+// 数値化: 1671109200
+
+// 5. 深夜の終了時刻の日付文字列を取得する
+$midnight_finish = date(&quot;05:00:00&quot;);
+
+// 6. 深夜の終了時刻を計算可能なタイムスタンプに変換する
+$num_midnight_finish = strtotime($midnight_finish);
+echo($midnight_finish). &quot;\n&quot;;
+echo(&quot;数値化: $num_midnight_finish&quot;). &quot;\n&quot;;
+// 05:00:00
+// 数値化: 1671048000
+
+// 7. &quot;22:00:00&quot; &lt; nowtime &lt; &quot;05:00:00&quot; で、現在時刻が深夜の判定時間内かどうかをCheck！
+$midnight_flag = ($num_midnight_start &lt;= $num_nowtime &&  $num_nowtime &lt;= $num_midnight_finish) ? true : false;
+
+if($midnight_flag) echo(&quot;深夜やん！&quot;). &quot;\n&quot;;
+else echo(&quot;深夜じゃないよ！&quot;). &quot;\n&quot;;
+// 深夜じゃないよ！  </code></pre></div>
+
+<h3>まとめ</h3>
+
+<ol><li>深夜の定義を何時から何時にするかもあらかじめ決める。</li>
+
+<li>4パータンの時刻の表記方法のどれを使用するかを決める。</li>
+
+<li><code>date()</code>で指定時刻の文字列情報を取得する。</li>
+
+<li><code>strtotime()</code> を使って、時刻の文字列からタイムスタンプを取得する。</li>
+
+<li>タイムスタンプを使って、深夜内の時間かどうかを比較計算する。</li>
+</ol>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

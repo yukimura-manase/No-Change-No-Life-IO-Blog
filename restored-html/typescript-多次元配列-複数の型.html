@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】多次元配列や複数の型を持つ配列など配列の書き方まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】多次元配列や複数の型を持つ配列など配列の書き方まとめ</h1>
+<p class="post-meta">公開: 2022-10-26｜最終更新: 2022-10-26</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptでの多次元配列や複数の型を持つ配列など配列の書き方についてまとめて解説していきます。</p>
+
+<h2>TypeScriptでの配列に型をあてる</h2>
+
+<p>TypeScriptでは、配列に型注釈する方法が2通りあります。</p>
+
+<p><span class="keiko_blue">1つ目の型注釈は、型のあとに<code>[]</code>をつける記法</span>です。</p>
+
+<p>たとえば、数値型の配列の型注釈は<code>number[]</code>と書きます。</p>
+
+<p><span class="keiko_red">2つ目の型注釈は、<code>Array&lt;T&gt;</code>を使った記法</span>です。<code>T</code>には型を書きます。</p>
+
+<p>たとえば、数値型の配列の型注釈は<code>Array&lt;number&gt;</code>と書きます。</p>
+
+<p>個人的には、上記2つのうちTypeScriptで配列の型を表現する方法としては、<code><strong>[]</strong></code>をおすすめします。</p>
+
+<p>理由は2つあり、</p>
+
+<p>1つ目は、Genericsで<code><strong>&lt;&gt;</strong></code> (ダイヤモンド演算子)は使用するので、それと棲み分けした方が可読性が上がること。</p>
+
+<p>2つ目は、配列は<code><code><strong>[]</strong></code></code>で表現するのがJavaScriptでは普通で<code><strong>[]</strong></code>を使った方が直感的であることです。</p>
+
+<p>上記のような私の方針もあり、これから紹介する配列の型注釈は、<code><strong>[]</strong></code>で記述しております。</p>
+
+<p>ご了承ください。</p>
+
+<h3>1つの型だけの配列</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 1つの型だけの配列
+const singleTypeArray: string[] = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;];</code></pre></div>
+
+<h3>2つ以上の型の配列</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 2つ以上の型の配列
+const multiTypeArray: (string | number | boolean)[] =  [&#39;ロボ玉試作1号機&#39;, 1000, true];</code></pre></div>
+
+<h3>1つの型だけの多次元配列</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 多次元配列 =&gt; 配列の中に配列
+const multiArrayStr: (string)[][] = [
+    [&#39;ロボ玉試作1号機&#39;, &#39;神聖グンマー帝国&#39;],
+    [&#39;ロボ玉試作2号機&#39;, &#39;さいたまー共和国&#39;],
+    [&#39;ロボ玉試作3号機&#39;, &#39;Tokyo&#39;]
+];</code></pre></div>
+
+<h3> 複数の型を持つ多次元配列</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 複数の型を持つ多次元配列
+const multiArray: (string | number)[][] = [
+    [&#39;ロボ玉試作1号機&#39;, 1000],
+    [&#39;ロボ玉試作2号機&#39;, 2000],
+    [&#39;ロボ玉試作3号機&#39;, 3000]
+];</code></pre></div>
+
+<h3>1つのパターンだけのObject配列 </h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>export interface Prefectures {
+    prefCode: number;
+    prefName: string;
+}
+
+// Object配列 =&gt; 1つのパターンだけ
+const prefectureList: Prefectures[]  = [
+    {prefCode: 1, prefName: &#39;北海道&#39;},
+    {prefCode: 2, prefName: &#39;神聖グンマー帝国&#39;},
+    {prefCode: 3, prefName: &#39;さいたまー共和国&#39;},
+    {prefCode: 4, prefName: &#39;トチギー公国&#39;},
+    {prefCode: 5, prefName: &#39;Tokyo&#39;},
+];</code></pre></div>
+
+<h3>2つ以上のObjectのパターンを持った配列 </h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 都道府県のID & 名前のObject
+export interface Prefectures {
+    prefCode: number;
+    prefName: string;
+}
+
+// 都道府県の人口データのObject
+export interface YearPopulation {
+    year: number;
+    population: number;
+}
+
+// Object配列 =&gt; 2つ以上のObjectパターン
+const prefDataSet: (Prefectures | YearPopulation)[] = [
+    {prefCode: 1, prefName: &#39;北海道&#39;},
+    {year: 2050, population: 160000},
+    {year: 2055, population: 150000},
+    {year: 2060, population: 140000},
+    {year: 2065, population: 130000},
+    {year: 2070, population: 120000},
+];
+</code></pre></div>
+
+<h3>intersection型(交差型)の配列</h3>
+
+<p>配列のintersection型(交差型)を使ったSampleです。</p>
+
+<p>配列同士をMarge(合成)するような処理をするときに使えるかもです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 都道府県のID & 名前のObject
+export interface Prefectures {
+    prefCode: number;
+    prefName: string;
+}
+
+// 都道府県の人口データのObject
+export interface YearPopulation {
+    year: number;
+    population: number;
+}
+
+// intersectionしたArray
+export type Population2050 = Prefectures[] & YearPopulation[]
+
+const pref: Population2050 = [ 
+    {prefCode: 1, prefName: &#39;北海道&#39;, year: 2050, population: 160000},
+    {prefCode: 2, prefName: &#39;神聖グンマー帝国&#39;, year: 2050, population: 200000},
+    {prefCode: 3, prefName: &#39;さいたまー共和国&#39;, year: 2050, population: 180000},
+];</code></pre></div>
+
+<h2>既存の配列から型を作成する</h2>
+
+<p>TypeScriptでは、既存の配列から型を作成することもできます。</p>
+
+<p>以前の記事で、配列から型を作成する方法を細かく解説しましたが、</p>
+
+<p>今回は、これだけ覚えておけば間違いない、配列から型を作成する2つの使い方を解説します。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./typeof-as-const.html
+</div></figure>
+
+<h3>as const &amp; typeof-演算子で配列をreadOnlyで抽出する</h3>
+
+<p><strong>as const</strong> &amp; <strong>typeof-演算子</strong> の2つを組み合わせると、readOnlyで配列の中身をそのまま型として抽出することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 配列から型を生成する =&gt; as const & typeof-演算子
+
+const prefNameList = [&quot;北海道&quot;, &quot;神聖グンマー帝国&quot;, &quot;さいたまー共和国&quot;, &quot;トチギー公国&quot;, &quot;Tokyo&quot;] as const;
+
+type prefNameType = typeof prefNameList;
+
+// [ 作成された型 ] 
+// type prefNameType = readonly [&quot;北海道&quot;, &quot;神聖グンマー帝国&quot;, &quot;さいたまー共和国&quot;, &quot;トチギー公国&quot;, &quot;Tokyo&quot;]</code></pre></div>
+
+<h3>配列からリテラル・ユニオン型(Literal Union Types)を抽出する</h3>
+
+<p><strong>as const</strong> &amp; <strong>typeof-演算子</strong> にさらに、<strong>[number]</strong> を組み合わせることで、</p>
+
+<p><span class="keiko_blue">配列からリテラル・ユニオン型(Literal Union Types)を抽出</span>することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>const prefNameList = [&quot;北海道&quot;, &quot;神聖グンマー帝国&quot;, &quot;さいたまー共和国&quot;, &quot;トチギー公国&quot;, &quot;Tokyo&quot;] as const;
+
+// すべてのリテラル型が欲しい場合
+type prefNameLiteral = typeof prefNameList[number];
+
+// [ 作成された型 ]
+// type prefNameLiteral = &quot;北海道&quot; | &quot;神聖グンマー帝国&quot; | &quot;さいたまー共和国&quot; | &quot;トチギー公国&quot; | &quot;Tokyo&quot;
+
+const Gunmar: prefNameLiteral = &#39;神聖グンマー帝国&#39;;</code></pre></div>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

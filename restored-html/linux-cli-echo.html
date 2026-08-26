@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Linux】echoコマンドの使い方 | コンソール画面に標準出力や文字列をファイルに出力・追記する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Linux】echoコマンドの使い方 | コンソール画面に標準出力や文字列をファイルに出力・追記する</h1>
+<p class="post-meta">公開: 2022-10-12｜最終更新: 2022-11-19</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Linuxコマンドの1つであるechoコマンドの使い方について解説していきます。</p>
+
+<p>コンソール画面に標準出力するだけでなく、コマンドの実行結果の表示や文字列をファイルに出力・追記する方法など実務で使えるテクニックを紹介します。</p>
+
+<h2>echoコマンドとは？</h2>
+
+<p>echoコマンドは、Linuxコマンドの1つで標準出力をするためのコマンドです。</p>
+
+<p>今回紹介する、echoコマンドの使い方は、次の4つになります。</p>
+
+<ol><li>コンソール画面に文字列の表示(コンソールに標準出力)</li>
+
+<li>コマンドの実行結果の表示</li>
+
+<li>文字列をファイルに出力(ファイルに標準出力 Ver. すべて上書き)</li>
+
+<li>文字列をファイルに追記(ファイルに標準出力 Ver. 一部に追記)</li>
+</ol>
+
+<p>それぞれ解説していきます。</p>
+
+<h3>コンソール画面に文字列の表示(コンソールに標準出力)</h3>
+
+<p>指定の文字列を表示(コンソールに標準出力)します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># コンソール画面に文字列の表示(コンソールに標準出力)
+echo &#39;Robotama&#39;
+
+### 実行結果 ###
+Robotama</code></pre></div>
+
+<h3>コマンドの実行結果の表示</h3>
+
+<p>「 echo $? 」で直前のコマンドの実行結果を表示することができます。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>実行結果</th><th>内容</th></tr></thead><tbody><tr><td>0</td><td>True(コマンドの実行が成功)</td></tr><tr><td>1</td><td>False(コマンドの実行が失敗)</td></tr><tr><td>127</td><td>コマンドが見つからない</td></tr></tbody></table><figcaption class="wp-element-caption">【 echo $? の実行結果・一覧 】</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># コマンドの実行結果の表示 =&gt; 直前のコマンドの実行結果が判定できる
+echo $?</code></pre></div>
+
+<h3>文字列をファイルに出力(ファイルに標準出力 Ver. 上書き)</h3>
+
+<p>指定した文字列をファイルに標準出力するには、<strong>「 echo '文字列' &gt; FileName 」</strong>とします。</p>
+
+<p>また<span class="keiko_blue">「 &gt; 」でファイルに標準出力をする場合は、ファイルの中身が上書きされてしまうので、実行には注意が必要</span>です。</p>
+
+<p>ちなみに、ファイルへの標準出力では、<strong>指定ファイルが存在しなかったらファイルが新規作成</strong>されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 文字列をファイルに出力
+echo &#39;Robotama&#39; &gt; Robotama.txt
+
+# catの実行結果
+cat Robotama.txt
+Robotama
+
+# 同じファイルに文字列を標準出力する
+echo &#39;Gunmar&#39; &gt; Robotama.txt
+
+# catの実行結果 =&gt; ファイルの中身が上書きされた！
+cat Robotama.txt
+Gunmar</code></pre></div>
+
+<h3>文字列をファイルに追記(ファイルに標準出力 Ver. 一部に追記)</h3>
+
+<p>指定した文字列をファイルに標準出力するには、<strong>「 echo '文字列' &gt;&gt; FileName 」</strong>とします。</p>
+
+<p>先ほど紹介した<span class="keiko_red">「 &gt; 」との違いは「 &gt;&gt; 」だとファイルの中身がすべて上書きするのではなく、最後に追記される</span>点です。</p>
+
+<p>ちなみに、こちらのファイルへの標準出力でも、<strong>指定ファイルが存在しなかったらファイルが新規作成</strong>されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># catで「Gunma.txt」の中身を確認する
+cat Gunma.txt
+
+# catの実行結果
+Gunmar
+
+# 文字列を「Gunma.txt」に追記する
+echo PuruPuruRobotama &gt;&gt; Gunma.txt
+
+# catで「Gunma.txt」の中身を確認する
+cat Gunma.txt
+
+# catの実行結果 =&gt; 最後に指定した文字列が追記された！
+Gunmar
+PuruPuruRobotama</code></pre></div>
+
+<h3>おまけ： 「 ; 」区切りで、インラインで(1行で)実行する</h3>
+
+<p>Linuxコマンドは<strong>「 ; 」区切りで、インラインで(1行で)実行</strong>できます。</p>
+
+<p>例えば、echo を3連続で実行するには、次のように記述します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="robotama.sh" data-lang="Bash"><code># Linuxコマンドは「 ; 」区切りで、インラインで(1行で)実行できる！
+echo Robotama; echo PuruPuru; echo Kawaii
+
+### 実行結果 ###
+Robotama
+PuruPuru
+Kawaii
+
+# 「 ; 」で区切らないと、コマンドかどうかの区別ができない。
+echo Robotama echo PruPru
+
+### 実行結果 ###
+Robotama echo PruPru</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>Linux関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09Y49MS88&amp;linkId=8be7cc2c0ae721eadcd2006e6fd8c3ef"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B07SQ67RLG&amp;linkId=26461ec6c75c7983e89d3da1e19c3876"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297122677&amp;linkId=681d39a2064b1be54fd90cd4d46f2d14"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/masato930/items/6031785e23d8fdbb1a5a">【Linux】echoコマンドの使用方法</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

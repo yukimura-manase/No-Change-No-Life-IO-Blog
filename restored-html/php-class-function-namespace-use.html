@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPの名前空間(namespace)とuse宣言とは？ 意味と使い方まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPの名前空間(namespace)とuse宣言とは？ 意味と使い方まとめ</h1>
+<p class="post-meta">公開: 2023-02-17｜最終更新: 2023-02-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの名前空間(namespace)とuse宣言とは？ 意味と使い方をまとめて解説していきます。</p>
+
+<h2>PHPの名前空間(namespace)とuse宣言とは？</h2>
+
+<p>名前空間(namespace)とは、<span class="keiko_blue">項目をカプセル化して、命名の衝突によるErrorを回避したり、独自性を保つために使用</span>します。</p>
+
+<p>また、名前空間は、クラスや関数・定数(const)・interfaceなどを外部ファイルから参照(useで使用するなど)できるようにするためのPathとして機能します。</p>
+
+<p><span class="keiko_red">use宣言は、PHPファイル中で外部の名前空間のデータにアクセスするための記述</span>で、</p>
+
+<p>指定した名前空間(namespace)のクラスや関数・定数(const)・interfaceなどをインポートすることができます。</p>
+
+<h3>名前空間(namespace)の特徴・要点</h3>
+
+<p>通常、同じ関数名やクラス名、定数名は、同じファイルに存在することはできません。</p>
+
+<p>しかし、名前空間(namespace)を使用することにより、関連するクラス・関数・定数(const)・interfaceをカプセル化して、グループ化することが可能です。</p>
+
+<p>その名前空間Groupに属するデータとしてクラスや関数を定義するので、命名の衝突によるErrorを回避できるという訳です。</p>
+
+<p>ちなみに、クラス・関数・定数(const)・interfaceが、名前空間(namespace)の影響を受けます。</p>
+
+<p>また、名前空間(namespace)の前にHTMLを記述するとエラーになるので、注意が必要です。</p>
+
+<h3>なぜ名前空間(namespace)を使用するのか？</h3>
+
+<p>名前空間(namespace)を使用する理由をまとめると次のようになります。</p>
+
+<ol><li>クラス・関数・定数(const)・interfaceの命名の衝突によるErrorを回避するため。<ul><li>他と明確に区別することができる。</li>
+
+<li>独自性を保つことができる。</li>
+</ul>
+</li>
+
+<li>クラス・関数・定数(const)・interfaceなどをグループ化するため。<ul><li>クラス・関数・定数(const)・interfaceなどを名前空間でグルーピングすることができる。</li>
+</ul>
+</li>
+</ol>
+
+<h3>名前空間(namespace)の使い方・宣言方法</h3>
+
+<p>名前空間(namespace)の特徴や意味を理解した上で、実践編に入っていきます。</p>
+
+<p>次の<strong>namespace.php</strong>ファイルでは、2つのnamespace(名前空間)を定義しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="namespace.php" data-lang="PHP"><code>&lt;?php
+
+// 1. namespace(名前空間)を定義する
+// =&gt; 外部から参照する(useで使用する)際のPathになる
+namespace App\ItemController;
+
+class Item {
+    protected int $id;
+    protected string $name;
+    protected int $price;
+    public function __construct($id, $name, $price) {
+        $this-&gt;id = $id;
+        $this-&gt;name = $name;
+        $this-&gt;price = $price;
+    }
+    public function GetName (): string {
+        return $this-&gt;name;
+    }
+    public function GetPrice (): string {
+        return number_format($this-&gt;price) . &#39;円&#39;;
+    }
+}
+
+function LikeBookTitle (): string
+{
+    return &#39;ぷるぷるロボ玉の逆襲&#39;;
+}
+// ここまでが、1つ目の名前空間の適用範囲
+
+// 2. ここから別のnamespace(名前空間)を定義している
+namespace App\GunmarController;
+
+// 3. 同じ名前の関数を定義することができる！
+function LikeBookTitle (): string
+{
+    return &#39;神聖グンマー帝国の歴史&#39;;
+}
+
+const ROBOTAMA = &#39;ロボ玉&#39;;</code></pre></div>
+
+<h3>名前空間(namespace)からアクセスする方法とuse宣言の使い方</h3>
+
+<p>それでは、先ほどの<strong>namespace.php</strong>ファイルで定義してある名前空間(namespace)にアクセスしてデータを取得してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="use.php" data-lang="PHP"><code>&lt;?php
+
+// 外部のファイルを読み込む
+require_once __DIR__ . &#39;/namespace.php&#39;;
+
+// 1.「 名前空間名\クラス名 」と記述して、名前空間(namespace)からアクセスする
+$php_book = new App\ItemController\Item(1, &#39;PHP入門&#39;, 3000);
+echo $php_book-&gt;GetName(), &#39;の金額は、&#39;, $php_book-&gt;GetPrice(), &quot;\n&quot;;
+// PHP入門の金額は、3,000円
+
+// 2. use文章は、使用するクラス名を指定する =&gt; 「 use 名前空間\使用するクラス名 」
+use App\ItemController\Item;
+
+$java_script_book = new Item(2, &#39;JavaScript入門&#39;, 12000);
+echo $java_script_book-&gt;GetName(), &#39;の金額は、&#39;, $java_script_book-&gt;GetPrice(), &quot;\n&quot;;
+// JavaScript入門の金額は、12,000円
+
+
+// 3. as を使用して、エイリアス(別名)を付与して、使用することもできる
+use App\ItemController\Item as Book;
+
+$python_book = new Book(3, &#39;Python入門&#39;, 15000);
+echo $python_book-&gt;GetName(), &#39;の金額は、&#39;, $python_book-&gt;GetPrice(), &quot;\n&quot;;
+// Python入門の金額は、15,000円
+
+// 4. 名前空間(namespace)から関数を呼び出す
+echo App\ItemController\LikeBookTitle(), &quot;\n&quot;;
+// ぷるぷるロボ玉の逆襲
+
+use App\GunmarController as Gunmar;
+echo Gunmar\LikeBookTitle(), &quot;\n&quot;;
+// 神聖グンマー帝国の歴史
+
+// 5. 名前空間(namespace)から定数(const)を呼び出す
+echo App\GunmarController\ROBOTAMA;
+
+// 6. 名前空間が別なので、Error！
+echo App\ItemController\ROBOTAMA;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/7968/items/1e5c61128fa495358c1f">【PHP超入門】名前空間（namespace・use）について</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PythonでCSV・Dataframeを指定の行数まで切り取る方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PythonでCSV・Dataframeを指定の行数まで切り取る方法</h1>
+<p class="post-meta">公開: 2023-12-30｜最終更新: 2023-12-30</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PythonでCSV・Dataframeを指定の行数まで切り取る方法について解説します。</p>
+
+<h2 class="wp-block-heading">PythonでCSV・Dataframeを指定の行数まで切り取る方法</h2>
+
+<p>今回は、次のようなSample CSV を指定の行数まで切り取る方法をご紹介します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="robotama.csv"><code>id,participant,affiliation
+1,&quot;ロボたま&quot;,&quot;エンジニア&quot;
+2,&quot;まりたま&quot;,&quot;エンジニア&quot;
+3,&quot;白桃&quot;,&quot;営業部&quot;
+4,&quot;ももちゃん&quot;,&quot;営業部&quot;
+5,&quot;まさぴょん&quot;,&quot;営業部&quot;
+6,&quot;まりぴょん&quot;,&quot;デザイナー&quot;
+7,&quot;ハム太郎&quot;,&quot;エンジニア&quot;
+8,&quot;ロボ太郎&quot;,&quot;デザイナー&quot;
+9,&quot;まり太郎&quot;,&quot;デザイナー&quot;
+10,&quot;ぷる玉&quot;,&quot;人事部&quot;
+11,&quot;ぷるぷる玉&quot;,&quot;人事部&quot;
+12,&quot;ロボ玉試作1号機&quot;,&quot;エンジニア&quot;
+13,&quot;ロボ玉試作2号機&quot;,&quot;デザイナー&quot;
+14,&quot;ロボ玉試作1号機&quot;,&quot;ロボ玉開発部&quot;</code></pre></div>
+
+<h3 class="wp-block-heading">PythonでCSVを指定の行数まで切り取る SampleCode</h3>
+
+<p>PythonでCSVを指定の行数まで切り取る方法のポイントをまとめると、次のとおりです。</p>
+
+<ol><li>CSVの加工操作をするために<code>Pandas</code>を利用して、<code>Dataframe</code>にします。</li>
+
+<li><code>iloc</code> で、指定の区間の行を切り取る。<ul><li><code>iloc</code> は<code>Pandas</code>において、<code>DataFrame</code>や<code>Series</code>の要素を整数の位置指定で切り取るためのメソッド</li>
+
+<li><code>iloc</code> は "integer location" (日本語で「整数の位置」) の略</li>
+
+<li>行と列の位置を指定することによって、データを取得または設定することができます。</li>
+</ul>
+</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-python" data-file="csv_cut.py" data-lang="Python"><code>############ Python Module の 説明 ############
+# CSVを指定の行数までのものに Cut する Python Module
+##############################################
+
+import os
+import pandas as pd
+
+# 1. カットしたい CSVの ファイル名 & ファイル・Path
+csv_file = &#39;robotama.csv&#39;
+csv_file_path = f&#39;{os.getcwd()}/{csv_file}&#39;
+
+# 2. カットする行数(上から)
+cut_row_num = 8
+
+# 3. 業種分類の DataFlame を作成する
+df = pd.read_csv(csv_file_path, encoding=&quot;utf-8&quot;)
+
+
+def dataframe_cutter(df, start, end):
+    &quot;&quot;&quot;
+    指定の区間だけDataFlameを切り取る関数
+
+    Parameters:
+    df (pandas.DataFrame): 切り取る元のDataFlame
+    start (int): 切り取る開始行
+    end (int): 切り取る終了行
+
+    Returns:
+    pandas.DataFrame: 指定の区間だけ切り取られたDataFlame
+    &quot;&quot;&quot;
+    df = df.iloc[int(start):int(end), :]
+    return df
+
+
+# 4. DataFlameから、指定の区間(行数)だけ、切り取る Func
+cut_df = dataframe_cutter(df, 0, cut_row_num)
+print(cut_df)
+
+new_csv_file = &#39;result.csv&#39;
+create_csv_file_path = f&#39;{os.getcwd()}/{new_csv_file}&#39;
+
+# 5. DataFlame を CSV に変換して Export する
+cut_df.to_csv(create_csv_file_path, index=None, header=True)
+</code></pre></div>
+
+<h3 class="wp-block-heading">加工処理の結果: result.csv</h3>
+
+<p>CSVを指定の行数までCutする加工処理の結果 ( result.csv )の中身は、次のようになりました。</p>
+
+<p>指定したとおり、8行目までだけを切り取って新しい CSVファイルが作成されました。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="result.csv"><code>id,participant,affiliation
+1,ロボたま,エンジニア
+2,まりたま,エンジニア
+3,白桃,営業部
+4,ももちゃん,営業部
+5,まさぴょん,営業部
+6,まりぴょん,デザイナー
+7,ハム太郎,エンジニア
+8,ロボ太郎,デザイナー</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">Python関係書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4046057548&amp;linkId=ff1d35db08b8e93c240d01935d7e9451"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B0B3LQHK1L&amp;linkId=2f450d1906479d6542f84ad812c9f375"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798163643&amp;linkId=afd9c4bd4fe9a8094ff9c5d57cc06084"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295006327&amp;linkId=11484abceeb12a6e9564c46b4ab53353"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119324&amp;linkId=987538643e0634e37811e75b0e5b4d68"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

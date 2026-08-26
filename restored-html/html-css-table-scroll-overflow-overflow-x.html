@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【HTML&amp;CSS】tableに横スクロールを実装する(スマホ対応)  | (overflow, overflow-x) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【HTML&amp;CSS】tableに横スクロールを実装する(スマホ対応)  | (overflow, overflow-x)</h1>
+<p class="post-meta">公開: 2022-11-09｜最終更新: 2022-11-09</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、tableに横スクロールを実装する(スマホ対応)方法について解説していきます。</p>
+
+<h2>tableに横スクロールを実装する(スマホ対応) SampleCode</h2>
+
+<p>SampleCodeを実行すると、次のような横スクロールTableが出現します。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/11/Table-Overflow-1024x354.png" alt="" class="wp-image-1613"/></figure>
+
+<h3>実装ポイント</h3>
+
+<p>実装ポイントは、次のとおりです。</p>
+
+<ol><li>tableタグを divタグ(wrapper)で包み divタグに overflow または overflow-x を設定する</li>
+
+<li>tableタグに、<code>table-layout: fixed;</code> をあてて、テーブル（表）の列幅を固定レイアウトにする</li>
+
+<li>tableタグにスマホ用のStyleとして<code> -webkit-overflow-scrolling: touch;</code> を設定する</li>
+
+<li>tdタグ (セルデータ)の幅を設定する( 今回は <code>width:250px;</code>  )</li>
+
+<li>tdタグ()にセルデータの折り返し設定をする</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;style&gt;
+    .table-wrapper {
+        /* wrapperで overflow設定をする */
+        overflow: scroll;
+
+        /* Table表示する画面幅を指定する */
+        max-width: 800px;
+    }
+    table {
+        /* Tableの画面幅の割合 */
+        width: 100%;
+
+        /* テーブル（表）の列幅を固定レイアウトにする */
+        table-layout: fixed;
+
+        /* 境界線のデザイン Ver.1 */
+        border-collapse: separate;
+
+        /* 境界線のデザイン Ver.2 */
+        /* border-collapse: collapse; */
+
+        /* スマホで滑らかにスクールする */
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table td {
+        width:250px;
+
+        /* セルデータの折り返し設定 */
+        white-space: pre-line;
+    }
+&lt;/style&gt;
+&lt;div class=&quot;content&quot;&gt;
+    
+    &lt;h1&gt;Table-Overflow-X&lt;/h1&gt;
+
+    &lt;div class=&quot;table-wrapper&quot;&gt;
+        &lt;table border=&quot;1&quot;&gt;
+            &lt;thead&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;1&lt;/td&gt;
+                    &lt;td&gt;2&lt;/td&gt;
+                    &lt;td&gt;3&lt;/td&gt;
+                    &lt;td&gt;4&lt;/td&gt;
+                    &lt;td&gt;5&lt;/td&gt;
+                    &lt;td&gt;6&lt;/td&gt;
+                    &lt;td&gt;7&lt;/td&gt;
+                    &lt;td&gt;8&lt;/td&gt;
+                    &lt;td&gt;9&lt;/td&gt;
+                    &lt;td&gt;10&lt;/td&gt;
+                    &lt;td&gt;11&lt;/td&gt;
+                    &lt;td&gt;12&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/thead&gt;
+
+            &lt;tbody&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                    &lt;td&gt;神聖グンマー帝国出身のロボ玉は、いつもぷるぷるしていて可愛いのである🔥&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/tbody&gt;
+        &lt;/table&gt;
+    &lt;/div&gt;
+
+&lt;/div&gt;</code></pre></div>
+
+<h3>【注意点】tableにoverflowを設定してもスクロールバーは表示されない</h3>
+
+<p>よくあるミスとして、スクロールバーを表示させるCSSプロパティ「overflow」をtableタグに指定するというものがあります。</p>
+
+<p>ただ、これをしても何も起きません。</p>
+
+<p>tableにスクロールバーを表示させたい場合は、tableタグでなく、tableを覆うdivタグなどにoverflowを指定するとスクロールバーが表示されます。</p>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://sourcecodestock.com/table%E3%81%ABoverflow%E3%82%92%E8%A8%AD%E5%AE%9A%E3%81%97%E3%81%A6%E3%82%82%E3%82%B9%E3%82%AF%E3%83%AD%E3%83%BC%E3%83%AB%E3%83%90%E3%83%BC%E3%81%AF%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%81%AA/">tableにoverflowを設定してもスクロールバーは表示されない</a></li>
+
+<li><a href="https://teratail.com/questions/72328">div内のtableについてOverflow:scrollの横スクロールが効かない</a></li>
+
+<li><a href="https://code-r-dev.com/scrollable-table/">【HTML/CSS】横スクロールできる表（テーブル）の作り方</a></li>
+
+<li><a href="https://qiita.com/ymeeto/items/f165576f49f37e28e253">はみ出たtableを横スクロールで滑らかに表示するCSS</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/overflow">MDN: overflow</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/table-layout">MDN: table-layout</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/white-space">MDN: white-space</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/CSS/border-collapse">MDN: border-collapse</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

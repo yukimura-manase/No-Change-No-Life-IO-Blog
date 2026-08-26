@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockerでPostgreSQL環境を構築する方法(ハンズオン) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">DockerでPostgreSQL環境を構築する方法(ハンズオン)</h1>
+<p class="post-meta">公開: 2023-04-13｜最終更新: 2023-04-13</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、DockerでPostgreSQL環境を構築する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">DockerでPostgreSQL環境を構築する方法(ハンズオン)</h2>
+
+<p>現在、参画中のプロジェクトのDBがPostgreSQLで、LocalでSQLのTestをしたかったためDockerで環境を構築してみました。</p>
+
+<h3 class="wp-block-heading">PostgreSQLを構築するディレクトリを作成する</h3>
+
+<p>次のコマンドで、PostgreSQLを構築するディレクトリを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir PostgreSQL_Test && cd PostgreSQL_Test</code></pre></div>
+
+<h3 class="wp-block-heading">Dockerfileを作成する</h3>
+
+<p>続いて、Dockerfileを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch Dockerfile</code></pre></div>
+
+<p>Dockerfileファイルを開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>open Dockerfile</code></pre></div>
+
+<p>Dockerfileに、次の内容を記載してください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="Dockerfile"><code>FROM postgres:11-alpine
+
+# Time Zone
+ENV TZ Asia/Tokyo
+
+# Language
+ENV LANG ja_JP.UTF-8
+ENV LANGUAGE ja_JP:ja
+ENV LC_ALL ja_JP.UTF-8</code></pre></div>
+
+<h3 class="wp-block-heading">DockerfileからDocker imageを作成する</h3>
+
+<p>PostgreSQL_Testの状況は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>PostgreSQL_Test % ls -al
+total 8
+drwxr-xr-x   3 suda  staff   96  4 13 10:09 .
+drwx------+ 23 suda  staff  736  4 13 10:07 ..
+-rw-r--r--@  1 suda  staff  132  4 13 10:09 Dockerfile</code></pre></div>
+
+<p>次のコマンドで、DockerfileからDocker imageを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image build -t postgres_test .</code></pre></div>
+
+<p>コマンドの説明は、次のとおりです。</p>
+
+<ol><li><code>docker image build</code> : Dockerfileを元にDocker imageを build(作成)するコマンドです。</li>
+
+<li><code>-t</code> : ビルドするイメージに名前を付ける(<code>tag</code>付けする)ためのオプションです。</li>
+
+<li><code>.</code> : 最後の「 . 」は、DockerfileまでのPathを表します。指定は絶対パス・相対パス、どちらでもOKです。</li>
+</ol>
+
+<p><code>docker image ls</code> をすると、imageの中に先ほど<strong>Dockerfile</strong>から作成した<code>postgres_test</code> というDocker imageがあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image ls
+REPOSITORY                         TAG       IMAGE ID       CREATED         SIZE
+postgres_test                      latest    0e614b7f2a75   13 days ago     233MB
+nginx                              1.21      8f05d7383593   10 months ago   134MB
+mailhog/mailhog                    v1.0.1    4de68494cd0d   2 years ago     392MB</code></pre></div>
+
+<h3 class="wp-block-heading">DockerでPostgreSQLを立ち上げる</h3>
+
+<p>次のコマンドで、PostgreSQLのコンテナを立ち上げます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run --name postgres_db -e POSTGRES_PASSWORD=postgres -p 5435:5432 -d postgres_test</code></pre></div>
+
+<p>上記のコマンドで、1つのDockerコンテナ内にPostgreSQLが構築されます。</p>
+
+<p>コマンドの説明は、次のとおりです。</p>
+
+<ol><li><code>docker container run</code>：Docker imageからcontainerを作成 &amp; 起動するコマンドです。<ul><li><code>docker container create</code>と<code>docker container start</code>の機能を組み合わせたコマンド。</li>
+
+<li><code>docker container create</code>は、新しいコンテナを作成するために使用するコマンド。</li>
+
+<li><code>docker container start</code> は、既存のコンテナを開始するために使用するコマンド。</li>
+</ul>
+</li>
+
+<li><code>--name postgres_db</code> : コンテナの名前をpostgres_dbに設定します。</li>
+
+<li><code>-e POSTGRES_PASSWORD=postgres</code> : <code>-e</code>オプションは環境変数(env)を設定するために使用します。<ul><li>PostgreSQLのパスワードをpostgresに設定します。</li>
+</ul>
+</li>
+
+<li><code>-p 5435:5432</code> : ホストマシンのポート5435をコンテナのポート5432にマッピングします。<ul><li>コンテナ内のPostgreSQLデータベースに接続するために、ホストマシンからlocalhost:5435でアクセスできます。</li>
+
+<li>-p は、portの略です。</li>
+</ul>
+</li>
+
+<li><code>-d</code> : -d は、コンテナをバックグラウンドで実行するためのオプションです。<ul><li>-dは「デタッチ(detach)モード」を意味します。</li>
+
+<li>attachは「取り付け」で、detachは「切り離す」という意味。</li>
+
+<li>切り離して、バックグラウンドで実行させるような意味合い。</li>
+</ul>
+</li>
+
+<li><code>postgres_test</code> : コンテナのベースとなるimage名を指定しています。</li>
+</ol>
+
+<p><code>docker container ps</code> でコンテナが起動していることを確認します。</p>
+
+<p><span class="keiko_blue">イメージ名 <strong>postgres_test</strong> をベースとした、コンテナ <strong>postgres_db</strong> が起動</span>していることがわかります。 </p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>PostgreSQL_Test % docker container ps
+CONTAINER ID   IMAGE          COMMAND                  CREATED         STATUS         PORTS                   NAMES
+c7a0dcc9fc88   postgres_test  &quot;docker-entrypoint.s…&quot;   5 seconds ago   Up 5 seconds   0.0.0.0:5435-&gt;5432/tcp  postgres_db</code></pre></div>
+
+<h3 class="wp-block-heading">PostgreSQLにログインする</h3>
+
+<p>最後に、PostgreSQLにログインします。</p>
+
+<p>次のような形で、PostgreSQLにログインすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>psql -h ホスト名 -p ポート番号 -U ユーザ名 データベース名</code></pre></div>
+
+<p>今回の場合は、ホストマシンのポートは5435で、コンテナ内のPostgreSQLポート(5432)と接続しているので、次のような指定になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>psql -h localhost -p 5435 -U postgres postgres</code></pre></div>
+
+<p>パスワードを入れて、ログインしたら <code>\l</code> コマンドでDB一覧を確認します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>PostgreSQL_Test % psql -h localhost -p 5435 -U postgres postgres
+Password for user postgres: 
+psql (12.14, server 11.19)
+Type &quot;help&quot; for help.
+
+postgres=# \l
+                                  List of databases
+   Name    |  Owner   | Encoding |   Collate   |    Ctype    |   Access privileges   
+-----------+----------+----------+-------------+-------------+-----------------------
+ postgres  | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | 
+ template0 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+ template1 | postgres | UTF8     | ja_JP.UTF-8 | ja_JP.UTF-8 | =c/postgres          +
+           |          |          |             |             | postgres=CTc/postgres
+(3 rows)</code></pre></div>
+
+<p>これで、DockerでPostgreSQL環境を構築ができました。</p>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【DB基礎】トランザクション・コミット・ロールバックとは？ 意味が初心者でもわかるように説明 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【DB基礎】トランザクション・コミット・ロールバックとは？ 意味が初心者でもわかるように説明</h1>
+<p class="post-meta">公開: 2022-10-14｜最終更新: 2022-10-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、DBにおけるトランザクション・コミット・ロールバックとは何か、意味が初心者でもわかるように解説します。</p>
+
+<h2>トランザクション・コミット・ロールバックとは？</h2>
+
+<p><span class="keiko_blue">「トランザクション」「コミット」「ロールバック」の3点セット</span>はデータベースの話でよく出てきます。</p>
+
+<p>具体的なコマンド操作については触れずに、概念の理解を深めましょう。</p>
+
+<h3>トランザクション(Transaction)とは？</h3>
+
+<p><span class="keiko_blue">トランザクションは「特定の処理の開始から、特定の処理の終了までがワンセット」な処理単位</span>です。</p>
+
+<p>つまり、トランザクション処理は<strong>「処理のハッピーセット」</strong>(処理のまとまったセット)なのです！</p>
+
+<p>そして<strong>「トランザクション処理」</strong>と言う「処理のワンセット」(処理のハッピーセット)は、</p>
+
+<p>最終的に<strong>「COMMIT（コミット）」</strong>か<strong>「ROLLBACK（ロールバック）」</strong>で終了します。</p>
+
+<p><span class="keiko_red">コミットは一連の処理をまとめて確定し、ロールバックはまとめて処理を取り消すコマンド</span>です。</p>
+
+<p>細かい点は、この後、それぞれ解説します。</p>
+
+<h3>コミット(COMMIT)とは？</h3>
+
+<p>トランザクション処理の結果を確定させる(処理を反映させる)ことを<strong>「<strong>コミット</strong> (<strong>COMMIT</strong>)」</strong>と言います。</p>
+
+<p>先述のとおり、トランザクション処理は<span class="keiko_blue">「特定の処理の開始から、特定の処理の終了までがワンセット」</span>な処理です。</p>
+
+<p>そしてトランザクション処理は、<strong>コミットで処理を完了</strong>させる(反映させる)か、</p>
+
+<p><strong>ロールバックで処理を取り消す</strong>(処理の開始まで戻る)かのどちらかです。</p>
+
+<p>コミットされるまでは、処理は反映されません。</p>
+
+<p>コミットされて初めて、トランザクション処理の結果が本体に反映されるのです。</p>
+
+<p>ちなみに、Gitのコミットも処理をブランチに反映させるコマンドなので、同じ考え方ですね。</p>
+
+<h3>ロールバック （Rollback）とは？</h3>
+
+<p><strong>ロールバック （Rollback）</strong>とは、<span class="keiko_red">トランザクションの開始地点まで処理結果を取り消して、戻ること</span>です。</p>
+
+<p>少しだけ細かく言うと、トランザクション処理中に何らかの理由によりエラーが発生した時に、</p>
+
+<p>途中までの処理結果を捨てて(中断して)、トランザクション開始前の状態にDBを戻す処理のことです。</p>
+
+<p>処理がちゃんと最後まで完了しないで、できた中途半端な結果(エラー)をDBに反映させると、今度はDBがエラーを起こします。</p>
+
+<p>こういった2次被害を防ぐために<strong>ロールバック （Rollback）</strong>はあります。</p>
+
+<h3>まとめ</h3>
+
+<p><strong>トランザクション処理</strong>を実施した際に、</p>
+
+<p>トランザクション処理の結果を確定させるのが「コミット」(結果の反映)</p>
+
+<p>やりかけの処理結果を捨てて、処理開始前の状態に戻すのが「ロールバック」(巻き戻し)</p>
+
+<p>です。</p>
+
+<p>つまり、<strong>処理が成功したら「コミット」で処理を反映</strong>させる、<strong>処理が失敗したら「ロールバック」で処理を戻す</strong>。</p>
+
+<p>と言うことです。</p>
+
+<p>上記の<span class="keiko_blue">「トランザクション」「コミット」「ロールバック」の3点セット</span>の関係性・概念を理解しておきましょう。</p>
+
+<h2>DB・SQL関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798144452&amp;linkId=85e57f114583a4133fb10c3342d003a6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295013390&amp;linkId=1277e824333609c061fd0e4c25b22c37"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774173010&amp;linkId=9f58ac7c30242135d4810ebc9bba3883"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839961263&amp;linkId=c8be689b3e49f0805f6983836c550cf7"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://xtech.nikkei.com/it/article/COLUMN/20060328/233487/">【初級】新人SEのためのSQLの基礎　第5回　トランザクションとカーソルにまつわる注意点</a></li><li><a href="https://wa3.i-3-i.info/word143.html">ロールバック (rollback)とは</a></li><li><a href="https://atmarkit.itmedia.co.jp/icd/root/60/22096960.html">ロールバック とは？ - Insider's Computer Dictionary - ITmedia</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

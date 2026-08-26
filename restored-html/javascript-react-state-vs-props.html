@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reactのstateとpropsの違いは？『state VS props』 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Reactのstateとpropsの違いは？『state VS props』</h1>
+<p class="post-meta">公開: 2022-11-26｜最終更新: 2022-11-26</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Reactのstateとpropsの違いやポイントについて解説していきます。</p>
+
+<h2>stateとは何か？</h2>
+
+<p><strong>useState</strong> の説明に入る前に <strong>useState</strong> で取り扱う <strong>state</strong> が React にとって、どんな存在なのか理解する必要があるので、まずは <strong>state</strong> の説明をします。</p>
+
+<p>簡単に言えば、<strong>state</strong> は<span class="keiko_blue">1つの</span><span class="keiko_blue">Reactコンポーネント内で「状態」を管理している値</span>です。</p>
+
+<p><strong>state</strong> はコンポーネント内部だけの<strong>プライベートな変数(ローカル変数)</strong>で、コンポーネント内で保持・更新する値です。</p>
+
+<p>つまり、<span class="keiko_red">コンポーネント内部のみのスコープで管理・使用するローカルな値</span>です。</p>
+
+<h2>propsとは何か？ stateとpropsの違いは？</h2>
+
+<p><strong>props</strong> は、親コンポーネントから子コンポーネントに渡される値です。</p>
+
+<p>ちなみに、<strong>props</strong>はプロパティ(<strong>Propaties</strong>)の略称です。</p>
+
+<p>また、<strong>props</strong>は、小道具という意味の英単語でもあります。</p>
+
+<p><strong>props</strong> は、<strong>state</strong>と同様にコンポーネントに関する情報を保持します。</p>
+
+<p>ただ一番の違いとして、<strong>state</strong> は1つのコンポーネント内部のスコープ内で使うプライベートな値だったのに対して、</p>
+
+<p><span class="keiko_blue">p</span><span class="keiko_blue">ropsは別コンポーネントに渡すグローバルな値</span>です。</p>
+
+<p>別のコンポーネントから値をもらって使いたい場合は、<strong>props</strong> を使用することになります。</p>
+
+<p>ReactのDocにもstateとpropsの違いは、<strong>ローカルな値かグローバルな値か</strong>が、重要な違いとして挙げられています。</p>
+
+<blockquote class="wp-block-quote"><p><code>state</code>&nbsp;と&nbsp;<code>props</code>&nbsp;の違いは何ですか？</p>
+
+<p><a href="https://ja.reactjs.org/docs/components-and-props.html"><code>props</code></a>（“properties” を短くしたもの）と&nbsp;<a href="https://ja.reactjs.org/docs/state-and-lifecycle.html"><code>state</code></a>&nbsp;は、両方ともプレーンな JavaScript のオブジェクトです。</p>
+
+<p>どちらもレンダー結果に影響を及ぼす情報を持ってはいますが、ある重要な一点が異なっています。</p>
+
+<p><code>props</code>&nbsp;は（関数引数のように）コンポーネント<em>へ</em>渡されるのに対し、</p>
+
+<p><code>state</code>&nbsp;は（関数内で宣言された変数のように）コンポーネント<em>の内部</em>で制御されます。</p>
+<cite>引用元: <a href="https://ja.reactjs.org/docs/faq-state.html#what-is-the-difference-between-state-and-props">コンポーネントの state</a></cite></blockquote>
+
+<p>また、上記に記述のないpropsの注意点として、</p>
+
+<p><span class="keiko_red">受け取る側のコンポーネントで変更することはできない</span>という点があります。</p>
+
+<p>propsの値は、必ず送信する側のコンポーネントで決定する必要があるということです。</p>
+
+<p>つまり、<strong>propsの状態管理(作成・更新)は、あくまでpropsを作成する側</strong>にあります。</p>
+
+<h3>props VS state</h3>
+
+<p>続いて、props と state の違いをより明確にするために『<a href="https://github.com/uberVU/react-guide/blob/master/props-vs-state.md">props&nbsp;vs&nbsp;state</a>』からわかりやすい比較表を引用します。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>Changing props and state</th><th><em>props</em></th><th><em>state</em></th></tr></thead><tbody><tr><td>Can get initial value from parent Component?<br>(翻訳: 親コンポーネントから初期値を取得できますか？)</td><td>Yes</td><td>Yes</td></tr><tr><td>Can be changed by parent Component?<br>(翻訳: 親コンポーネントで変更できますか？)</td><td>Yes</td><td>No</td></tr><tr><td>Can set default values inside Component?<br>(翻訳: コンポーネント内にデフォルト値を設定できますか？)</td><td>Yes</td><td>Yes</td></tr><tr><td>Can change inside Component?<br>(翻訳: コンポーネント内で変更できますか？)</td><td>No</td><td>Yes</td></tr><tr><td>Can set initial value for child Components?<br>(翻訳: 子コンポーネントの初期値を設定できますか？)</td><td>Yes</td><td>Yes</td></tr><tr><td>Can change in child Components?<br>(翻訳: 子コンポーネントで変更できますか？)</td><td>Yes</td><td>No</td></tr></tbody></table><figcaption class="wp-element-caption">　引用元: 『<a href="https://github.com/uberVU/react-guide/blob/master/props-vs-state.md">props&nbsp;vs&nbsp;state</a>』</figcaption></figure>
+
+<p>注目してもらいたいのは、</p>
+
+<p>state は 「親コンポーネントで変更できますか？」と「子コンポーネントで変更できますか？」が No であることと、</p>
+
+<p>props は「コンポーネント内で変更できますか？」が No であることです。</p>
+
+<p>state は、先述のとおり特定のコンポーネントが独自に保持するローカル変数なので、もちろん親や子コンポーネントで変更などはできません。</p>
+
+<p>props は、先述のとおり送信する側のコンポーネントで値の<strong>状態管理(作成・更新)</strong>する必要があるため、受信したコンポーネント内では、変更はできません。</p>
+
+<h2>まとめ</h2>
+
+<ol><li><strong>state</strong> はコンポーネント内部だけの<strong>プライベートな変数(ローカル変数)</strong></li>
+
+<li><strong>props</strong>は別コンポーネントに渡す<strong>グローバルな変数</strong></li>
+
+<li><strong>propsの状態管理(作成・更新)は、propsを作成する側</strong>にある。</li>
+
+<li><strong>props</strong>を受信するコンポーネントでは、値の変更はしない。</li>
+</ol>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&wid=001&eno=01&mid=s00000018706001006000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&wid=001&eno=01&mid=s00000023832001009000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&wid=001&eno=01&mid=s00000022804001010000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://ja.reactjs.org/docs/faq-state.html#what-is-the-difference-between-state-and-props">コンポーネントの state</a></li>
+
+<li><a href="https://lucybain.com/blog/2016/react-state-vs-pros/">ReactJS: Props vs. State</a></li>
+
+<li><a href="https://github.com/uberVU/react-guide/blob/master/props-vs-state.md">props&nbsp;vs&nbsp;state</a></li>
+
+<li><a href="https://ramble.impl.co.jp/903/">【React】StateとPropsの明確な違い</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

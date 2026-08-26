@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptの同期処理と非同期処理、Promiseの仕組み・使い方をわかりやすく解説(then, catch, all, race, finaly) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptの同期処理と非同期処理、Promiseの仕組み・使い方をわかりやすく解説(then, catch, all, race, finaly)</h1>
+<p class="post-meta">公開: 2022-11-08｜最終更新: 2023-04-21</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptのスレッドと同期処理と非同期処理、Promiseの仕組み・使い方(then, catch, all, race, finaly)について、をわかりやすく解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptのスレッドと同期処理と非同期処理とは？</h2>
+
+<p>JavaScriptを学ぶ上で、重要な概念に<strong>「非同期処理」</strong>があります。</p>
+
+<p>今回のテーマは、この非同期処理の意味を理解した上で、その実装方法である<strong>Promise</strong>について学習していきます。</p>
+
+<p>そして、<strong>「非同期処理」</strong>を正しく理解するために、<strong>「スレッド」</strong>と<strong>「同期処理」</strong>についても解説します。</p>
+
+<h3 class="wp-block-heading">プログラムにおけるスレッド（Thread）とは？</h3>
+
+<p>スレッド(Thread)とは、一連のプログラムの実行の流れ(実行フロー)のことを言います。</p>
+
+<p>次の記事のスレッドの説明がわかりやすいので、引用します。</p>
+
+<blockquote class="wp-block-quote"><p><span class="keiko_blue">コンピュータのプログラムは、基本的に1行ずつコードが実行されながら動作</span>する。</p>
+
+<p>通常、分岐やループがあっても、プログラム全体は1つの流れになっている。</p>
+
+<p>このような<span class="keiko_blue"><strong>一連のプログラムの流れ</strong>を「スレッド」（Thread：「糸」などの意味）</span>と呼び、</p>
+
+<p>1つのスレッドだけからなるプログラムを「シングルスレッドなプログラム」という。</p>
+
+<p>たいていのプログラミングでは1つの処理の流れを記述するが、</p>
+
+<p>このようなプログラムはシングルスレッドなプログラムに該当する。</p>
+
+<p></p>
+
+<p>一方、プログラムによっては、処理効率を上げるなどの目的で、複数の処理を並行して行うことができる。</p>
+
+<p>つまり、1つのプログラムで複数のスレッドを同時に実行することができるのである。</p>
+
+<p>このようなプログラムを「マルチスレッド・プログラム」という。</p>
+
+<p>プログラムのコード上では、複数個所が同時に実行されている状態となる。</p>
+<cite>引用元: <a href="https://atmarkit.itmedia.co.jp/ait/articles/0503/12/news025.html">難解なマルチスレッド・プログラミングを基礎から解説</a></cite></blockquote>
+
+<p>上記の引用にあるように、<span class="keiko_red">プログラムは、基本的に上から記述された順に、1行ずつ順番に、実行されていきます。</span></p>
+
+<p>それは、条件分岐やループ処理、関数呼び出しがあっても、そのプログラムの実行フローは、一連の流れ・手順としてプログラムされているわけです。</p>
+
+<p>このような一連のプログラムの実行の流れ(実行フロー)をスレッド(Thread)と呼びます。</p>
+
+<p>ここで、JavaScriptの話に戻ります。</p>
+
+<p>JavaScriptはシングルスレッドのプログラミング言語で、実行中のスレッドを1つしか持ちません。</p>
+
+<p>つまり、<span class="keiko_blue">JavaScriptコードは1つのスレッドで実行され、基本的には、実行中のタスクが完了するまで他のタスクは実行されない</span>という特徴を持ちます。</p>
+
+<p>このJavaScriptの「シングルスレッド」という特徴が「非同期処理」を必須にする原因なのです。</p>
+
+<h3 class="wp-block-heading">同期処理とは？</h3>
+
+<p><span class="keiko_blue">同期処理とは、コードの実行において、1つの処理タスクの実行が完了してから、次の処理に進む仕組み・処理フローのこと</span>を指します。</p>
+
+<p>つまり、<span class="keiko_red">実行中の1つの処理が終わるまで、次の処理は実行されない</span>という動作をします。</p>
+
+<p>JavaScriptはシングルスレッドのプログラミング言語であり、基本的に1つのスレッドでしかプログラムを実行できません。</p>
+
+<p>なので、すべて同期的に処理をしている場合、1つの重い処理をしているとそれが終わるまで、他の処理が実行できずにブロックされるというデメリットがあります。</p>
+
+<p>例えば、Webフロント画面で、同期処理だけしかできなかったら、重い処理に入った途端、フリーズして他の処理を受け付けない状態になってしまいます。</p>
+
+<h3 class="wp-block-heading">非同期処理とは？</h3>
+
+<p>非同期処理とは、処理中のタスクの実行が完了しなくても、次の処理タスクに移行して、処理中のタスクはバックグラウンドで処理する仕組み・処理フローのことです。</p>
+
+<p>つまり、<span class="keiko_blue">非同期処理として設定されたタスクは、処理を実行する際に、処理の完了を待たずにバックグラウンド処理になり、他の処理が実行される</span>わけです。</p>
+
+<p>先述の同期処理の重い処理によるブロック・フリーズ問題などのデメリットを解決するために、JavaScriptでは非同期処理が提供されています。</p>
+
+<p>非同期処理では、<span class="keiko_red">処理の順番は決まっておらず、バックグラウンドで処理が進み、終わった順に、その処理結果が反映</span>されていきます。</p>
+
+<h3 class="wp-block-heading">スレッド・同期処理・非同期処理まとめ</h3>
+
+<p>ここまでの概念をまとめておきます。</p>
+
+<ol><li>スレッド(Thread)とは、一連のプログラムの実行の流れ(実行フロー)のこと。<ul><li>JavaScriptはシングルスレッドのプログラミング言語で、実行中のスレッドは、1つだけ。</li>
+</ul>
+</li>
+
+<li><span class="keiko_red">同期処理は、1つの処理タスクの実行が完了してから、次の処理に移行する処理の仕組みのこと</span>です。<ul><li>シングルスレッドで、同期処理をすると重い処理の際に、他の処理が動けないままになる。</li>
+</ul>
+</li>
+
+<li>非同期処理は、1つの処理タスクの実行完了を待たずに、次の処理に移行する処理の仕組みのことです。<ul><li><span class="keiko_blue">非同期処理として設定されたタスクは、処理を実行する際に、処理の完了を待たずにバックグラウンド処理になる。</span></li>
+
+<li>同期処理のデメリットを克服するための仕組み。</li>
+
+<li>重い処理などバックグラウンドで実行したい処理は、非同期で処理する。</li>
+</ul>
+</li>
+</ol>
+
+<h2 class="wp-block-heading">JavaScriptにおける非同期処理</h2>
+
+<p>非同期処理のSampleとして、1番わかりやすいのが、<code>setTimeout()</code> を使用した時間のかかる処理です。</p>
+
+<p>「<span class="keiko_blue">非同期処理として設定されたタスクは、処理を実行する際に、処理の完了を待たずにバックグラウンド処理になる</span>」をCodeで、実感してみます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>console.log(&quot;1番目&quot;);
+
+// 1秒後に実行する処理
+setTimeout(() =&gt; {
+  console.log(&quot;2番目(1秒後に実行される非同期処理)&quot;);
+}, 1000);
+
+console.log(&quot;3番目&quot;);
+
+// [ 実行結果 ]
+// 1番目
+// 3番目
+// 2番目(1秒後に実行される非同期処理)</code></pre></div>
+
+<h2 class="wp-block-heading">Promiseは、処理の順序の「秩序」(約束・ルール)を作る</h2>
+
+<p><strong>Promise</strong> を日本語に翻訳すると「約束」です。</p>
+
+<p><strong>処理の順序に「お約束」(ルール・秩序)</strong>を取り付けることができるものが <strong>Promise</strong> だと考えるとわかりやすいです。</p>
+
+<p><span class="keiko_blue">Promiseを使用することで、resolve関数 または、reject関数 のどちらかが実行されるまで処理が待機</span>されます。</p>
+
+<p>また、<strong>resolve関数</strong> か <strong>reject関数</strong> かのどちらが使用されたかによって、その後に続く処理を分岐することができます。</p>
+
+<p><code>resolve() </code>で処理が終了(成功)したことを伝えると<code> then() </code>の処理に続きます。</p>
+
+<p><code>reject() </code>で処理が処理が終了(失敗)したことを伝えると<code> catch() </code>の処理に続きます。</p>
+
+<p>上記のような処理の順序に「お約束」(ルール・秩序)を作ることができるのが、Promiseの特徴です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>
+console.log(&quot;1番目&quot;);
+
+let successFlag = true;
+
+// お約束を取り付けたい処理にPromise
+new Promise((resolve, reject) =&gt; {
+
+  //1秒後に実行する処理
+  setTimeout(() =&gt; {
+    console.log(&quot;2番目(1秒後に実行される非同期処理)&quot;);
+
+    if (successFlag) {
+        // resolve() で処理が終了(成功)したことを伝える =&gt; then() の処理に続く・・・
+        resolve();
+    } else {
+        // reject() で処理が終了(失敗)したことを伝える =&gt; catch() の処理に続く・・・
+        reject();
+    }
+    
+  }, 1000);
+})
+.then(() =&gt; {
+
+  // 処理が無事終わったことを受けとって実行される処理
+  console.log(&quot;resolve時(成功時)に実行される処理: 3番目&quot;);
+})
+.catch(()=&gt; {
+
+  console.log(&quot;reject時(失敗時)に実行される処理: 3番目&quot;);
+});
+</code></pre></div>
+
+<p>上記のSampleCodeをDevToolsのコンソールで実行すると次のような結果が出力されます。</p>
+
+<p>Promiseによって、2番目の処理が完了してから、3番目の処理に移行しているのがわかります。</p>
+
+<figure class="wp-block-image size-full"><img src="../wp-content/uploads/2022/11/Promise-1.png" alt="" class="wp-image-1590"/></figure>
+
+<h2 class="wp-block-heading">Promiseの仕組みを理解する</h2>
+
+<p>ここからは、Promiseの仕組みなどを細かく見ていきます。</p>
+
+<h3 class="wp-block-heading">Promiseには3つの状態がある</h3>
+
+<p>まず理解しておくべきPromiseの特徴として、3つの状態 (status)があります。</p>
+
+<p>Promise には、<strong>PromiseStatus</strong> というstatusがあり、</p>
+
+<p>Promise の状態は、常に3つのstatus のいずれかになります。</p>
+
+<ol><li><strong>待機 (<em>pending</em>)</strong>: 初期状態。成功も失敗もしていません。</li>
+
+<li><strong>履行 (<em>fulfilled</em>)</strong>: 処理が完了したことを意味します。</li>
+
+<li><strong>拒否 (<em>rejected</em>)</strong>: 処理が失敗したことを意味します。</li>
+</ol>
+
+<p><code>new Promise()</code>で作られたPromiseオブジェクトは、<code>pendeing</code>という<code>PromiseStatus</code>で作られます。</p>
+
+<p><span class="keiko_red">処理が成功 (resolve関数の実行)した時</span>に、<code>PromiseStatus</code>は<code>fulfilled</code>に変わり,<code>then</code>に書かれた処理が実行されます。</p>
+
+<p><span class="keiko_blue">処理が失敗 (reject関数の実行)した時</span>は、<code>PromiseStatus</code>が<code>rejected</code>に変わり、<code>catch</code>があれば catchの処理が実行されて、<code>PromiseStatus</code> は <code>fulfilled</code> に変わります。</p>
+
+<p>上記の特徴を理解した上で、Promiseの書き方などを見ていきましょう。</p>
+
+<h3 class="wp-block-heading">Promiseの書き方</h3>
+
+<p>Promiseの基本構文は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ Promiseの書き方 ]
+// Promiseインスタンスの作成・構文
+
+const promise = new Promise((resolve, reject) =&gt; {
+    console.log(&#39;何かの処理&#39;);
+}).then(()=&gt; {
+    console.log(&#39;成功時の処理 (resolve関数呼び出し後に実行される処理)&#39;);
+}).catch(()=&gt; {
+    console.log(&#39;失敗時の処理 (reject関数呼び出し後に実行される処理)&#39;);
+});</code></pre></div>
+
+<p>まずは<code>new Promise() </code> で Promiseのインスタンスを生成して、引数にはコールバック関数を設定します。</p>
+
+<p>また、コールバック関数の第1引数は<strong> resolve関数</strong>、第2引数は <strong>reject関数</strong>を設定します。</p>
+
+<p>この <strong>resolve関数</strong>と <strong>reject関数</strong>の名前は自由に設定できますが、<strong>resolve</strong> と <strong>reject</strong> にするのが一般的です。</p>
+
+<p><span class="keiko_red">第1引数の resolve関数は、成功時の then に処理を引き継ぎます。</span></p>
+
+<p>つまり、処理が終わり、無事成功した状態に Promise の PromiseStatus を更新して、then に処理が移行するわけです。</p>
+
+<p><span class="keiko_blue">第2引数の reject関数は、失敗時の catch に処理を引き継ぎます。</span></p>
+
+<p>つまり、処理が失敗に終わってしまった状態に Promiseの PromiseStatus を更新して、catch に処理が移行するわけです。</p>
+
+<h3 class="wp-block-heading">resolve関数を実行する</h3>
+
+<p>まずは、resolve関数の実行結果を見てみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const promise = new Promise((resolve) =&gt; {
+    resolve();
+}).then(() =&gt; {
+    console.log(&quot;処理成功: resolve&quot;);
+});
+
+console.log(promise);</code></pre></div>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2022/11/resolve-2.png" alt="" class="wp-image-1592" width="572" height="270"/></figure>
+
+<p>resolve関数の引数に値を渡すと、それは then のコールバック関数で引数として受け取れます。</p>
+
+<p>また、最終的に return をすることで、return による実行結果(返り値)が PromiseResult となります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const promise = new Promise((resolve) =&gt; {
+    resolve(&quot;処理成功: resolve&quot;);
+}).then((val) =&gt; {
+    return val;
+});
+
+console.log(promise);</code></pre></div>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2022/11/resolve-3.png" alt="" class="wp-image-1593" width="633" height="248"/></figure>
+
+<h3 class="wp-block-heading">reject関数を実行する</h3>
+
+<p>次に、reject関数の実行結果を見てみましょう。</p>
+
+<p>reject関数を使用すると、<strong>PromiseState</strong> が <strong>rejected</strong> に変わります。</p>
+
+<p>そして、catch節がないとエラーを発生します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const promise = new Promise((resolve, reject) =&gt; {
+    reject(&#39;処理失敗: reject&#39;);
+});
+
+console.log(promise);</code></pre></div>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2022/11/reject-1.png" alt="" class="wp-image-1594" width="639" height="308"/></figure>
+
+<p>reject関数を使用すると、<strong>PromiseState</strong> が <strong>rejected</strong> に変わりますが、</p>
+
+<p>その後tのcatch節で処理が実行されると <strong>PromiseState</strong> は <strong>fulfilled</strong> に変わります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const promise = new Promise((resolve, reject) =&gt; {
+    reject(&#39;処理失敗: reject&#39;);
+})
+.catch((error) =&gt; {
+    console.log(error);
+});
+
+console.log(promise);</code></pre></div>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2022/11/reject-2.png" alt="" class="wp-image-1595" width="728" height="317"/></figure>
+
+<h3 class="wp-block-heading">Promiseのメソッドチェーン: then()やcatch()の後に、thenをさらに続ける</h3>
+
+<p><strong>resolve</strong> (処理成功)した時に <strong>then</strong> に書かれた処理が実行され、</p>
+
+<p><strong>reject</strong> (処理失敗)した時は <strong>catch</strong> に書かれた処理が実行されますが、</p>
+
+<p>それらの処理の後にまた別の <strong>then</strong> を実行することができます。</p>
+
+<p>このような <strong>Promise</strong> の <code>then() </code>や<code> catch() </code>の後に、<code>then() </code>をさらに続けて処理をすることを <strong>Promiseのメソッドチェーン</strong>と言います。</p>
+
+<p>もちろん、通常どおり、return で返した値を第一引数として次の then に渡すことが可能です。</p>
+
+<p>次のSampleは、<code>resolve()</code>で <code>then()</code>した後に、 さらに<code>then()</code> でメソッドチェーンをしています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// Promiseのメソッドチェーン: then()やcatch()の後に、thenをさらに続けることができる！
+
+// 1. resolveした場合
+new Promise((resolve, reject) =&gt; {
+    resolve(&quot;resolve: 処理成功&quot;);
+})
+.then((val) =&gt; {
+    console.log(`then1: ${val}`);
+    return val;
+})
+.catch((val) =&gt; {
+    console.log(`catch: ${val}`);
+    return val;
+})
+.then((val) =&gt; {
+    console.log(`then2: ${val}`);
+});
+
+// [ 実行結果 ]
+// then1: resolve: 処理成功
+// then2: resolve: 処理成功</code></pre></div>
+
+<p>こちらは、<code>reject()</code>で <code>catch()</code>した後に <code>then()</code>でメソッドチェーンしています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>
+// 2. rejectした場合
+new Promise((resolve, reject) =&gt; {
+    reject(&quot;reject: 処理失敗&quot;);
+})
+.then((val) =&gt; {
+    console.log(`then1: ${val}`);
+    return val;
+})
+.catch((val) =&gt; {
+    console.log(`catch: ${val}`);
+    return val;
+})
+.then((val) =&gt; {
+    console.log(`then2: ${val}`);
+});
+
+// catch: reject: 処理失敗
+// then2: reject: 処理失敗</code></pre></div>
+
+<h3 class="wp-block-heading">Promise.all</h3>
+
+<p><strong>Promise.all()</strong> は配列でPromiseオブジェクトを渡し、すべてのPromiseオブジェクトが resolved になったら次の処理に進みます。</p>
+
+<p>すべての処理が適切に終了したことを確認したうえで、新しい処理を行いたい場合に <strong>Promise.all()</strong> は使えます。</p>
+
+<p>Promise.all() の引数では、配列の形でPromiseたちの実行結果(返り値)を受け取れます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Promise.all() &gt;
+
+const promise1 = new Promise((resolve) =&gt; {
+  setTimeout(() =&gt; {
+    resolve();
+  }, 1000);
+}).then(() =&gt; {
+  console.log(&quot;promise1おわったよ！&quot;);
+  return &quot;promise1&quot;;
+});
+
+const promise2 = new Promise((resolve) =&gt; {
+  setTimeout(() =&gt; {
+    resolve();
+  }, 3000);
+}).then(() =&gt; {
+  console.log(&quot;promise2おわったよ！&quot;);
+  return &quot;promise2&quot;;
+});
+
+// 配列でPromise-Objectを渡す！ =&gt; すべてがresolveになったら、then の処理に移行する！
+Promise.all([promise1, promise2])
+  .then(([val1, val2]) =&gt; {
+    console.log(`${val1}&${val2}完了、Promise全部おわったよ！`);
+  });
+
+// [ 実行結果 ]
+// promise1おわったよ！
+// promise2おわったよ！
+// promise1&promise2完了、Promise全部おわったよ！
+</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>
+const promiseA = new Promise((resolve, reject) =&gt; {
+    resolve(123)
+  });
+  
+  const promiseB = new Promise((resolve, reject) =&gt; {
+    resolve(&#39;string&#39;)
+  });
+  
+  const promiseC = new Promise((resolve, reject) =&gt; {
+    resolve(true)
+  });
+  
+  Promise.all([promiseA, promiseB, promiseC]).then((results) =&gt; {
+    console.log(results);
+  });
+
+// &lt; 実行結果 &gt;
+// [123, &#39;string&#39;, true]</code></pre></div>
+
+<p>Promise.all() は、1つでも処理が失敗すると実行されません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const promiseA = new Promise((resolve, reject) =&gt; {
+  resolve(123)
+});
+
+const promiseB = new Promise((resolve, reject) =&gt; {
+  resolve(&#39;string&#39;)
+});
+
+const promiseC = new Promise((resolve, reject) =&gt; {
+  reject(false)
+});
+
+// promiseCがrejectされたため、実行されない
+Promise.all([promiseA, promiseB, promiseC]).then((results) =&gt; {
+  console.log(results);
+});
+
+// &lt; 実行結果 &gt;
+//   [[Prototype]]: Promise
+//   [[PromiseState]]: &quot;rejected&quot;
+//   [[PromiseResult]]: false
+//   Error: Uncaught (in promise) false</code></pre></div>
+
+<h3 class="wp-block-heading">Promise.race</h3>
+
+<p><strong>Promise.race()</strong> は、Promise.all()と同じく配列でPromiseオブジェクトを渡し、どれか1つのPromiseオブジェクトがresolvedになったら次に進みます。</p>
+
+<p>ちなみに、then() の引数には、先に処理が完了したどちらかの実行結果が渡されます。</p>
+
+<p>raceは「競争・追いかけっこ」という意味です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; Promise.race &gt;
+
+const promise1 = new Promise((resolve) =&gt; {
+    setTimeout(() =&gt; {
+      resolve();
+    }, 1000);
+  }).then(() =&gt; {
+    console.log(&quot;promise1おわったよ！&quot;);
+    return &quot;promise1&quot;;
+  });
+  
+  const promise2 = new Promise((resolve) =&gt; {
+    setTimeout(() =&gt; {
+      resolve();
+    }, 3000);
+  }).then(() =&gt; {
+    console.log(&quot;promise2おわったよ！&quot;);
+    return &quot;promise2&quot;;
+  });
+  
+  // 配列でPromise-Objectを渡す！ =&gt; どれか1つのPromiseオブジェクトがresolvedになったら次の処理に移行する！
+  Promise.race([promise1, promise2])
+  .then((val) =&gt; {
+    // thenの引数には、先に処理が完了したどちらかの実行結果が、渡される。
+    console.log(`${val}が先に終わったよ！`);
+  });
+
+// [ 実行結果 ]
+//   promise1おわったよ！
+//   promise1が先に終わったよ！
+//   promise2おわったよ！</code></pre></div>
+
+<h3 class="wp-block-heading">Promise.finally</h3>
+
+<p>finallyメソッドとは、処理の成功・失敗に関わらず、その先の処理を継続して行うメソッドです。</p>
+
+<p>Promiseチェーンのさいごに必ず呼び出したい処理などを定義することができます。</p>
+
+<p>thenメソッドとの違いは、Promiseの処理結果を判断する必要がない点です。</p>
+
+<p>成功したか失敗したかは関係なく、Promiseが確定された段階で処理を行うということになります。</p>
+
+<p>thenメソッドでは、処理が成功した場合と失敗した場合の処理を記述するためには、引数を2つ用意する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ thenの場合 ]
+
+const promise = new Promise((resolve, reject) =&gt; {
+    const successFlag = false;
+    if (successFlag) {
+      resolve(&#39;成功&#39;);
+    } else {
+      reject(&#39;失敗&#39;)
+    }
+})
+.then(
+      result =&gt; console.log(result),
+      error =&gt; console.log(error)
+);
+
+// [ 実行結果 ]
+// 失敗</code></pre></div>
+
+<p>しかし、finallyメソッドを使えば、結果に関係なく実行したい処理を実行することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ finallyの場合 ]
+
+const promise = new Promise((resolve, reject) =&gt; {
+  const successFlag = false;
+  if (successFlag) {
+    resolve(&#39;成功&#39;);
+  } else {
+    reject(&#39;失敗&#39;);
+  }
+})
+.then(
+  result =&gt; console.log(result),
+  error =&gt; console.log(error)
+)
+.finally(() =&gt; console.log(&#39;結果に関係なく処理&#39;));
+
+// [ 実行結果 ]
+// 失敗
+// 結果に関係なく処理</code></pre></div>
+
+<h3 class="wp-block-heading">thenメソッドのエラーハンドリングと catchメソッドは、どちらが優先されるのか？</h3>
+
+<p>thenメソッドのエラーハンドリングと catchメソッドでは、thenメソッドのエラーハンドリングの方が優先されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>
+const promise = new Promise((resolve, reject) =&gt; {
+    const successFlag = false;
+    if (successFlag) {
+        resolve(&#39;成功&#39;);
+    } else {
+      reject(&#39;失敗&#39;);
+    }
+  })
+  .then(
+    (result)=&gt;{
+        console.log(&#39;then&#39;, result);
+    },
+    (error) =&gt; {
+        console.log(&#39;then&#39;, error); // こちらが優先される！
+    }
+  )
+  .catch((error)=&gt;{ 
+    // catchメソッドは、rejectedステータスのPromiseオブジェクトを受け取ります。
+    // 実質的には、thenメソッドでrejectedステータスを扱う場合と同じですが、コードが簡潔化されます。
+    console.log(&#39;catch&#39;, error);
+  })
+  .finally(() =&gt; console.log(&#39;結果に関係なく処理&#39;));
+
+  // [ 実行結果 ]
+  // then 失敗
+  // 結果に関係なく処理</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://atmarkit.itmedia.co.jp/ait/articles/0503/12/news025.html">難解なマルチスレッド・プログラミングを基礎から解説</a></li>
+
+<li><a href="https://qiita.com/cheez921/items/41b744e4e002b966391a">【ES6】 JavaScript初心者でもわかるPromise講座</a></li>
+
+<li><a href="https://tcd-theme.com/2021/09/javascript-promise-finally-promiseall.html">【JavaScriptの応用】Promise -finally・Promise.all</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Promise/finally">Promise.prototype.finally()</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

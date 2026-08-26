@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript】URLのクエリパラメーターの作り方と取得や削除する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript】URLのクエリパラメーターの作り方と取得や削除する方法</h1>
+<p class="post-meta">公開: 2022-09-19｜最終更新: 2024-01-28</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでURLのクエリパラメーターの作り方と取得や削除する方法を解説していきます。</p>
+
+<h2 class="wp-block-heading">URLのクエリパラメーターとは？</h2>
+
+<p>クエリ文字列（URLパラメーター）とは、<strong>サーバーに情報を送るためにURLの末尾につけ足す文字列（変数）</strong>のことです。&nbsp;</p>
+
+<h3 class="wp-block-heading">クエリパラメーターのルールは？</h3>
+
+<p>クエリパラメーターの形は、次のようにルールが決まっています。</p>
+
+<ol><li>パラメーターは、パスの後に「 ? 」を付けてから、書き始める。</li>
+
+<li>各パラメーターは、その名前(key)と値(value)を「 = 」で繋げて記述する。</li>
+
+<li>複数のパラメーターをつける場合は、パラメーター同士を「 &amp; 」で区切る。</li>
+
+<li>「 # 」記号で始まるページ内Linkを付ける場合は、すべてのクエリパラメーターよりも後につける。</li>
+</ol>
+
+<h2 class="wp-block-heading">URLSearchParams() を使って、クエリパラメーターを作る方法</h2>
+
+<p>クエリパラメーター(クエリ文字列)を作る際に、一番簡単に作れるのは、</p>
+
+<p><span class="keiko_blue">URLSearchParams() &amp; toString() を使用する方法</span>です。</p>
+
+<blockquote class="wp-block-quote"><p><strong>URLSearchParams.toString()</strong></p>
+
+<p><a href="https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams"><code>URLSearchParams</code></a>&nbsp;インターフェイスの&nbsp;<strong><code>toString()</code></strong>&nbsp;メソッドは、URL での使用に適したクエリー文字列を返します。</p>
+<cite>引用元: <a href="https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams/toString">MDN: URLSearchParams.toString()</a></cite></blockquote>
+
+<p>次のように「 key=value 」のクエリパラメーター(クエリ文字列)をObjectの「 key:value 」として作成して、</p>
+
+<p>new URLSearchParams() の引数に渡して、</p>
+
+<p><span class="keiko_red">URLSearchParams の toStringメソッドを呼び出すことで、クエリパラメーターを作成</span>できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ 1. URLSearchParams() を使って、クエリパラメーターを作る方法 ]
+
+// 1. Parameter-Object
+const params = {
+    keyword: &quot;robotama&quot;,
+    tag: &quot;purupuru&quot;
+}
+
+// 2. URLSearchParams-Instance
+const urlSearchParam = new URLSearchParams(params).toString();
+
+console.log({urlSearchParam});
+    // {urlSearchParam: &#39;keyword=robotama&tag=purupuru&#39;}</code></pre></div>
+
+<h2 class="wp-block-heading">クエリパラメーターの作成と取得と削除(Set・Get・Delete)</h2>
+
+<p><span class="keiko_blue">URLSearchParamsは、クエリパラメーターを取り扱うためのClassであり、その親ClassはURL-Class</span>です。</p>
+
+<p>なので、次のようにURLのインスタンスを作成してから、<strong>searchParamsプロパティ</strong>(URLSearchParamsと同じ機能)を使って、</p>
+
+<p>クエリパラメーターの作成と取得と削除(Set・Get・Delete)をすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ QueryParameter の Set・Get・Delete  ]
+
+console.log(window.location);
+
+// 1. 現在のURLからURL-Instance を生成する！
+let url = new URL(window.location.href);
+
+console.log({url});
+
+console.log(url.href);
+    // https://masanyon.com/
+
+
+// 2. keyを指定して、queryParameterをSetする
+url.searchParams.set(&#39;paramKey&#39;, &#39;paramVal&#39;);
+
+// 同じKeyを指定すると、Valueは上書きされる。
+url.searchParams.set(&#39;paramKey&#39;, &#39;robotamaVal&#39;);
+
+console.log(url.href);
+    // https://masanyon.com/?paramKey=paramVal
+
+
+// 3. keyを指定して、queryParameterを取得する
+const addParam = url.searchParams.get(&#39;paramKey&#39;);
+console.log(addParam);
+
+
+// 4. keyを指定して、queryParameterを削除する
+url.searchParams.delete(&#39;paramKey&#39;);
+
+console.log(url.href);
+    // https://masanyon.com/</code></pre></div>
+
+<h2 class="wp-block-heading">クエリパラメーターを追加して、Redirectする</h2>
+
+<p>次のSampleCodeでは、URLSearchParams の append() で、クエリパラメーターを追加した後に、</p>
+
+<p><span class="keiko_blue">location.href を使って、クエリパラメーターを付与した状態のPageにRedirect</span>しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ QueryParameter を追加して、RedirectするSample ] 
+
+// 1. 現在のURLからURL-Instance を生成する！
+let url2 = new URL(window.location.href);
+
+console.log({url2});
+
+if (!url2.searchParams.get(&#39;key&#39;)) {
+
+    url2.searchParams.append(&#39;key&#39;, &#39;value&#39;);
+
+    url2.searchParams.append(&#39;key&#39;, &#39;robotama-value&#39;);
+
+    // 2. QueryParameterをSetした状態で、Redirectする。
+    location.href = url2;
+
+    console.log({url2});
+
+    console.log(url2.href);
+        // https://masanyon.com/?key=value&key=robotama-value
+} else {
+
+    console.log(url2.href);
+    console.log(url2.searchParams.get(&#39;key&#39;));
+}</code></pre></div>
+
+<h2 class="wp-block-heading">URLSearchParams.set() と URLSearchParams.append() の違い</h2>
+
+<p>URLSearchParamsの setメソッドと、appendメソッドには、同じ Key名を複数、設定できるかどうかの違いがあります。</p>
+
+<p><span style="color: initial;"><strong>URLSearchParams.set()</strong>: <span class="keiko_red">一致する値が複数ある場合、このメソッドは他の値を削除します。</span></span></p>
+
+<p><strong>URLSearchParams.append():</strong> <span class="keiko_blue">同じキーが複数回追加された場合、各値がパラメーター文字列に複数回現れます。</span></p>
+
+<p>とMDNの説明にあります。</p>
+
+<p>この2つのメソッドは、用途に応じて使い分けましょう。</p>
+
+<h2 class="wp-block-heading">【追記】クエリパラメーターに関する関連記事</h2>
+
+<p>後日、新しいクエリパラメーターに関する関連記事を作成しました。</p>
+
+<p>説明する内容をまとめると次のとおりです。</p>
+
+<ol><li>正規表現で、クエリパラメーター(?)があるかどうかの判定をする方法。</li>
+
+<li>クエリパラメーター(?)の部分や、その前のURL部分を取得する方法。</li>
+
+<li>Path文字列の末尾にCacheBuster (キャッシュ無効化)のタイムスタンプを追加する方法。</li>
+
+<li>クエリパラメーター文字列を JavaScript Object に変換する方法。</li>
+
+<li>JavaScript Object をクエリパラメーター文字列に変換する方法。</li>
+</ol>
+
+<p>JavaScript Object をクエリパラメーター文字列に変換する方法は、この記事で説明していますが、</p>
+
+<p>それ以外は、まったく紹介していないやり方なので、上記の内容の入れずれかを確認したい場合は、この記事が適しています。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-url-path-string-query-parameters-create.html
+</div></figure>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/naoki_oshiumi/articles/be8e3ba99d0788">JavaScriptでクエリ付きURLを簡単に作る（URLSearchParams）</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams">MDN: URLSearchParams</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/URL/">MDN: URL()</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams/toString">MDN: URLSearchParams.toString()</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams/set">MDN: URLSearchParams.set()</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/API/URLSearchParams/append">MDN: URLSearchParams.append()</a></li>
+
+<li><a href="https://skill-upupup-future.com/?p=1516">【Javascript】URLのクエリパラメータの操作方法（付与、取得、削除）</a></li>
+
+<li><a href="https://r17n.page/2019/08/22/js-manipulate-query-params/">JavaScript で URL のクエリパラメータを操作する方法</a></li>
+
+<li><a href="https://gray-code.com/javascript/edit-get-parameter/">URLのGETパラメータの値を更新する</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

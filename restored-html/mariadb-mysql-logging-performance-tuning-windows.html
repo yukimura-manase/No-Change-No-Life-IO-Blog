@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【MariaDB・MySQL】ログ出力の設定とパフォーマンス・チューニングまとめ(Windows版) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【MariaDB・MySQL】ログ出力の設定とパフォーマンス・チューニングまとめ(Windows版)</h1>
+<p class="post-meta">公開: 2023-01-14｜最終更新: 2023-01-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、MariaDBやMySQLにおいて、ログ出力の設定とパフォーマンス・チューニングについてまとめて解説します。</p>
+
+<h2>my.ini or my.cnf ファイルが設定ファイル</h2>
+
+<p>MariaDB・MySQL に関する設定を行うファイルをオプションファイルと呼び、 </p>
+
+<p>Linux 系の OS では<strong> my.cnf </strong>、 Windows では <strong>my.ini </strong>というファイルが使用されます。</p>
+
+<h2>ログ出力の設定に関する事項まとめ</h2>
+
+<p>今回取り上げるログ出力の設定項目は、次の4つです。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td><strong>ログ名</strong></td><td><strong>説明</strong></td></tr><tr><td>errorログ</td><td>サーバーから出力されるエラーメッセージを記録するログになります。</td></tr><tr><td>slow queryログ</td><td>処理に時間のかかったクエリを記録するログになります。</td></tr><tr><td>queryログ</td><td>実行されたすべてのSQLを記録するログになります。</td></tr><tr><td>バイナリログ</td><td>データの登録/更新のSQL文だけをバイナリ形式で記録するログになります。<br>（データ復旧やレプリケーション設定時に使用されます。）</td></tr></tbody></table><figcaption class="wp-element-caption">【 引用元: <a href="https://blog.pokechoi.com/archives/114">MariaDB(MySQL) での各種ログ出力設定</a> 】</figcaption></figure>
+
+<p>それでは、1つずつ設定内容を見ていきます。</p>
+
+<h3>errorログ</h3>
+
+<p>サーバの起動や停止の情報に加え、発生したエラーや警告が出力されるログファイルとなります。</p>
+
+<p>基本的にはデフォルトで常に有効となってますので、設定が入っている事を確認します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="my.ini" data-lang="Bash"><code># [ errorログ設定 ]
+log-error = error.log</code></pre></div>
+
+<p>上記のような設定の場合は「error.log 」と言うファイル名で errorログのファイルが出力されます。</p>
+
+<p>log-warningsを設定することで、警告レベルのログも出力することができます。</p>
+
+<h3>slow queryログ</h3>
+
+<p>設定した処理時間を超えたクエリを記録するログになります。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td><strong>設定</strong></td><td><strong>設定内容</strong></td></tr><tr><td>slow_query_log</td><td>出力設定。0で無効、1で有効</td></tr><tr><td>slow_query_log_file</td><td>ログの出力先ファイル名</td></tr><tr><td>long_query_time</td><td>何秒以上のクエリをログに出力するか<br>（※１秒以下も設定する事ができます。例）0.3）</td></tr><tr><td>log_queries_not_using_indexes</td><td>インデックスが使用されなかったログも出力</td></tr></tbody></table><figcaption class="wp-element-caption">【 引用元: <a href="https://blog.pokechoi.com/archives/114">MariaDB(MySQL) での各種ログ出力設定</a> 】</figcaption></figure>
+
+<p>設定が完了したら再起動を行い、設定を反映させます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="my.ini" data-lang="Bash"><code># [ slow queryログ設定 ]
+slow_query_log = 1
+slow_query_log_file = slow.log
+long_query_time = 1
+log_queries_not_using_indexes = 1</code></pre></div>
+
+<h3>queryログ</h3>
+
+<p>実行されたすべてのSQLを記録するログになりますので、アクセス数が多かったり、</p>
+
+<p>発行されるSQLが多いサイトの場合には、ファイル容量が膨大になる事もあります。</p>
+
+<p>そのため、注意が必要で、開発時のデバック用であったり、本番運用時に一時的に調査をする場合に、設定するぐらいでの利用の方がいいかもしれません。</p>
+
+<p>もし、運用上出力設定を入れた状態で利用する場合には、ログローテーションの設定を入れる事をおすすめします。</p>
+
+<p>ただし、Windowsには、Linuxのようなlogrotate機能は存在しないので、batファイルで定期実行するような仕組みを作る必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="my.ini" data-lang="Bash"><code># [ queryログ設定 ] 
+# Debug用 =&gt; 本番環境での運用で、ONにする場合は、ログローテーションのbatファイルを作る必要がある
+# =&gt; Windowsには、Linuxのようなlogrotate機能は存在しないので、batファイルで定期実行する
+
+general_log = 1
+general_log_file = query.log</code></pre></div>
+
+<h3>バイナリログ</h3>
+
+<p>データの登録/更新のクエリだけをバイナリ形式で記録し、データ復旧やレプリケーション設定時に使用されます。</p>
+
+<p>データ復旧の際には、データのフルバックアップを１日単位で取得しているシステムに障害が発生し、</p>
+
+<p>データの復旧を行う場合に、フルバックアップ取得から障害発生時までの差分データを復旧する場合に使用します。</p>
+
+<p>レプリケーションの際には、マスターとスレーブが同期をとるための情報として使用されます。</p>
+
+<p>他にもオプションはありますが、今回はシンプルに出力先と保持期間のみ設定します。</p>
+
+<p>log-bin： ログの出力先ファイル名を指定します。</p>
+
+<p>expire_logs_days： バイナリログの保持期間となります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="my.ini" data-lang="Bash"><code># [ バイナリログ設定 ]
+log-bin=mysql-bin
+expire_logs_days = 7
+binlog_cache_size=32M</code></pre></div>
+
+<p>mysql-bin.XXX のようなファイル名でバイナリログのファイルが出力されます。</p>
+
+<h3>ログ出力の設定SampleCode全文</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="my.ini"><code># [ バイナリログ設定 ]
+log-bin=mysql-bin
+expire_logs_days = 7
+binlog_cache_size=32M
+
+# [ errorログ設定 ]
+log-error = error.log
+
+# [ slow queryログ設定 ]
+slow_query_log = 1
+slow_query_log_file = slow.log
+long_query_time = 1
+log_queries_not_using_indexes = 1
+
+
+# [ queryログ設定 ] 
+# Debug用 =&gt; 本番環境での運用で、ONにする場合は、ログローテーションのbatファイルを作る必要がある
+# =&gt; Windowsには、Linuxのようなlogrotate機能は存在しないので、batファイルで定期実行する
+
+general_log = 1
+general_log_file = query.log</code></pre></div>
+
+<h2>パフォーマンス・チューニングに関する事項まとめ</h2>
+
+<h3>MariaDBのパフォーマンスチューニングとは？</h3>
+
+<p>MariaDB (MySQL) のパフォーマンスチューニングには「DBそのものの設定(Config)の最適化」と「Queryの最適化」の2系統があります。</p>
+
+<h3>DBそのものの設定(Config)の最適化</h3>
+
+<p>「DBそのものの設定を最適化する」アプローチでは、設定ファイルを操作 or CLI にて設定値を最適化していきます。</p>
+
+<p>このパフォーマンスチューニングのアプローチは、後述するQueryの最適化が部分的なものであるのに対して、</p>
+
+<p>全体最適化するアプローチだと言えます。</p>
+
+<p>また設定がDBすべてに影響を及ぼすので「どの設定値をいじるのか？」を計画的に決めた方がいいです。</p>
+
+<p>まずは、Server全体のメモリ容量を把握して、</p>
+
+<p>その次にMariaDBに割り当てることのできるメモリ容量を書き出し、</p>
+
+<p>そこから、どのオプションにどれだけ、割り当てるかなどを決めていけば間違いないはずです。</p>
+
+<h3>Query(SQL文)の最適化</h3>
+
+<p>今回は、取り扱いませんが、Queryを最適化すると言うパフォーマンスチューニングのアプローチもあります。</p>
+
+<p>これは、SQLを最適化するアプローチであり、時間のかかっているSQLを分析していわゆる「Slow-Query」を改善する手法です。</p>
+
+<p>ちなみに、先述したとおり、全体最適化する「DBそのものの設定を最適化する」アプローチに対して、</p>
+
+<p>「Queryの最適化」部分最適化するアプローチだと言えます。</p>
+
+<p>Slow-Queryを改善するためには、Slow-Query を測定して、Queryの最適化をする必要があります。</p>
+
+<h3>パフォーマンスチューニング後の my.iniファイルの設定値</h3>
+
+<p>パフォーマンスチューニング後の my.iniファイルの設定値は次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="my.ini"><code>[mysqld]
+datadir=C:/Program Files/MariaDB 10.6/data
+port=3306
+
+# スレッドの最大接続数
+max_connections=150
+
+# スレッドキャッシュ保持最大数
+thread_cache_size=100
+
+# 今日するパケットサイズデフォルト1MB
+max_allowed_packet=16MB
+
+# スレッド毎に作成される一時的なテーブルの最大サイズ。スレッドバッファ
+tmp_table_size=16M
+
+# テーブルスペース関連
+innodb_buffer_pool_size=10G
+ 
+# [ InnoDBログ設定 ]
+innodb_log_file_size=3G
+innodb_flush_log_at_trx_commit=2
+innodb_max_dirty_pages_pct=90
+innodb_log_buffer_size=32M
+innodb_log_files_in_group=2
+
+#テーブルごとに書き込み
+innodb_file_per_table=ON
+
+key_buffer_size = 256M
+
+# スレッドバッファ
+read_buffer_size = 1M
+sort_buffer_size = 2M
+read_rnd_buffer_size = 4M
+
+# クエリキャッシュ最大サイズ
+query_cache_limit=32M
+
+# クエリキャッシュで使用するメモリサイズ
+query_cache_size=512M
+
+# クエリキャッシュのタイプ
+# (0:off, 1:ON SELECT SQL_NO_CACHE以外, 2:DEMAND SELECT SQL_CACHEのみ)
+query_cache_type=1
+
+# 名前解決関連
+skip-name-resolve
+
+[client]
+port=3306
+plugin-dir=C:\Program Files\MariaDB 10.6/lib/plugin</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ポイント解説-1: innnodb_buffer_pool_size の最適化</span></span></h3>
+
+<p>MariaDB (MySQL)のストレージ書き込みエンジンである「InnoDB」(イノデービー)は、ほぼすべてのデータを「 innodb_buffer_pool_size 」指定されたメモリ内に保存します。</p>
+
+<p>なので「 innnodb_buffer_pool_size 」の値を最適化することが一番重要です！</p>
+
+<p>「 innnodb_buffer_pool_size 」には、通常でも搭載メモリーの50~80%ほどを割り当てますが、</p>
+
+<p>DB専用のServerなら、搭載メモリーの80%を割りあてる位でもOKです！</p>
+
+<p>今回は、16Gの搭載メモリーの内、10Gをこの「 innodb_buffer_pool_size 」に割りあてています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="my.ini"><code># テーブルスペース関連
+innodb_buffer_pool_size=10G</code></pre></div>
+
+<h3 class="wp-block-sgb-headings sgb-heading"><span class="sgb-heading__inner sgb-heading--type1 with-icon" style="background-color:transparent;border-color:transparent;font-size:1.2em"><i class="fa fa-check" style="color:#5ba9f7"></i><span class="sgb-heading__text" style="color:#333">ポイント解説-2: Thread の最大接続数とキャッシュサイズの拡張</span></span></h3>
+
+<p>MariaDBは、クライアントからの接続要求ごとに、同要求を処理するための接続スレッドを作成します。</p>
+
+<p>なので、DBサーバへ接続するクライアント数が多い場合は、最大接続数を増やします。</p>
+
+<p>今回のようなWebサイトでは、クライアント数が多いので最大接続数を増やした方がパフォーマンスが上がります。</p>
+
+<p>また、最大接続数の拡張と合わせて、スレッドキャッシュ保持最大数も拡張しておくと、</p>
+
+<p>パフォーマンスがさらに上がります。</p>
+
+<p>なおスレッドが増えるごとにメモリ消費量も増えていくので、接続数があまりにも多い場合は、スレッドを増やすのではなく、</p>
+
+<p>読み取り専用のレプリケーションサーバを用意して負荷分散することも検討する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="my.ini"><code># スレッドの最大接続数
+max_connections=150
+
+# スレッドキャッシュ保持最大数
+thread_cache_size=100</code></pre></div>
+
+<h3>InnoDB(イノデービー)とは？</h3>
+
+<p>InnoDB(イノデービー)はデータベース管理システムであるMySQLとMariaDBのためのストレージエンジンです。</p>
+
+<p>スストレージエンジン(Storag-Engine)とは、データを実際に読み書きする処理を担当する部分で「MyISAM」と「InnoDB」が特によく利用されます。</p>
+
+<ol><li>SQL文を受け取って結果を返すデータベースエンジン部分<ul><li>つまり、テーブルにデータを書き込んだり読みだしたりするプログラム</li>
+</ul>
+</li>
+
+<li>複数の種類があり、データの取得方法、保存方法、処理方法がストレージエンジンによって違います。</li>
+
+<li>MySQLの場合、テーブル毎にストレージエンジンを分けられる</li>
+</ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># SHOW ENGINES で対応エンジンを確認する
+
+MariaDB [concrete8]&gt; SHOW ENGINES;
++--------------------+---------+-------------------------------------------------------------------------------------------------+--------------+------+------------+
+| Engine             | Support | Comment                                                                                         | Transactions | XA   | Savepoints |
++--------------------+---------+-------------------------------------------------------------------------------------------------+--------------+------+------------+
+| CSV                | YES     | Stores tables as CSV files                                                                      | NO           | NO   | NO         |
+| MRG_MyISAM         | YES     | Collection of identical MyISAM tables                                                           | NO           | NO   | NO         |
+| MEMORY             | YES     | Hash based, stored in memory, useful for temporary tables                                       | NO           | NO   | NO         |
+| Aria               | YES     | Crash-safe tables with MyISAM heritage. Used for internal temporary tables and privilege tables | NO           | NO   | NO         |
+| MyISAM             | YES     | Non-transactional engine with good performance and small data footprint                         | NO           | NO   | NO         |
+| SEQUENCE           | YES     | Generated tables filled with sequential values                                                  | YES          | NO   | YES        |
+| InnoDB             | DEFAULT | Supports transactions, row-level locking, foreign keys and encryption for tables                | YES          | YES  | YES        |
+| PERFORMANCE_SCHEMA | YES     | Performance Schema                                                                              | NO           | NO   | NO         |
++--------------------+---------+-------------------------------------------------------------------------------------------------+--------------+------+------------+
+8 rows in set (0.000 sec)</code></pre></div>
+
+<p>テーブルに設定されているストレージエンジン確認のコマンドは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>SHOW TABLE STAUS WHERE NAME = [テーブル名] \G;</code></pre></div>
+
+<h2>my.iniのSample全文掲載</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="my.ini"><code>[mysqld]
+datadir=C:/Program Files/MariaDB 10.6/data
+port=3306
+
+# スレッドの最大接続数
+max_connections=100
+
+# スレッドキャッシュ保持最大数
+thread_cache_size=100
+
+# スレッド毎に作成される一時的なテーブルの最大サイズ。スレッドバッファ
+tmp_table_size=16M
+
+# [ バイナリログ設定 ]
+log-bin=mysql-bin
+expire_logs_days = 7
+binlog_cache_size=32M
+
+# [ errorログ設定 ]
+log-error = error.log
+
+# [ slow queryログ設定 ]
+slow_query_log = 1
+slow_query_log_file = slow.log
+long_query_time = 1
+log_queries_not_using_indexes = 1
+
+
+# [ queryログ設定 ] 
+# Debug用 =&gt; 本番環境での運用で、ONにする場合は、ログローテーションのbatファイルを作る必要がある
+# =&gt; Windowsには、Linuxのようなlogrotate機能は存在しないので、batファイルで定期実行する
+
+general_log = 1
+general_log_file = query.log
+
+
+# テーブルスペース関連
+innodb_buffer_pool_size=10G
+skip-innodb_doublewrite
+
+# [ InnoDBログ設定 ]
+innodb_log_file_size=3G
+innodb_flush_log_at_trx_commit=2
+innodb_max_dirty_pages_pct=90
+innodb_log_buffer_size=32M
+innodb_log_files_in_group=2
+
+key_buffer_size = 256M
+
+# スレッドバッファ
+read_buffer_size = 1M
+sort_buffer_size = 2M
+read_rnd_buffer_size = 4M
+
+# クエリキャッシュ最大サイズ
+query_cache_limit=16M
+
+# クエリキャッシュで使用するメモリサイズ
+query_cache_size=512M
+
+# クエリキャッシュのタイプ(0:off, 1:ON SELECT SQL_NO_CACHE以外, 2:DEMAND SELECT SQL_CACHEのみ)
+query_cache_type=1
+
+
+# 文字コード
+character-set-server=utf8
+
+# 名前解決関連
+skip-name-resolve
+
+[client]
+port=3306
+plugin-dir=C:\Program Files\MariaDB 10.6/lib/plugin</code></pre></div>
+
+<h2>DB・SQL関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798144452&amp;linkId=85e57f114583a4133fb10c3342d003a6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295013390&amp;linkId=1277e824333609c061fd0e4c25b22c37"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774173010&amp;linkId=9f58ac7c30242135d4810ebc9bba3883"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839961263&amp;linkId=c8be689b3e49f0805f6983836c550cf7"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://blog.pokechoi.com/archives/114">MariaDB(MySQL) での各種ログ出力設定</a></li>
+
+<li><a href="https://qiita.com/toshihirock/items/a97d174be68f485fbbf2">MySQLのログについて確認する</a></li>
+
+<li><a href="https://qiita.com/zaburo/items/65bac3b8e0a635ada68c">MySQL最低限のメモリ設定</a></li>
+
+<li><a href="https://zenn.dev/magavel/articles/how-to-check-mysql-memory-size">「MySQLに割り当てられているメモリ量を確認して」と言われたときに見る記事</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

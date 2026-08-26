@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】ClassのインスタンスをJSON化する際の注意点(private, protected) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】ClassのインスタンスをJSON化する際の注意点(private, protected)</h1>
+<p class="post-meta">公開: 2023-02-01｜最終更新: 2023-02-01</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPでClassのインスタンスをJSON化する際の注意点について解説していきます。</p>
+
+<h2>PHPでClassのインスタンスをJSON化する際の注意点</h2>
+
+<p>ClassのインスタンスをJSON化すると、<strong>private</strong>, <strong>protected</strong>, <strong>メソッド</strong>などのデータは消えるので注意してください。</p>
+
+<p>ちなみに、JSON文字列をデコードしても、<code>stdClass</code>になっており、Classが切り替わっていることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. Robotama-Class
+class Robotama{
+    private $id = 1;
+    public $name = &quot;ロボ玉&quot;;
+    public $like = &quot;ひまたね&quot;;
+    private $puru = true;
+    public $from = &quot;グンマー帝国&quot;;
+    protected $rival = &quot;白桃さん&quot;;
+    public $cost = 5000;
+
+    public function getId () {
+        return $this-&gt;id;
+    }
+
+    public function getRival () {
+        return $this-&gt;rival;
+    }
+
+    public function getPuru () {
+        return $this-&gt;puru;
+    }
+}
+ 
+// 2. Robotama-インスタンス
+$robotama = new Robotama();
+
+var_dump($robotama);
+echo &quot;\n&quot;;
+// [ 出力結果 ]
+// object(Robotama)#1 (7) {
+//     [&quot;id&quot;:&quot;Robotama&quot;:private]=&gt;
+//     int(1)
+//     [&quot;name&quot;]=&gt;
+//     string(9) &quot;ロボ玉&quot;
+//     [&quot;like&quot;]=&gt;
+//     string(12) &quot;ひまたね&quot;
+//     [&quot;puru&quot;:&quot;Robotama&quot;:private]=&gt;
+//     bool(true)
+//     [&quot;from&quot;]=&gt;
+//     string(18) &quot;グンマー帝国&quot;
+//     [&quot;rival&quot;:protected]=&gt;
+//     string(12) &quot;白桃さん&quot;
+//     [&quot;cost&quot;]=&gt;
+//     int(5000)
+//   }
+
+// 3. protectedもGetterメソッド経由で取得できる
+echo $robotama-&gt;getRival();
+echo &quot;\n&quot;;
+// [ 出力結果 ]
+// 白桃さん
+
+
+// 4. JSON-String
+$json_tama = json_encode($robotama, JSON_UNESCAPED_UNICODE);
+var_dump($json_tama);
+echo &quot;\n&quot;;
+// [ 出力結果 ]
+// string(82) &quot;{&quot;name&quot;:&quot;ロボ玉&quot;,&quot;like&quot;:&quot;ひまたね&quot;,&quot;from&quot;:&quot;グンマー帝国&quot;,&quot;cost&quot;:5000}&quot;
+
+
+// 5. JSON-Decode =&gt; stdClassに変わっている・・・
+$new_tama = json_decode($json_tama, false);
+var_dump($new_tama);
+echo &quot;\n&quot;;
+// [ 出力結果 ]
+// object(stdClass)#2 (4) {
+//     [&quot;name&quot;]=&gt;
+//     string(9) &quot;ロボ玉&quot;
+//     [&quot;like&quot;]=&gt;
+//     string(12) &quot;ひまたね&quot;
+//     [&quot;from&quot;]=&gt;
+//     string(18) &quot;グンマー帝国&quot;
+//     [&quot;cost&quot;]=&gt;
+//     int(5000)
+//   }
+
+
+// 6. Error-発生 =&gt; Getterメソッドは、消滅している・・・
+echo $new_tama-&gt;getRival();
+echo &quot;\n&quot;;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

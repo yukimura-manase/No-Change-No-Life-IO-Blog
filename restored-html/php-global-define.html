@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP入門】グローバル変数・定数の定義・宣言方法 | global、$GLOBALS、define() | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP入門】グローバル変数・定数の定義・宣言方法 | global、$GLOBALS、define()</h1>
+<p class="post-meta">公開: 2022-08-17｜最終更新: 2022-08-20</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPのグローバル変数・定数の定義・宣言の3つの方法について解説していきます。</p>
+
+<p>使用するのは、global、$GLOBALS、define() の3つです。</p>
+
+<h2>global キーワードを使用してグローバル変数を定義・宣言する</h2>
+
+<p><span class="keiko_red">global キーワードを先頭に有する変数は、グローバル変数</span>となります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$robotama = &#39;ロボ玉&#39;;
+
+function RobotamaCallOn () {
+
+    // 1. global キーワードを使用して、グローバル変数にする！ =&gt; どこからでも参照できるようになる！
+    global $robotama;
+
+    echo &quot;{$robotama}は、グンマー帝国出身のロボロフスキーです&quot;.&quot;\n&quot;;
+}
+
+RobotamaCallOn();
+// &lt; 実行結果 &gt;
+// ロボ玉は、グンマー帝国出身のロボロフスキーですf</code></pre></div>
+
+<h2>$GLOBALS スーパーグローバル変数を使用してグローバル変数を使用する</h2>
+
+<p><span class="keiko_blue">$GLOBALSは、PHPの組み込み変数(スーパーグローバル変数)で、グローバル変数が連想配列の構造で格納</span>されています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$hakutou = &#39;Global-白桃&#39;;
+
+function HakutouCallOn () {
+    $hakutou = &#39;Local-白桃&#39;;
+
+    // 1. $GLOBALS-変数(スーパーグローバル変数)を中継して、グローバル変数を参照する！
+    echo $GLOBALS[&quot;hakutou&quot;] . &#39;は、Globalな猫です&#39;.&quot;\n&quot;;
+    
+    echo &quot;{$hakutou}は、Localな猫です&quot;.&quot;\n&quot;;
+}
+
+HakutouCallOn();
+// &lt; 実行結果 &gt;
+// Global-白桃は、Globalな猫です
+// Local-白桃は、Localな猫です</code></pre></div>
+
+<h2>define() 関数を使用して定数を定義する</h2>
+
+<p>define()は、定数を宣言するメソッドです。</p>
+
+<p>define()で定義した定数は、必ずグローバルスコープになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. define() で定数を定義できる =&gt; define(定数名, value) の形
+define(&#39;MOMO&#39;, &#39;ももちゃん&#39;);
+
+// 2. define()で定義した定数は、すべてグローバルスコープとなる。
+
+function MomoCallOn () {
+    
+    // 3. 定数の参照は、「$」や クオーテーションなどを付けずに、そのまま記述する。
+    echo MOMO . &quot;は、Tokyo在住の可愛い猫です&quot;. &quot;\n&quot;;
+}
+
+MomoCallOn();
+// &lt; 実行結果 &gt;
+// ももちゃんは、Tokyo在住の可愛い猫です</code></pre></div>
+
+<h2>【おまけ】const キーワードで定数を定義する</h2>
+
+<p>constキーワードは、定数を定義する構文です。</p>
+
+<p>constキーワードで定義した定数は、名前空間上に登録されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. constキーワードで定数を定義する。
+const ROBOTAMA1 = &#39;ロボ玉試作1号機&#39;;
+
+function Robotama1CallOn () {
+    
+    echo ROBOTAMA1 . &quot;は、ロボ玉開発計画でできたロボ玉です&quot;.&quot;\n&quot;;
+    // ロボ玉試作1号機は、ロボ玉開発計画でできたロボ玉です
+}</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.delftstack.com/ja/howto/php/php-global-variable/#:~:text=%E3%81%93%E3%81%A8%E3%81%AF%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%9B%E3%82%93%E3%80%82-,PHP%20%E3%81%AE%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97%E3%81%A7%20global%20%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97,%E5%A4%89%E6%95%B0%E3%82%92%E5%AE%9A%E7%BE%A9%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%80%82">PHP でグローバル変数を宣言する</a></li><li><a href="https://wepicks.net/phpref-globals/">PHP $GLOBALS（グローバル変数）のすべて！【初心者向け基本】</a></li><li><a href="https://qiita.com/schrosis/items/485b984e05b2eb4521b4#3%E3%83%88%E3%83%83%E3%83%97%E3%83%AC%E3%83%99%E3%83%AB%E4%BB%A5%E5%A4%96%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E3%81%8B%E4%BD%BF%E3%81%88%E3%81%AA%E3%81%84%E3%81%8B">PHPの「define」と「const」の違い</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

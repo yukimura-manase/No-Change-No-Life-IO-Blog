@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで\nの改行Codeで、文字列を改行させる方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで\nの改行Codeで、文字列を改行させる方法</h1>
+<p class="post-meta">公開: 2023-10-25｜最終更新: 2023-10-25</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで<code>\n</code>の改行Codeで、文字列を改行させる方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptで\nの改行Codeで、文字列を改行させる方法</h2>
+
+<p>JavaScriptで<code>\n</code>の改行Codeで、文字列を改行させるには、次のようにCSSの<code>white-space: pre-wrap;</code> などが有効です。</p>
+
+<p>また<code>white-space: pre;</code>や<code>white-space: pre-line;</code> などでも、  \nの改行Codeで、文字列を改行させることができます。</p>
+
+<p>それぞれの詳細な説明は、次のとおりです。</p>
+
+<blockquote class="wp-block-quote"><p><strong><code>white-space</code></strong> は CSS のプロパティで、要素内の<a href="https://developer.mozilla.org/ja/docs/Glossary/Whitespace">ホワイトスペース</a>をどのように扱うかを設定します。</p>
+
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS/white-space#pre"><code>pre</code></a></p>
+
+<p>連続するホワイトスペースはそのまま残され、行の折り返しは、ソース内の改行文字と、 <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/br"><code>&lt;br></code></a> 要素でのみ行います。</p>
+
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS/white-space#pre-wrap"><code>pre-wrap</code></a></p>
+
+<p>連続するホワイトスペースはそのまま残されます。行の折り返しは、改行文字や <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/br"><code>&lt;br></code></a> 要素のあるときか、行ボックスを埋めるのに必要なときに行います。</p>
+
+<p><a href="https://developer.mozilla.org/ja/docs/Web/CSS/white-space#pre-line"><code>pre-line</code></a></p>
+
+<p>連続するホワイトスペースは詰められて 1 つになります。行の折り返しは、改行文字や&nbsp;<a href="https://developer.mozilla.org/ja/docs/Web/HTML/Element/br"><code>&lt;br&gt;</code></a>&nbsp;要素のあるときか、行ボックスを埋めるのに必要なときに行われます。</p>
+<cite><a href="https://developer.mozilla.org/ja/docs/Web/CSS/white-space">MDN: white-space</a></cite></blockquote>
+
+<p>SampleCodeとその実行結果は、次のとおりです。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/10/1784f88da26beb266fccb76c487f8ebc.png" alt="" class="wp-image-3304" style="aspect-ratio:1.6344827586206896;width:311px;height:auto"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;style&gt;
+    #container {
+      /* 
+        連続するホワイトスペースはそのまま残されます。
+        行の折り返しは、改行文字や &lt;br&gt; 要素のあるときか、行ボックスを埋めるのに必要なときに行います。 
+      */
+      white-space: pre-wrap;
+    }
+  &lt;/style&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;container&quot;&gt;&lt;/div&gt;
+    &lt;script&gt;
+      const container = document.getElementById(&quot;container&quot;);
+      const text =
+        &quot;Hellow World！\nこれは、\n複数行のテキストです。\n改行が含まれています。\n&quot;;
+      container.textContent = text;
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h3 class="wp-block-heading">Reactなどで改行タグを使用する方法</h3>
+
+<p>ReactなどのJavaScript内で、HTML構造を組み立てることができる場合は、</p>
+
+<p>次のように改行Codeに合わせて改行タグである<code>&lt;br></code>タグを使う方法もあります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const text =
+  &quot;Hellow World！\nこれは、\n複数行のテキストです。\n改行が含まれています。\n&quot;;
+// 改行コードをHTMLの改行タグに置き換える
+const replacedText = text.replace(/\r\n|\n/g, &quot;&lt;br&gt;&quot;); 
+console.log(replacedText);</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

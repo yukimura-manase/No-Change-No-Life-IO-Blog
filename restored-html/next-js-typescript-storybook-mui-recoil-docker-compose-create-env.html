@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next.js・TypeScript・StoryBook・MUI・Recoilの環境をDockerで構築する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">Next.js・TypeScript・StoryBook・MUI・Recoilの環境をDockerで構築する方法</h1>
+<p class="post-meta">公開: 2023-05-26｜最終更新: 2023-07-02</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Next.js・TypeScript・StoryBook・MUI・Recoilの環境をDockerで構築する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">Next.js・TypeScript・StoryBook・MUI・Recoilの環境をDockerで構築する方法</h2>
+
+<p>今回は、新規プロジェクトで、Next.jsで開発を進めることになったので、ベースはTypeScriptで、StoryBook・MUI・Recoilを追加した環境をDockerで構築していきます。</p>
+
+<h3 class="wp-block-heading">今回作成するNext.jsプロジェクトのディレクトリ構造</h3>
+
+<p>今回、作成するNext.jsプロジェクトのディレクトリ構造を<code>tree -L 2 -a</code>で、2階層まで確認すると次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>tree -L 2 -a
+.
+├── Dockerfile
+├── app
+│   ├── .eslintrc.json
+│   ├── .gitignore
+│   ├── .storybook
+│   ├── README.md
+│   ├── next-env.d.ts
+│   ├── next.config.js
+│   ├── node_modules
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── postcss.config.js
+│   ├── public
+│   ├── setup.sh
+│   ├── src
+│   ├── tailwind.config.js
+│   ├── tsconfig.json
+│   └── yarn.lock
+└── docker-compose.yml
+
+6 directories, 14 files
+</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-1">プロジェクト・ディレクトリの作成と移動</h3>
+
+<p>まずは、次のコマンドでプロジェクト・ディレクトリの作成と移動をします。</p>
+
+<p>プロジェクト・ディレクトリ名は、自由に決めてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir プロジェクト名 && cd プロジェクト名</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-2">Dockerfileを作成する</h3>
+
+<p><code>Dockerfile</code>は、Dockerイメージをビルドするための設定ファイルです。</p>
+
+<p>次のコマンドで、<code>Dockerfile</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch Dockerfile && open Dockerfile</code></pre></div>
+
+<p>openした<code>Dockerfile</code>の内容は、次の内容をコピペしてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="Dockerfile" data-lang="Bash"><code># Base_Image
+FROM node:lts
+
+# HostマシンからのAccessを受け付ける
+ENV HOST 0.0.0.0
+
+# Docker Cotainer上の作業ディレクトリ
+WORKDIR /usr/src/app</code></pre></div>
+
+<p>Node.jsのランタイム環境を提供し、<code>/usr/src/app</code>&nbsp;ディレクトリにアプリケーションファイルをコピーするように指定しています。</p>
+
+<ol><li><code>FROM</code>&nbsp;コマンドは、ビルドするDockerイメージのベースとなるイメージを指定しています。</li>
+
+<li><code>WORKDIR</code>&nbsp;コマンドは、コンテナ内で作業するディレクトリを&nbsp;<code>/usr/src/app</code>&nbsp;に設定しています。<ul><li><code>WORKDIR</code>で指定されたPathは、イメージ内でアプリケーションを実行するためのディレクトリとして使用されます。</li>
+
+<li>以降のRUNやCOPYコマンドで指定されたファイルやディレクトリは、このディレクトリ内にコピーされるようになります。</li>
+
+<li>ちなみに、<code>WORKDIR</code>のディレクトリがContainerに存在しない場合は作成されます。</li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading" id="i-3"><strong>docker-compose.yml</strong>&nbsp;を作成する</h3>
+
+<p><code>docker-compose.yml</code>&nbsp;は、Docker Composeを使用して、複数のDockerコンテナを定義し、それらを構成・連携するための設定ファイルです。</p>
+
+<p>次のコマンドで、<code>docker-compose.yml</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch docker-compose.yml && open docker-compose.yml</code></pre></div>
+
+<p>openした<code>docker-compose.yml</code>の内容は、次の内容をコピペしてください。</p>
+
+<p>YAMLファイルは、JSONと違いコメントができるので、コメントを細かく記しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="docker-compose.yml" data-lang="Bash"><code># versionは、3系
+version: &quot;3&quot;
+# Serviceを設定する
+services:
+  # Service名は、自由に決めていい
+  frontend:
+    # DockerfileまでのPath
+    build: .
+    # ホストマシン:コンテナ =&gt; ファイルを共有するための設定
+    volumes:
+      - ./app:/usr/src/app
+      # - ./app:/usr/src/app/node_modules
+    # ホストマシンPort番号:コンテナのPost番号
+    ports:
+      # Next.js との ポートフォワード
+      - 3008:3000
+      # StoryBook との ポートフォワード
+      - 6006:6006
+    # CLI画面の操作をできるようにする
+    tty: true</code></pre></div>
+
+<p>今回の<code>docker-compose.yml</code>&nbsp;の内容を解説します。</p>
+
+<ol><li><code>version</code>&nbsp;は、Docker Composeのバージョンを指定しています。</li>
+
+<li><code>services</code>&nbsp;は、構築するサービスを動かすための各要素をネストさせて定義します。<ul><li>最初にサービス名を定義して、続けて設定内容を記述していきます。</li>
+</ul>
+</li>
+
+<li><code>build</code>&nbsp;コマンドは、Dockerfileを使用してイメージをビルドするためのPath設定を行います。<ul><li><code>.</code>&nbsp;は、Dockerfileがあるディレクトリ(Path)を指定しています。</li>
+
+<li>今回の場合、Docker Composeは現在のディレクトリのDockerfileを使用してイメージを構築します。</li>
+</ul>
+</li>
+
+<li><code>volumes</code>&nbsp;コマンドは、ホストマシンとDockerコンテナの間でファイルを共有するために使用されます。<ul><li>ホストマシンの<code>./app</code>&nbsp;ディレクトリを、Dockerコンテナの&nbsp;<code>/usr/src/app</code>&nbsp;ディレクトリにマウントしています。</li>
+</ul>
+</li>
+
+<li><code>ports</code>&nbsp;コマンドは、Dockerコンテナとホストマシンのポートをマッピングするために使用されます。<ul><li>今回は、ホストマシンの3008番ポートをDockerコンテナの3000番ポート (Next.js) にマッピングしています。</li>
+
+<li>また、ホストマシンの6006番ポートをDockerコンテナの6006番ポート (Storybook) にマッピングしています。</li>
+</ul>
+</li>
+
+<li><code>tty</code>&nbsp;コマンドは、Dockerコンテナ内でTTYを有効にするために使用されます。<ul><li>最後の行のTTYを有効にすることで、CLIの標準入出力がLockされずに機能して、コンテナ内でコマンドが実行できるようになります。</li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading">Next.js を installするディレクトリを作成する</h3>
+
+<p><code>docker-compose.yml</code> に記載したとおり、ホストマシンの<code>./app</code> がMountされるので、</p>
+
+<p>Next.js を install・ファイル共有する <code>app</code> ディレクトリを作成しておきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir app</code></pre></div>
+
+<h3 class="wp-block-heading">Next.js を installして、初期Set Upをする</h3>
+
+<p>次のコマンドを実行して、<code>Next.js</code>をインストールします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose run --rm frontend yarn create next-app . --ts</code></pre></div>
+
+<p>このコマンドは、Docker Composeを使用してフロントエンド環境で実行されるコマンドです。</p>
+
+<p>コマンドの意味は、次のとおりです。</p>
+
+<ol><li><code>docker-compose run</code>: Docker Composeを使用して、指定したサービスを実行します。<ul><li>この場合、<code>frontend</code>というサービスが実行されます。</li>
+</ul>
+</li>
+
+<li><code>--rm</code>: コマンドが完了した後、実行されたコンテナを削除します。<ul><li>これにより、一時的なコンテナが残らずにきれいになります。</li>
+</ul>
+</li>
+
+<li><code>frontend</code>: 実行するサービスの名前です。<ul><li>Docker Composeファイルにこの名前でサービスを定義しています。</li>
+</ul>
+</li>
+
+<li><code>yarn create next-app .</code>: カレントディレクトリ（<code>.</code>）にNext.jsアプリケーションの雛形を作成します。</li>
+
+<li><code>--ts</code>: TypeScriptを使用してアプリケーションを作成します。</li>
+</ol>
+
+<p>つまり、このコマンドはDocker Composeを使用してフロントエンド環境を実行し、Yarnを使用してTypeScript対応のNext.jsアプリケーションの雛形を作成します。</p>
+
+<p>上記のコマンドで、Next.jsのインストールが始まります。</p>
+
+<p>Next.jsのインストールの際には、いくつか質問があるので、それに答えていきます。</p>
+
+<p>今回のプロジェクトで、聞かれた質問は、次のとおりです。</p>
+
+<ol><li>Would you like to use ESLint with this project? … No / Yes<ul><li>このプロジェクトで ESLint を使用しますか?</li>
+
+<li>Yesを選択</li>
+</ul>
+</li>
+
+<li>Would you like to use Tailwind CSS with this project? … No / Yes<ul><li> このプロジェクトで Tailwind CSS を使用しますか?</li>
+
+<li>Yesを選択</li>
+</ul>
+</li>
+
+<li>Would you like to use <code>src/</code> directory with this project? … No / Yes<ul><li> このプロジェクトで src/ ディレクトリを使用しますか?</li>
+
+<li>Yesを選択</li>
+
+<li><code>src</code> ディレクトリの作成はデフォルトでは、No になっていますが、 Yes を選択すると <code>src</code> ディレクトリの下に <code>app</code> ディレクトリが作成されます。</li>
+
+<li>No の場合はプロジェクトディレクトリ直下に <code>app</code> ディレクトリが作成されます。</li>
+</ul>
+</li>
+
+<li>Use App Router (recommended)? … No / Yes<ul><li>App Router を使用しますか (推奨)? </li>
+
+<li>Yesを選択</li>
+</ul>
+</li>
+
+<li>Would you like to customize the default import alias? … No / Yes<ul><li>デフォルトのインポートエイリアスをカスタマイズしますか?</li>
+
+<li>Noを選択</li>
+
+<li>(追記) Yes選択がおすすめ！</li>
+
+<li>default import alias を利用するとコンポーネントを import する際に<code>../../components/User</code>といったコードを<code>@/components/User</code>というように記述することが可能になります。</li>
+</ul>
+</li>
+</ol>
+
+<p>CLIのログは、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>member-stack-search % docker-compose run --rm frontend yarn create next-app . --ts
+[+] Running 1/0
+ ⠿ Network member-stack-search_default  Created                                                                                                                                                                                          0.1s
+[+] Building 2.9s (6/6) FINISHED                                                                                                                                                                                                              
+ =&gt; [internal] load build definition from Dockerfile                                                                                                                                                                                     0.0s
+ =&gt; =&gt; transferring dockerfile: 316B                                                                                                                                                                                                     0.0s
+ =&gt; [internal] load .dockerignore                                                                                                                                                                                                        0.0s
+ =&gt; =&gt; transferring context: 2B                                                                                                                                                                                                          0.0s
+ =&gt; [internal] load metadata for docker.io/library/node:lts                                                                                                                                                                              2.7s
+ =&gt; CACHED [1/2] FROM docker.io/library/node:lts@sha256:3f567a26b6b6d601fb2b168d4f987b50697617ead15bfc0e0152e600ac48d0fe                                                                                                                 0.0s
+ =&gt; [2/2] WORKDIR /usr/src/app                                                                                                                                                                                                           0.0s
+ =&gt; exporting to image                                                                                                                                                                                                                   0.0s
+ =&gt; =&gt; exporting layers                                                                                                                                                                                                                  0.0s
+ =&gt; =&gt; writing image sha256:93671d67ec468bcd00ab1b9c2de7b75e082d85013aed6fbf7301b7a0840cf2d1                                                                                                                                             0.0s
+ =&gt; =&gt; naming to docker.io/library/member-stack-search-frontend                                                                                                                                                                          0.0s
+yarn create v1.22.19
+[1/4] Resolving packages...
+[2/4] Fetching packages...
+[3/4] Linking dependencies...
+[4/4] Building fresh packages...
+
+success Installed &quot;create-next-app@13.4.3&quot; with binaries:
+      - create-next-app
+✔ Would you like to use ESLint with this project? … No / Yes
+✔ Would you like to use Tailwind CSS with this project? … No / Yes
+✔ Would you like to use `src/` directory with this project? … No / Yes
+✔ Use App Router (recommended)? … No / Yes
+✔ Would you like to customize the default import alias? … No / Yes
+Creating a new Next.js app in /usr/src/app.
+
+Using yarn.
+</code></pre></div>
+
+<p>これで、Next.jsプロジェクトはInstallできました。</p>
+
+<h3 class="wp-block-heading">コンテナ起動時に実行するShellスクリプトを作成する</h3>
+
+<p>次のコマンドで、ShellScriptのファイルを作成します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>cd app && touch setup.sh && open setup.sh</code></pre></div>
+
+<p><code>setup.sh</code> には、次の内容をコピペしてください。</p>
+
+<p>Docker Containerを起動する際に、自動で開発Serverを立てるように、<code>yarn dev</code> を実行するように設定しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="setup.sh" data-lang="Bash"><code>set -eu
+
+yarn && yarn dev</code></pre></div>
+
+<p><code>set -eu</code> は、シェルスクリプトやシェルの動作を制御するための設定です。</p>
+
+<p>それぞれのオプションの意味は、次のとおりです。</p>
+
+<ol><li><code>-e</code> オプション: エラーが発生した場合にスクリプトをすぐに強制終了します。</li>
+
+<li><code>-u</code> オプション: 未定義の変数を使用しようとした場合にエラーを発生させます。</li>
+</ol>
+
+<p>次は、<code>setup.sh</code>を Docker Container起動時に動かすために、Dockerfileに<code>ENTRYPOINT</code>を追加します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>cd ../ && open Dockerfile</code></pre></div>
+
+<p><code>Dockerfile</code>に、<code>ENTRYPOINT</code> のコマンド実行設定を追加してください。</p>
+
+<p><code>ENTRYPOINT</code> で指定されたコマンドは、Docker コンテナが起動されたときに実行されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="Dockerfile" data-lang="Bash"><code># Base_Image
+FROM node:lts
+
+# HostマシンからのAccessを受け付ける
+ENV HOST 0.0.0.0
+
+# Docker Cotainer上の作業ディレクトリ
+WORKDIR /usr/src/app
+
+# Docker コンテナが起動されたときに実行されるコマンド
+ENTRYPOINT [&quot;sh&quot;, &quot;./setup.sh&quot; ]</code></pre></div>
+
+<h3 class="wp-block-heading">MUI と styled-components を installする</h3>
+
+<p>Next.jsに追加していくパッケージは、appディレクトリに移動して、installします。</p>
+
+<p>なので、まずは、次のコマンドで、appディレクトリに移動します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>cd app</code></pre></div>
+
+<p>次のコマンドで、MUIに関連するパッケージと styled-components を installします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># yarn バージョン
+yarn add @mui/material @mui/icons-material @emotion/react @emotion/styled @fontsource/roboto @mui/styled-engine-sc styled-components
+
+# npm バージョン
+npm install @mui/material @mui/icons-material @emotion/react @emotion/styled @fontsource/roboto @mui/styled-engine-sc styled-components</code></pre></div>
+
+<p>次のコマンドで、Dev環境のみで使用する styled-components の型定義を installします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># yarn バージョン
+yarn add --dev @types/styled-components
+
+# npm バージョン
+npm install --save-dev @types/styled-components</code></pre></div>
+
+<h3 class="wp-block-heading">Recoil を installする</h3>
+
+<p>次のコマンドで、Recoilと、Dev環境のみで使用する型定義を installします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># yarn バージョン
+yarn add recoil && yarn add -D @types/recoil
+
+# npm バージョン
+npm install recoil && npm install --save-dev @types/recoil</code></pre></div>
+
+<h3 class="wp-block-heading">StoryBook を installする</h3>
+
+<p>次のコマンドで、StoryBookを installします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>npx storybook init</code></pre></div>
+
+<h3 class="wp-block-heading">Next.js のpackage.json を確認する</h3>
+
+<p>Next.js のpackage.json を確認すると、<code>recoil</code> や<code>@mui</code> と<code> styled-components</code> 、 </p>
+
+<p> Dev環境専用に<code>storybook</code> や、型定義ファイルが追加されていることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-json" data-file="package.json" data-lang="JSON"><code>{
+  &quot;name&quot;: &quot;app&quot;,
+  &quot;version&quot;: &quot;0.1.0&quot;,
+  &quot;private&quot;: true,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;next dev&quot;,
+    &quot;build&quot;: &quot;next build&quot;,
+    &quot;start&quot;: &quot;next start&quot;,
+    &quot;lint&quot;: &quot;next lint&quot;,
+    &quot;storybook&quot;: &quot;storybook dev -p 6006&quot;,
+    &quot;build-storybook&quot;: &quot;storybook build&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@emotion/react&quot;: &quot;^11.11.0&quot;,
+    &quot;@emotion/styled&quot;: &quot;^11.11.0&quot;,
+    &quot;@fontsource/roboto&quot;: &quot;^5.0.1&quot;,
+    &quot;@mui/icons-material&quot;: &quot;^5.11.16&quot;,
+    &quot;@mui/material&quot;: &quot;^5.13.2&quot;,
+    &quot;@mui/styled-engine-sc&quot;: &quot;^5.12.0&quot;,
+    &quot;@types/node&quot;: &quot;20.2.3&quot;,
+    &quot;@types/react&quot;: &quot;18.2.6&quot;,
+    &quot;@types/react-dom&quot;: &quot;18.2.4&quot;,
+    &quot;autoprefixer&quot;: &quot;10.4.14&quot;,
+    &quot;eslint&quot;: &quot;8.41.0&quot;,
+    &quot;eslint-config-next&quot;: &quot;13.4.3&quot;,
+    &quot;next&quot;: &quot;13.4.3&quot;,
+    &quot;postcss&quot;: &quot;8.4.23&quot;,
+    &quot;react&quot;: &quot;18.2.0&quot;,
+    &quot;react-dom&quot;: &quot;18.2.0&quot;,
+    &quot;recoil&quot;: &quot;^0.7.7&quot;,
+    &quot;styled-components&quot;: &quot;^5.3.11&quot;,
+    &quot;tailwindcss&quot;: &quot;3.3.2&quot;,
+    &quot;typescript&quot;: &quot;5.0.4&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@storybook/addon-essentials&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/addon-interactions&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/addon-links&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/blocks&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/nextjs&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/react&quot;: &quot;^7.0.17&quot;,
+    &quot;@storybook/testing-library&quot;: &quot;^0.0.14-next.2&quot;,
+    &quot;@types/recoil&quot;: &quot;^0.0.9&quot;,
+    &quot;@types/styled-components&quot;: &quot;^5.1.26&quot;,
+    &quot;eslint-plugin-storybook&quot;: &quot;^0.6.12&quot;,
+    &quot;storybook&quot;: &quot;^7.0.17&quot;
+  }
+}</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-5">docker-composeでDockerfileからimageをビルドする</h3>
+
+<p>今は、appディレクトリにいると思うので、上の階層に戻ります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>app % cd ../</code></pre></div>
+
+<p>次にDocker image を作成するために、<code>docker-compose build</code>を実行します。</p>
+
+<p><code>docker-compose build</code>コマンドは、Dockerファイルから imageを作成してくれるコマンドです。</p>
+
+<p>コンテナは作成しないので、注意です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose build</code></pre></div>
+
+<p>このコマンドを実行すると、Dockerfileに従って各サービスのDockerイメージがビルドされ、イメージ名とタグ名が作成されます。</p>
+
+<p><code>docker image ls</code>&nbsp;で、buildされたimageを確認すると次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image ls
+REPOSITORY                         TAG       IMAGE ID       CREATED          SIZE
+member-stack-search-frontend       latest    0c4b7d7ee334   14 seconds ago   946MB</code></pre></div>
+
+<h3 class="wp-block-heading" id="i-7">Docker コンテナを実行する</h3>
+
+<p>Docker Image の作成を確認したら、Docker Container を実行します。</p>
+
+<p>次のコマンドで、Docker Composeファイルに定義されたサービスをバックグラウンドで起動できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose up -d</code></pre></div>
+
+<p><code>docker-compose up -d</code>&nbsp;コマンドは、Docker Composeファイルに定義されたサービスをバックグラウンドで起動するために使用されます。</p>
+
+<p>このコマンドを実行すると、Docker Composeファイルに定義されたすべてのサービスが起動し、Dockerイメージが必要に応じて自動的にダウンロードされます。</p>
+
+<h3 class="wp-block-heading" id="i-8">最終的な動作確認</h3>
+
+<p>Dockerコンテナの起動状況は<code>docker container ps</code>で確認できます。</p>
+
+<p>localhost: 3008から Containerの 3000番Portにコネクションがあることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container ps
+CONTAINER ID   IMAGE                          COMMAND                  CREATED          STATUS          PORTS                    NAMES
+2bc3fe4670cc   member-stack-search-frontend   &quot;sh ./setup.sh&quot;          23 seconds ago   Up 21 seconds   0.0.0.0:3008-&gt;3000/tcp   member-stack-search-frontend-1</code></pre></div>
+
+<p>今回は&nbsp;<a href="http://localhost:3008/" target="_blank" rel="noreferrer noopener">http://localhost:3008/</a>&nbsp;にアクセスして、次のような Next.js App が立ち上がっていれば成功です。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/05/NextApp-1024x616.jpg" alt="" class="wp-image-2862" width="714" height="429"/></figure>
+
+<p><code>volume</code>&nbsp;マウントによる Docker ContainerとLocalのファイル共有もしているので、</p>
+
+<p>VSCodeで<code>app</code>のディレクトリの中を確認すると、次のような Nuxt.jsのプロジェクトができているはずです。</p>
+
+<figure class="wp-block-image size-full is-resized"><img src="../wp-content/uploads/2023/05/NextDir.png" alt="" class="wp-image-2863" width="339" height="555"/></figure>
+
+<h3 class="wp-block-heading" id="i-12">Docker Composeで建てた Docker Container を停止 &amp; 削除する</h3>
+
+<p><code>docker-compose down</code>&nbsp;コマンドを使用して、Docker Composeで建てたすべてのコンテナを停止し、削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose down</code></pre></div>
+
+<h3 class="wp-block-heading">Storybook の環境を立ち上げる方法</h3>
+
+<p>Next.js の Docker Container の Bash を実行するために次のコマンドを実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container exec -it member-stack-search-frontend-1 /bin/bash</code></pre></div>
+
+<p> Docker Container の Bash (#) に入ったら、Storybook を立ち上げる次のコマンドを実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># yarn バージョン
+yarn storybook
+
+# npm バージョン
+npm run storybook</code></pre></div>
+
+<p>コマンドを実行すると、次のように、Storybook の Serverが立ち上がります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/06/Storybook-1024x366.jpg" alt="" class="wp-image-2939"/></figure>
+
+<p><a href="http://localhost:6006/">http://localhost:6006/</a> にアクセスして、次のような StorybookのTop画面が立ち上がっていれば成功です。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/06/StorybookTop-1024x538.jpg" alt="" class="wp-image-2940"/></figure>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/tkakmtst/articles/44d857610165d8">Next.js + TypeScript + Dockerを使った環境構築</a></li>
+
+<li><a href="https://zenn.dev/chris_d_k/articles/a9a05e963c11cd">【Storybook × Next.js】Next.jsで始めるStorybookの始め方</a></li>
+
+<li><a href="https://reffect.co.jp/react/next-js-13/#Pages_Router">進化が止まらない！Next.js13の基本機能をしっかり理解しよう</a></li>
+</ol>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

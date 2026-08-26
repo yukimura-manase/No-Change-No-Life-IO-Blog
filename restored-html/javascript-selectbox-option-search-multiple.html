@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで複数選択と検索が可能なSelectboxを作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで複数選択と検索が可能なSelectboxを作成する方法</h1>
+<p class="post-meta">公開: 2023-02-05｜最終更新: 2023-02-05</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで複数選択と検索が可能なSelectboxを作成する方法について解説していきます。</p>
+
+<h2>JavaScriptで複数選択と検索が可能なSelectboxを作成する</h2>
+
+<p>今回は、Sampleとして47都道府県の複数選択と検索が可能なSelectboxをJavaScriptで作成します。</p>
+
+<h3>要件定義・仕様</h3>
+
+<ol><li>Serverから受信した optionDataから動的に、SelectBoxを作成する</li>
+
+<li>検索で、動的にSelectBoxを再作成する</li>
+
+<li>SelectBoxで選択したOptionは、画面に表示される</li>
+
+<li>複数選択が可能である</li>
+
+<li>選択したOptionは、選択状態を解除することができる</li>
+</ol>
+
+<h3>47都道府県の複数選択と検索が可能なSelectboxを作成するSampleCode全文</h3>
+
+<p>次の画像は、「福」で検索した後の47都道府県のSelectBoxの選択肢です。</p>
+
+<p>SelectBoxで選択したものは、画面に表示されます。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/02/search_1-1024x722.png" alt="" class="wp-image-2268" width="787" height="554"/></figure>
+
+<p>SrcCodeは次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-file="PrefSelect.html" data-lang="HTML"><code>&lt;style&gt;
+/* 入力フォーム */
+input[type=&#39;text&#39;] {
+    width: 80%;
+    height: 30px;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+/* セレクトボックス */
+#select-pref {
+    width: 80%;
+}
+
+/* Defaultのボタンのスタイルを無効化する */
+.btn {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    padding: 0;
+    appearance: none;
+}
+
+.btn {
+    background: #eee;
+    border-radius: 3px;
+    justify-content: space-around;
+    align-items: center;
+    margin: 20px 10px;
+    max-width: 280px;
+    padding: 10px 25px;
+    color: #313131;
+    transition: 0.3s ease-in-out;
+    font-weight: 500;
+}
+.btn:after {
+  content: &quot;&quot;;
+  position: absolute;
+  top: 50%;
+  bottom: 0;
+  right: 2rem;
+  font-size: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: right 0.3s;
+  width: 6px;
+  height: 6px;
+  border-top: solid 2px currentColor;
+  border-right: solid 2px currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+.btn:hover {
+  background: #6bb6ff;
+  color: #FFF;
+}
+.btn:hover:after {
+  right: 1.4rem;
+}
+
+&lt;/style&gt;
+&lt;body&gt;
+    
+&lt;h1 style=&quot;text-align: center;&quot;&gt;日本 47都道府県&lt;/h1&gt;
+&lt;div style=&quot;text-align: center;&quot;&gt;
+    &lt;p&gt;好きな都道府県を5つまで、選択可能です&lt;/p&gt;
+
+    &lt;!-- Select-Box --&gt;
+    &lt;div&gt;
+        &lt;select name=&quot;pref&quot; id=&quot;select-pref&quot;&gt;
+        &lt;/select&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 検索-Box --&gt;
+    &lt;div style=&quot;margin-top: 12px;&quot;&gt;
+        &lt;span&gt;検索&lt;/span&gt;
+        &lt;input type=&quot;text&quot; id=&quot;searchbox&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 検索ボタン・リセットボタン --&gt;
+    &lt;span&gt;
+        &lt;input type=&quot;button&quot; id=&quot;search&quot; class=&quot;btn&quot; value=&quot;検索&quot;&gt;
+        &lt;input type=&quot;button&quot; id=&quot;reset&quot; class=&quot;btn&quot; value=&quot;リセット&quot;&gt;
+    &lt;/span&gt;
+
+    &lt;!-- 選択中のものが表示される --&gt;
+    &lt;p&gt;選択されたものが表示されます (ボタンを押すと選択が解除されます)&lt;/p&gt;
+    &lt;div id=&quot;disp-select&quot;&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+
+// JavaScriptで複数選択と検索が可能なSelectboxを作成する
+
+// [ 実行-Task-List ]
+
+    // 1. Serverから受信した optionData から動的に、SelectBoxを作成する
+
+    // 2. 検索で、動的にSelectBoxを再作成する
+
+    // 3. SelectBoxで選択したOptionは、画面に表示される
+    
+    // 4. 複数選択が可能である
+
+    // 5. 選択したOptionは、選択状態を解除することができる
+
+// 選択肢・Optionの作成と追加を実行する関数
+function OptionCreator (selectPrefBox, optionList, optGroupList) {
+    
+    optionList.forEach((opt, index) =&gt; {
+
+    // 1. 最初は、&lt;option value=&quot;&quot;&gt;選択してください&lt;/option&gt; を作成する
+    if (index == 0) {
+        let option = document.createElement(&#39;option&#39;);
+        option.setAttribute(&#39;value&#39;, &#39;&#39;);
+        option.innerText = &#39;選択してください&#39;;
+        selectPrefBox.appendChild(option);
+    }
+
+    let option = document.createElement(&#39;option&#39;);
+    option.setAttribute(&#39;value&#39;, opt.id);
+    option.innerText = opt.value;
+
+    let groupId = opt.groupId;
+
+    let belongToGroup = document.getElementById(`${groupId}`);
+
+    // 所属するoptgroupがなかったら、追加する
+    if (belongToGroup == null) {
+
+        const belong = optGroupList.find(group =&gt; group.id == groupId);
+
+        selectPrefBox.appendChild(belong);
+
+        belongToGroup = document.getElementById(`${groupId}`); // 再度、取得する
+    }
+
+    belongToGroup.appendChild(option);
+
+    });
+}
+
+function NoMatchOption (selectPrefBox) {
+    let option = document.createElement(&#39;option&#39;);
+    option.setAttribute(&#39;value&#39;, &#39;&#39;);
+    option.innerText = &#39;検索に該当はありません&#39;;
+    selectPrefBox.appendChild(option);
+}
+
+// SelectBoxを作成する関数
+function SelectCreator (selectPrefBox, optionList, optGroup, searchList, searchBool) {
+
+    if (optionList.length == 0) return;
+
+    selectPrefBox.innerHTML = &#39;&#39;; // 初期化処理
+
+    // 1. グループ・カテゴリを作成する
+    // optgroupタグを作成 =&gt; グループカテゴリを作成する
+    const optGroupList = optGroup.map((group) =&gt; {
+        let optgroup = document.createElement(&#39;optgroup&#39;);
+        optgroup.setAttribute(&#39;id&#39;, group.id);
+        optgroup.setAttribute(&#39;label&#39;, group.value);
+        return optgroup;
+    });
+    
+    // 2. 選択肢・Optionの作成と追加
+    if (searchList.length !== 0 && searchBool) OptionCreator(selectPrefBox, searchList, optGroupList);
+    else if (!searchBool) OptionCreator(selectPrefBox, optionList, optGroupList);
+    else NoMatchOption(selectPrefBox);
+}
+
+
+// [ 1. Serverから受信した optionData から動的に SelectBoxを作成する ]
+
+// 1-1. Serverから受信した、DataSet
+const optionData = [
+    {id: null, value: &#39;group@北海道&#39;},
+    {id: 1, value: &#39;北海道&#39;},
+    {id: null, value: &#39;group@東北&#39;},
+    {id: 2, value: &#39;青森県&#39;},
+    {id: 3, value: &#39;岩手県&#39;},
+    {id: 4, value: &#39;宮城県&#39;},
+    {id: 5, value: &#39;秋田県&#39;},
+    {id: 6, value: &#39;山形県&#39;},
+    {id: 7, value: &#39;福島県&#39;},
+    {id: null, value: &#39;group@関東&#39;},
+    {id: 8, value: &#39;茨城県&#39;},
+    {id: 9, value: &#39;栃木県&#39;},
+    {id: 10, value: &#39;群馬県&#39;},
+    {id: 11, value: &#39;埼玉県&#39;},
+    {id: 12, value: &#39;千葉県&#39;},
+    {id: 13, value: &#39;東京都&#39;},
+    {id: 14, value: &#39;神奈川県&#39;},      
+    {id: null, value: &#39;group@中部&#39;},
+    {id: 15, value: &#39;新潟県&#39;},
+    {id: 16, value: &#39;富山県&#39;},
+    {id: 17, value: &#39;石川県&#39;},
+    {id: 18, value: &#39;福井県&#39;},
+    {id: 19, value: &#39;山梨県&#39;},
+    {id: 20, value: &#39;長野県&#39;},
+    {id: 21, value: &#39;岐阜県&#39;},
+    {id: 22, value: &#39;静岡県&#39;},
+    {id: 23, value: &#39;愛知県&#39;},     
+    {id: null, value: &#39;group@近畿&#39;},
+    {id: 24, value: &#39;三重県&#39;},
+    {id: 25, value: &#39;滋賀県&#39;},
+    {id: 26, value: &#39;京都府&#39;},
+    {id: 27, value: &#39;大阪府&#39;},
+    {id: 28, value: &#39;兵庫県&#39;},
+    {id: 29, value: &#39;奈良県&#39;},
+    {id: 30, value: &#39;和歌山県&#39;},
+    {id: null, value: &#39;group@中国&#39;},
+    {id: 31, value: &#39;鳥取県&#39;},
+    {id: 32, value: &#39;島根県&#39;},
+    {id: 33, value: &#39;岡山県&#39;},
+    {id: 34, value: &#39;広島県&#39;},
+    {id: 35, value: &#39;山口県&#39;},
+    {id: null, value: &#39;group@四国&#39;},
+    {id: 36, value: &#39;徳島県&#39;},
+    {id: 37, value: &#39;香川県&#39;},
+    {id: 38, value: &#39;愛媛県&#39;},
+    {id: 39, value: &#39;高知県&#39;},      
+    {id: null, value: &#39;group@九州沖縄&#39;},
+    {id: 40, value: &#39;福岡県&#39;},
+    {id: 41, value: &#39;佐賀県&#39;},
+    {id: 42, value: &#39;長崎県&#39;},
+    {id: 43, value: &#39;熊本県&#39;},
+    {id: 44, value: &#39;大分県&#39;},
+    {id: 45, value: &#39;宮崎県&#39;},
+    {id: 46, value: &#39;鹿児島県&#39;},
+    {id: 47, value: &#39;沖縄県&#39;},
+];
+
+
+// 1-2. Group-配列 =&gt; {id: &#39;group_1&#39;, value: &#39;北海道&#39;}[]
+const optGroup = [];
+
+let groupCount = 1;
+let groupId = &#39;&#39;;
+
+// 1-3. 47都道府県データに、groupを紐づける
+// {id: 1, value: &#39;北海道&#39;, groupId: &#39;group_1&#39;}[]
+const optionCustom = optionData.filter((opt, index) =&gt; {
+
+    // グループ・データなら、加工して、optGroupに投入する
+    if (/^group@/.test(opt.value)) {
+        groupId = `group_${groupCount}`;
+        groupCount++;
+        opt.id = groupId;
+        opt.value = opt.value.replace(&quot;group@&quot;, &quot;&quot;);
+        optGroup.push(opt);
+    } else {
+        opt.groupId = groupId;
+        return opt;
+    }
+});
+
+console.log({optionCustom});
+
+console.log({optGroup});
+
+// 1-4. SelectBoxを取得する
+let selectPrefBox = document.getElementById(&#39;select-pref&#39;);
+
+// 1-5. 初期のSelectBoxを作成する
+SelectCreator(selectPrefBox, optionCustom, optGroup, [], false);
+
+
+// [ 2. 検索で、動的にSelectBoxを再作成する  ]
+
+// 2-1. 検索のための入力フォームを取得する
+const searchbox = document.getElementById(&#39;searchbox&#39;);
+
+// 2-2. 検索結果のOption-List
+let searchResult = [];
+
+// 2-3. inputイベントで検索の入力文字列を受け取って、検索結果の配列を作成する
+searchbox.addEventListener(&#39;input&#39;, (e) =&gt; {
+
+    let searchStr = e.target.value; // 検索文字列
+
+    searchResult = optionCustom.filter((pref) =&gt; { // 検索文字列から絞り込む
+        if (/^group@/.test(pref.value)) return false;
+
+        // 正規表現で変数を使用するためには、RegExp-Classを使用する
+        let reg = new RegExp(`${searchStr}`); // 部分一致
+
+        // 検索文字列のパターンと、登録データがマッチするかでTestをする
+        return reg.test(pref.value);
+    });
+    console.log({searchResult});
+});
+
+// 2-4. 検索ボタン
+let searchBtn = document.getElementById(&#39;search&#39;);
+
+// 2-5. 検索ボタンに、clickイベントを追加する
+// searchResultで SelectBoxを作成する
+search.onclick = () =&gt; SelectCreator(selectPrefBox, optionCustom, optGroup, searchResult, true);
+
+// [ 3. SelectBoxで選択したものは、画面に表示される =&gt; 複数選択が可能である ]
+
+// 3-1. 選択中のものを表示するInput-Boxを取得する
+let dispDiv = document.getElementById(&#39;disp-select&#39;);
+
+// 3-2. SelectBoxに changeイベントを追加する
+selectPrefBox.addEventListener(&#39;change&#39;, (e) =&gt; {
+
+    // 選択してくださいは、弾く！
+    if (!e.target.value) return;
+
+    // 1. 上限を5つまでにして、それ以上は、弾く！
+    if (6 &lt;= dispDiv.childElementCount + 1) {
+        alert(&#39;選択できる数は、5つまでです&#39;);
+        return;
+    }
+
+    // 2. valueにidを付与している
+    const id = Number(e.target.value);
+
+    // 3. 選択済みの都道府県は、弾く！
+    const idList = [...dispDiv.children].map(btn =&gt; btn.id);
+
+    console.log({idList});
+
+    if (idList.some(i =&gt; Number(i) == id)) {
+        alert(&#39;選択済みです&#39;);
+        return;
+    }
+
+    // 4. 該当の optionデータを取得する
+    const option = optionCustom.find(opt =&gt; opt.id === id);
+    console.log(option);
+
+    // 5. input-btn を作成して、optionのデータを紐付ける
+    let input = document.createElement(&#39;input&#39;);
+    input.setAttribute(&#39;type&#39;, &#39;button&#39;);
+    input.setAttribute(&#39;id&#39;, option.id);
+    input.setAttribute(&#39;value&#39;, option.value);
+    input.classList.add(&#39;btn&#39;);
+
+    // 6. 選択を解除する機能を作成した input-btn に付与する
+    input.onclick = e =&gt; dispDiv.removeChild(e.target);
+
+    // 7. 選択されたoptionを input-btnとして画面に表示する
+    dispDiv.appendChild(input);
+
+});
+
+// [ 4. 検索状態をResetする機能を作成する ]
+
+// 4-1. 検索・リセットボタンを取得する
+let resetBtn = document.getElementById(&#39;reset&#39;);
+
+// 4-2. 検索・リセットボタンに、clickイベントを追加する
+// SelectBoxの optionをリセットする
+resetBtn.onclick = () =&gt; SelectCreator(selectPrefBox, optionCustom, optGroup, [], false);
+
+&lt;/script&gt;
+
+&lt;/body&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

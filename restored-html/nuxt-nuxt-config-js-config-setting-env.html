@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【随時更新】Nuxtの nuxt.config.js での設定について・まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【随時更新】Nuxtの nuxt.config.js での設定について・まとめ</h1>
+<p class="post-meta">公開: 2023-06-25｜最終更新: 2023-07-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Nuxt のnuxt.config.js での設定について、まとめて解説していきます。</p>
+
+<h2 class="wp-block-heading">Nuxt の nuxt.config.js での設定について・まとめ</h2>
+
+<p>実務で、Nuxt.jsを使用しており、nuxt.config.js の設定をいじることがあるので、まとめておきます。</p>
+
+<p>Nuxt のnuxt.config.js での設定には、いろいろあるので、この記事は、随時更新していきたいと思います。</p>
+
+<h3 class="wp-block-heading">head タグ・metaタグの設定をする</h3>
+
+<p>metaタグの情報は、<code>nuxt.config.js</code>の metaプロパティで設定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="nuxt.config.js" data-lang="JavaScript"><code>head: {
+    title: &quot;Robotama Project&quot;,
+    meta: [
+      { charset: &quot;utf-8&quot; },
+      {
+        name: &quot;viewport&quot;,
+        content:
+          &quot;width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;,
+      },
+      {
+        hid: &quot;description&quot;,
+        name: &quot;description&quot;,
+        content:
+          &quot;Robotama Projectとは、Robotamaを開発する Projectである！&quot;,
+      },
+    ],
+  },</code></pre></div>
+
+<h3 class="wp-block-heading">lang="ja" の日本語設定をする</h3>
+
+<p>lang="ja" の日本語設定をするには、次のように <code>htmlAttrs</code> に<code>lang: "ja", </code>を追加します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="nuxt.config.js" data-lang="JavaScript"><code>head: {
+    title: &quot;Robotama Project&quot;,
+    // 1. htmlAttrs に、lang: &quot;ja&quot;, を追加する
+    htmlAttrs: {
+      lang: &quot;ja&quot;,
+    },
+    meta: [
+      { charset: &quot;utf-8&quot; },
+      {
+        name: &quot;viewport&quot;,
+        content:
+          &quot;width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;,
+      },
+      {
+        hid: &quot;description&quot;,
+        name: &quot;description&quot;,
+        content:
+          &quot;Robotama Projectとは、Robotamaを開発する Projectである！&quot;,
+      },
+    ],
+  },</code></pre></div>
+
+<p>基本的には、上記の対応で、lang="ja" の日本語設定をすることができるのですが、</p>
+
+<p>PWAモジュールを一緒に入れていると、そちらが<code>lang</code>の値を<code>en</code>に上書きしてしまいます。</p>
+
+<p>なので、PWAを入れている場合は、<a href="https://pwa.nuxtjs.org/meta#lang" target="_blank" rel="noreferrer noopener">PWAのほうのドキュメント</a>通りに設定するとうまく書き変わります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="nuxt.config.js" data-lang="JavaScript"><code>export default {
+  head: {
+    htmlAttrs: {
+      lang: &#39;ja&#39;,
+    },
+  },
+  // ~~~
+  pwa: {
+    manifest: {
+      lang: &#39;ja&#39;,
+    },
+  },
+}</code></pre></div>
+
+<h3 class="wp-block-heading">faviconを設定する</h3>
+
+<p>faviconを設定する場合は、favicon画像は<code>static</code>ディレクトリに配置します。</p>
+
+<p>次のように、<code>href: "/favicon.ico"</code>とした場合、<code>static/favicon.ico</code>のファイルが呼び出されるようになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="nuxt.config.js" data-lang="JavaScript"><code>head: {
+    title: &quot;Robotama Project&quot;,
+    script: [
+      {
+        src: &quot;https://accounts.google.com/gsi/client&quot;,
+        defer: true,
+        async: true,
+      },
+    ],
+    htmlAttrs: {
+      lang: &quot;ja&quot;,
+    },
+    meta: [
+      { charset: &quot;utf-8&quot; },
+      {
+        name: &quot;viewport&quot;,
+        content:
+          &quot;width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;,
+      },
+      {
+        hid: &quot;description&quot;,
+        name: &quot;description&quot;,
+        content:
+          &quot;Robotama Projectとは、Robotamaを開発する Projectである！&quot;,
+      },
+    ],
+    // 1. link で、faviconを設定する
+    link: [{ rel: &quot;icon&quot;, type: &quot;image/x-icon&quot;, href: &quot;/favicon.ico&quot; }],
+  },</code></pre></div>
+
+<h3 class="wp-block-heading">Cache-Controlの無効化設定を metaタグに追加する</h3>
+
+<p>metaタグに、次のような設定を追加すると、Page (HTML) のキャッシュを無効にすることができます。</p>
+
+<p>この設定はhead要素の中で使用します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;meta http-equiv=&quot;Pragma&quot; content=&quot;no-cache&quot;&gt;
+&lt;meta http-equiv=&quot;Cache-Control&quot; content=&quot;no-cache&quot;&gt;</code></pre></div>
+
+<p>Nuxtの場合は、metaタグに次のような設定を追加します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-file="nuxt.config.js" data-lang="JavaScript"><code>head: {
+    title: &quot;Robotama Project&quot;,
+    meta: [
+      { charset: &quot;utf-8&quot; },
+      {
+        name: &quot;viewport&quot;,
+        content:
+          &quot;width=device-width, initial-scale=1, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no&quot;,
+      },
+      // 1. Metaタグで、Page_Cache を無効化する設定_1
+      {
+        httpEquiv: &#39;Pragma&#39;,
+        content: &#39;no-cache&#39;,
+      },
+      // 2. Metaタグで、Page_Cache を無効化する設定_2
+      {
+        httpEquiv: &#39;Cache-Control&#39;,
+        content: &#39;no-cache&#39;,
+      },
+    ],
+  },</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://devsakaso.com/nuxt-config-js-setting/">nuxt.config.jsのいろいろなプロパティの設定について</a></li>
+
+<li><a href="https://qiita.com/kxn4t/items/a893277e1c8e40f1b756">Nuxt.jsでhtmlAttrsのlangやmetaタグが効かないとき</a></li>
+
+<li><a href="https://qiita.com/katu_/items/d3a49de850ac277a78de">【Nuxt.js】faviconを設定する（nuxt.config.jsでmetaタグ情報を設定）</a></li>
+
+<li><a href="https://qiita.com/shin4488/items/2166fd08d98f21cfdef3">【Nuxt.js】titleなどHTMLのheadの内容をページごとに設定してみる</a></li>
+</ol>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

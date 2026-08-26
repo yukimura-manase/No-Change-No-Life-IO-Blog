@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】switch文の使い方とswitch文とifの違い・使い分け | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】switch文の使い方とswitch文とifの違い・使い分け</h1>
+<p class="post-meta">公開: 2022-08-03｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptの switch-文と if-文の違いと使い分けについて解説していきます。</p>
+
+<h2>switch-文の使い方とif-文との違い</h2>
+
+<p>条件分岐には、「if-文」と「switch-文」の2種類があります。</p>
+
+<p>if文は、上から順番に条件を判定していき、条件が合致したら合致したif-文内の「指定の処理」を実行します。</p>
+
+<p>if-文では、どれかの条件に合致するとそれ以降の条件判定は行いません。</p>
+
+<p>また、if-文では複雑な条件パターンを記述することができるのが、if-文の特徴です。</p>
+
+<p>なので、<span class="keiko_red">複雑な条件判定をしたい場合は、if-文が向いています！</span></p>
+
+<p>それに対して、switch文は、Dataの値をCheckして、値のcase・patternに応じた特定の処理を実行するといった条件分岐ができます。</p>
+
+<p><span class="keiko_blue">1つのDataに対して、多くの比較値(case・pattern)で条件分岐する場合は、if文よりもswitch文の方が適しています！</span></p>
+
+<p>switch-文の基本的な使い方と特徴は、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>switch-文の基本的な使い方と特徴</span><pre><code>&#91; switch-文の基本構文 ]
+
+switch (式) {
+    case 値1:
+        // 式の評価結果が値1と一致する場合に実行する処理;
+        console.log('この後の break-文で処理が終わる！');
+        break;
+    case 値2:
+        // 式の評価結果が値2と一致する場合に実行する処理;
+        return 'return-文で処理が終わる！';
+    default:
+        // 式がどのcaseにも一致しない場合に実行する処理;
+        console.log('default-処理は最後の処理なので、break-文を書く必要はない！');
+}
+
+&#91; switch-文の使い方と特徴 ]
+
+1. switch-文は、1つ以上の case-文と任意で default-文を記述します。
+
+2. switch-文は、式の評価結果に基づいて、case-文で条件分岐を行います。
+
+3. 対象の値を上から順に、case-文と比較・照合していきます。
+
+4. break-文 か return-文 を記述しないと、処理がそれ以降も実行されてしまうので注意する必要があります。
+
+5. default-文は、どの case-文にも一致しない最後の処理なので、break-文を書く必要はありません。</code></pre></div>
+
+<p>それでは実際にSample-Codeを見ていきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>&lt; switch-文の基本的な使い方 &gt;
+
+let city = &#39;Maebasi&#39;;
+
+// 1. switch() の()内に、評価-targetとなる「値(value)」を渡す！
+switch(city) {
+    case &#39;Takasaki&#39;:
+        console.log(&#39;グンマー帝国の実質的な首都(裏ボス)です！&#39;);
+        break;
+    case &#39;Maebasi&#39;:  // 2. 「case: &#39;Maebase&#39;」が今回渡した値と一致する！
+        console.log(&#39;グンマー帝国の首都です！&#39;);
+        break;  // 3. break-文があるので、ここで処理が終わる！
+    case &#39;Kiryu&#39;: 
+        console.log(&#39;グンマー帝国とトチギー公国の最前線です！&#39;);
+        break;
+    case &#39;Oota&#39;: 
+        console.log(&#39;グンマー帝国とサイタマー共和国の最前線です！&#39;);
+        break;
+    default:
+        console.log(&#39;その他の都市です&#39;);
+}
+
+// &lt; 実行結果 &gt;
+// グンマー帝国の首都です！</code></pre></div>
+
+<p>上記のように<span class="keiko_blue">シンプルな「値」(value)が複数ある時に、その「値」(value)に応じて実行処理を変化させたい時</span>に、switch-文は、向いています。</p>
+
+<h2>switch-文とbreak-文・reutrn-文</h2>
+
+<p>switch-文の基本的な使い方と特徴として、 <span class="keiko_red">break-文 か return-文 を記述しないと、処理がそれ以降も実行されてしまう</span>ので注意する必要があると記述しました。</p>
+
+<p>この点は、switch-文を使用する際の一番、注意しなければいけない点なので、実際にCodeで確認していきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>&lt; switch-文 Ver. break-文や return-文を記述しなかった場合 &gt;
+
+
+let city2 = &#39;Kiryu&#39;;
+
+switch(city2) {
+    case &#39;Takasaki&#39;:
+        console.log(&#39;グンマー帝国の実質的な首都(裏ボス)です！&#39;);
+        // break文なし
+    case &#39;Maebasi&#39;:
+        console.log(&#39;グンマー帝国の首都です！&#39;);
+        // break文なし
+    case &#39;Kiryu&#39;: 
+        console.log(&#39;グンマー帝国とトチギー公国の最前線です！&#39;);
+        // break文なし
+    case &#39;Oota&#39;: 
+        console.log(&#39;グンマー帝国とサイタマー共和国の最前線です！&#39;);
+        // break文なし
+    default:
+        console.log(&#39;その他の都市です&#39;);
+}
+
+
+// &lt; 実行結果 &gt;
+// グンマー帝国とトチギー公国の最前線です！
+// グンマー帝国とサイタマー共和国の最前線です！
+// その他の都市です
+
+// =&gt; break-文やreturn-文で処理のStopがされずに、switch-文の最後まで処理が進んでしまった、、、</code></pre></div>
+
+<p>次に、ちゃんと break-文 か return-文を使用しているパターンを見てみましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; switch-文 Ver. ちゃんと break-文 か return-文 を使用する &gt;
+
+// 0. 判定したいcity-Array
+const cityArray = [&#39;Takasaki&#39;, &#39;Oota&#39;, &#39;Sinjyku&#39;, &#39;Kiryu&#39;, &#39;Maebasi&#39;];
+
+const cityChecker = (val)=&gt; {
+
+    console.log({val});
+    switch(val) {
+
+        // 1. case &#39;Takasaki&#39; と case &#39;Maebasi&#39;は、return-文
+        case &#39;Takasaki&#39;:
+            return &#39;グンマー帝国の実質的な首都(裏ボス)です！&#39;;
+        case &#39;Maebasi&#39;:
+            return &#39;グンマー帝国の首都です！&#39;;
+
+        // 2. case &#39;Kiryu&#39; と case &#39;Oota&#39;は、break-文
+        case &#39;Kiryu&#39;: 
+            console.log(&#39;グンマー帝国とトチギー公国の最前線です！&#39;);
+            break;
+        case &#39;Oota&#39;: 
+            console.log(&#39;グンマー帝国とサイタマー共和国の最前線です！&#39;);
+            break;
+        
+        // 3. default-文は、return-文
+        default:
+            return &#39;その他の都市です！&#39;;
+    }
+};
+
+cityArray.forEach((city, index) =&gt; {
+    console.log(`City判定${index+1}回目`);
+    const checkResult = cityChecker(city);
+    checkResult ? console.log(checkResult): false;
+    console.log(&#39;&#39;);
+});
+
+// &lt; 実行結果 &gt;
+// City判定1回目
+// {val: &#39;Takasaki&#39;}
+// グンマー帝国の実質的な首都(裏ボス)です！
+
+// City判定2回目
+// {val: &#39;Oota&#39;}
+// グンマー帝国とサイタマー共和国の最前線です！
+
+// City判定3回目
+// {val: &#39;Sinjyku&#39;}
+// その他の都市です！
+
+// City判定4回目
+// {val: &#39;Kiryu&#39;}
+// グンマー帝国とトチギー公国の最前線です！
+
+// City判定5回目
+// {val: &#39;Maebasi&#39;}
+// グンマー帝国の首都です！</code></pre></div>
+
+<h2>複数の値に対して同じ処理を実行するswitch-文</h2>
+
+<p>switch-文で、<span class="keiko_red">複数の値(case)に対して同じ処理を実行する場合は、次のように case-文を重ねて記述する</span>ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; switch-文 Ver.複数の値に対して同じ処理を実行する &gt;
+
+const selectValueList = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;, &#39;グンマー帝国&#39;, &#39;埼玉&#39;];
+
+const selectCheck = (selectVal) =&gt; {
+
+    switch (selectVal) {
+
+        // 1. 複数の値に対して同じ処理を実行したい場合、case-文を重ねて記述することができる！
+        case &#39;ロボ玉&#39;: 
+        case &#39;ロボ玉試作1号機&#39;: 
+        case &#39;ロボ玉試作2号機&#39;: 
+        case &#39;ロボ玉試作3号機&#39;: 
+            console.log(`あなたが選んだのは、${selectVal}!`);
+            break;
+        case &#39;グンマー帝国&#39;: 
+            console.log(&#39;グンマー帝国、万歳！！！&#39;);
+            break;
+        default:
+            console.log(&#39;翔んで埼玉！！！&#39;);
+    }
+}
+
+selectValueList.forEach(val =&gt; selectCheck(val));
+
+// &lt; 実行結果 &gt;
+// あなたが選んだのは、ロボ玉!
+// あなたが選んだのは、ロボ玉試作1号機!
+// あなたが選んだのは、ロボ玉試作2号機!
+// あなたが選んだのは、ロボ玉試作3号機!
+// グンマー帝国、万歳！！！
+// 翔んで埼玉！！！</code></pre></div>
+
+<h2>switch-文で値の判定関数を作成するSample-Code</h2>
+
+<p>より実践的な形だと、switch-文を関数化して、特定の値(value)に対して特定の値を返したり、特定の値(value)に対して特定の処理を実行したり・関数を呼び出したりと言う形式が多いです。</p>
+
+<p>次に掲載するSampleは、特定の値(value)に対して特定の値を返却するSwitch-FunctionのSample-Codeです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; switch-文で判定関数を作る &gt;
+
+const projectList = [
+    { value: &#39;ロボ玉&#39;, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39; },
+    { value: &#39;ロボ玉試作1号機&#39;, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39; },
+    { value: &#39;白桃&#39;, from: &#39;Tokyo&#39;, like: &#39;マグロ&#39; },
+    { value: &#39;ロボ玉試作2号機&#39;,  from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39; },
+    { value: &#39;ぽむ&#39;,  from: &#39;埼玉ー共和国&#39;, like: &#39;ビーフジャーキー&#39; },
+    { value: &#39;ももちゃん&#39;, from: &#39;Tokyo&#39;, like: &#39;マグロ&#39; },
+    { value: &#39;ロボ玉試作3号機&#39;, from: &#39;グンマー帝国&#39;, like: &#39;ひまたね&#39; },
+];
+
+// 1. ProjctのGroupを判定する Switch-Function
+const projectGroupJudge = (project) =&gt; {
+    const v = project.value;
+    switch (v){
+        case &#39;ロボ玉&#39;:
+        case &#39;ロボ玉試作1号機&#39;:
+        case &#39;ロボ玉試作2号機&#39;:
+        case &#39;ロボ玉試作3号機&#39;:
+            return &#39;ロボ玉開発計画&#39;;
+        case &#39;白桃&#39;:
+        case &#39;ももちゃん&#39;:
+            return &#39;ねこねこプロジェクト&#39;;
+        default:
+            return &#39;その他のプロジェクト&#39;;
+      }
+}
+
+// 2. project_groupを掲載した新しいListを作成
+const projectGroupList = projectList.map(project =&gt; {
+    const project_group = projectJudge(project);
+    return {value: project.value, project_group };
+});
+
+console.log({projectGroupList});
+// &lt; 出力結果 &gt;
+// projectGroupList: Array(7)
+    // 0: {value: &#39;ロボ玉&#39;, project_group: &#39;ロボ玉開発計画&#39;}
+    // 1: {value: &#39;ロボ玉試作1号機&#39;, project_group: &#39;ロボ玉開発計画&#39;}
+    // 2: {value: &#39;白桃&#39;, project_group: &#39;ねこねこプロジェクト&#39;}
+    // 3: {value: &#39;ロボ玉試作2号機&#39;, project_group: &#39;ロボ玉開発計画&#39;}
+    // 4: {value: &#39;ぽむ&#39;, project_group: &#39;その他のプロジェクト&#39;}
+    // 5: {value: &#39;ももちゃん&#39;, project_group: &#39;ねこねこプロジェクト&#39;}
+    // 6: {value: &#39;ロボ玉試作3号機&#39;, project_group: &#39;ロボ玉開発計画&#39;}
+    // length: 7</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://tcd-theme.com/2021/04/javascript-switch.html">【JavaScriptの入門】条件分岐 -switch文</a></li><li><a href="https://www.javadrive.jp/javascript/if/index4.html">switch文を使った条件分岐</a></li><li><a href="https://blog.senseshare.jp/if-switch.html">条件分岐はif文、switch文を使い分けろ！</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

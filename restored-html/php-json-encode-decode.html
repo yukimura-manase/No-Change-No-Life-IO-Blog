@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP・JSON】json_encodeの使い方・日本語対応とjson_decodeの使い方・連想配列かObjectかの選択 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP・JSON】json_encodeの使い方・日本語対応とjson_decodeの使い方・連想配列かObjectかの選択</h1>
+<p class="post-meta">公開: 2022-09-12｜最終更新: 2022-09-12</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPのjson_encode と json_decode の使い方や json_encode 時の日本語対応の方法、json_decode 時の連想配列かObjectかの選択について解説します。</p>
+
+<h2>そもそもJSONとは？</h2>
+
+<p><span class="keiko_blue">JSON(JavaScript Object Notation)とは、データフォーマットの1つで、データの記述方法などが違うプログラム言語同士でデータをやり取りするためのもの</span>です。</p>
+
+<p>JSONデータは、その名のとおり「JavaScript の Object の Notation(記法)」で記述されたデータです。</p>
+
+<p>つまり、JavaScriptのObjectの記述方法に則って作られています。</p>
+
+<h2>PHPのデータをJSONに変換する json_encode() の使い方</h2>
+
+<p><span class="keiko_red">PHPでデータをJSONに変換する場合は、json_encode() </span>を使います。</p>
+
+<p>PHP-Manualの説明は、次のとおりです。</p>
+
+<blockquote class="wp-block-quote"><p><strong>json_encode&nbsp;—&nbsp;値を JSON 形式にして返す</strong></p><p><strong>[ 説明 ]</strong></p><p><strong>json_encode</strong>(<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a>&nbsp;<code>$value</code>,&nbsp;int&nbsp;<code>$flags</code>&nbsp;= 0,&nbsp;int&nbsp;<code>$depth</code>&nbsp;= 512):&nbsp;string|false</p><p>与えられた&nbsp;<code>value</code>&nbsp;を JSON 形式にした文字列を返します。 </p><p>引数が配列やオブジェクトの場合は、JSON 形式に再帰的に変換されます。</p><p>変換される値がオブジェクトの場合、 デフォルトでは public としてアクセス可能なプロパティのみが含まれます。 </p><p>それ以外のやり方で、値を&nbsp;JSON&nbsp;形式に変換する方法は、&nbsp;<a href="https://www.php.net/manual/ja/class.jsonserializable.php">JsonSerializable</a>&nbsp;を実装することで制御できます。</p><p>エンコーディングは、<code>flags</code>&nbsp;の指定によって影響を受けます。 </p><p>さらに、浮動小数点のエンコーディングは、&nbsp;<a href="https://www.php.net/manual/ja/ini.core.php#ini.serialize-precision">serialize_precision</a>&nbsp;の値によっても影響を受けます。</p><p><strong>[ パラメータ ]</strong></p><p>1. <strong>value</strong> : エンコードする値。&nbsp;<a href="https://www.php.net/manual/ja/language.types.resource.php">リソース</a>&nbsp;型以外の任意の型を指定できます。</p><p>すべての文字列データは、UTF-8 エンコードされていなければいけません。</p><p>2. <strong>flags</strong> : JSON_UNESCAPED_UNICODEなどの定数のFlag</p><p>各定数の意味については&nbsp;<a href="https://www.php.net/manual/ja/json.constants.php">JSON 定数のページ</a>&nbsp;に説明があります。</p><p>3. <strong>depth</strong> : 最大の深さを設定します。正の数でなければいけません。</p><p><strong>[ 戻り値 ]</strong></p><p>成功した場合に、JSON エンコードされた文字列を返します。 失敗した場合に&nbsp;<strong><code>false</code></strong>&nbsp;を返します。</p><cite>引用元: <a href="https://www.php.net/manual/ja/function.json-encode">PHP-Manual: json_encode</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ json_encodeとは ]
+
+// 指定した値をJSON形式に変換するには、json_encode関数を使用します。
+
+$gunma_teikoku = [&#39;kiryu&#39;, &#39;maebashi&#39;, &#39;takasaki&#39;];
+
+// 配列をJSON形式に変換する
+$gunma_json = json_encode($gunma_teikoku);
+
+echo $gunma_json;
+echo &quot;\n&quot;;
+// [&quot;kiryu&quot;,&quot;maebashi&quot;,&quot;takasaki&quot;]</code></pre></div>
+
+<h3>連想配列をjson_encode()するとObjectの構造に変換される</h3>
+
+<p><span class="keiko_blue">PHPの連想配列は、JSONデータにする時に、Objectの構造に変換される</span>ので注意が必要です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 連想配列を作成
+$from_array = [
+    &#39;robotama&#39; =&gt; &#39;gunma&#39;,
+    &#39;robotama-1&#39;=&gt; &#39;saitama&#39;,
+    &#39;robotama-2&#39;=&gt; &#39;tokyo&#39;,
+    &#39;robotama-3&#39; =&gt; &#39;kanagawa&#39;,
+    &#39;neo-robotama&#39; =&gt; &#39;okinawa&#39;
+];
+
+// 連想配列をJSON形式に変換する
+$from_json = json_encode($from_array);
+
+// 連想配列は、JSONエンコードすると、Objectの構造になる！
+echo $from_json;
+echo &quot;\n&quot;;
+// {
+//   &quot;robotama&quot;:&quot;gunma&quot;,&quot;robotama-1&quot;:&quot;saitama&quot;,&quot;robotama-2&quot;:&quot;tokyo&quot;,
+//   &quot;robotama-3&quot;:&quot;kanagawa&quot;,&quot;neo-robotama&quot;:&quot;okinawa&quot;
+// }</code></pre></div>
+
+<h3>日本語をjson_encodeするには「JSON_UNESCAPED_UNICODE」Flagを設定する</h3>
+
+<p>日本語が含まれる配列をjson_encodeでエンコードすると、日本語が文字コードで表示されてしまいます。</p>
+
+<p>そのため、<span class="keiko_red">日本語をjson_encodeする時は、第2引数に「 JSON_UNESCAPED_UNICODE 」と言う定数Flagを</span>設定します。</p>
+
+<p>JSON_UNESCAPED_UNICODEを設定すると、マルチバイト文字をそのままの形式で扱ってくれるので、他のプログラムに対して、日本語のままデータの受け渡しができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 日本語をjson_encodeする ] 
+
+$robotama_price = [
+    &#39;ロボ玉試作1号機&#39; =&gt; &#39;1000円&#39;,
+    &#39;ロボ玉試作2号機&#39; =&gt; &#39;2000円&#39;,
+    &#39;ロボ玉試作3号機&#39; =&gt; &#39;3000円&#39;
+];
+
+
+// 日本語を含む配列をJSON形式に変換
+$price_json = json_encode($robotama_price);
+
+// すると、UniCodeエスケープされている、、、
+echo $price_json;
+echo &quot;\n&quot;;
+// {
+//    &quot;\u30ed\u30dc\u7389\u8a66\u4f5c1\u53f7\u6a5f&quot;:&quot;1000\u5186&quot;,
+//    &quot;\u30ed\u30dc\u7389\u8a66\u4f5c2\u53f7\u6a5f&quot;:&quot;2000\u5186&quot;,
+//    &quot;\u30ed\u30dc\u7389\u8a66\u4f5c3\u53f7\u6a5f&quot;:&quot;3000\u5186&quot;
+// }
+
+
+// 日本語をそのまま表示したい時は、、、
+// 定数Flag「JSON_UNESCAPED_UNICODE」を第2引数に設定する！
+$price_json_japan= json_encode($robotama_price, JSON_UNESCAPED_UNICODE);
+echo $price_json_japan;
+echo &quot;\n&quot;;
+// {&quot;ロボ玉試作1号機&quot;:&quot;1000円&quot;,&quot;ロボ玉試作2号機&quot;:&quot;2000円&quot;,&quot;ロボ玉試作3号機&quot;:&quot;3000円&quot;}</code></pre></div>
+
+<h3>Objectをjson_encodeする時の注意点</h3>
+
+<p>PHPのObjectを json_encode() でJSONデータにする時に注意したいのは、次の3点です。</p>
+
+<ol><li><span class="keiko_blue">publicのデータはJSONデータには変換されずスルー(無視)</span>される。</li><li>function(メソッド)はJSONデータには変換されずスルー(無視)される。</li><li><span class="keiko_red">元がObjectだからなのか、Objectが文字列化</span>される。</li></ol>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+
+    private $like = &#39;ひまわりの種&#39;;
+
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+// Instance(Object)
+$robotamaInstance = new Robotama;
+
+
+$robotama_json = json_encode($robotamaInstance, JSON_UNESCAPED_UNICODE);
+
+// publicのデータやfunctionのデータは、JSONデータには変換されずスルーされる！
+var_export($robotama_json);
+echo &quot;\n&quot;;
+// &#39;{&quot;name&quot;:&quot;ロボ玉&quot;,&quot;robotama_flag&quot;:true}&#39;</code></pre></div>
+
+<h2>JSONデータをPHPのデータに変換する json_decodeの使い方</h2>
+
+<p><span class="keiko_blue">JSONデータをPHPのデータに変換する時は、json_decode() </span>を使います。</p>
+
+<p>PHP-Manualの説明は、次のとおりです。</p>
+
+<p>json_decode() は、JSON形式にエンコードされた文字列を受け取って、PHPのデータに変換(decode)します。</p>
+
+<p>jsonデータを解析して、元のデータ構造に近い形に戻す。</p>
+
+<blockquote class="wp-block-quote"><p><strong>json_decode&nbsp;—&nbsp;JSON 文字列をデコードする</strong></p><p><strong>[ 説明 ]</strong></p><p><strong>json_decode</strong>(</p><p>&nbsp;&nbsp;&nbsp;&nbsp;string&nbsp;<code>$json</code>,</p><p>&nbsp;&nbsp;&nbsp;&nbsp;?bool&nbsp;<code>$associative</code>&nbsp;=&nbsp;<strong><code>null</code></strong>,</p><p>&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;<code>$depth</code>&nbsp;= 512,</p><p>&nbsp;&nbsp;&nbsp;&nbsp;int&nbsp;<code>$flags</code>&nbsp;= 0</p><p>):&nbsp;<a href="https://www.php.net/manual/ja/language.types.declarations.php#language.types.declarations.mixed">mixed</a></p><p>JSON エンコードされた文字列を受け取り、それを PHP の変数に変換します。</p><p><strong>[ パラメータ ]</strong></p><p>1. <strong>json</strong> : デコード対象となる&nbsp;<code>json</code>&nbsp;文字列。</p><p>この関数は UTF-8 でエンコードされた文字列でのみ動作します。</p><p>2. <strong>associative</strong> : <strong><code>true</code></strong>&nbsp;の場合、返されるオブジェクトは連想配列形式になります。&nbsp;</p><p><strong><code>false</code></strong>&nbsp;の場合、返されるオブジェクトは&nbsp;object&nbsp;になります。&nbsp;</p><p><strong><code>null</code></strong>&nbsp;の場合、返されるオブジェクトは&nbsp;<code>flags</code>&nbsp;に&nbsp;</p><p><strong><code>JSON_OBJECT_AS_ARRAY</code></strong>&nbsp;が設定されているかどうかによって、 </p><p>連想配列形式か&nbsp;object&nbsp;かが変化します。</p><p>3. <strong>depth</strong> : デコードするデータのネストの深さの最大値。 </p><p>この値は&nbsp;<code>0</code>&nbsp;より大きく、&nbsp;<code>2147483647</code>&nbsp;以下でなければいけません。</p><p>4. <strong>flags</strong> : <strong><code>JSON_OBJECT_AS_ARRAY</code></strong>などの定数のFlagです。</p><p><strong>[ 戻り値 ]</strong></p><p><code>json</code>&nbsp;でエンコードされたデータを、適切な PHP の型として返します。&nbsp;</p><p><code>true</code>、<code>false</code>&nbsp;および&nbsp;<code>null</code>&nbsp;はそれぞれ&nbsp;<strong><code>true</code></strong>、<strong><code>false</code></strong>&nbsp;そして&nbsp;<strong><code>null</code></strong>&nbsp;として返されます。&nbsp;</p><p><code>json</code>&nbsp;のデコードに失敗したり エンコードされたデータがネストの最大値を超えているなどの場合、<strong><code>null</code></strong>&nbsp;を返します。</p><cite>引用元 : <a href="https://www.php.net/manual/ja/function.json-decode.php">PHP-Manual: json_decode</a></cite></blockquote>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$gunma_teikoku = [&#39;kiryu&#39;, &#39;maebashi&#39;, &#39;takasaki&#39;];
+
+// JSON形式に変換
+$gunma_json = json_encode($gunma_teikoku);
+
+
+// 1. 通常の配列は「associativeフラグ」が「true」でも「false」でも構造は変わらない！
+$gunma_decode = json_decode($gunma_json, false);
+
+var_export($gunma_decode);
+echo &quot;\n&quot;;
+// array (
+//     0 =&gt; &#39;kiryu&#39;,
+//     1 =&gt; &#39;maebashi&#39;,
+//     2 =&gt; &#39;takasaki&#39;,
+// )
+
+// 2. 通常の配列は「associativeフラグ」が「true」でも「false」でも構造は変わらない！
+$gunma_decode_associative = json_decode($gunma_json, true);
+
+var_export($gunma_decode_associative);
+echo &quot;\n&quot;;
+// array (
+//     0 =&gt; &#39;kiryu&#39;,
+//     1 =&gt; &#39;maebashi&#39;,
+//     2 =&gt; &#39;takasaki&#39;,
+//   )</code></pre></div>
+
+<h3>連想配列やObjectの json_decode() は associativeフラグを活用する</h3>
+
+<p>json_decode()をする際に注意したいのは、連想配列やObjectに対したは associativeフラグを活用すべき点です。</p>
+
+<p> <span class="keiko_blue">associative(連想)フラグは、json_decode() の第2引数に設定する真偽値で trueなら「連想配列」, falseなら「Object」の形のままDecode</span>します。</p>
+
+<p>json_encode() する際に、連想配列はObjectの構造に変換されるので、</p>
+
+<p>逆に考えれば、<span class="keiko_red">JSONデータをPHPのデータにする時は「連想配列」にdecodeするか「Object」にdecodeするか選べる</span>と言うことなのでしょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. 「associative」フラグ が関係してくるのは、連想配列 や Object
+
+// associative(連想)フラグが「false」 =&gt; Objectの形のままDecode
+
+// associative(連想)フラグが「true」 =&gt; 連想配列の形でDecode
+
+// 2. 連想配列
+$robotama_price = [
+    &#39;ロボ玉試作1号機&#39; =&gt; &#39;1000円&#39;,
+    &#39;ロボ玉試作2号機&#39; =&gt; &#39;2000円&#39;,
+    &#39;ロボ玉試作3号機&#39; =&gt; &#39;3000円&#39;
+];
+
+
+// JSON形式に変換
+$price_json = json_encode($robotama_price);
+
+// 3. json_decode(連想配列) Ver. associative_flag: false
+$price_decode = json_decode($price_json, false);
+
+// associative(連想)フラグが「false」 =&gt; Objectの形のままDecode
+var_export($price_decode);
+echo &quot;\n&quot;;
+// (object) array(
+//     &#39;ロボ玉試作1号機&#39; =&gt; &#39;1000円&#39;,
+//     &#39;ロボ玉試作2号機&#39; =&gt; &#39;2000円&#39;,
+//     &#39;ロボ玉試作3号機&#39; =&gt; &#39;3000円&#39;,
+// )
+
+// 4. json_decode(連想配列) Ver. associative_flag: true
+$price_decode_associative = json_decode($price_json, true);
+
+// associative(連想)フラグが「true」 =&gt; 連想配列の形でDecode
+var_export($price_decode_associative);
+echo &quot;\n&quot;;
+// array (
+//     &#39;ロボ玉試作1号機&#39; =&gt; &#39;1000円&#39;,
+//     &#39;ロボ玉試作2号機&#39; =&gt; &#39;2000円&#39;,
+//     &#39;ロボ玉試作3号機&#39; =&gt; &#39;3000円&#39;,
+//   )
+
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+
+    private $like = &#39;ひまわりの種&#39;;
+
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+// 5. Instance(Object)
+$robotamaInstance = new Robotama;
+
+$robotama_json = json_encode($robotamaInstance, JSON_UNESCAPED_UNICODE);
+
+// 6. Objectの json_decode() Ver. associative_flag: false
+$robotama_decode = json_decode($robotama_json, false);
+
+// associative(連想)フラグが「false」 =&gt; Objectの形のままDecode
+var_export($robotama_decode);
+echo &quot;\n&quot;;
+// (object) array(
+//     &#39;name&#39; =&gt; &#39;ロボ玉&#39;,
+//     &#39;robotama_flag&#39; =&gt; true,
+//  )
+
+// 7. Objectの json_decode() Ver. associative_flag: true
+$robotama_decode_associative = json_decode($robotama_json, true);
+
+// associative(連想)フラグが「true」 =&gt; 連想配列の形でDecode
+var_export($robotama_decode_associative);
+echo &quot;\n&quot;;
+// array (
+//     &#39;name&#39; =&gt; &#39;ロボ玉&#39;,
+//     &#39;robotama_flag&#39; =&gt; true,
+//   )
+</code></pre></div>
+
+<h2>SampleCode全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ json_encode() と json_decode の使い方 ]
+
+// JSON =&gt; JavaScript の Object の Notation(記法)
+
+// データ形式の1つで、プログラム同士でデータをやり取りするためにある。
+
+// ClientSide と SeverSideのデータのやり取りのため。
+
+
+// [ json_encodeとは ]
+
+// 指定した値をJSON形式に変換するには、json_encode関数を使用します。
+
+
+$gunma_teikoku = [&#39;kiryu&#39;, &#39;maebashi&#39;, &#39;takasaki&#39;];
+
+// JSON形式に変換
+$gunma_json = json_encode($gunma_teikoku);
+
+echo $gunma_json;
+echo &quot;\n&quot;;
+// [&quot;kiryu&quot;,&quot;maebashi&quot;,&quot;takasaki&quot;]
+
+
+// 配列を作成
+$from_array = [
+    &#39;robotama&#39; =&gt; &#39;gunma&#39;,
+    &#39;robotama-1&#39;=&gt; &#39;saitama&#39;,
+    &#39;robotama-2&#39;=&gt; &#39;tokyo&#39;,
+    &#39;robotama-3&#39; =&gt; &#39;kanagawa&#39;,
+    &#39;neo-robotama&#39; =&gt; &#39;okinawa&#39;
+];
+
+// JSON形式に変換
+$from_json = json_encode($from_array);
+
+echo $from_json;
+echo &quot;\n&quot;;
+// {&quot;robotama&quot;:&quot;gunma&quot;,&quot;robotama-1&quot;:&quot;saitama&quot;,&quot;robotama-2&quot;:&quot;tokyo&quot;,&quot;robotama-3&quot;:&quot;kanagawa&quot;,&quot;neo-robotama&quot;:&quot;okinawa&quot;}
+
+
+
+// [ 日本語をjson_encodeする ] 
+
+    // 日本語が含まれる配列をjson_encodeでエンコードすると、日本語が文字コードで表示されてしまいます。
+
+    // そのため、日本語をjson_encodeするには、第二引数にJSON_UNESCAPED_UNICODEを指定します。
+
+    // JSON_UNESCAPED_UNICODEを指定すると、マルチバイト文字をそのままの形式で扱います。
+
+$robotama_price = [
+    &#39;ロボ玉試作1号機&#39; =&gt; &#39;1000円&#39;,
+    &#39;ロボ玉試作2号機&#39; =&gt; &#39;2000円&#39;,
+    &#39;ロボ玉試作3号機&#39; =&gt; &#39;3000円&#39;
+];
+
+
+// JSON形式に変換
+$price_json = json_encode($robotama_price);
+
+echo $price_json;
+echo &quot;\n&quot;;
+// {
+//    &quot;\u30ed\u30dc\u7389\u8a66\u4f5c1\u53f7\u6a5f&quot;:&quot;1000\u5186&quot;,
+//    &quot;\u30ed\u30dc\u7389\u8a66\u4f5c2\u53f7\u6a5f&quot;:&quot;2000\u5186&quot;,
+//    &quot;\u30ed\u30dc\u7389\u8a66\u4f5c3\u53f7\u6a5f&quot;:&quot;3000\u5186&quot;
+// }
+
+
+// 日本語がUniCodeエスケープしないように設定する
+$price_json_japan= json_encode($robotama_price, JSON_UNESCAPED_UNICODE);
+echo $price_json_japan;
+echo &quot;\n&quot;;
+// {&quot;ロボ玉試作1号機&quot;:&quot;1000円&quot;,&quot;ロボ玉試作2号機&quot;:&quot;2000円&quot;,&quot;ロボ玉試作3号機&quot;:&quot;3000円&quot;}
+
+
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+
+    private $like = &#39;ひまわりの種&#39;;
+
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+// [ Instance(Object) ]
+$robotamaInstance = new Robotama;
+
+
+$robotama_json = json_encode($robotamaInstance, JSON_UNESCAPED_UNICODE);
+
+var_export($robotama_json);
+echo &quot;\n&quot;;
+// &#39;{&quot;name&quot;:&quot;ロボ玉&quot;,&quot;robotama_flag&quot;:true}&#39;
+
+
+
+
+// [ json_decodeとは ]
+
+// JSON形式にエンコードされた文字列を受け取って、デコードするにはjson_decode関数を使用します。
+
+// デコードとは、簡単に説明するとエンコードされたデータを元に戻すことを言います。
+
+
+// jsonデータを解析して、元のデータ構造に近い形に戻す。
+
+// 「associative」フラグ
+
+// true の場合、返されるオブジェクトは連想配列形式になります。 false の場合、返されるオブジェクトは object になります。 
+// null の場合、返されるオブジェクトは flags に JSON_OBJECT_AS_ARRAY が設定されているかどうかによって、 連想配列形式か object かが変化します。
+
+
+// 1. 通常の配列は、true でも false でも Arrayの構造は変わらない！
+
+$gunma_decode = json_decode($gunma_json, false);
+
+var_export($gunma_decode);
+echo &quot;\n&quot;;
+// array (
+//     0 =&gt; &#39;kiryu&#39;,
+//     1 =&gt; &#39;maebashi&#39;,
+//     2 =&gt; &#39;takasaki&#39;,
+// )
+
+
+$gunma_decode_associative = json_decode($gunma_json, true);
+
+var_export($gunma_decode_associative);
+echo &quot;\n&quot;;
+// array (
+//     0 =&gt; &#39;kiryu&#39;,
+//     1 =&gt; &#39;maebashi&#39;,
+//     2 =&gt; &#39;takasaki&#39;,
+//   )
+
+
+// 2. 「associative」フラグ が関係してくるのは、連想配列 や Object
+
+// associative(連想)フラグが「false」 =&gt; Objectの形のままDecode
+
+//  associative(連想)フラグが「true」 =&gt; 連想配列の形でDecode
+
+$from_decode = json_decode($from_json, false);
+
+var_export($from_decode);
+echo &quot;\n&quot;;
+// (object) array(
+//     &#39;robotama&#39; =&gt; &#39;gunma&#39;,
+//     &#39;robotama-1&#39; =&gt; &#39;saitama&#39;,
+//     &#39;robotama-2&#39; =&gt; &#39;tokyo&#39;,
+//     &#39;robotama-3&#39; =&gt; &#39;kanagawa&#39;,
+//     &#39;neo-robotama&#39; =&gt; &#39;okinawa&#39;,
+// )
+
+$from_decode_associative = json_decode($from_json, true);
+
+
+var_export($from_decode_associative);
+echo &quot;\n&quot;;
+// array (
+//     &#39;robotama&#39; =&gt; &#39;gunma&#39;,
+//     &#39;robotama-1&#39; =&gt; &#39;saitama&#39;,
+//     &#39;robotama-2&#39; =&gt; &#39;tokyo&#39;,
+//     &#39;robotama-3&#39; =&gt; &#39;kanagawa&#39;,
+//     &#39;neo-robotama&#39; =&gt; &#39;okinawa&#39;,
+//   )
+
+
+$price_decode = json_decode($price_json, false);
+
+var_export($price_decode);
+echo &quot;\n&quot;;
+
+// (object) array(
+//     &#39;ロボ玉試作1号機&#39; =&gt; &#39;1000円&#39;,
+//     &#39;ロボ玉試作2号機&#39; =&gt; &#39;2000円&#39;,
+//     &#39;ロボ玉試作3号機&#39; =&gt; &#39;3000円&#39;,
+// )
+
+
+$price_decode_associative = json_decode($price_json, true);
+
+var_export($price_decode_associative);
+echo &quot;\n&quot;;
+// array (
+//     &#39;ロボ玉試作1号機&#39; =&gt; &#39;1000円&#39;,
+//     &#39;ロボ玉試作2号機&#39; =&gt; &#39;2000円&#39;,
+//     &#39;ロボ玉試作3号機&#39; =&gt; &#39;3000円&#39;,
+//   )
+
+
+
+$robotama_decode = json_decode($robotama_json, false);
+
+var_export($robotama_decode);
+echo &quot;\n&quot;;
+// (object) array(
+//     &#39;name&#39; =&gt; &#39;ロボ玉&#39;,
+//     &#39;robotama_flag&#39; =&gt; true,
+//  )
+
+
+$robotama_decode_associative = json_decode($robotama_json, true);
+
+var_export($robotama_decode_associative);
+echo &quot;\n&quot;;
+// array (
+//     &#39;name&#39; =&gt; &#39;ロボ玉&#39;,
+//     &#39;robotama_flag&#39; =&gt; true,
+//   )</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.json-encode">PHP-Manual: json_encode</a></li><li><a href="https://www.php.net/manual/ja/function.json-decode.php">PHP-Manual: json_decode</a></li><li><a href="https://www.sejuku.net/blog/27932">【PHP入門】JSONのデータを処理する方法（json_encode/json_decode）</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

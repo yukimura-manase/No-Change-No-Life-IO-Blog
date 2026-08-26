@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【TypeScript入門】Mapped Typesとは何か？ 使い方を解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【TypeScript入門】Mapped Typesとは何か？ 使い方を解説</h1>
+<p class="post-meta">公開: 2022-06-21｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptにおけるMapped Typesの使い方について解説して行きます。</p>
+
+<p>以前に説明したIndex-Signature(インデックス・シグネチャー)も説明の中で出てきますので、そちらの理解がまだな方はあわせて以下の記事も参照してみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./indexsignature.html
+</div><figcaption>Index-Signature(インデックス・シグネチャー)の使い方</figcaption></figure>
+
+<h2>Mapped Typesとは何か？</h2>
+
+<p>こちらの説明が分かりやすかったので引用します。</p>
+
+<blockquote class="wp-block-quote"><p>Mapped Types（マップ型）とはある型をもとに新たな型を定義する際に利用される型のことをいいます。</p><p>すでに定義されているUnion型やオブジェクトのキーを再利用（マップ）して新しい型を定義するため、Mapped Typesという名前がつけられています。</p><p>Mapped Typesを利用することにより、オブジェクトに設定できるプロパティを指定できます。</p><p></p><cite>引用元： <a href="https://nishinatoshiharu.com/mapped-types-overview/">Mapped Types（マップ型）の概要と利用方法まとめ</a></cite></blockquote>
+
+<p><span class="keiko_red">Mapped-Typesでは、すでに定義されているUnion型やオブジェクトのキーを使って、新しい型のkey名を定義することができます。</span></p>
+
+<p><span class="keiko_blue">これは、いわゆる「型」の再利用であり、関連付け(Map)だと言えます。</span></p>
+
+<p>基本構文は、こういった形になります。</p>
+
+<p><span class="keiko_blue">type 型変数名 = {  [  key-変数  in  keyに関連付ける値  ] :  valueの型  }</span></p>
+
+<p>それでは、実際にCodeを観て行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// &lt; Mapped-Types-基本構文 &gt;
+// type 型変数名 = {  [  key-変数  in  keyに関連付ける値  ] :  valueの型  }
+
+// 1. Mapped-Types
+type MappedTypes = {
+    [key in &quot;firstName&quot; | &quot;lastName&quot;]: string;
+};
+
+// &lt; 出力結果 &gt;
+// type MappedTypes = {
+//     firstName: string;
+//     lastName: string;
+// }
+
+// &quot;firstName&quot; と &quot;lastName&quot; をkey名に持ち、valueの型はstringの「型」ができあがりました。
+
+
+// 2. interfaceでは、errorが発生する。
+interface ErrorMappedTypes {
+    [key in &quot;firstName&quot; | &quot;lastName&quot;]: string;
+};
+
+// A computed property name in an interface must refer to an expression whose type is a literal type or a &#39;unique symbol&#39; type.
+// インターフェイスで計算されたプロパティ名は、タイプがリテラルタイプまたは「一意のシンボル」タイプである式を参照する必要があります。
+
+</code></pre></div>
+
+<p>このように、<span class="keiko_red">key名を指定して、新しい型を作成できるのが、Mapped-Typesの特徴です。</span></p>
+
+<p><span class="keiko_blue">もちろん、key名を指定すると言うことは、Mapped-Typesを使用するTargetはObjectだと言うことがわかります。</span></p>
+
+<p>ちなみに、Mapped-Typesは、interfaceでは使えずtype-aliasでのみ使えるようです。</p>
+
+<p>interfaceでは、a literal type or a 'unique symbol' typeしか使えないとErrorで注意されます。</p>
+
+<h2>Index-SignatureとMapped-Typesの比較</h2>
+
+<p>Index-Signature(インデックス・シグネチャー)とMapped-Typesの違いを考えて行きましょう。</p>
+
+<p>Index-Signature(インデックス・シグネチャー)では、<span class="keiko_red">「key-変数」の型はstring、number、symbolのいずれかの型を指定することができます。</span></p>
+
+<p>それに対して、<span class="keiko_blue">Mapped-Typesでは、通常のIndex-Signatureで使用することのできないLiteral-Union-Typesなどが使えます。</span></p>
+
+<p>すなわち、より「具体的なkey-名」(Literal-Type)を設定したいときにMapped-Typesは役立つと言うことです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 1. Index-Signatureでは、key名の型を指定して、変数化できる記法
+type IndexSignature = {
+    [key : string] : string;
+}
+// 出力結果
+// type IndexSignature = {
+//     [key: string]: string;
+// }
+
+// Index-Signatureでは、key名を自由に設定できる！
+const Object1: IndexSignature = {
+    firstName: &#39;東京のもも&#39;,
+    lastName: &#39;Momoちゃん&#39;,
+    like: &#39;maguro&#39;
+}
+
+
+// 2. Mapped-Typesでは、key名にLiteral-Union型などを指定して、key名に制約を課すことができる。
+type MappedTypes = {
+    [key in &quot;firstName&quot; | &quot;lastName&quot;]: string;
+};
+// 出力結果
+// type MappedTypes = {
+//     firstName: string;
+//     lastName: string;
+// }
+
+const Object2: MappedTypes = {
+    firstName: &#39;グンマー帝国のロボ&#39;,
+    lastName: &#39;ロボ玉&#39;,
+    like: &#39;ひまたね&#39; // error
+}</code></pre></div>
+
+<h2>まとめ</h2>
+
+<ol><li>Index-Signatureでkey名に指定できる「型」は、string、number、symbolのみ。</li><li>Mapped-Typesでは、key名にLiteral-Union型やObject-Keyを再利用（Map）して、「型」をkey名に定義できる。</li><li>Mapped-Typesでは、key名に特定のLiteral-TypeをMapping(関連付け)することができる。</li><li>Mapped-Typesでは、type-ailiasでのみ使用可能。interfaceでは使用できない。</li></ol>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>参考・引用</h2>
+
+<p>1. <a href="https://nishinatoshiharu.com/mapped-types-overview/">Mapped Types（マップ型）の概要と利用方法まとめ</a></p>
+
+<p>2. <a href="https://typescriptbook.jp/reference/type-reuse/mapped-types">Mapped type</a></p>
+
+<p>3. <a href="https://qiita.com/yuma84/items/72f72a2fff987d3de28a">オブジェクトのkeyをtypeで指定する（Mapped types）</a></p>
+
+<p>4. <a href="https://qiita.com/uhyo/items/f5e4483b8e3005f3f5fc">TypeScriptでMapped Typesを使ってきれいなインターフェースを作る話</a></p>
+
+<h2>最近の投稿</h2>
+
+
+<p></p>
+
+</article>
+</main>
+</body>
+</html>

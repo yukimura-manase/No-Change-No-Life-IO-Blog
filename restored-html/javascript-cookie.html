@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptでCookieの取得・追加・更新・削除・有効期限の設定 | cookieの操作 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptでCookieの取得・追加・更新・削除・有効期限の設定 | cookieの操作</h1>
+<p class="post-meta">公開: 2022-09-01｜最終更新: 2022-12-08</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでCookieの取得・追加・更新・削除・有効期限の設定などのcookie操作について解説します。</p>
+
+<h2>Cookieの追加・更新(Set)</h2>
+
+<h3>基本的なCookieの追加・更新をする</h3>
+
+<p>Cookie を書き込む場合は、 document.cookie に対して値を代入します。</p>
+
+<p><span class="keiko_red">基本構文: document.cookie = 'CookieKey=CookieValue';</span></p>
+
+<p>Cookieに追加したい値は「 key=value 」の形でSetします。</p>
+
+<p>複数のCookieを保存できますが、1度に追加できるのは1つだけです。</p>
+
+<p><span class="keiko_blue">Cookieの値を更新したい場合は、同じkeyにもう一度、値をSetすればOKです。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ 基本的なCookieの追加・更新をする ]
+
+// 1. Cookie を書き込む場合は、 document.cookie に対して値を代入します。
+// Cookieに追加したい値は「 key=value 」の形でSetします。
+// 複数のCookieを保存できますが、1度に追加できるのは1つだけです。
+
+document.cookie = &#39;robotama=ロボ玉&#39;;
+document.cookie = &#39;from=Tokyo&#39;;
+
+// 2. 同じkeyにもう一度、値をSetすれば、CookieをUpdateできる。
+document.cookie = &#39;from=埼玉&#39;;</code></pre></div>
+
+<h3>エンコーディングしてCookieを追加する</h3>
+
+<p><span class="keiko_red">Cookie-Valueをエンコーディングするためには、encodeURIComponent() を使用</span>します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>
+// [ エンコーディングしてCookieを格納する ]
+
+const saitama = encodeURIComponent(&#39;さいたまー共和国&#39;);
+console.log({saitama});
+    // {saitama: &#39;%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E3%83%BC%E5%85%B1%E5%92%8C%E5%9B%BD&#39;}
+
+document.cookie = `saitama=${saitama}`;
+
+document.cookie = `gunma=${encodeURIComponent(&#39;神聖グンマー帝国&#39;)}`;</code></pre></div>
+
+<h2>Cookieの取得(Get)</h2>
+
+<h3>すべてのCookieを取り出す</h3>
+
+<p>document.cookie の中に、Cookieの情報が格納されています。</p>
+
+<p><span class="keiko_blue">構文: const cookieData = document.cookie;</span></p>
+
+<p>なので、上記のように記述すると登録されているCookieのデータを変数に格納することができます。</p>
+
+<p>Cookieは「 key=value 」の形で保存されます。</p>
+
+<p><span class="keiko_red">複数ある場合は「 'key1=value1; key2=value2' 」のような形で「; 」区切りで保存</span>されています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ すべてのCookieを取り出す ]
+
+// 1. document.cookie の中に、Cookieの情報が格納されています。
+const cookieData = document.cookie;
+
+// 2. Cookieは、「 key=value 」の形で保存されます。
+// 複数ある場合は「 &#39;key1=value1; key2=value2&#39; 」のような形で「; 」区切りで保存されています。
+
+console.log({cookieData});
+// {cookieData: &#39;robotama=ロボ玉; gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3…BD; from=埼玉; hakutou=白桃; hakutou2=白桃2; momo=ももちゃん&#39;}</code></pre></div>
+
+<h3>特定のcookieだけ取り出したい場合</h3>
+
+<p>先述のとおり、Cookieが複数Setされている場合は<span class="keiko_blue">「 'key1=value1; key2=value2' 」のような形で「; 」区切りで1つの文字列として保存</span>されています。</p>
+
+<p>なので、特定のcookieを取り出すには、この文字列を分解して、希望のkeyを指定して取り出すしかありません。</p>
+
+<p>つまり、<span class="keiko_red">文字列を分解してから、Cookie-Keyを指定して、Cookie-Valueを取り出すような実装</span>になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ 特定のcookieだけ取り出したい場合 ]
+
+const cookieData = document.cookie;
+
+// 1. 複数ある場合は「 &#39;key1=value1; key2=value2&#39; 」のような形で「; 」区切りで保存されています。
+console.log({cookieData});
+// {cookieData: &#39;robotama=ロボ玉; gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3…BD; from=埼玉; hakutou=白桃; hakutou2=白桃2; momo=ももちゃん&#39;}
+
+
+// 2. 綺麗に分割するために「&#39;; &#39;」(セミコロン&半角スペース)で区切る！
+const cookieDataList = cookieData.split(&#39;; &#39;);
+console.log({cookieDataList});
+    // cookieDataList: Array(6)
+    // 0: &quot;robotama=ロボ玉&quot;
+    // 1: &quot;gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3%83%B3%E3%83%9E%E3%83%BC%E5%B8%9D%E5%9B%BD&quot;
+    // 2: &quot;hakutou=白桃&quot;
+    // 3: &quot;hakutou2=白桃2&quot;
+    // 4: &quot;momo=ももちゃん&quot;
+    // 5: &quot;from=埼玉&quot;
+    //     length: 6
+
+for (const cookie of cookieDataList) {
+    const cookieSplit = cookie.split(&#39;=&#39;);
+    console.log({cookieSplit});
+
+    // 3. key名を指定して、Cookie-Valueを取り出します。
+    if (cookieSplit[0] === &#39;robotama&#39;) {
+        console.log(cookieSplit[1]);
+            // ロボ玉
+    }
+}</code></pre></div>
+
+<h3>正規表現を使って、Pattern-Match で、Cookie-Valueを取り出すパターン</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ 特定のcookieだけ取り出したい場合 ]
+
+const cookieData = document.cookie;
+
+// 1. 複数ある場合は「 &#39;key1=value1; key2=value2&#39; 」のような形で「; 」区切りで保存されています。
+console.log({cookieData});
+// {cookieData: &#39;robotama=ロボ玉; gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3…BD; from=埼玉; hakutou=白桃; hakutou2=白桃2; momo=ももちゃん&#39;}
+
+
+// 2. 綺麗に分割するために「&#39;; &#39;」(セミコロン&半角スペース)で区切る！
+const cookieDataList = cookieData.split(&#39;; &#39;);
+console.log({cookieDataList});
+    // cookieDataList: Array(6)
+    // 0: &quot;robotama=ロボ玉&quot;
+    // 1: &quot;gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3%83%B3%E3%83%9E%E3%83%BC%E5%B8%9D%E5%9B%BD&quot;
+    // 2: &quot;hakutou=白桃&quot;
+    // 3: &quot;hakutou2=白桃2&quot;
+    // 4: &quot;momo=ももちゃん&quot;
+    // 5: &quot;from=埼玉&quot;
+    //     length: 6
+
+for (const cookie of cookieDataList) {
+    const cookieSplit = cookie.split(&#39;=&#39;);
+    console.log({cookieSplit});
+
+    // 3. 正規表現を使って、Pattern-Match で、Cookie-Valueを取り出すパターン
+    const pattern = /^fr/;
+    if (cookieSplit[0].match(pattern)) {
+        console.log(cookieSplit[1]);
+            // 神聖グンマー帝国
+    }
+
+}</code></pre></div>
+
+<h3>encodeURIComponent() でエンコーディングしたものを取り出すパターン</h3>
+
+<p><span class="keiko_blue">encodeURIComponent() でエンコーディングしたものを取り出す場合は、decodeURIComponent()でデコード</span>します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// [ 特定のcookieだけ取り出したい場合 ]
+
+const cookieData = document.cookie;
+
+// 1. 複数ある場合は「 &#39;key1=value1; key2=value2&#39; 」のような形で「; 」区切りで保存されています。
+console.log({cookieData});
+// {cookieData: &#39;robotama=ロボ玉; gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3…BD; from=埼玉; hakutou=白桃; hakutou2=白桃2; momo=ももちゃん&#39;}
+
+
+// 2. 綺麗に分割するために「&#39;; &#39;」(セミコロン&半角スペース)で区切る！
+const cookieDataList = cookieData.split(&#39;; &#39;);
+console.log({cookieDataList});
+    // cookieDataList: Array(6)
+    // 0: &quot;robotama=ロボ玉&quot;
+    // 1: &quot;gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3%83%B3%E3%83%9E%E3%83%BC%E5%B8%9D%E5%9B%BD&quot;
+    // 2: &quot;hakutou=白桃&quot;
+    // 3: &quot;hakutou2=白桃2&quot;
+    // 4: &quot;momo=ももちゃん&quot;
+    // 5: &quot;from=埼玉&quot;
+    //     length: 6
+
+for (const cookie of cookieDataList) {
+    const cookieSplit = cookie.split(&#39;=&#39;);
+    console.log({cookieSplit});
+
+    // 3. encodeURIComponent() でエンコーディングしたものを取り出すパターン
+    if (cookieSplit[0] === &#39;gunma&#39;) {
+        
+        // 4. decodeURIComponent() でデコードする
+        console.log(decodeURIComponent(cookieSplit[1]));
+            // 埼玉
+    }
+}</code></pre></div>
+
+<h2>Cookieの賞味期限(有効期間)の設定は、2種類ある</h2>
+
+<h3>max-age: 指定した秒数だけ有効期限になる</h3>
+
+<p><span class="keiko_red">max-ageで指定した秒数だけ有効期限</span>になります。</p>
+
+<p><span class="keiko_blue">max-ageとexpires両方あったらmax-ageが優先されるので、注意</span>が必要です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. max-age で指定した秒数まで有効期限を設定する
+const max_age = 60 * 5; // 5分後
+
+document.cookie = &#39;hakutou=白桃&#39; + `;max-age=${max_age}`;
+
+document.cookie = &#39;hakutou2=白桃2; max-age=300;&#39;; // 5分後
+</code></pre></div>
+
+<h3>expires: 指定した日付までが有効期限になる</h3>
+
+<p>expiresで指定した日付までが有効期限になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>
+// 5. expires で指定した日付までの有効期限を設定する
+const now = new Date();
+console.log({now});
+now.setMinutes(now.getMinutes() + 5); // 5分後
+console.log({now});
+
+const expires = now.toUTCString();
+console.log({expires});
+
+document.cookie = `momo=ももちゃん; expires=${expires}`;</code></pre></div>
+
+<h2>Cookieを削除する3つの方法</h2>
+
+<h3>document.cookie = "削除対象のkey名=; max-age=0";</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. document.cookie = &quot;削除対象のkey名=; max-age=0&quot;; で削除できる。
+document.cookie = &#39;saitama=; max-age=0&#39;;</code></pre></div>
+
+<h3>document.cookie = "削除対象のkey名=; expires=過去の日付";</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. document.cookie = &quot;削除対象のkey名=; expires=過去の日付&quot;; で削除できる。
+const passNow = new Date();
+passNow.setYear(now.getYear() - 1);
+
+document.cookie = `&#39;saitama=; expires=${passNow.toGMTString()}`;</code></pre></div>
+
+<h3>DevToolでCookieを削除する</h3>
+
+<p>DevTood上でCookieを管理することができます。</p>
+
+<p>画面は、GoogleChromeのDevToolのアプリケーション画面です。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/08/aef52559dac37b1b979a488058e0ac4e-1024x500.jpg" alt="" class="wp-image-920"/><figcaption class="wp-element-caption">【 Google Chrome DevTool画面 】</figcaption></figure>
+
+<p><span class="keiko_red">DevTool上でCookieKeyとCookieValueの編集やCookieの削除もできます。</span></p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/08/57125b0f0b3117bd744213b24e1406f1-1024x548.jpg" alt="" class="wp-image-919"/><figcaption class="wp-element-caption">【 Cookieの編集や削除もできる 】</figcaption></figure>
+
+<h2>Sample-Code-全文(HTML)とHTML実行イメージ</h2>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/08/Cookie-Console-1024x586.jpg" alt="" class="wp-image-918"/><figcaption class="wp-element-caption">【 HTML実行イメージ 】</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Cokkie-操作-Test🔥&lt;/title&gt;
+    &lt;script&gt;
+        console.log(&#39;Cookieの存在Checkをします🔥&#39;);
+
+        // 1. document.cookie の中に、Cookieの情報が格納されています。
+        const cookieData = document.cookie;
+
+        // 2. Cookieは、「 key=value 」の形で保存されます。
+        // 複数ある場合は「 &#39;key1=value1; key2=value2&#39; 」のような形で「; 」区切りで保存されています。
+
+        // 3. 最初は空だが、2回目以降のアクセスでは、CookieがSetされている。
+        console.log({cookieData});
+            // {cookieData: &#39;robotama=ロボ玉; from=神聖グンマー帝国; gunma=%E7%A5%9E%E8%81…9D%E5%9B%BD; hakutou=白桃; hakutou2=白桃2; momo=ももちゃん&#39;}
+
+        // 4. 特定のcookieだけ取り出したい
+        // 特定のcookieを取り出すには前述したやつを分解して、希望のkeyで探して取り出すしかない。
+
+        // 綺麗に分割するために「&#39;; &#39;」(セミコロン&半角スペース)で区切る！
+        const cookieDataList = cookieData.split(&#39;; &#39;);
+        console.log({cookieDataList});
+            // cookieDataList: Array(6)
+            //     0: &quot;robotama=ロボ玉&quot;
+            //     1: &quot;from=神聖グンマー帝国&quot;
+            //     2: &quot;gunma=%E7%A5%9E%E8%81%96%E3%82%B0%E3%83%B3%E3%83%9E%E3%83%BC%E5%B8%9D%E5%9B%BD&quot;
+            //     3: &quot;hakutou=白桃&quot;
+            //     4: &quot;hakutou2=白桃2&quot;
+            //     5: &quot;momo=ももちゃん&quot;
+            //     length: 6
+
+        for (const cookie of cookieDataList) {
+            const cookieSplit = cookie.split(&#39;=&#39;);
+            console.log({cookieSplit});
+
+            // 4-1. key名を指定して、Cookie-Valueを取り出すパターン
+            if (cookieSplit[0] === &#39;robotama&#39;) {
+                console.log(cookieSplit[1]);
+            }
+
+            // 4-2. 正規表現を使って、Pattern-Match で、Cookie-Valueを取り出すパターン
+            const pattern = /^fr/;
+            if (cookieSplit[0].match(pattern)) {
+                console.log(cookieSplit[1]);
+            }
+
+            // 4-3. encodeURIComponent() でエンコーディングしたものを取り出すパターン
+            if (cookieSplit[0] === &#39;gunma&#39;) {
+                
+                // decodeURIComponent() でデコードする
+                console.log(decodeURIComponent(cookieSplit[1]));
+            }
+        }
+
+    &lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Cookieを食べたいロボ玉🔥&lt;/h1&gt;
+
+    &lt;h2&gt;CookieのSetとGetの基本&lt;/h2&gt;
+
+    &lt;h3&gt;1. CookieをSetする🔥&lt;/h3&gt;
+    &lt;p&gt;Cookie を書き込む場合は、 document.cookie に対して値を代入します。&lt;/p&gt;
+    &lt;p&gt;基本構文: document.cookie = &#39;CookieKey=CookieValue&#39;&lt;/p&gt;
+    &lt;p&gt;Cookieに書き込む値は「 key=value 」の形で書き込みます。&lt;/p&gt;
+    &lt;p&gt;複数のCookieを保存できますが、1度に書きこみるのは1つだけです。&lt;/p&gt;
+    
+
+
+    &lt;h3&gt;2. CookieをGetする🔥&lt;/h3&gt;
+    &lt;p&gt;document.cookie の中に、Cookieの情報が格納されています。&lt;/p&gt;
+    &lt;p&gt;Cookieは「 key=value 」の形で保存されます。&lt;/p&gt;
+    &lt;p&gt;複数ある場合は「 &#39;key1=value1; key2=value2&#39; 」のような形で「; 」区切りで保存されています。&lt;/p&gt;
+
+
+    &lt;h3&gt;3. Cookieの賞味期限(有効期間)の設定は、2種類ある🔥&lt;/h3&gt;
+    &lt;p&gt;max-age: 指定した秒数だけ有効期限になる&lt;/p&gt;
+    &lt;p&gt;expires: 指定した日付までが有効期限になる&lt;/p&gt;
+    &lt;p&gt;max-ageとexpires両方あったらmax-ageが優先される！&lt;/p&gt;
+
+
+    &lt;h3&gt;4. Cookieを削除する3つの方法🔥&lt;/h3&gt;
+    &lt;p&gt;document.cookie = &quot;削除対象のkey名=; max-age=0&quot;;&lt;/p&gt;
+    &lt;p&gt;document.cookie = &quot;削除対象のkey名=; expires=過去の日付&quot;;&lt;/p&gt;
+
+    &lt;p&gt;Google-ChromeなどDev-Tool上でも削除できます&lt;/p&gt;
+
+
+    &lt;h3&gt;参考・引用&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://qiita.com/dokkoisho/items/b415f1c9852c8fd12ec8&quot;&gt;javascriptでcookie操作&lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;script&gt;
+        // 1. ookie を書き込む場合は、 document.cookie に対して値を代入します。
+        // Cookieに書き込む値は「 key=value 」の形で書き込みます。
+        // 複数のCookieを保存できますが、1度に書きこみるのは1つだけです。
+
+        document.cookie = &#39;robotama=ロボ玉&#39;;
+        document.cookie = &#39;from=Tokyo&#39;;
+
+        // 2. 同じkeyにもう一度、値をSetすれば、CookieをUpdateできる。
+        document.cookie = &#39;from=埼玉&#39;;
+
+
+        // 3. エンコーディングしてCookieを格納する
+
+        const saitama = encodeURIComponent(&#39;さいたまー共和国&#39;);
+        console.log({saitama});
+            // {saitama: &#39;%E3%81%95%E3%81%84%E3%81%9F%E3%81%BE%E3%83%BC%E5%85%B1%E5%92%8C%E5%9B%BD&#39;}
+
+        document.cookie = `saitama=${saitama}`;
+
+        document.cookie = `gunma=${encodeURIComponent(&#39;神聖グンマー帝国&#39;)}`;
+
+        // 4. max-age で指定した秒数まで有効期限を設定する
+        const max_age = 60 * 5; // 5分後
+
+        document.cookie = &#39;hakutou=白桃&#39; + `;max-age=${max_age}`;
+
+        document.cookie = &#39;hakutou2=白桃2; max-age=300;&#39;; // 5分後
+
+
+        // 5. expires で指定した日付までの有効期限を設定する
+        const now = new Date();
+        console.log({now});
+        now.setMinutes(now.getMinutes() + 5); // 5分後
+        console.log({now});
+
+        const expires = now.toUTCString();
+        console.log({expires});
+
+        document.cookie = `momo=ももちゃん; expires=${expires}`;
+
+        // 6. max-age=0 または expires=過去の日時 で削除できる
+        document.cookie = &#39;saitama=; max-age=0&#39;;
+
+
+
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent">MDN: encodeURIComponent()</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

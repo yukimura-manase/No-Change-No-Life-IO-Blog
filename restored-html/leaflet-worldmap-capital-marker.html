@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Leaflet入門】Leafletで世界地図を作成して、首都にピン(マーカー)を立てる方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Leaflet入門】Leafletで世界地図を作成して、首都にピン(マーカー)を立てる方法</h1>
+<p class="post-meta">公開: 2022-09-16｜最終更新: 2022-09-16</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptの地図作成ライブラリであるLeafletを使って、世界地図を作成して、首都にピン(マーカー)を立てる方法について解説していきます。</p>
+
+<h2>SampleCodeの実行イメージ</h2>
+
+<p>今回の世界の首都の座標情報(「緯度/経度」の情報)は、アマノ技研さんのデータを使わせていただきました。</p>
+
+<p><a href="https://amano-tec.com/data/world.html">世界の首都の位置データ Location Data of World Capitals</a></p>
+
+<p>アマノ技研さん、素晴らしいCSVデータをありがとうございます。</p>
+
+<p>まずは、完成物のイメージから見ていきましょう。</p>
+
+<p>Sampleなのでいくつかの国にしか「ピン」(LeafletではMarkerと言う)を立ててはいません。</p>
+
+<p>ちなみに、右端で日本のMarkerからPopupが出ていますが、MarkerをClickするとPopupが現れるようになっています。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/WorldMap-1024x592.jpg" alt="" class="wp-image-1098"/><figcaption>【 首都にピンが立っている世界地図 】</figcaption></figure>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Gunma-Robotama-1024x757.jpg" alt="" class="wp-image-1099"/><figcaption>【 MarkerをClickするとPopupが現れます 】</figcaption></figure>
+
+<h2>世界地図を作成して、首都にピン(マーカー)を立てるSampleCode全文</h2>
+
+<p>上記の世界地図を作っているSrcCodeは次のとおりです。</p>
+
+<p>簡単にポイントをピックアップすると、</p>
+
+<ol><li>Mapのインスタンス(地図のObject)を作成する。</li><li>Web上で公開されている地図データを読み込む。</li><li>MapのインスタンスにMarkerを追加する。</li></ol>
+
+<p>このような、3-Stepで世界地図&amp;ピン(マーカー)生成をしています。</p>
+
+<p>それぞれ、解説していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot; style=&quot;height: 100%; margin: 0;&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+
+    &lt;!-- LeafletのLibraryをLoadする --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./node_modules/leaflet/dist/leaflet.css&quot; /&gt;
+    &lt;script src=&quot;./node_modules/leaflet/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+
+    &lt;title&gt;Leaflet-世界地図&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;!-- Leafletを全面表示で設定する --&gt;
+&lt;body style=&quot;height: 100%; margin: 0; overflow: hidden;&quot;&gt;
+    &lt;div id=&quot;map&quot; style=&quot;height: 100%; width:100%;&quot; &gt;&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script&gt;
+
+    // [ Leaflet で 世界地図を作成する ]
+
+    // 1. Map-Instanceを作成する =&gt; L(Leaflet)の map() で初期値を設定する。
+    const map = L.map(&#39;map&#39;).setView([51.5, -0.09], 3);
+
+    // setView([ 緯度, 経度 ], ZoomLevel) で初期のView中心地点を設定
+
+    // [51.5, -0.09] =&gt; 指定座標は、イギリス
+    
+
+    // 2. 地図データの読み込み & 設定値を追加
+
+    // 2-1. openstreetmap の地図データを読み込む！
+    L.tileLayer(&#39;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&#39;, 
+    // Web配信されている地図のURL
+    // =&gt; OpenStreetMap や 国土地理院などのMap-Dataを選択することができる！
+
+        // 2-2. 設定値を追加する
+        {   // attribution: 地図の右下の属性表示・内容
+            attribution: &#39;&copy; &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap&lt;/a&gt; contributors&#39;,
+            maxZoom: 12, // maxZoom: ズームレベルの最大値を指定します。
+            minZoom: 2,  // minZoom: ズームレベルの最小値を指定します。
+        }
+    ) // 2-3. Map-Instanceに登録する。
+    .addTo(map);
+
+    
+    // 3. marker() & addTo() で指定-Pointに、Markerを追加する！
+    // =&gt; marker() を作成して、addTo() で Map-Instanceに登録する。
+    L.marker([51.5, -0.09]).addTo(map).bindPopup(&#39;ロボ玉万歳！！&lt;br&gt; 神聖グンマー帝国、万歳！！&#39;);
+
+    // 4. bindPopup() でPopupを設定できる！
+
+    L.marker([38.9, -77.01]).addTo(map).bindPopup(&#39;アメリカ合衆国-Robotama&#39;).openPopup();
+
+    L.marker([38.9, 35.2]).addTo(map).bindPopup(&#39;イスラエル国-Robotama&#39;);
+
+    L.marker([41.89, 12.48]).addTo(map).bindPopup(&#39;イタリア共和国-Robotama&#39;);
+
+    L.marker([52.5, 13.4]).addTo(map).bindPopup(&#39;ドイツ連邦共和国-Robotama&#39;).openPopup();
+
+    // 5. openPopup() でデフォルトで開かれるPopupを指定することができる。
+    L.marker([35.68, 139.69]).addTo(map).bindPopup(&#39;日本-Robotama🔥&#39;).openPopup();
+
+    // 複数の markerで openPopup()されている場合は、一番最後のPopupが開かれる！
+
+    L.marker([13.75, 100.5]).addTo(map).bindPopup(&#39;タイ王国-Robotama&#39;);
+
+    L.marker([-41.289, 174.7]).addTo(map).bindPopup(&#39;ニュージーランド-Robotama&#39;);
+
+
+&lt;/script&gt;
+
+&lt;/html&gt;</code></pre></div>
+
+<h2>Mapのインスタンス(地図のObject)を作成する</h2>
+
+<p>まずこのStepでは、Mapのインスタンス(地図のObject)を作成しています。</p>
+
+<p><span class="keiko_red">L.map('map')で、id名「map」のHTML要素をMapのインスタンス(地図のObject)</span><span class="keiko_red">に設定</span>しています。</p>
+
+<p>また、<span class="keiko_blue">次の setView([ 緯度, 経度 ], ZoomLevel) で初期のView中心地点を設定</span>しています。</p>
+
+<p>今回の初期のView中心地点は、イギリスに設定しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;!-- Leafletを全面表示で設定する --&gt;
+&lt;body style=&quot;height: 100%; margin: 0; overflow: hidden;&quot;&gt;
+    &lt;div id=&quot;map&quot; style=&quot;height: 100%; width:100%;&quot; &gt;&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script&gt;
+
+    // [ Leaflet で 世界地図を作成する ]
+
+    // 1. Map-Instanceを作成する =&gt; L(Leaflet)の map() で初期値を設定する。
+    const map = L.map(&#39;map&#39;).setView([51.5, -0.09], 3);
+
+    // setView([ 緯度, 経度 ], ZoomLevel) で初期のView中心地点を設定
+
+    // [51.5, -0.09] =&gt; 指定座標は、イギリス
+
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>Web上で公開されている地図データを読み込む</h2>
+
+<p>次は、Web上で公開されている地図データを読み込む部分です。</p>
+
+<p><span class="keiko_blue">L.tileLayer() の第一引数に読み込む地図データ情報を設定</span>します。</p>
+
+<p>今回、設定している「 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png' 」は「OpenStreetMap」と言う地図データです。</p>
+
+<p>機能面で考えて「OpenStreetMap」はすぐれているのでオススメです。</p>
+
+<p>日本の地理情報に限定するのなら「国土地理院」の地図データ情報にするのもいいと思います。</p>
+
+<p>第二引数には、Mapの右下に表示される属性表示を設定できたり、</p>
+
+<p>地図のZoomレベルを指定することができます。</p>
+
+<p>そして、<span class="keiko_red">最後に addTo() で設定したデータをMapインスタンスに登録</span>します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;script&gt;
+
+    // 2. 地図データの読み込み & 設定値を追加
+
+    // 2-1. openstreetmap の地図データを読み込む！
+    L.tileLayer(&#39;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&#39;, 
+    // Web配信されている地図のURL
+    // =&gt; OpenStreetMap や 国土地理院などのMap-Dataを選択することができる！
+
+        // 2-2. 設定値を追加する
+        {   // attribution: 地図の右下の属性表示・内容
+            attribution: &#39;&copy; &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap&lt;/a&gt; contributors&#39;,
+            maxZoom: 12, // maxZoom: ズームレベルの最大値を指定します。
+            minZoom: 2,  // minZoom: ズームレベルの最小値を指定します。
+        }
+    ) // 2-3. Map-Instanceに登録する。
+    .addTo(map);
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>MapのインスタンスにMarkerを追加する</h2>
+
+<p>最後に、今回の目玉である首都にピン(Marker)を追加する実装部分です。</p>
+
+<p><span class="keiko_blue">L.marker( [ 緯度, 経度] ) でMarkerインスタンスを指定の座標に作成</span>します。</p>
+
+<p>そしてそれを addTo() でMapインスタンスに登録します。</p>
+
+<p>これが地図にMarkerを追加する基本です。</p>
+
+<p>そして、今回の場合はPopupを表示する実装をしていますが、</p>
+
+<p>それは bindPopup() の部分です。</p>
+
+<p><span class="keiko_red">bindPopupメソッドの引数には、Popupに表示させる内容を設定</span>します。</p>
+
+<p>また、<span class="keiko_blue">openPopup() でデフォルトで開かれるPopupを指定することができます。</span></p>
+
+<p>ただ、注意点として、複数の markerで openPopup()されている場合は、</p>
+
+<p>一番最後のPopupが開かれるような仕様になっているようなので気をつけてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;script&gt;
+
+    // 3. marker() & addTo() で指定-Pointに、Markerを追加する！
+    // =&gt; marker() を作成して、addTo() で Map-Instanceに登録する。
+    L.marker([51.5, -0.09]).addTo(map).bindPopup(&#39;ロボ玉万歳！！&lt;br&gt; 神聖グンマー帝国、万歳！！&#39;);
+
+    // 4. bindPopup() でPopupを設定できる！
+
+    L.marker([38.9, -77.01]).addTo(map).bindPopup(&#39;アメリカ合衆国-Robotama&#39;).openPopup();
+
+    L.marker([38.9, 35.2]).addTo(map).bindPopup(&#39;イスラエル国-Robotama&#39;);
+
+    L.marker([41.89, 12.48]).addTo(map).bindPopup(&#39;イタリア共和国-Robotama&#39;);
+
+    L.marker([52.5, 13.4]).addTo(map).bindPopup(&#39;ドイツ連邦共和国-Robotama&#39;).openPopup();
+
+    // 5. openPopup() でデフォルトで開かれるPopupを指定することができる。
+    L.marker([35.68, 139.69]).addTo(map).bindPopup(&#39;日本-Robotama🔥&#39;).openPopup();
+
+    // 複数の markerで openPopup()されている場合は、一番最後のPopupが開かれる！
+
+    L.marker([13.75, 100.5]).addTo(map).bindPopup(&#39;タイ王国-Robotama&#39;);
+
+    L.marker([-41.289, 174.7]).addTo(map).bindPopup(&#39;ニュージーランド-Robotama&#39;);
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

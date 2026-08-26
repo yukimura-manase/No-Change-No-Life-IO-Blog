@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャメルケース・パスカルケースからスネークケースなど相互変換の処理方法 | JavaScript | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">キャメルケース・パスカルケースからスネークケースなど相互変換の処理方法 | JavaScript</h1>
+<p class="post-meta">公開: 2022-05-28｜最終更新: 2022-08-14</p>
+<article>
+ <p>どうもフロントエンドエンジニアのまさぴょんです！</p>
+
+<p>今回は、キャメルケースからスネークケースに変換する処理が実務の中で必要になって調べながら実装しましたので、共有します。</p>
+
+<h2>キャメルケースとスネークケースとは？</h2>
+
+<p>キャメルケース(camelCase)もスネークケース(snake_case)も命名規則の1つで、変数名や関数名、ファイル名など名前づけする必要がある際の表現方法です。</p>
+
+<p><span class="keiko_red">ポイントは、単語と単語を連結する際に、どうするかで4種類のCaseがあります。</span></p>
+
+<ol><li>キャメルケース(camelCase)： 先頭以外の単語連結部分を大文字で表現する。</li><li>パスカルケース(PascalCase)： 単語の先頭を大文字で表現する。</li><li>スネークケース(snake_case)： 単語の連結部分をアンダースコア(_)で表現する。</li><li>ケバブケース(kebab-case)： 単語の連結部分をハイフン(-)で表現する。</li></ol>
+
+<h2>スネークケースからキャメルケース・パスカルケースへの変換</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// スネークケースをキャメルケースにする
+const SnakeToCamel = (snake) =&gt; { return snake.replace(/_./g, (searchStr)=&gt;{
+    return searchStr.charAt(1).toUpperCase();
+})};
+
+const snake_case = &quot;snake_robo_tama&quot;; // スネークケース-Sample
+
+const camel = SnakeToCamel(snake_case);
+console.log({camel}); // 出力結果： {camel: &#39;snakeRoboTama&#39;}
+
+// 続けてパスカルケースにする処理
+const Initial = SnakeToCamel(snake_case).charAt(0).toUpperCase();
+const pascal = camel.replace(camel.charAt(0), Initial)
+
+console.log({pascal}); // 出力結果： {pascal: &#39;SnakeRoboTama&#39;}</code></pre></div>
+
+<h2>キャメルケース・パスカルケースからスネークケースの変換</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// キャメルケースをスネークケースにする
+const CamelToSnake = (camel) =&gt; { return camel.replace(/[A-Z]/g, (searchStr)=&gt;{
+    return &quot;_&quot; + searchStr.charAt(0).toLowerCase();
+})};
+
+const camelCase = &quot;camelCaseRoboTama&quot;;
+
+const snake_camel = CamelToSnake(camelCase);
+
+console.log({snake_camel}); // 出力結果： {snake_camel: &#39;camel_case_robo_tama&#39;}
+
+// パスカルケースからスネークケースにする。
+const PascalCase = &quot;PascalCaseRoboTama&quot;;
+
+const snake_pascal = CamelToSnake(PascalCase).slice(1);
+
+console.log({snake_pascal}); // 出力結果： {snake_pascal: &#39;pascal_case_robo_tama&#39;}</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<p>  1. <strong><a href="https://www.wakuwakubank.com/posts/804-it-naming-convention/">命名規則(キャメルケース, パスカルケース, スネークケース, ケバブケース)</a></strong></p>
+
+<p>  2. <a href="https://qiita.com/thelarch/items/cc4707e1c7ef0d73ba73">javascriptでキャメルケースとスネークケースの相互変換</a></p>
+
+<p>  3. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/replace">String.prototype.replace()</a></p>
+
+<p>  4. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/charAt">String.prototype.charAt()</a></p>
+
+<p>  5. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toLowerCase">String.prototype.toLowerCase()</a></p>
+
+<p>  6. <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/toUpperCase">String.prototype.toUpperCase()</a></p>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで配列の要素を昇順や降順で並び替え・Sort処理する方法(sort, toSorted) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで配列の要素を昇順や降順で並び替え・Sort処理する方法(sort, toSorted)</h1>
+<p class="post-meta">公開: 2023-11-09｜最終更新: 2024-01-27</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで配列の要素を昇順や降順で並び替え・Sort処理する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptで配列の要素を昇順や降順で並び替え・Sort処理する方法</h2>
+
+<p>JavaScriptで配列の要素を昇順や降順での並び替え・Sort処理するには、次のどちらかのメソッドを使用すればOKです。</p>
+
+<ol><li><code>Array.prototype.sort()</code><ul><li>指定配列をSortします(破壊的変更)</li>
+</ul>
+</li>
+
+<li><code>Array.prototype.toSorted()</code><ul><li>指定配列のコピーをSortして実行結果として、返却します。</li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading">sortメソッドで指定配列を昇順または降順でSortする(破壊的変更)</h3>
+
+<p><code>Array.prototype.sort()</code>で指定配列を昇順または降順でSortすることができます。</p>
+
+<p>いわゆる「破壊的変更」を指定配列(元の配列)に加えるので、取り扱いには注意です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const numberList = [1, 30, 4, 21, 100000];
+
+/** 昇順・Sort */
+const ascNumberList = numberList.sort((a, b) =&gt; a - b);
+console.log(&quot;ascNumberList&quot;, ascNumberList); // ascNumberList (5) [1, 4, 21, 30, 100000]
+console.log(&quot;numberList(元配列)&quot;, numberList); // numberList(元配列) (5) [1, 4, 21, 30, 100000]
+
+/** 降順・Sort */
+const descNumberList = numberList.sort((a, b) =&gt; b - a);
+console.log(&quot;descNumberList&quot;, descNumberList); // descNumberList (5) [100000, 30, 21, 4, 1]
+console.log(&quot;numberList(元配列)&quot;, numberList); // numberList(元配列) (5) [100000, 30, 21, 4, 1]</code></pre></div>
+
+<h3 class="wp-block-heading">toSortedメソッドで指定配列のコピーを昇順または降順でSortする</h3>
+
+<p><code>Array.prototype.toSorted()</code>で、指定配列のコピーをSortすることができます。</p>
+
+<p>指定配列(元の配列)の順序を変えたくない場合は、こちらを使用することになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const numberList2 = [1, 30, 4, 21, 100000];
+
+/** 昇順・Sort */
+const ascNumberList2 = numberList2.toSorted((a, b) =&gt; a - b);
+
+/** 降順・Sort */
+const descNumberList2 = numberList2.toSorted((a, b) =&gt; b - a);
+
+console.log(&quot;numberList2(元配列)&quot;, numberList2); // numberList2(元配列) (5) [1, 30, 4, 21, 100000]
+console.log(&quot;ascNumberList2&quot;, ascNumberList2); // ascNumberList2 (5) [1, 4, 21, 30, 100000]
+console.log(&quot;descNumberList2&quot;, descNumberList2); // descNumberList2 (5) [100000, 30, 21, 4, 1]</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/sort">MDN:Array.prototype.sort()</a></li>
+
+<li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted">MDN:Array.prototype.toSorted()</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

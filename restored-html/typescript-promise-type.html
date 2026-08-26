@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TypeScriptでPromiseの型を定義する | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">TypeScriptでPromiseの型を定義する</h1>
+<p class="post-meta">公開: 2022-11-05｜最終更新: 2022-11-05</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、TypeScriptでPromiseの型を定義する方法について解説していきます。</p>
+
+<h2>直接、型を定義するパターン</h2>
+
+<p>まずは、シンプルな直接、型を定義するパターンを見ていきます。</p>
+
+<p><strong>Promise&lt; 型 ></strong> の形で、<span class="keiko_blue">Promiseの実行結果(返り値)を型定義</span>することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>const PromiseFunc: Promise&lt;void&gt; = new Promise((resolve, reject)=&gt; {
+    resolve(&#39;ロボ玉&#39;);
+}).then((val)=&gt;{
+    console.log(`グンマー帝国の${val}`);
+});</code></pre></div>
+
+<h2>typeエイリアスを使って、型を定義するパターン</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>type PromiseFuncType = Promise&lt;string&gt;;
+
+const PromiseFunc2: PromiseFuncType = new Promise((resolve, reject)=&gt; {
+    resolve(&#39;ロボ玉&#39;);
+}).then((val)=&gt;{
+    return `グンマー帝国の${val}`;
+});</code></pre></div>
+
+<h2>型を抽出して、型を定義するパターン</h2>
+
+<p>次のSampleでは、型を抽出して、型を定義しています。</p>
+
+<p>また、<strong>resolve</strong> や <strong>reject</strong> は関数なので、Sampleのように関数の型を定義することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// resolveの型定義(関数の型定義)
+type resolveType = (value: number) =&gt; void;
+
+const PromiseFunc3 = new Promise((resolve: resolveType, reject)=&gt; {
+    resolve(100);
+}).then((val)=&gt;{
+    return 200 + val;
+});
+
+type PromiseFuncType3 = typeof PromiseFunc3;
+
+// [ 抽出結果 ]
+// type PromiseFuncType3 = Promise&lt;number&gt;</code></pre></div>
+
+<h2>非同期関数に型定義するパターン Ver. 返り値void</h2>
+
+<p>非同期関数にtypeエイリアスで型定義するパターンの返り値がvoidバージョンのSampleです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>type AsyncFuncType = () =&gt; Promise&lt;void&gt;;
+
+const asyncFunc: AsyncFuncType = async () =&gt; {
+    let x, y;
+
+    // await-1: Promiseがresolveするまで待機する
+    x = await new Promise((resolve) =&gt; {
+        setTimeout(() =&gt; {
+        resolve(1);
+        }, 1000);
+    });
+    // await-2: Promiseがresolveするまで待機する
+    y = await new Promise((resolve) =&gt; {
+        setTimeout(() =&gt; {
+        resolve(2);
+        }, 2000);
+    });
+
+    console.log(`すまん！${x + y}秒、待たせた！`);
+};
+
+
+asyncFunc();</code></pre></div>
+
+<h2>非同期関数に型定義するパターン Ver. 返り値がObject</h2>
+
+<p>非同期関数にtypeエイリアスで型定義するパターンの返り値がObjectバージョンのSampleです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-ts" data-lang="TypeScript"><code>// 非同期関数の型を定義する
+type AsyncFuncType2 = () =&gt; Promise&lt; {
+    result: string;
+    code: number;
+    msg: string;
+} &gt;;
+
+const asyncFunc2: AsyncFuncType2 = async () =&gt; {
+    let x, y;
+
+    // await-1: Promiseがresolveするまで待機する
+    x = await new Promise((resolve) =&gt; {
+        setTimeout(() =&gt; {
+        resolve(1);
+        }, 1000);
+    });
+    // await-2: Promiseがresolveするまで待機する
+    y = await new Promise((resolve) =&gt; {
+        setTimeout(() =&gt; {
+        resolve(2);
+        }, 2000);
+    });
+
+    return { result: &quot;success&quot;, code: 200, msg: `すまん！${x + y}秒、待たせた！`};
+};</code></pre></div>
+
+<h2>TypeScript書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297127474&amp;linkId=fc8bd0f71a5aceb2e4e547cbdeaa3287"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=9d435554e77716ac85b980b24b2be796"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119049&amp;linkId=8eebe7660833e56dcc5ab7868ed9fa4a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=483996937X&amp;linkId=ad17ecaa7f84541504c9be7b8b3cace1"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

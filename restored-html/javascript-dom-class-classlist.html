@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】DOM操作でclass属性の追加・削除・存在確認・toggleをする | classList | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】DOM操作でclass属性の追加・削除・存在確認・toggleをする | classList</h1>
+<p class="post-meta">公開: 2022-09-09｜最終更新: 2022-09-09</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptのDOM操作でclass属性の追加・削除・存在確認・toggleをする方法を解説していきます。</p>
+
+<h2>class 属性を通常の属性操作でする問題点</h2>
+
+<h3>setAttribute では既存の属性値は上書きされる問題</h3>
+
+<p><span class="keiko_red">属性をSetする「setAttribute」では既存の設定値は上書き</span>されて消えてしまいます。</p>
+
+<p><span class="keiko_blue">普通は1つのタグに1つの「属性と属性値」(key="value")</span>なのでいいのですが、、、</p>
+
+<p>class属性はCSSなどの関係で、1つのタグに複数設定することがあるので、これは困ります。</p>
+
+<h3>removeAttribute は指定したすべての属性と紐づく値が消える問題</h3>
+
+<p><span class="keiko_red">属性を削除する「removeAttribute」では指定したすべての属性と紐づく属性値が消えてしまいます。</span></p>
+
+<p>これは先述のとおり、1つのタグに複数設定する可能性のあるclass属性にとっては問題です。</p>
+
+<p>このように class は複数設定することがあるため、通常の属性操作メソッドでは機能不足なのです。</p>
+
+<h2>class属性は、classListプロパティで操作する</h2>
+
+<p>先述のような問題があるため、<span class="keiko_blue">class属性をDOM操作するときは、classListプロパティと言うclass属性専用のプロパティを使います。</span></p>
+
+<h3>classの追加</h3>
+
+<p><span class="keiko_red">構文: element.classList.add('class-name');</span></p>
+
+<p>このメソッドは追加なので、既存のclass属性とその値は影響を受けません。</p>
+
+<p>setAttribute の時のような上書きを気にせずに使えます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;h3 class=&quot;robotama&quot;&gt;ただのロボ玉🔥&lt;/h3&gt;
+
+
+&lt;script&gt;
+
+const robotama = document.querySelector(&#39;.robotama&#39;);
+
+// 1. class の追加: element.classList.add(&#39;class-name&#39;);
+robotama.classList.add(&#39;puru-puru&#39;);
+
+// 2. 追加されているかの確認
+const robotamaClass = robotama.classList;
+console.log(JSON.stringify(robotamaClass));
+    // {&quot;0&quot;:&quot;robotama&quot;,&quot;1&quot;:&quot;puru-puru&quot;}
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>classの削除</h3>
+
+<p><span class="keiko_blue">構文: element.classList.remove('class-name');</span></p>
+
+<p>指定したclassのみが削除されるので、他の classは影響を受けません。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>
+&lt;h3 class=&quot;robotama&quot;&gt;ただのロボ玉🔥&lt;/h3&gt;
+
+&lt;script&gt;
+
+const robotama = document.querySelector(&#39;.robotama&#39;);
+
+// 1. class の追加: element.classList.add(&#39;class-name&#39;);
+robotama.classList.add(&#39;puru-puru&#39;);
+
+// 2. 追加されているかの確認
+const robotamaClass = robotama.classList;
+console.log(JSON.stringify(robotamaClass));
+    // {&quot;0&quot;:&quot;robotama&quot;,&quot;1&quot;:&quot;puru-puru&quot;}
+
+
+// 3. class の削除: element.classList.remove(&#39;class-name&#39;);
+robotama.classList.remove(&#39;robotama&#39;);
+
+// 4. 削除されているかどうかの確認
+const robotamaClass2 = robotama.classList;
+console.log(JSON.stringify(robotamaClass2));
+    // {&quot;0&quot;:&quot;puru-puru&quot;}
+
+&lt;/script&gt;</code></pre></div>
+
+<h3>classの存在を確認する</h3>
+
+<p><span class="keiko_red">構文: let existFlag = element.classList.contains('class-name');</span></p>
+
+<p>引数の class-name には、存在の確認をしたい class名を指定します。</p>
+
+<p>戻り値は、boolean型になります。存在すればtrue、存在しなければfalseです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>// 5. class の存在を確認する: let existFlag = element.classList.contains(&#39;class-name&#39;);
+// 返り値は、真偽値(true/false)
+
+const robotamaFlag = robotama.classList.contains(&#39;robotama&#39;);
+console.log({robotamaFlag});
+    // {robotamaFlag: false}
+
+const puruPuruFlag = robotama.classList.contains(&#39;puru-puru&#39;);
+console.log({puruPuruFlag});
+    // {puruPuruFlag: true}</code></pre></div>
+
+<h3>classの「存在/非存在」をtoggleする</h3>
+
+<p><span class="keiko_blue">構文: element.classList.toggle('class-name');</span></p>
+
+<p>トグルと言うのは、スイッチのON/OFFのように2つの状態が切り替わる仕組みのことを言います。</p>
+
+<p><span class="keiko_red">classList の toggle は、class の「存在/非存在」を切り替えるメソッド</span>です。</p>
+
+<p>引数の class-name には、「存在/非存在」を切り替える class名を指定します。</p>
+
+<p><span class="keiko_blue">引数に指定した classが存在すれば削除、存在しなければ追加</span>します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;style&gt;
+    .gunma-robotama {
+        color: red;
+        font-size: 38px;
+    }
+&lt;/style&gt;
+
+
+&lt;h3 id=&quot;gunma&quot;&gt;神聖グンマー帝国&lt;/h3&gt;
+&lt;button type=&quot;button&quot; onclick=&quot;ClassToggle()&quot;&gt;万歳🔥&lt;/button&gt;
+
+
+&lt;script&gt;
+
+function ClassToggle (){
+    const gunma = document.getElementById(&#39;gunma&#39;);
+
+    // 6. element.classList.toggle: 存在すれば削除、存在しなければ追加する
+    gunma.classList.toggle(&#39;gunma-robotama&#39;);
+
+    const gunmaClass = gunma.classList;
+    console.log(JSON.stringify(gunmaClass));
+        // {&quot;0&quot;:&quot;gunma-robotama&quot;}
+        // {}
+        // toggleでSwitchされる！
+}
+
+&lt;/script&gt;</code></pre></div>
+
+<h2>Sample-Code-全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;DOM-Class-Test🔥&lt;/title&gt;
+    &lt;style&gt;
+        .gunma-robotama {
+            color: red;
+            font-size: 38px;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    
+    &lt;h1&gt;DOM-Class操作をするロボ玉🔥&lt;/h1&gt;
+
+    &lt;h2&gt;class 属性を通常の属性操作でする問題点🔥&lt;/h2&gt;
+
+    &lt;h3&gt;1. setAttribute では既存の属性値は上書きされて、消えてしまいます。&lt;/h3&gt;
+
+    &lt;p&gt;普通は、1つのタグに1つの「属性と属性値」(key=&quot;value&quot;)&lt;/p&gt;
+
+    &lt;p&gt;class属性だけは例外で、1つのタグに複数設定することがある！&lt;/p&gt;
+
+    &lt;h3&gt;2. removeAttribute は指定したすべての属性と紐づく値が消えてしまいます。&lt;/h3&gt;
+
+    &lt;h3&gt;このように class は複数設定することがあるため、通常の属性操作メソッドでは機能不足なのです。&lt;/h3&gt;
+
+    &lt;p&gt;上記の2つの特性があるため、class属性をDOM操作するときは、
+        &lt;br&gt;
+        classListプロパティと言うclass属性専用のプロパティを使います。
+    &lt;/p&gt;
+
+    &lt;h2&gt;classListで操作する🔥&lt;/h2&gt;
+
+    &lt;p&gt;先述のような問題があるため、class属性のDOM操作は、
+        &lt;br&gt;
+        class操作のためにある classListプロパティを使って操作します。
+    &lt;/p&gt;
+
+    &lt;h3&gt;1. class の追加: element.classList.add(&#39;class-name&#39;);&lt;/h3&gt;
+    &lt;p&gt;このメソッドは追加なので、既存のclass属性とその値は影響を受けません。
+        &lt;br&gt;
+        setAttribute の時のような上書きを気にせずに使えます。
+    &lt;/p&gt;
+
+    &lt;h3&gt;2. class の削除: element.classList.remove(&#39;class-name&#39;);&lt;/h3&gt;
+    &lt;p&gt;指定したclassのみが削除されるので、他の classは影響を受けません。&lt;/p&gt;
+
+    &lt;h3&gt;3. class の存在を確認する: let existFlag = element.classList.contains(&#39;class-name&#39;);&lt;/h3&gt;
+    &lt;p&gt;引数の class-name には、存在の確認をしたい class名を指定します。
+        &lt;br&gt;
+        戻り値は、boolean型になります。存在すればtrue、存在しなければfalseです。
+    &lt;/p&gt;
+
+    &lt;h3&gt;4. classのトグル・Switch&lt;/h3&gt;
+    &lt;h3&gt;element.classList.toggle();&lt;/h3&gt;
+
+    &lt;p&gt;存在すれば削除、存在しなければ追加する。&lt;/p&gt;
+
+    &lt;p&gt;トグルと言うのは、スイッチのON/OFFのように2つの状態が切り替わる仕組みのことを言います。&lt;/p&gt;
+    &lt;p&gt;class の toggle は、class の「存在/非存在」を切り替えるメソッドです。&lt;/p&gt;
+    &lt;p&gt;引数の class-name には、「存在/非存在」を切り替える class名を指定します。&lt;/p&gt;
+    &lt;p&gt;引数に指定した classが存在すれば削除、存在しなければ追加します。&lt;/p&gt;
+
+    &lt;h2&gt;Text-DOM-操作🔥&lt;/h2&gt;
+
+    &lt;h3 class=&quot;robotama&quot;&gt;ただのロボ玉🔥&lt;/h3&gt;
+
+    &lt;h3 id=&quot;gunma&quot;&gt;神聖グンマー帝国&lt;/h3&gt;
+    &lt;button type=&quot;button&quot; onclick=&quot;ClassToggle()&quot;&gt;万歳🔥&lt;/button&gt;
+
+    &lt;script&gt;
+
+        const robotama = document.querySelector(&#39;.robotama&#39;);
+
+        // 1. class の追加: element.classList.add(&#39;class-name&#39;);
+        robotama.classList.add(&#39;puru-puru&#39;);
+
+        // 2. 追加されているかの確認
+        const robotamaClass = robotama.classList;
+        console.log(JSON.stringify(robotamaClass));
+            // {&quot;0&quot;:&quot;robotama&quot;,&quot;1&quot;:&quot;puru-puru&quot;}
+
+
+        // 3. class の削除: element.classList.remove(&#39;class-name&#39;);
+        robotama.classList.remove(&#39;robotama&#39;);
+
+        // 4. 削除されているかどうかの確認
+        const robotamaClass2 = robotama.classList;
+        console.log(JSON.stringify(robotamaClass2));
+            // {&quot;0&quot;:&quot;puru-puru&quot;}
+
+
+        // 5. class の存在を確認する: let existFlag = element.classList.contains(&#39;class-name&#39;);
+        // 返り値は、真偽値(true/false)
+
+        const robotamaFlag = robotama.classList.contains(&#39;robotama&#39;);
+        console.log({robotamaFlag});
+            // {robotamaFlag: false}
+
+        const puruPuruFlag = robotama.classList.contains(&#39;puru-puru&#39;);
+        console.log({puruPuruFlag});
+            // {puruPuruFlag: true}
+
+
+        function ClassToggle (){
+            const gunma = document.getElementById(&#39;gunma&#39;);
+
+            // 6. element.classList.toggle: 存在すれば削除、存在しなければ追加する
+            gunma.classList.toggle(&#39;gunma-robotama&#39;);
+
+            const gunmaClass = gunma.classList;
+            console.log(JSON.stringify(gunmaClass));
+                // {&quot;0&quot;:&quot;gunma-robotama&quot;}
+                // {}
+                // toggleでSwitchされる！
+        }
+
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/ankouh/books/javascript-dom/viewer/b412c1">JavaScriptによるDOM操作入門: 要素の取得</a></li></ol>
+
+<h2>【おすすめ関連記事】</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-text.html
+</div><figcaption>【 DOM操作でテキストの取得・変更・削除をする方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-get.html
+</div><figcaption>【 DOM操作でHTML要素を取得する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-create.html
+</div><figcaption>【 DOM操作でHTML要素を作成して追加する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-element-delete.html
+</div><figcaption>【 DOM操作で要素の削除をする方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-attribute.html
+</div><figcaption>【 DOM操作でHTMLタグの属性を操作する方法 】</figcaption></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-dom-style-css.html
+</div><figcaption>【 DOM操作でCSSを変更する方法 】</figcaption></figure>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

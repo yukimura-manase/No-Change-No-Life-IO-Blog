@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPでHTML文字列を作成して変数に格納する方法とob_start関数を使って、PHPの変数に格納する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPでHTML文字列を作成して変数に格納する方法とob_start関数を使って、PHPの変数に格納する方法</h1>
+<p class="post-meta">公開: 2023-01-31｜最終更新: 2023-01-31</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPでHTML文字列を作成して変数に格納する方法とob_start関数を使って、PHPの変数に格納する方法について解説していきます。</p>
+
+<h2>PHPでHTMLを作成して、PHPの変数に格納する方法</h2>
+
+<p>PHPでHTMLを作成して、PHPの変数に格納する方法として、2つの方法を紹介していきます。</p>
+
+<h3>PHPで動的に加工処理とHTML文字列を結合しながら変数に格納する方法</h3>
+
+<p>最初に紹介するのは、必要なデータをPHPで動的に組み込みながらHTMLを文字列として、結合しながら作成する方法です。</p>
+
+<p>SampleCodeでは、SelectBoxを動的に作成しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$data_set = [
+    (object)[&#39;group&#39; =&gt; &#39;日本&#39;, &#39;city&#39; =&gt; &#39;東京&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;日本&#39;, &#39;city&#39; =&gt; &#39;大阪&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;ドイツ&#39;, &#39;city&#39; =&gt; &#39;ベルリン&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;ドイツ&#39;, &#39;city&#39; =&gt; &#39;ミュンヘン&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;アメリカ&#39;, &#39;city&#39; =&gt; &#39;ニューヨーク&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;アメリカ&#39;, &#39;city&#39; =&gt; &#39;ロサンゼルス&#39;],
+];
+
+$group_array = [];
+
+$city_info = [];
+
+foreach ($data_set as $data) {
+
+    $group_name = $data-&gt;group;
+    
+    // group_arrayにグループ名が登録されていなければ、グループ名を登録する
+    if (!in_array($group_name, $group_array)) array_push($group_array, $group_name);
+
+    // グループ名リストから、key(index)を取得する
+    $group_key = array_search($group_name, $group_array);
+
+    $city_obj = (object)[];
+    $city_obj-&gt;city = $data-&gt;city;
+    $city_obj-&gt;group_key = $group_key;
+    array_push($city_info, $city_obj);
+}
+
+// 1. 動的に加工処理とHTML文字列を結合しながら変数に格納する
+$select_box = &#39;&lt;select id=&quot;world-city&quot;&gt;&#39;;
+
+// グループ分けされたSelectBoxを作成する
+foreach ($group_array as $key =&gt; $group) {
+    
+    $select_box .= &quot;&lt;optgroup label=&#39;{$group}&#39;&gt;&quot;;
+    
+    foreach ($city_info as $city_obj) {
+        if ($city_obj-&gt;group_key == $key) {
+            $select_box .= &quot;&lt;option&gt;{$city_obj-&gt;city}&lt;/option&gt;&quot;;
+        }
+    }
+    $select_box .= &#39;&lt;/optgroup&gt;&#39;;
+}
+
+$select_box .= &#39;&lt;/select&gt;&#39;;
+
+echo $select_box;
+
+// [ 実行結果 ]
+// &lt;select id=&quot;world-city&quot;&gt;
+//     &lt;optgroup label=&#39;日本&#39;&gt;
+//         &lt;option&gt;東京&lt;/option&gt;
+//         &lt;option&gt;大阪&lt;/option&gt;
+//     &lt;/optgroup&gt;
+//     &lt;optgroup label=&#39;ドイツ&#39;&gt;
+//         &lt;option&gt;ベルリン&lt;/option&gt;
+//         &lt;option&gt;ミュンヘン&lt;/option&gt;
+//     &lt;/optgroup&gt;
+//     &lt;optgroup label=&#39;アメリカ&#39;&gt;
+//         &lt;option&gt;ニューヨーク&lt;/option&gt;
+//         &lt;option&gt;ロサンゼルス&lt;/option&gt;
+//     &lt;/optgroup&gt;
+// &lt;/select&gt;</code></pre></div>
+
+<h3>ob_start関数を使って、HTMLをバッファーデータとして変数に格納する</h3>
+
+<p>先述のPHPで動的に加工処理とHTML文字列を結合しながら変数に格納する方法は、</p>
+
+<p>HTMLを文字列として扱いながら組み立て・結合していくという作業が面倒にも思えます。</p>
+
+<p>ob_start関数を使って、HTMLをバッファーデータとして変数に格納して、出力する方法もあります。</p>
+
+<p>ちなみに、obとは、output buffering(出力バッファリング)の略です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$data_set = [
+    (object)[&#39;group&#39; =&gt; &#39;日本&#39;, &#39;city&#39; =&gt; &#39;東京&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;日本&#39;, &#39;city&#39; =&gt; &#39;大阪&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;ドイツ&#39;, &#39;city&#39; =&gt; &#39;ベルリン&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;ドイツ&#39;, &#39;city&#39; =&gt; &#39;ミュンヘン&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;アメリカ&#39;, &#39;city&#39; =&gt; &#39;ニューヨーク&#39;],
+    (object)[&#39;group&#39; =&gt; &#39;アメリカ&#39;, &#39;city&#39; =&gt; &#39;ロサンゼルス&#39;],
+];
+
+$group_array = [];
+$city_info = [];
+
+foreach ($data_set as $data) {
+
+    $group_name = $data-&gt;group;
+    
+    // group_arrayにグループ名が登録されていなければ、グループ名を登録する
+    if (!in_array($group_name, $group_array)) array_push($group_array, $group_name);
+
+    // グループ名リストから、key(index)を取得する
+    $group_key = array_search($group_name, $group_array);
+
+    $city_obj = (object)[];
+    $city_obj-&gt;city = $data-&gt;city;
+    $city_obj-&gt;group_key = $group_key;
+    array_push($city_info, $city_obj);
+}
+
+// 1. HTMLをバッファーデータとして取得し始める
+ob_start();
+
+?&gt;
+&lt;select id=&quot;world-city&quot; multiple&gt;
+&lt;?php
+// グループ分けされたSelectBoxを作成する
+foreach ($group_array as $key =&gt; $group) { ?&gt;
+    &lt;optgroup label=&quot;&lt;?php echo $group ?&gt;&quot;&gt;
+        &lt;?php
+        foreach ($city_info as $city_obj) {
+            if ($city_obj-&gt;group_key == $key) { ?&gt;
+                &lt;option&gt;&lt;?php echo $city_obj-&gt;city ?&gt;&lt;/option&gt;
+            &lt;?php
+            }
+        }
+        ?&gt;
+    &lt;/optgroup&gt; &lt;?php
+} ?&gt;
+&lt;/select&gt;
+&lt;?php
+
+// 2. 出力のバッファを開始する
+$select_box = ob_get_contents();
+
+// 3. バッファーデータをクリーンナップする
+ob_end_clean();
+
+echo $select_box;
+
+// [ 実行結果 ]
+
+// &lt;select id=&quot;world-city&quot; multiple&gt;
+//     &lt;optgroup label=&quot;日本&quot;&gt;
+//         &lt;option&gt;東京&lt;/option&gt;
+//         &lt;option&gt;大阪&lt;/option&gt;
+//     &lt;/optgroup&gt;         
+//     &lt;optgroup label=&quot;ドイツ&quot;&gt;
+//         &lt;option&gt;ベルリン&lt;/option&gt;
+//         &lt;option&gt;ミュンヘン&lt;/option&gt;
+//     &lt;/optgroup&gt;
+//     &lt;optgroup label=&quot;アメリカ&quot;&gt;
+//         &lt;option&gt;ニューヨーク&lt;/option&gt;
+//         &lt;option&gt;ロサンゼルス&lt;/option&gt;
+//     &lt;/optgroup&gt;     
+// &lt;/select&gt;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

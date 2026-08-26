@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで再帰的にDeep Copyする方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで再帰的にDeep Copyする方法</h1>
+<p class="post-meta">公開: 2023-06-17｜最終更新: 2023-06-17</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで再帰的にDeep Copyする方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">JavaScriptで再帰的にDeep Copyする方法</h2>
+
+<p>JavaScriptで再帰的にDeep Copyする方法には、次の2つがあります。</p>
+
+<ol><li>再帰的に DeepCopy する Functionを作成して、使用する。</li>
+
+<li><code>JSON.parse(JSON.stringify(data));</code>を使用して、DeepCopyする。</li>
+</ol>
+
+<p>それぞれの方法を解説していきます。</p>
+
+<h3 class="wp-block-heading">再帰的に DeepCopy する Functionを作成して使用する方法</h3>
+
+<p>次の SampleCodeは、Objectや配列を再帰的に DeepCopy する Functionになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. 再帰的に、DeepCopy する Function
+function deepCopy(obj) {
+  if (typeof obj !== &quot;object&quot; || obj === null) {
+    return obj;
+  }
+
+  let copy;
+
+  if (Array.isArray(obj)) {
+    copy = [];
+    for (let i = 0; i &lt; obj.length; i++) {
+      copy[i] = deepCopy(obj[i]);
+    }
+  } else {
+    copy = {};
+    for (let key in obj) {
+      if (obj.hasOwnProperty(key)) {
+        copy[key] = deepCopy(obj[key]);
+      }
+    }
+  }
+  return copy;
+}</code></pre></div>
+
+<p>試しに、次の SampleCodeをコピペして、Consoleで実行してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// ロボ玉_Object
+const robotama = {
+  name: &quot;ロボ玉&quot;,
+  type: &quot;ハムスター&quot;,
+  purupuruFlag: true,
+  ham: () =&gt; {
+    console.log(&quot;ロボ玉なのだ！&quot;);
+  },
+  parameter: {
+    power: 1000,
+    defense: 1000,
+    speed: 3000,
+  },
+};
+
+// 白桃_Object
+const hakutou = {
+  name: &quot;白桃さん&quot;,
+  type: &quot;ねこ&quot;,
+  purupuruFlag: false,
+  parameter: {
+    power: 3000,
+    defense: 3000,
+    speed: 3000,
+  },
+};
+
+// 2つのObjを持つ配列
+const animalList = [robotama, hakutou];
+
+// 1. 再帰的に、DeepCopy する Function
+function deepCopy(obj) {
+  if (typeof obj !== &quot;object&quot; || obj === null) {
+    return obj;
+  }
+
+  let copy;
+
+  if (Array.isArray(obj)) {
+    copy = [];
+    for (let i = 0; i &lt; obj.length; i++) {
+      copy[i] = deepCopy(obj[i]);
+    }
+  } else {
+    copy = {};
+    for (let key in obj) {
+      if (obj.hasOwnProperty(key)) {
+        copy[key] = deepCopy(obj[key]);
+      }
+    }
+  }
+  return copy;
+}
+
+const copyRobotama1 = deepCopy(robotama);
+console.log(&quot;copyRobotama1&quot;, copyRobotama1);
+
+const copyHakutou1 = deepCopy(hakutou);
+console.log(&quot;copyHakutou1&quot;, copyHakutou1);
+
+const copyAnimalList1 = deepCopy(animalList);
+console.log(&quot;copyAnimalList1&quot;, copyAnimalList1);
+</code></pre></div>
+
+<p>次のように、綺麗に Objectや配列を DeepCopyできているはずです。</p>
+
+<figure class="wp-block-image size-large is-resized"><img src="../wp-content/uploads/2023/06/deepCopy1-1024x784.jpg" alt="" class="wp-image-2980" width="781" height="598"/></figure>
+
+<h3 class="wp-block-heading">JSON.parse(JSON.stringify(TargetData)) を使用する方法</h3>
+
+<p>こちらも試しに、次の SampleCodeをコピペして、Consoleで実行してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// ロボ玉_Object
+const robotama = {
+  name: &quot;ロボ玉&quot;,
+  type: &quot;ハムスター&quot;,
+  purupuruFlag: true,
+  ham: () =&gt; {
+    console.log(&quot;ロボ玉なのだ！&quot;);
+  },
+  parameter: {
+    power: 1000,
+    defense: 1000,
+    speed: 3000,
+  },
+};
+
+// 白桃_Object
+const hakutou = {
+  name: &quot;白桃さん&quot;,
+  type: &quot;ねこ&quot;,
+  purupuruFlag: false,
+  parameter: {
+    power: 3000,
+    defense: 3000,
+    speed: 3000,
+  },
+};
+
+// 2つのObjを持つ配列
+const animalList = [robotama, hakutou];
+
+// 2. JSON.parse(JSON.stringify(data)); を使用する
+// =&gt;  関数だけは、Copyできないので、要注意です
+const copyRobotama2 = JSON.parse(JSON.stringify(robotama));
+console.log(&quot;copyRobotama2&quot;, copyRobotama2);
+
+const copyHakutou2 = JSON.parse(JSON.stringify(hakutou));
+console.log(&quot;copyHakutou2&quot;, copyHakutou2);
+
+const copyAnimalList2 = JSON.parse(JSON.stringify(animalList));
+console.log(&quot;copyAnimalList2&quot;, copyAnimalList2);
+</code></pre></div>
+
+<p>次のように、Objectや配列を DeepCopyできているはずです。</p>
+
+<p>ただ、<span class="keiko_blue">この方法には、注意点があって 関数のCopyができないというデメリットがあります。</span></p>
+
+<p>Console に表示された内容を見ると、関数は、Copyできていないことがわかります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/06/deepCopy2-1024x926.jpg" alt="" class="wp-image-2981"/></figure>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【随時更新中】Docker・Docker Composeでよく使用するコマンドとオプションの一覧と考え方・使い方まとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【随時更新中】Docker・Docker Composeでよく使用するコマンドとオプションの一覧と考え方・使い方まとめ</h1>
+<p class="post-meta">公開: 2023-04-22｜最終更新: 2023-04-22</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Docker・Docker Composeでよく使用するコマンドとオプションについて考え方と使い方をまとめていきます。</p>
+
+<p>わかりやすさ重視で、すべてDockerの新型CLIの書き方で、統一してまとめているので、その点は注意してください。</p>
+
+<p>新型CLI何それって方は、ぜひこちらを見てみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-cli-new-old.html
+</div></figure>
+
+<p>また、今回の記事は、<a href="https://zenn.dev/suzuki_hoge/books/2022-03-docker-practice-8ae36c33424b59">実践 Docker - ソフトウェアエンジニアの「Docker よくわからない」を終わりにする本</a> にて、</p>
+
+<p>Dockerを学習(引用・参照)しながら、まとめた記事になります。</p>
+
+<h2 class="wp-block-heading">Docker Image系のコマンド・オプション</h2>
+
+<h3 class="wp-block-heading">所持しているイメージを一覧表示する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image ls</code></pre></div>
+
+<h3 class="wp-block-heading">イメージを削除する(Containerが存在していない状態)</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image rm &lt; IMAGE ID  &gt;
+
+# または、、、
+
+docker image rm &lt; REPOSITORY:TAG &gt;</code></pre></div>
+
+<h3 class="wp-block-heading">イメージを強制的に削除する(Containerも同時に削除する)</h3>
+
+<p>Containerが存在する状態で、イメージを削除しようとすると次のエラーが発生します。</p>
+
+<p>Error response from daemon: conflict: unable to remove repository reference.</p>
+
+<p>(翻訳: デーモンからのエラー応答: 競合: リポジトリ参照を削除できません)</p>
+
+<p>上記のエラー対応としては、<code>docker container rm</code> コマンドでコンテナを削除してから、<code>docker image rm</code> を実行するか、</p>
+
+<p>または、次のように<code>-f</code> オプションを付与して、イメージを強制的に削除する方法があります。</p>
+
+<p><code>-f</code> オプションを使用してのイメージ削除は、イメージに紐づいているContainerも同時に削除します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker image rm -f &lt; REPOSITORY &gt;</code></pre></div>
+
+<h2 class="wp-block-heading">Docker Container系のコマンド・オプション</h2>
+
+<h3 class="wp-block-heading">起動中のコンテナだけを一覧表示する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container ps
+
+# または、、、
+
+docker container ls</code></pre></div>
+
+<h3 class="wp-block-heading">停止中も含めて、すべてのコンテナを一覧表示する</h3>
+
+<p><code>docker container ls</code> でも同じオプションを使用することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container ps --all
+
+# または、、、
+
+docker container ps -a</code></pre></div>
+
+<h3 class="wp-block-heading">イメージを使用して、コンテナを作成・起動する</h3>
+
+<p><code>docker container run</code>コマンドでは<code>IMAGE ID</code> または<code>REPOSITORY:TAG</code> を指定して、コンテナを新しく作成&amp;起動することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run &lt; IMAGE ID &gt;
+
+# または、、、
+
+docker container run &lt; REPOSITORY:TAG &gt;</code></pre></div>
+
+<h3 class="wp-block-heading">バックグラウンドで、コンテナを作成・起動する</h3>
+
+<p><code>-d</code> または、<code>--detach</code> を使用することで、バックグラウンドでコンテナを新しく作成・起動することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run -d &lt; IMAGE ID &gt; 
+
+# または、、、
+
+docker container run -d &lt; REPOSITORY:TAG &gt;</code></pre></div>
+
+<h3 class="wp-block-heading">コンテナに名前を付与して、コンテナ内部のターミナルに接続する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run --name app --rm -it docker-practice:app bash</code></pre></div>
+
+<h3 class="wp-block-heading">停止中のコンテナを削除する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container rm &lt; CONTAINER ID &gt;
+
+# または、、、
+
+docker container rm &lt; NAMES &gt;</code></pre></div>
+
+<h3 class="wp-block-heading">起動中のコンテナでも強制的に削除する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container rm -f &lt; CONTAINER ID &gt;
+
+# または、、、
+
+docker container rm -f &lt; NAMES &gt;</code></pre></div>
+
+<h2 class="wp-block-heading">ボリュームを作成する</h2>
+
+<h3 class="wp-block-heading">コンテナのファイルを保持するには？</h3>
+
+<p><strong>コンテナ内で作成されたファイルはコンテナの削除とともに全て廃棄されます</strong>。</p>
+
+<p>そうなると&nbsp;<strong>ログやデータを次起動するコンテナに引き継げない</strong>&nbsp;ので開発に不自由してしまいます。</p>
+
+<p>そこで、Docker にはホストマシンとコンテナでファイルを共有する方法がいくつか用意されています。</p>
+
+<p>１つの方法であるボリュームを使い、DB コンテナのデータベースのデータが消失しないようにします。</p>
+
+<h3 class="wp-block-heading">ボリュームとは？</h3>
+
+<p>ボリュームはコンテナ内のファイルをホストマシン上で&nbsp;<strong>Docker が管理してくれる仕組み</strong>&nbsp;です。</p>
+
+<p><strong>ホストマシン側のどこに保存されているかは関心がなくとにかくデータを永続化したい</strong>&nbsp;という場合に有用で、</p>
+
+<p>たとえばデータベースのデータの永続化に活用できます。</p>
+
+<p>コンテナの特定のディレクトリをボリュームとしてホストマシン側で管理すれば、</p>
+
+<p>コンテナが削除されてもデータが消失しなくなります。</p>
+
+<h3 class="wp-block-heading">ボリュームの作成</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker volume create [option]
+
+# db-volume という名前で、ボリュームを作成する
+docker volume create --name db-volume</code></pre></div>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>意味</th><th>用途</th></tr></thead><tbody><tr><td><code>--name</code></td><td>ボリューム名を指定</td><td>ID ではなく名前で扱えるようにする</td></tr></tbody></table></figure>
+
+<h3 class="wp-block-heading">ボリュームの確認</h3>
+
+<p>ボリューム一覧を確認するには、&nbsp;<code>volume ls</code>&nbsp;を使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker volume ls
+
+# [ 実行結果 ]  
+DRIVER    VOLUME NAME
+local     db-volume</code></pre></div>
+
+<h3 class="wp-block-heading">DB コンテナにボリュームをマウントする</h3>
+
+<p>作成したボリュームは、コンテナ起動時にマウントして使います。</p>
+
+<p><code>container run</code>&nbsp;には　<code>--volume</code>&nbsp;オプションと&nbsp;<code>--mount</code>&nbsp;オプションというほぼ同じことができるオプションがあります。</p>
+
+<p></p>
+
+<h3 class="wp-block-heading">--volume オプションによるマウント</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run                                  \
+    --name db                                         \
+    --rm                                              \
+    --detach                                          \
+    --platform linux/amd64                            \
+    --env MYSQL_ROOT_PASSWORD=rootpassword            \
+    --env MYSQL_USER=hoge                             \
+    --env MYSQL_PASSWORD=password                     \
+    --env MYSQL_DATABASE=event                        \
+    --volume docker-practice-db-volume:/var/lib/mysql \</code></pre></div>
+
+<h3 class="wp-block-heading">--mount オプションによるマウント</h3>
+
+<p><code>--mount</code>&nbsp;オプションは&nbsp;<strong><code>key=val</code>&nbsp;形式で設定を列挙</strong>&nbsp;して指定します。</p>
+
+<p>主なキーは&nbsp;<code>type</code>&nbsp;と&nbsp;<code>source</code>&nbsp;と&nbsp;<code>destination</code>&nbsp;で、ほかに&nbsp;<code>readonly</code>&nbsp;のような任意オプションのキーもあります。</p>
+
+<p>また、<code>source</code>&nbsp;は&nbsp;<code>src</code>&nbsp;など、<code>destination</code>&nbsp;は&nbsp;<code>dst</code>&nbsp;や&nbsp;<code>target</code>&nbsp;などの略記も存在します。</p>
+
+<p>ボリュームをマウントするには&nbsp;<code>type</code>&nbsp;に&nbsp;<code>volume</code>&nbsp;を指定します。</p>
+
+<p><code>source</code>&nbsp;はボリューム名の&nbsp;<code>docker-practice-db-volume</code>&nbsp;を指定します。</p>
+
+<p><code>destination</code>&nbsp;は&nbsp;<code>/var/lib/mysql</code>&nbsp;を指定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run                                                     \
+    --name db                                                            \
+    --rm                                                                 \
+    --detach                                                             \
+    --platform linux/amd64                                               \
+    --env MYSQL_ROOT_PASSWORD=rootpassword                               \
+    --env MYSQL_USER=hoge                                                \
+    --env MYSQL_PASSWORD=password                                        \
+    --env MYSQL_DATABASE=event                                           \
+    --mount type=volume,src=docker-practice-db-volume,dst=/var/lib/mysql \
+    docker-practice:db</code></pre></div>
+
+<h3 class="wp-block-heading">ボリュームの詳細を確認する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker volume inspect docker-practice-db-volume
+[
+    {
+        &quot;CreatedAt&quot;: &quot;2023-04-02T22:28:02Z&quot;,
+        &quot;Driver&quot;: &quot;local&quot;,
+        &quot;Labels&quot;: {},
+        &quot;Mountpoint&quot;: &quot;/var/lib/docker/volumes/docker-practice-db-volume/_data&quot;,
+        &quot;Name&quot;: &quot;docker-practice-db-volume&quot;,
+        &quot;Options&quot;: {},
+        &quot;Scope&quot;: &quot;local&quot;
+    }
+]</code></pre></div>
+
+<h2 class="wp-block-heading">バインドマウントとは</h2>
+
+<p>バインドマウントは、<strong>ホストマシンの任意のディレクトリをコンテナにマウントする</strong>&nbsp;仕組みです。</p>
+
+<p><strong>ホストマシンとコンテナ双方がファイルの変更に関心がある</strong>&nbsp;という場合に有用で、たとえばソースコードの共有などに活用できます。</p>
+
+<p>ソースコードのディレクトリをコンテナにバインドマウントしてホストマシン側と共有すれば、</p>
+
+<p><strong>ホストマシンでコードを変更した際に同期や転送が不要</strong>&nbsp;になります。</p>
+
+<p>バインドマウントはボリュームと違い&nbsp;<strong>既存のディレクトリをそのままマウントする</strong>&nbsp;ので、事前作成などはありません。</p>
+
+<p>バインドマウントも&nbsp;<code>--volume</code>&nbsp;オプションと&nbsp;<code>--mount</code>&nbsp;オプションどちらでも行えます。</p>
+
+<h3 class="wp-block-heading">バインドマウントの実体と注意</h3>
+
+<p>バインドマウントの実体は&nbsp;<strong>そのままホストマシンのファイルシステム</strong>&nbsp;です。</p>
+
+<p>つまりバインドマウントはボリュームと比べると&nbsp;<strong>実体の面倒を見ているのが Docker ではなく自分</strong>&nbsp;であり、それが&nbsp;<strong>ホストマシン上</strong>&nbsp;であるという違いがあります。</p>
+
+<p>「仮想環境だから」と安易に&nbsp;<code>rm -rf *</code>&nbsp;でもして、もしそこにバインドマウントしたディレクトリが含まれていたら、<strong>削除はホストマシンに波及します</strong>。</p>
+
+<p>Docker の公式も&nbsp;<strong>まずはボリュームを検討し、どうしてもだめならバインドマウントを使え</strong>&nbsp;と言っています。</p>
+
+<h3 class="wp-block-heading">COPY とバインドマウントの使い分け</h3>
+
+<p><code>COPY</code>&nbsp;とバインドマウントはどちらもホストマシンのファイルをコンテナで扱えるようにする機能ですが、</p>
+
+<p><strong>用途</strong>&nbsp;と&nbsp;<strong>反映タイミング</strong>&nbsp;を理解しておかないと扱いを間違えやすいので整理しましょう。</p>
+
+<p><code>COPY</code>&nbsp;は&nbsp;<strong><code>image build</code>&nbsp;をするタイミングでイメージにファイルを含める</strong>&nbsp;ため、<strong>コンテナが起動すればファイルが存在</strong>&nbsp;します。</p>
+
+<p>また&nbsp;<strong>元ファイルの変更を行ってもコンテナには反映されない</strong>&nbsp;ため、<strong><code>image build</code>&nbsp;の再実行が必要</strong>&nbsp;になります。</p>
+
+<p><code>COPY</code>&nbsp;の用途には次のようなものが挙げられるでしょう。</p>
+
+<ol><li>設定ファイルなど、<strong>コンテナによって変えない</strong>&nbsp;かつ&nbsp;<strong>滅多に変更しない</strong>&nbsp;ものを配置する場合</li>
+
+<li>本番デプロイ時のソースコードなど、<strong>即起動できる配布物を作る</strong>&nbsp;場合</li>
+</ol>
+
+<p>対してバインドマウントは&nbsp;<strong>イメージではなくコンテナに行う</strong>&nbsp;ため、</p>
+
+<p>同じイメージを使ってもファイルの存在はコンテナ起動のオプションによって異なります。</p>
+
+<p>また&nbsp;<strong>ホストマシンでファイルを変更するとコンテナに即時影響します</strong>。</p>
+
+<p>バインドマウントの用途には次のようなものが挙げられるでしょう。</p>
+
+<ol><li>開発時のソースコードなど、<strong>ホストマシンで変更したいがコンテナに随時反映したい</strong>&nbsp;ものがある場合</li>
+
+<li>初期化クエリなど、<strong>イメージを配布する時点では用意できない</strong>&nbsp;ものがある場合</li>
+</ol>
+
+<p>２つは&nbsp;<strong>イメージに対して行っている</strong>&nbsp;か&nbsp;<strong>コンテナに対して行っている</strong>&nbsp;かが明確に違います。</p>
+
+<p>その点をちゃんと理解しておけば、<strong>使い分け</strong>&nbsp;も&nbsp;<strong>変更したいならどうすべきか</strong>&nbsp;も判断できます。</p>
+
+<h3 class="wp-block-heading">バインドマウントの要点</h3>
+
+<ol><li>バインドマウントは&nbsp;<strong>ホストマシンでもファイルに関心がある</strong>&nbsp;という用途に向いている</li>
+
+<li>コンテナ内でのファイル削除などが&nbsp;<strong>ホストマシンに影響する</strong>&nbsp;可能性がある</li>
+
+<li><strong>イメージに対して行う<code>COPY</code></strong>&nbsp;とは&nbsp;<strong>コンテナに対して行う</strong>&nbsp;点が大きく違う</li>
+</ol>
+
+<h2 class="wp-block-heading">ポートの公開</h2>
+
+<p>コンテナにホストマシンからアクセスするために、ポートの公開について学びます。</p>
+
+<h3 class="wp-block-heading">ポートの公開とは？</h3>
+
+<p>コンテナはホストマシンから隔離されており、コンテナ内で Web サーバや DB サーバを起動してもそのままではホストマシンからアクセスすることはできません。</p>
+
+<p>Web サーバなどいわゆるパブリックネットワークに置くようなコンテナでは、</p>
+
+<p>その問題を解決するために&nbsp;<strong>ホストマシンに対して</strong>&nbsp;ポートの公開を行うことになります。</p>
+
+<h3 class="wp-block-heading" id="%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%82%92%E8%B5%B7%E5%8B%95%E3%81%99%E3%82%8B---container-run">ポートを公開して、コンテナを起動するオプション - container run</h3>
+
+<p>公開ポートは&nbsp;<code>--publish host-machine:container</code>&nbsp;の形式でマッピングします。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>意味</th><th>用途</th></tr></thead><tbody><tr><td><code>-p, --publish</code></td><td>コンテナのポートを<br>ホストマシンに公開する</td><td>ホストマシンからコンテナ内の<br>サーバにアクセスする</td></tr></tbody></table></figure>
+
+<p>このとき&nbsp;<strong><code>host-machine</code>&nbsp;側のポートは起動する人が自由に決めます</strong>&nbsp;が、</p>
+
+<p>1024 未満のポートは特権ポートと呼ばれるあらかじめ用途が決められているポートなるので避けておくのが無難です。</p>
+
+<p>コンテナの&nbsp;<code>8000</code>&nbsp;ポートをホストマシンの&nbsp;<code>8000</code>&nbsp;ポートに割り当てることも可能ですが、</p>
+
+<p><code>8000</code>&nbsp;ポートは使われていることが多いので今回は&nbsp;<code>18000</code>&nbsp;ポートにマッピングします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>$ docker container run                        \
+    --name app                                \
+    --rm                                      \
+    --detach                                  \
+    --interactive                             \
+    --tty                                     \
+    --mount type=bind,src=$(pwd)/src,dst=/src \
+    --publish 18000:8000                      \
+    docker-practice:app                       \
+    php -S 0.0.0.0:8000 -t /src</code></pre></div>
+
+<p>正しく表示されない場合は、<code>--detach</code>&nbsp;オプションを外して出力をよく確認したり、</p>
+
+<p>コンテナに配置されている設定ファイルを&nbsp;<code>bash</code>&nbsp;を使って確認したりしてください。</p>
+
+<p><strong>ホストマシン - コンテナ</strong>&nbsp;の通信はできるようにはなりましたが、<strong>コンテナ - コンテナ</strong>&nbsp;の通信は&nbsp;<strong>ポートの公開では解決できません</strong>。</p>
+
+<p><strong>コンテナ - コンテナ</strong>&nbsp;の通信は、ネットワークで対応します。</p>
+
+<h3 class="wp-block-heading">ポート公開の要点まとめ</h3>
+
+<ol><li><strong>ホストマシンからアクセス</strong>&nbsp;したい場合は、コンテナのポートを公開する</li>
+
+<li>コンテナ側のポートは、起動しているサービスに合わせる</li>
+
+<li>ホストマシン側のポートは、衝突しないように自分で決める</li>
+</ol>
+
+<h2 class="wp-block-heading">ネットワークを作成する - network create</h2>
+
+<p></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network create [option] name</code></pre></div>
+
+<h3 class="wp-block-heading" id="%E3%82%B3%E3%83%B3%E3%83%86%E3%83%8A%E3%82%92%E8%B5%B7%E5%8B%95%E3%81%99%E3%82%8B---container-run">ネットワークを指定して、コンテナを起動するオプション - container run</h3>
+
+<figure class="wp-block-table"><table><thead><tr><th>オプション</th><th>意味</th><th>用途</th></tr></thead><tbody><tr><td><code>--network</code></td><td>コンテナをネットワークに接続</td><td>ほかのコンテナと通信できるようにする</td></tr><tr><td><code>--network-alias</code></td><td>コンテナにネットワーク内での<br>エイリアスを設定</td><td>ほかのコンテナから指定しやすくする</td></tr></tbody></table></figure>
+
+<p></p>
+
+<h3 class="wp-block-heading">Docker のネットワークについて</h3>
+
+<p>Docker のコンテナはネットワークドライバというもので Docker ネットワークに接続されます。</p>
+
+<p>ネットワークドライバはデフォルトでいくつか用意されており、</p>
+
+<p>たとえばブリッジネットワークやオーバーレイネットワークというものがあります。</p>
+
+<p>ブリッジネットワークにはこのような特徴があります。</p>
+
+<ol><li>ネットワークドライバを特に指定しなかった場合の&nbsp;<strong>デフォルト</strong>&nbsp;である</li>
+
+<li><strong>同一の Docker Engine 上のコンテナ</strong>&nbsp;が互いに通信をする場合に利用する</li>
+</ol>
+
+<p>オーバーレイネットワークにはこのような特徴があります。</p>
+
+<ol><li><strong>異なる Docker Engine 上のコンテナ</strong>&nbsp;が互いに通信をする場合に利用する</li>
+</ol>
+
+<h3 class="wp-block-heading">ユーザ定義ブリッジネットワーク</h3>
+
+<p>コンテナを起動する際にネットワークドライバについて一切の指定を行わないと、</p>
+
+<p>デフォルトブリッジネットワークが自動的に生成され、コンテナはこのネットワークに接続されます。</p>
+
+<p>このデフォルトブリッジネットワークには次のような特徴があります。</p>
+
+<ol><li>コンテナが通信するためには、全てのコンテナ間をリンクする操作が必要になる</li>
+
+<li>コンテナ間の通信は IP アドレスで行う</li>
+
+<li>Docker Engine 上の全てのコンテナ ( たとえば別プロジェクト ) に接続できてしまう</li>
+</ol>
+
+<p>これに対し、<strong>自分でブリッジネットワーク(ユーザ定義ブリッジネットワーク)</strong>を作成すると、</p>
+
+<p>デフォルトネットワークと比べて次のような利点のあるネットワークに接続できます。</p>
+
+<ol><li>相互通信をできるようにするには同じネットワークを割り当てるだけでよい</li>
+
+<li>コンテナ間で自動的に DNS 解決を行える</li>
+
+<li>通信できるコンテナが同一ネットワーク上のコンテナに限られ、隔離度があがる</li>
+</ol>
+
+<p>「コンパイルをしてほしい」「静的コンテンツをホスティングしてほしい」のように</p>
+
+<p><strong>コンテナ間通信を必要としない場合はデフォルトブリッジネットワークで十分</strong>&nbsp;ですが、</p>
+
+<p>「PHP から MySQL を使う」のように、<strong>コンテナ間通信を必要とする場合はユーザ定義ブリッジネットワークを使う</strong>&nbsp;と判断してよいでしょう。</p>
+
+<h3 class="wp-block-heading">ユーザ定義ネットワークを作成する</h3>
+
+<p>ネットワークの作成は、次のコマンドで行います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network create [option] &lt;name&gt;</code></pre></div>
+
+<p>この本では特に&nbsp;<code>[option]</code>&nbsp;は指定せず、<code>docker-practice-network</code>&nbsp;という名前のネットワークを作ります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network create docker-practice-network</code></pre></div>
+
+<p>これでコンテナをネットワークに接続する準備ができました。</p>
+
+<h3 class="wp-block-heading">ネットワーク一覧を確認する</h3>
+
+<p>ネットワーク一覧を確認するには、&nbsp;<code>network ls</code>&nbsp;を使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network ls
+NETWORK ID     NAME                      DRIVER    SCOPE
+6905ce02f3e1   bridge                    bridge    local
+7d0ac1503226   docker-practice-network   bridge    local
+a99e9af11f39   host                      host      local
+2811948d2fd4   none                      null      local</code></pre></div>
+
+<p><code>bridge</code>&nbsp;と&nbsp;<code>host</code>&nbsp;と&nbsp;<code>none</code>&nbsp;はデフォルトの必ず存在するネットワークで、</p>
+
+<p>それに加えて１つの&nbsp;<code>bridge</code>&nbsp;ドライバの&nbsp;<code>docker-practice-network</code>&nbsp;があることを確認できます。</p>
+
+<h3 class="wp-block-heading">App コンテナをネットワークに接続する</h3>
+
+<p>ボリュームのときと同様に、作成したネットワークにコンテナを接続するには&nbsp;<code>container run</code>&nbsp;のオプションを追加します。</p>
+
+<p><code>--network</code>&nbsp;で作成した&nbsp;<code>docker-practice-network</code>&nbsp;を指定するようにコマンドを修正します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run                          \
+    --name app                                \
+    --rm                                      \
+    --detach                                  \
+    --mount type=bind,src=$(pwd)/src,dst=/src \
+    --publish 18000:8000                      \
+    --network docker-practice-network         \
+    docker-practice:app                       \
+    php -S 0.0.0.0:8000 -t /src</code></pre></div>
+
+<p>これで App コンテナがほかのコンテナに接続する準備ができました。</p>
+
+<h3 class="wp-block-heading">コンテナがネットワークに接続できたことを確認する</h3>
+
+<p>コンテナがネットワークに接続できているか確認するには、</p>
+
+<p>ネットワークを検査する&nbsp;<code>network inspect</code>&nbsp;コマンドとコンテナを検査する&nbsp;<code>container inspect</code>&nbsp;コマンドを使います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker network inspect docker-practice-network | jq &#39;.[].IPAM.Config&#39;
+[
+  {
+    &quot;Subnet&quot;: &quot;172.18.0.0/16&quot;,
+    &quot;Gateway&quot;: &quot;172.18.0.1&quot;
+  }
+]</code></pre></div>
+
+<p></p>
+
+<p>次にコンテナの検査をしてみると、<code>Networks</code>&nbsp;に&nbsp;<code>docker-practice-network</code>&nbsp;が設定されており、</p>
+
+<p><code>IPAddress</code>&nbsp;が&nbsp;<code>172.18.0.2</code>&nbsp;になっています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container inspect app | jq &#39;.[].NetworkSettings.Networks&#39;
+{
+  &quot;docker-practice-network&quot;: {
+    &quot;IPAMConfig&quot;: null,
+    &quot;Links&quot;: null,
+    &quot;Aliases&quot;: [
+      &quot;4938ec87cf68&quot;
+    ],
+    &quot;NetworkID&quot;: &quot;7d0ac150322661f9991bf2f55c6bfe335f2b5fb13fc555661a7840a95104666a&quot;,
+    &quot;EndpointID&quot;: &quot;01c1b854019725e62a6b370975d0afaaceb5276051851d507b9cb77526c6f2d0&quot;,
+    &quot;Gateway&quot;: &quot;172.18.0.1&quot;,
+    &quot;IPAddress&quot;: &quot;172.18.0.2&quot;,
+    &quot;IPPrefixLen&quot;: 16,
+    &quot;IPv6Gateway&quot;: &quot;&quot;,
+    &quot;GlobalIPv6Address&quot;: &quot;&quot;,
+    &quot;GlobalIPv6PrefixLen&quot;: 0,
+    &quot;MacAddress&quot;: &quot;02:42:ac:12:00:02&quot;,
+    &quot;DriverOpts&quot;: null
+  }
+}
+</code></pre></div>
+
+<p>ネットワークの&nbsp;<code>Gateway</code>&nbsp;とコンテナの&nbsp;<code>Gateway</code>&nbsp;が一致していて、</p>
+
+<p>コンテナの&nbsp;<code>IPAddress</code>&nbsp;がそれに続く値になっていれば、ちゃんと設定できています。</p>
+
+<h3 class="wp-block-heading">DB コンテナをネットワークに接続し、エイリアスを設定する</h3>
+
+<p>App コンテナだけネットワークに接続しても意味はないので、DB コンテナもネットワークに接続します。</p>
+
+<p>当然接続するネットワークは App コンテナと同じ&nbsp;<code>docker-practice-network</code>&nbsp;です。</p>
+
+<p>また、App コンテナから DB コンテナにアクセスする時に使うホスト名を&nbsp;<code>--network-alias</code>&nbsp;オプションを使って設定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container run                                                                         \
+    --name db                                                                                \
+    --rm                                                                                     \
+    --detach                                                                                 \
+    --platform linux/amd64                                                                   \
+    --env MYSQL_ROOT_PASSWORD=rootpassword                                                   \
+    --env MYSQL_USER=hoge                                                                    \
+    --env MYSQL_PASSWORD=password                                                            \
+    --env MYSQL_DATABASE=event                                                               \
+    --mount type=volume,src=docker-practice-db-volume,dst=/var/lib/mysql                     \
+    --mount type=bind,src=$(pwd)/docker/db/init.sql,dst=/docker-entrypoint-initdb.d/init.sql \
+    --network docker-practice-network                                                        \
+    --network-alias db                                                                       \
+    docker-practice:db
+1216c252738eace7f9aabb7ef4015c0b35a26cdeb059d965df09c10d06b77ecb
+</code></pre></div>
+
+<p>これで DB コンテナがほかのコンテナから&nbsp;<code>db</code>&nbsp;というホスト名で接続される準備ができました。</p>
+
+<p>ネットワークとコンテナの&nbsp;<code>Gateway</code>&nbsp;が一致しているか、コンテナの&nbsp;<code>IPAddress</code>&nbsp;が妥当か、確認してみてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container inspect db | jq &#39;.[].NetworkSettings.Networks&#39;
+{
+  &quot;docker-practice-network&quot;: {
+    &quot;IPAMConfig&quot;: null,
+    &quot;Links&quot;: null,
+    &quot;Aliases&quot;: [
+      &quot;db&quot;,
+      &quot;1216c252738e&quot;
+    ],
+    &quot;NetworkID&quot;: &quot;7d0ac150322661f9991bf2f55c6bfe335f2b5fb13fc555661a7840a95104666a&quot;,
+    &quot;EndpointID&quot;: &quot;0b3ee46fee9fc831607b0cc3e9cc50e0461985d04529d2d8170edde3d9e0edba&quot;,
+    &quot;Gateway&quot;: &quot;172.18.0.1&quot;,
+    &quot;IPAddress&quot;: &quot;172.18.0.3&quot;,
+    &quot;IPPrefixLen&quot;: 16,
+    &quot;IPv6Gateway&quot;: &quot;&quot;,
+    &quot;GlobalIPv6Address&quot;: &quot;&quot;,
+    &quot;GlobalIPv6PrefixLen&quot;: 0,
+    &quot;MacAddress&quot;: &quot;02:42:ac:12:00:03&quot;,
+    &quot;DriverOpts&quot;: null
+  }
+}</code></pre></div>
+
+<p>また、DB コンテナにはエイリアスを設定したので&nbsp;<code>Networks</code>&nbsp;の&nbsp;<code>Aliases</code>&nbsp;に&nbsp;<code>db</code>&nbsp;が増えていることが確認できるはずです。</p>
+
+<p><code>--network</code>&nbsp;オプションを正しく設定できたかは&nbsp;<code>Gateway</code>&nbsp;と&nbsp;<code>IPAddress</code>&nbsp;を、<code>--network-alias</code>&nbsp;オプションを正しく設定できたかは&nbsp;<code>Aliases</code>&nbsp;を、それぞれ確認できれば大丈夫です。</p>
+
+<h3 class="wp-block-heading">Docker のネットワークの要点</h3>
+
+<ol><li>コンテナ同士で通信したいときは&nbsp;<strong>自分でネットワークを作る</strong></li>
+
+<li><strong>同じネットワーク</strong>&nbsp;に接続したコンテナ同士なら通信できる</li>
+
+<li><strong>エイリアス</strong>&nbsp;を設定すると&nbsp;<strong>ホスト名</strong>&nbsp;で通信できる</li>
+</ol>
+
+<h2 class="wp-block-heading">Docker Compose系のCLI・コマンド操作</h2>
+
+<h3 class="wp-block-heading">Docker ComposeでDockerfileから Docker Imageを作成(Build)する</h3>
+
+<p><code>docker-compose build</code>コマンドを使用すると、DockerfileからDocker Imageを再構築できます。</p>
+
+<p><code>docker-compose build</code>コマンドは、Dockerfileを使用してイメージをビルドまたは再ビルドします。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose build</code></pre></div>
+
+<h3 class="wp-block-heading">Docker Composeで Containerをバックグラウンドで起動する</h3>
+
+<p>次のコマンドで、定義したサービスをバックグラウンドで起動します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose up -d</code></pre></div>
+
+<p><code>docker-compose up</code>&nbsp;コマンドは、<code>docker-compose.yml</code>ファイルからサービスをビルドし、Containerを起動するためのコマンドです。</p>
+
+<p><code>-d</code>&nbsp;フラグは、コンテナをデタッチドモードで実行することを指定しています。</p>
+
+<h3 class="wp-block-heading">Docker Composeで立ち上げた Container の 一括停止・一括削除</h3>
+
+<p>Docker Composeで立ち上げたDocker Containerたちは、次のコマンドで、一括停止 &amp; 一括削除できます。</p>
+
+<p>コマンドの実行は、プロジェクト・ルードで行います。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose down</code></pre></div>
+
+<p>ちなみに、<code>docker-compose down</code>コマンドに引数は必要ありません。</p>
+
+<p>ちなみに、<code>docker-compose down</code>コマンドに引数は必要ありません。</p>
+
+<p>引数を指定しなくても、このコマンドは、プロジェクト内の<code>docker-compose.yml</code>ファイルを自動的に探し、実行されます。</p>
+
+<p>つまり、そのDirectory内の<code>docker-compose.yml</code>を自動で発見して、定義されている、すべてのサービスのコンテナを停止 &amp; 削除してくれるわけです。</p>
+
+<p>引数に指定したサービスのみを停止・削除するには、<code>docker-compose stop</code>や<code>docker-compose rm</code>コマンドを使用する必要があります。</p>
+
+<h2 class="wp-block-heading">関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-cli-new-old.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./docker-system-structure.html
+</div></figure>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://zenn.dev/suzuki_hoge/books/2022-03-docker-practice-8ae36c33424b59">実践 Docker - ソフトウェアエンジニアの「Docker よくわからない」を終わりにする本</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

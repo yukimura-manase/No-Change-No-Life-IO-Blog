@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chmodコマンドで再帰的にディレクトリのすべてのファイルの権限を解放する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">chmodコマンドで再帰的にディレクトリのすべてのファイルの権限を解放する方法</h1>
+<p class="post-meta">公開: 2022-10-10｜最終更新: 2022-10-10</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Linuxコマンドの1つであるchmodコマンドで再帰的にディレクトリのすべてのファイルの権限を解放する方法について解説していきます。</p>
+
+<h2>再帰的にディレクトリのすべてのファイルの権限を解放する</h2>
+
+<p><strong>chmod</strong>コマンドで、再帰的にディレクトリのすべてのファイルの権限を解放したい場合は、</p>
+
+<p><span class="keiko_red">「 -R 」オプションを使用することで、再帰的に権限を解放する</span>ことができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 再帰的に、Directory直下のすべてのファイルの権限を解放する🔥
+chmod -R 777 packages/</code></pre></div>
+
+<h3>Sudoが必要な場合もあるので、注意</h3>
+
+<p>そもそも<span class="keiko_blue">「chmod」コマンドでの操作が許可されていない場合は、ちゃんと「sudo」を先頭に付与</span>してから権限解放を実行しましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>$ chmod -R 777 packages/
+
+# 実行結果
+chmod: changing permissions of &#39;packages/&#39;: Operation not permitted
+
+# 翻訳
+chmod: &#39;packages/&#39; のパーミッションを変更しています: 許可されていない操作です</code></pre></div>
+
+<p>内部のすべてのファイルに対して、同様の権限設定をするには「-R」(recursive の R)を付与すると覚えておきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># Success =&gt; 再帰的に、Directory直下のすべてのファイルの権限を解放する🔥
+sudo chmod -R 777 packages/</code></pre></div>
+
+<h2>chmodコマンドの基本的な使い方</h2>
+
+<p>chmodコマンドの基本的な使い方については、こちらの記事でまとめています。</p>
+
+<p>ぜひCheckしてみてください！</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-chmod.html
+</div></figure>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>Linux関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09Y49MS88&amp;linkId=8be7cc2c0ae721eadcd2006e6fd8c3ef"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B07SQ67RLG&amp;linkId=26461ec6c75c7983e89d3da1e19c3876"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297122677&amp;linkId=681d39a2064b1be54fd90cd4d46f2d14"></iframe>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

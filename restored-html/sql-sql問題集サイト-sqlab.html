@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【SQL中級編】SQL問題集サイト『SQLab』でSQLを実践しながら理解する(中級編) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【SQL中級編】SQL問題集サイト『SQLab』でSQLを実践しながら理解する(中級編)</h1>
+<p class="post-meta">公開: 2022-10-16｜最終更新: 2022-10-16</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回はSQLの基本を SQL問題集サイト『SQLab』の「中級編」で実践しながら理解する方法について解説します。</p>
+
+<p>以前に、『SQLabの初級編』の記事を書いたので、その続編になります。</p>
+
+<p>SQLab</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./sql-select-sqlab.html
+</div></figure>
+
+<h2>『SQLab』とは？</h2>
+
+<p>Qiitaの<a href="https://qiita.com/paolo_takechi/items/6b69767d8efbd013bf64">『SQLの練習ができる学習サービス「SQLab」を作ってみた』</a>と言う記事を拝見して『SQLab』の存在を知りました。</p>
+
+<p>簡単に言うと、<strong>SQLの問題集</strong>ですね。</p>
+
+<p>何がいいって、手軽に実行ができて、無料でSQLを訓練できるところですね。</p>
+
+<p>先述のQiitaにも次のように記載されています。</p>
+
+<blockquote class="wp-block-quote"><p>・無料でバリエーション豊かな多くの練習問題に取り組める</p><p>・環境構築不要でブラウザ上ですぐに実践できる</p><p>・シンプルで使いやすいUI</p><p>・ER図やデータベース値を参考にしながら自力でクエリを組み立てる必要がある</p><p>上記の条件を揃えた学習サービスがなかったので作ることにしました。</p><cite>引用元: <a href="https://qiita.com/paolo_takechi/items/6b69767d8efbd013bf64">SQLの練習ができる学習サービス「SQLab」を作ってみた</a></cite></blockquote>
+
+<p>ちなみに、まさにょんのSQLスキルは、プロゲートのSQL講座や実務でSQLを使って、初歩的な理解はできている程度の実力です。</p>
+
+<h2>SQLab中級編を解いていく！</h2>
+
+<p>実際に、SQLabの問題を解きながら、SQLに対する理解を深めていきます。</p>
+
+<p>また、SQLabで問題を解きながらわからない箇所は、その都度調べることをお勧めします。</p>
+
+<p>時にQiitaの<a href="https://qiita.com/tatsuya4150/items/69c2c9d318e5b93e6ccd">【これだけ覚えてたらOK！】SQL構文まとめ</a> が特に役立ちました！</p>
+
+<h3>SQLでレコード(データ)を集計するための関数の一覧</h3>
+
+<p>中級編の最初は、SQLでレコード(データ)から集計などの計算をする方法を学びます。</p>
+
+<p><strong>SQLの集計関数</strong>は、次の表のとおりです。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><th><strong>関数名</strong></th><th>分類 &amp; <strong>説明</strong></th></tr><tr><td>SUM</td><td>「集計」: 各行の値の<strong>合計</strong>を求める</td></tr><tr><td>MAX</td><td>「集計」: 各行の値の<strong>最大値</strong>を求める</td></tr><tr><td>MIN</td><td>「集計」: 各行の値の<strong>最小値</strong>を求める</td></tr><tr><td>AVG</td><td>「集計」: 各行の値の<strong>平均値</strong>を求める</td></tr><tr><td>COUNT</td><td>「計数」: <strong>行数(レコード数)をカウント</strong>する</td></tr></tbody></table><figcaption>引用元：<a href="https://qiita.com/tatsuya4150/items/69c2c9d318e5b93e6ccd">【これだけ覚えてたらOK！】SQL構文まとめ</a></figcaption></figure>
+
+<h3>COUNTでレコード数を数えて取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 女性の著者数を取得してください。
+
+-- SQLのCOUNT関数を使うと、条件に一致したレコード数を取得することができます。
+select count(*) from authors where gender = &#39;女性&#39;;</code></pre></div>
+
+<h3>SUMで指定カラムの合計値を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍の販売数(figure)の合計値を取得してください。
+
+select sum(figure) from book_sales;</code></pre></div>
+
+<h3>AVGで指定カラムの平均値を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍の総ページ数の平均値を取得してください。
+
+select avg(total_page) from books;</code></pre></div>
+
+<h3>MAXとMINで、指定カラムの最大値、最小値を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍の総ページ数の最大値、最小値を取得してください。
+
+select max(total_page), min(total_page) from books;</code></pre></div>
+
+<h3>ASCまたはDESCを使って、並び順を整える</h3>
+
+<p><strong>ASC</strong>は、<strong>ascending</strong>(上昇・昇順)の略で、<strong>DESC</strong>は、<strong>descending</strong>(下降・降順)の略です。</p>
+
+<p>[ <strong>order by 指定カラム</strong> ] の後に続けて、ASC または DESC を記述すると、</p>
+
+<p><span class="keiko_red">指定カラムを基準に昇順または降順で並び替え</span>ます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍一覧を発売年が新しい順に並び替えて取得してください。
+
+-- release_year を基準に降順で並び替え
+select * from books order by release_year desc;</code></pre></div>
+
+<h3>GROUP BY句を使って、グループに分ける</h3>
+
+<p><strong>GROUP BY句</strong>を使用することで、<span class="keiko_blue">指定したカラムの値を基準にテーブル内のデータをグループ化する</span>ことができます。</p>
+
+<p>また、<span class="keiko_red">グループ化した後は、集合関数を使いグループごとに集計</span>することができます。</p>
+
+<p>なので、指定したカラムの値ごとの合計値や平均値、最大値・最小値を取得したいような場合に役立ちます</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 発行年毎の書籍数を取得してください。
+-- また、書籍数は降順に並び替えてください。
+-- 出力項目はrelease_year(発行年)とbooks_num(書籍数)です。
+
+
+select release_year, count(*) as books_num from books 
+group by release_year 
+order by books_num desc;</code></pre></div>
+
+<h3>HAVIINGを使って「抽出条件」を指定する</h3>
+
+<p>まず「HAVIING」を一言で説明すると、「抽出条件を指定」する命令です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>SELECT [表示したい要素] FROM [テーブル名] HAVING [抽出条件];</code></pre></div>
+
+<p>上記のような形で「抽出条件」を指定することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 発行年別の書籍数を取得してください。
+-- また、書籍数は降順に並び替え、書籍数が2つ以上のデータを取得してください。
+-- 出力項目はrelease_year(発行年)とbooks_num(書籍数)です。
+
+
+select release_year, count(*) as books_num from books
+group by release_year
+having count(*) &gt;= 2
+order by books_num desc;</code></pre></div>
+
+<h3>「WHERE」と「HAVING」の違いは、呼ばれるタイミング！</h3>
+
+<p>レコードの取得条件・抽出条件を指定すると言ったら、「WHERE」もありましたね！</p>
+
+<p>「<strong>WHERE</strong>」と「<strong>HAVING</strong>」の違いは、何なのでしょうか？</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>SELECT * FROM user HAVING team=&quot;チームA&quot;;</code></pre></div>
+
+<p>上記の「<strong>HAVING</strong>」を使って条件指定をしているSQL文は「<strong>WHERE</strong>」で書いても同じ結果が返ってきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>SELECT * FROM user WHERE team=&quot;チームA&quot;;</code></pre></div>
+
+<p>「<strong>WHERE</strong>」と「<strong>HAVING</strong>」の違いは、呼ばれるタイミングにあります！</p>
+
+<p>今回の主役である「WHERE」と「HAVING」は、</p>
+
+<p><span class="keiko_blue">「WHERE」→「GROUP BY」→「HAVING」の順</span>に呼ばれます。</p>
+
+<p>つまり、間にある「<strong>GROUP BY</strong>」が関わってこなければ、同じ挙動をしますが、</p>
+
+<p>「<strong>GROUP BY</strong>」を使って、グループ化を行った際には、次のような違いが出てくるわけです。</p>
+
+<ol><li>WHERE・・・グループ化をされる前の段階、つまり元々のデータでの抽出条件を指定できる</li><li>HAVING・・・グループ化した後の情報での、抽出条件を指定できる。</li></ol>
+
+<p>上記内容は、<a href="https://www.sejuku.net/blog/73003">【SQL】一目でわかる!HAVINGとWHEREの違いと活用方法</a> より参考・引用しました。</p>
+
+<h3>INSERT文でテーブルにデータ(レコード)を新規追加する</h3>
+
+<p>SQLにおける<strong>INSERT</strong>文は<strong>「どのようなデータをどのテーブルに登録するか」</strong>を記述したものです。</p>
+
+<p>基本構文の構造は、次のような形です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>INSERT INTO テーブル名 (カラム名1, カラム名2,...) VALUES (値1, 値2,...);</code></pre></div>
+
+<p>それでは、実際にSQLabで問題文を解いていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] イベントテーブルに
+--「イベント名：2022 WEBデザイントレンド、最大人数：100人」のイベントを追加後、
+-- イベント一覧を取得してください。
+
+insert into events (id, name, max_num) values (3, &#39;2022 WEBデザイントレンド&#39;, 100);
+
+select * from events order by id asc;</code></pre></div>
+
+<h3>UPDATE文でテーブルのデータ(レコード)を更新する</h3>
+
+<p>データ(レコード)を<strong>更新</strong>する場合は、<strong>update</strong>文を使います。</p>
+
+<p><span class="keiko_red">基本は、whereで更新するレコードを指定してupdate</span>します。</p>
+
+<p>基本構文の構造は、次のような形です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>UPDATE テーブル名 SET 更新するカラム名 = 更新する値 WHERE 対象を特定するカラム名 = 対象を特定する値;</code></pre></div>
+
+<p>それでは、実際にSQLabで問題文を解いていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] イベント「最新の英語学習法を学ぼう」の最大人数を30人に変更してください。
+-- イベント一覧を取得してください。
+
+
+update events set max_num = 30 where name = &#39;最新の英語学習法を学ぼう&#39;;
+select * from events order by id asc;</code></pre></div>
+
+<h3>DELETE文でテーブルのデータ(レコード)を削除する</h3>
+
+<p>データ(レコード)を<strong>削除</strong>する場合は、<strong>delete</strong>文を使います。</p>
+
+<p><span class="keiko_blue">基本は、whereで削除するレコードを指定してdelete</span>します。</p>
+
+<p>基本構文の構造は、次のような形です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>DELETE FROM テーブル名 WHERE 対象を特定するカラム名 = 削除する対象を特定する値;</code></pre></div>
+
+<p>それでは、実際にSQLabで問題文を解いていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>
+-- [問題文] イベント「最新の英語学習法を学ぼう」を削除してください。
+-- イベント一覧を取得してください。
+
+delete from events where name = &#39;最新の英語学習法を学ぼう&#39;;
+
+select * from events order by id asc;</code></pre></div>
+
+<h3>サブクエリを使って、SQLの中にSQLを記述する</h3>
+
+<p>SQLには、サブクエリと言う記述方法があります。</p>
+
+<p><span class="keiko_red">サブクエリとは、SQLの中に書くSQL</span>のことです。 </p>
+
+<p><strong>SQL文を実行</strong>することを<strong>クエリ（問合せ）の発行</strong>と呼びます。</p>
+
+<p>サブクエリが入っているクエリはまずサブクエリから実行され、</p>
+
+<p><span class="keiko_blue">サブクエリの</span><span class="keiko_blue">実行結果を一つのテーブルと見なしながらメインクエリが実行</span>されます。</p>
+
+<p>つまり、SQL文の中に入れ子になってサブのSQL文が書かれていて、サブのSQL文の結果を使ってメインのSQL文が実行される。</p>
+
+<p><strong>サブクエリ(サブSQL)</strong>の実行 => <strong>メインクエリ(メインSQL)</strong>の実行</p>
+
+<p>と言う処理フローになっています。</p>
+
+<p>基本構文の構造は、次のような形です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- () の中に、Sub-Queryを記述する
+-- Sub-Queryの処理結果が、1つのTable構造としてみなされる
+
+SELECT * FROM (SELECT column1 FROM table1);</code></pre></div>
+
+<p>それでは、実際にSQLabで問題を解いていきます。</p>
+
+<p><strong>サブクエリを搭載したSQLを作成する際のコツ</strong>があります。</p>
+
+<p>それは、<span class="keiko_red">サブクエリにするSQLを先に実行して、予想する結果になるか確認</span>してから、</p>
+
+<p>メインクエリ(メインSQL)に搭載することです。</p>
+
+<p>この手法で問題を解いていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍名「コードと回路」より総ページ数の多い書籍一覧を取得してください。
+
+-- 書籍名「コードと回路」の総ページ数を取得する
+select total_page from  books where name = &#39;コードと回路&#39;;
+
+-- 上記を踏まえた、答え
+
+-- [ Answer ]
+-- 書籍名「コードと回路」より総ページ数の多い書籍一覧を取得
+select * from books where total_page &gt; (select total_page from  books where name = &#39;コードと回路&#39;);</code></pre></div>
+
+<p>もう一つサブクエリを使用する問題を解いていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍名「時短レシピ100」「かもめ飛行」と発行年が同じ書籍一覧を取得してください。
+
+
+-- 書籍名「時短レシピ100」「かもめ飛行」と発行年を取得する
+select release_year from books where name = &#39;時短レシピ100&#39; or name = &#39;かもめ飛行&#39;;
+
+-- 上記を踏まえた、答え
+
+-- [ Answer ]
+-- 書籍名「時短レシピ100」「かもめ飛行」と発行年が同じ書籍一覧を取得する
+select * from books 
+where release_year 
+in (select release_year from books where name = &#39;時短レシピ100&#39; or name = &#39;かもめ飛行&#39;);</code></pre></div>
+
+<h3>JOIN句を使って、Tableを結合する</h3>
+
+<p><span class="keiko_blue">複数のテーブルから情報を取得する必要がある場合</span>、</p>
+
+<p><strong>テーブルを連結する</strong>ことで<span class="keiko_blue">クエリの発行から情報の取得までを一度で済ませる</span>ことができます。</p>
+
+<p>複数のテーブルを<span class="keiko_red">連結させるには、FROMで複数のテーブルを指定する</span>ことで実現することができます。</p>
+
+<p>指定方法は、テーブル名とテーブル名の間に<strong>カンマ</strong>( , ) もしくは <strong>JOIN</strong> を置きます。</p>
+
+<p><strong>カンマ</strong>( , ) で複数のテーブルを連結する方法は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>SELECT * FROM テーブル名, テーブル名</code></pre></div>
+
+<p><strong>JOIN</strong>で複数のテーブルを連結する方法は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>SELECT * FROM テーブル名 JOIN テーブル名</code></pre></div>
+
+<p>次のクエリは「グンマー帝国(gunma)テーブル」と「さいたまー共和国(saitama)テーブル」の2つのテーブルを結合し、</p>
+
+<p>「市町村ID(id_a)・フィールド」と「市町村(city)・ フィールド」を表示します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>SELECT id_a, city 
+FROM gunma JOIN saitama ON gunma.id=saitama.id;</code></pre></div>
+
+<p>「グンマー帝国(gunma)テーブル」と「さいたまー共和国(saitama)テーブル」を結合するために、<strong>JOIN</strong>を使っています。</p>
+
+<p>また <strong>ON</strong>以降の<strong>「 gunma.id=saitama.id 」</strong>という箇所は、</p>
+
+<p>「グンマー帝国(gunma)テーブルのidフィールドと、さいたまー共和国(saitama)テーブルのidフィールドの値が一致したレコードを選択する」という意味です。</p>
+
+<p>複数のテーブルにリレーションを張るには、FROMの部分に複数のテーブルをカンマ( ,)かJOINで区切って並べ、</p>
+
+<p><strong>ON句でそれらのテーブルを連結する条件を指定</strong>します。</p>
+
+<p>一般的にテーブル同士を結合する時に、お互いを紐づけるための <strong>idカラム</strong> を指定することが多いです。</p>
+
+<p>つまり、<span class="keiko_blue">ON句には、相互に等しいデータが所属しているカラムを左辺右辺に設定</span>するわけです。</p>
+
+<p>それでは、実際にSQLabで問題文を解いていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-sql" data-lang="SQL"><code>-- [問題文] 書籍テーブルと著者テーブルを結合してください。
+-- 出力項目はbook_name(書籍名)とauthor_name(著者名)です。
+
+
+select books.name as book_name, authors.name as author_name  
+from books 
+join book_authors
+on books.id = book_authors.book_id
+join authors
+on book_authors.author_id = authors.id;</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>DB・SQL関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798144452&amp;linkId=85e57f114583a4133fb10c3342d003a6"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295013390&amp;linkId=1277e824333609c061fd0e4c25b22c37"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774173010&amp;linkId=9f58ac7c30242135d4810ebc9bba3883"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839961263&amp;linkId=c8be689b3e49f0805f6983836c550cf7"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/paolo_takechi/items/6b69767d8efbd013bf64">SQLの練習ができる学習サービス「SQLab」を作ってみた</a></li><li><a href="https://sqlab.net/">SQLab</a></li><li><a href="https://sqlab.net/works/intermediate/">SQLab: SQL中級編</a></li><li><a href="https://qiita.com/tatsuya4150/items/69c2c9d318e5b93e6ccd">【これだけ覚えてたらOK！】SQL構文まとめ</a></li><li><a href="https://medium-company.com/sql-count/">【SQL】COUNTの使い方（レコード数取得）</a></li><li><a href="https://medium-company.com/sql-group-by/">【SQL】GROUP BY句の使い方（グループ化）</a></li><li><a href="https://www.sejuku.net/blog/73003">【SQL】一目でわかる!HAVINGとWHEREの違いと活用方法</a></li><li><a href="https://products.sint.co.jp/topsic/blog/sql-insert#toc-0">INSERT文（SQLを基本から学ぶシリーズ）</a></li><li><a href="https://products.sint.co.jp/topsic/blog/sql-update">UPDATE文（SQLを基本から学ぶシリーズ）</a></li><li><a href="https://wa3.i-3-i.info/word17573.html">サブクエリ【SQL】とは</a></li><li><a href="https://www.sejuku.net/blog/73650">【SQL】これで完璧テーブル結合!JOINの種類と使い方を一覧まとめ</a></li><li><a href="https://rfs.jp/sb/sql/s03/03_3.html">SELECT構文：JOINを使ってテーブルを結合する</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

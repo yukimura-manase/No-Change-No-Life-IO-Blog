@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPの日付や時間を操作する方法・日付関数の使い方(date, strtotimeとは？) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPの日付や時間を操作する方法・日付関数の使い方(date, strtotimeとは？)</h1>
+<p class="post-meta">公開: 2022-12-22｜最終更新: 2022-12-22</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの日付や時間を操作する関数として date関数とstrtotime関数の使い方について解説していきます。</p>
+
+<h2>PHPの日付や時間を操作するdate関数とstrtotime関数</h2>
+
+<p>PHPの日付や時間の取得や、タイムスタンプを使った時間の比較計算などの操作は、date関数とstrtotime関数を理解すればことたりるはずです。</p>
+
+<p>それぞれ基本的な使い方や特徴を説明した後に、SampleCodeを提示します。</p>
+
+<h3>date関数とは？</h3>
+
+<p><strong>date関数は、指定したフォーマットで日付や時間を示す「日時文字列」を作成してくれる関数</strong>で、次の2つの使い方ができます。</p>
+
+<p>「現在の時刻」を「指定したフォーマット」で出力する。</p>
+
+<p>または「指定したタイムスタンプ(時刻の数値)」を「指定したフォーマット」で出力する。</p>
+
+<p>上記の2つの使い分けは、引数の設定によって決まることになります。</p>
+
+<blockquote class="wp-block-quote"><div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>date(フォーマット);
+
+date(フォーマット, タイムスタンプ);</code></pre></div>
+
+<ul><li>date関数は引数を1つ（or 2つ）持てる<ul><li>第1引数：フォーマット（string）</li>
+
+<li>第2引数：タイムスタンプ（int）</li>
+</ul>
+</li>
+
+<li>引数1つの時：「現在の時刻」を「指定したフォーマット」で出力</li>
+
+<li>引数2つの時：「第2引数のタイムスタンプ」を「指定したフォーマット」で出力</li>
+
+<li>戻り値はstring</li>
+</ul>
+<cite>引用元: <a href="https://qiita.com/shuntaro_tamura/items/b7908e6db527e1543837">PHPで日付関数を使いこなす（date, strtotime）</a></cite></blockquote>
+
+<p>date関数の第1引数に渡す日付や時間のフォーマットには、次のようなものがあります。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>フォーマット</th><th>内容</th><th>出力結果(例)</th></tr></thead><tbody><tr><td>Y</td><td>西暦(4桁)</td><td>2017</td></tr><tr><td>y</td><td>西暦(2桁)</td><td>17</td></tr><tr><td>l</td><td>うるう年: 1、平年: 0</td><td>0</td></tr><tr><td>m</td><td>月(0埋め)</td><td>08</td></tr><tr><td>n</td><td>月(0埋め無し)</td><td>8</td></tr><tr><td>M</td><td>月 英語表記</td><td>August</td></tr><tr><td>F</td><td>月 英語表記(略)</td><td>Aug</td></tr><tr><td>d</td><td>日付(0埋め)</td><td>08</td></tr><tr><td>j</td><td>日付(0埋め無し)</td><td>8</td></tr><tr><td>l</td><td>曜日 英語表記</td><td>Monday</td></tr><tr><td>D</td><td>曜日 英語表記(略)</td><td>Mon</td></tr><tr><td>w</td><td>曜日 (日曜: 0 → 土: 6)</td><td>1</td></tr><tr><td>H</td><td>時刻 24時間表記 (0埋め)</td><td>09</td></tr><tr><td>G</td><td>時刻 24時間表記 (0埋め無し)</td><td>9</td></tr><tr><td>h</td><td>時刻 12時間表記 (0埋め)</td><td>09</td></tr><tr><td>g</td><td>時刻 12時間表記 (0埋め無し)</td><td>9</td></tr><tr><td>i</td><td>分</td><td>02</td></tr><tr><td>s</td><td>秒</td><td>02</td></tr></tbody></table><figcaption class="wp-element-caption">【 引用元: <a href="https://blog.codecamp.jp/php-datetime">phpで現在日時を取得する方法！</a> 】</figcaption></figure>
+
+<p>date関数のフォーマットは、上記の記号を組み合わせることで、任意のフォーマットで日付や時刻を取得することができます。</p>
+
+<h3>strtotime関数とは？</h3>
+
+<p><strong>strtotime関数は、指定したフォーマットで日付や時間を示す数値である「タイムスタンプ」を作成してくれる関数</strong>で、次の2つの使い方ができます。</p>
+
+<p>「現在」を基準とした、「第1引数の日時」のタイムスタンプを出力する。</p>
+
+<p>または「第2引数のタイムスタンプ」を基準とした、「第1引数の日時」のタイムスタンプを出力する。</p>
+
+<p>上記の2つの使い分けは、引数の設定によって決まることになります。</p>
+
+<blockquote class="wp-block-quote"><div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>strtotime(日時);
+strtotime(日時, タイムスタンプ);</code></pre></div>
+
+<ul><li>strtotime関数は引数を1つ（or 2つ）持てる<ul><li>第1引数：日時（string）。相対日時や絶対日時を指定可能。</li>
+
+<li>第2引数：タイムスタンプ（int）</li>
+</ul>
+</li>
+
+<li>引数1つの時：「現在」を基準とした、「第1引数の日時」のタイムスタンプを出力</li>
+
+<li>引数2つの時：「第2引数のタイムスタンプ」を基準とした、「第1引数の日時」のタイムスタンプを出力</li>
+
+<li>戻り値はint</li>
+</ul>
+<cite>引用元: <a href="https://qiita.com/shuntaro_tamura/items/b7908e6db527e1543837">PHPで日付関数を使いこなす（date, strtotime）</a></cite></blockquote>
+
+<h2>基本的な日付・時間操作のSampleCode</h2>
+
+<p>ここからは、上記の2つの関数の特徴を踏まえた上で、基本的な日付・時間操作のSampleCodeのユースケースを見ていきます。</p>
+
+<h3>タイムゾーンを指定する</h3>
+
+<p>タイムゾーンは、忘れずに設定しておきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// タイムゾーンを指定する
+date_default_timezone_set(&#39;Asia/Tokyo&#39;);</code></pre></div>
+
+<h3>現在の日付・時間を取得するパターン</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// タイムゾーンを指定する
+date_default_timezone_set(&#39;Asia/Tokyo&#39;);
+
+// [ 1. 現在系統の時間を取得するパターン ]
+
+// 現在の年を取得する
+$nowyear = date(&quot;Y&quot;);
+echo $nowyear . &quot;\n&quot;;
+// 2022
+
+// 現在の「年/月/日」を取得する
+$date = date(&quot;Y/m/d&quot;);
+echo $date . &quot;\n&quot;;
+// 2022/12/22
+
+// 現在の「時:分:秒」を取得する
+$hms = date(&quot;H:i:s&quot;);
+echo $hms . &quot;\n&quot;;
+// 21:18:50
+
+// 現在の「日時」(年月日時分秒)を取得する
+$nowTime = date(&quot;Y-m-d H:i:s&quot;);
+echo $nowTime . &quot;\n&quot;;
+// 2022-12-22 21:18:50
+
+
+// タイムスタンプ(時刻の数値)で、現在時刻を取得する
+$now_timestamp = strtotime(&#39;now&#39;);
+
+// タイムスタンプから日時を取得する
+$now_date = date(&quot;Y-m-d H:i:s&quot;, $now_timestamp);
+
+echo &#39;現在の日付&#39; . &quot;\n&quot;;
+echo $now_timestamp . &quot;\n&quot;;
+echo $now_date . &quot;\n&quot;;
+
+// 現在の日付
+// 1671711530
+// 2022-12-22 21:18:50</code></pre></div>
+
+<h3>過去の日付・時間を取得するパターン</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// [ 2. 過去系統の時間を取得するパターン ]
+
+// 指定した過去の日時のタイムスタンプを取得する
+$pass_timestamp = strtotime(&quot;2018-04-01&quot;);
+
+// 取得したタイムスタンプ(時刻の数値)を使って、過去の日付の
+$pass_date = date(&quot;Y-m-d H:i:s&quot;, $pass_timestamp);
+
+echo &#39;過去の日付&#39; . &quot;\n&quot;;
+echo $pass_timestamp . &quot;\n&quot;;
+echo $pass_date . &quot;\n&quot;;
+
+// 過去の日付
+// 1522508400
+// 2018-04-01 00:00:00</code></pre></div>
+
+<h3>未来の日付・時間を取得するパターン</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>// [ 3. 未来系統の時間を取得するパターン ]
+
+$future_timestamp = strtotime(&quot;2025-04-01&quot;);
+$future_date = date(&quot;Y-m-d H:i:s&quot;, $future_timestamp);
+
+echo &#39;未来の日付&#39; . &quot;\n&quot;;
+echo $future_timestamp . &quot;\n&quot;;
+echo $future_date . &quot;\n&quot;;
+
+// 未来の日付
+// 1743433200
+// 2025-04-01 00:00:00</code></pre></div>
+
+<h3>現在から1日後のタイムスタンプを取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>echo &#39;現在から1日後のタイムスタンプを取得する&#39; . &quot;\n&quot;;
+echo date(&#39;Y/m/d H:i:s&#39;,strtotime(&quot;+1 day&quot;)) . &quot;\n&quot;;
+
+// 現在から1日後のタイムスタンプを取得する
+// 2022/12/23 21:18:50</code></pre></div>
+
+<h3>現在から5日前の日付を取得する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>$before_day = 5;
+
+echo &#39;現在から5日前の日付を取得する&#39; . &quot;\n&quot;;
+echo date(&quot;Y-m-d H:i:s&quot;, strtotime(&quot;-$before_day day&quot;)) . &quot;\n&quot;;
+// 現在から5日前の日付を取得する
+// 2022-12-17 21:18:50</code></pre></div>
+
+<h3>現在から1週間後のタイムスタンプ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>echo &#39;現在から1週間後のタイムスタンプ&#39; . &quot;\n&quot;;
+echo date(&#39;Y/m/d H:i:s&#39;,strtotime(&quot;+1 week&quot;)) . &quot;\n&quot;;
+// 現在から1週間後のタイムスタンプ
+// 2022/12/29 21:18:50</code></pre></div>
+
+<h3>現在から1カ月後のタイムスタンプ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>echo &#39;現在から1カ月後のタイムスタンプ&#39; . &quot;\n&quot;;
+echo date(&#39;Y/m/d H:i:s&#39;,strtotime(&quot;+1 month&quot;)) . &quot;\n&quot;;
+// 現在から1カ月後のタイムスタンプ
+// 2023/01/22 21:18:50</code></pre></div>
+
+<h3>現在から+1秒、+2分、+3時間、+4日、+5カ月、+6年のタイムスタンプ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>echo &#39;現在から+1秒、+2分、+3時間、+4日、+5カ月、+6年のタイムスタンプ&#39; . &quot;\n&quot;;
+echo date(&#39;Y/m/d H:i:s&#39;,strtotime(&quot;+1 seconds +2 min +3 hours +4 day +5 month +6 year&quot;)) . &quot;\n&quot;;
+// 現在から+1秒、+2分、+3時間、+4日、+5カ月、+6年のタイムスタンプ
+// 2029/05/27 00:20:51</code></pre></div>
+
+<h3>次の木曜日のタイムスタンプ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>echo &#39;次の木曜日のタイムスタンプ&#39; . &quot;\n&quot;;
+echo date(&#39;Y/m/d H:i:s&#39;,strtotime(&quot;next Thursday&quot;)) . &quot;\n&quot;;
+// 次の木曜日のタイムスタンプ
+// 2022/12/29 00:00:00</code></pre></div>
+
+<h3>前の月曜日のタイムスタンプ</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>echo &#39;前の月曜日のタイムスタンプ&#39; .  &quot;\n&quot;;
+echo date(&#39;Y/m/d H:i:s&#39;,strtotime(&quot;last Monday&quot;)) . &quot;\n&quot;;
+// 前の月曜日のタイムスタンプ
+// 2022/12/19 00:00:00</code></pre></div>
+
+<h3>日付・時間の時間の比較計算</h3>
+
+<p>あたりまえですが、日付・時間の比較計算のためには、タイムスタンプ(数値化)する必要があります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>$pass_timestamp = strtotime(&quot;2018-04-01&quot;);
+$now_timestamp = strtotime(&#39;now&#39;);
+$future_timestamp = strtotime(&quot;2025-04-01&quot;);
+
+var_dump($pass_timestamp &lt;= $now_timestamp);
+// bool(true)
+
+var_dump($future_timestamp &lt;= $pass_timestamp);
+// bool(false)
+
+var_dump(($pass_timestamp &lt;= $now_timestamp) && ($now_timestamp &lt;= $future_timestamp));
+// bool(true)</code></pre></div>
+
+<h2>関連記事</h2>
+
+<h3>PHPで休日(土日)を判定する方法・曜日を判定する方法</h3>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./php-date-dayofweek.html
+</div></figure>
+
+<h3>PHPで深夜の時間の判定する方法・深夜時間(真夜中)の計算</h3>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./php-date-midnight.html
+</div></figure>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/shuntaro_tamura/items/b7908e6db527e1543837">PHPで日付関数を使いこなす（date, strtotime）</a></li>
+
+<li><a href="https://blog.codecamp.jp/php-datetime">phpで現在日時を取得する方法！</a></li>
+
+<li><a href="https://gray-code.com/php/get-the-timestamp-from-specify-time/">指定した日時のタイムスタンプを取得する</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.date.php">PHP-Manual: date</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.strtotime.php">PHP-Manual: strtotime</a></li>
+
+<li><a href="https://wepicks.net/phpsample-date-timest_now/">PHP タイムスタンプの取得と日時の取得</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

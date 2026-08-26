@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】可変長引数の使い方 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】可変長引数の使い方</h1>
+<p class="post-meta">公開: 2022-07-19｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptでの可変長引数の使い方ついて解説して行きます。</p>
+
+<h2>基本的な可変長引数の使い方</h2>
+
+<p>可変長引数とは、固定された引数ではなく可変的な引数のことです。</p>
+
+<p> <span class="keiko_red">JavaScriptの可変長引数は「 ... 」で表現します。</span></p>
+
+<p>これは「Spread-構文」と同じ記述の仕方ですね。</p>
+
+<p><span class="keiko_blue">可変長引数を受け取る側は、引数たちを「配列」の形で受け取ります。</span></p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>可変長引数の基本的な使い方</span><pre><code>1. 可変長引数は、「...」(Spread-構文)と同じ記述の仕方をします。
+2. 可変長引数を設定すると、受け取る側では「配列」の形で受け取ります。</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; JavaScript-可変長引数-基本的な使い方 &gt;
+
+// 1. 可変長引数は、「 ... 」(Spread-構文)と同じ記述の仕方をします。
+const robotamaFunction = (...robotamaParams) =&gt; {
+
+    // 可変長引数は、配列の形で受け取る！
+    console.log(robotamaParams);
+
+    // 可変長引数は、配列の形式で渡ってくるので、lengthでParameterの数をCheckできます！
+    console.log(robotamaParams.length);
+
+    console.log(robotamaParams[0]);
+    console.log(robotamaParams[1]);
+    console.log(robotamaParams[2]);
+    console.log(robotamaParams[3]);
+};
+
+// 2. 今回は、3つの引数を渡してみる！
+robotamaFunction(&#39;グンマー帝国&#39;, &#39;ロボ玉&#39;, &#39;翔んで埼玉&#39;);
+
+// &lt; 実行結果 &gt;
+// (3) [&#39;グンマー帝国&#39;, &#39;ロボ玉&#39;, &#39;翔んで埼玉&#39;]
+// 3
+// グンマー帝国
+// ロボ玉
+// 翔んで埼玉
+// undefined =&gt; 存在しないDataのindex番号へのAccessはundefinedになる！</code></pre></div>
+
+<h2>配列を可変長引数として渡す方法</h2>
+
+<p>配列を可変長引数-対応のMethodに渡すときは、Spread構文で配列を展開して渡します。</p>
+
+<p>実際にCodeで確認していきましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; JavaScript-可変長引数 Ver. 配列を可変長引数として渡すPattern &gt;
+
+// 1. 可変長引数は、「 ... 」(Spread-構文)と同じ記述の仕方をします。
+const robotamaFunction = (...robotamaParams) =&gt; {
+
+    // 可変長引数は、配列の形で受け取る！
+    console.log(robotamaParams);
+
+    // 可変長引数は、配列の形式で渡ってくるので、lengthでParameterの数をCheckできます！
+    console.log(robotamaParams.length);
+
+    console.log(robotamaParams[0]);
+    console.log(robotamaParams[1]);
+    console.log(robotamaParams[2]);
+    console.log(robotamaParams[3]);
+};
+
+const robotamaDev = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 2. 配列を可変長引数-対応のMethodに渡すときは、Spread構文で配列を展開して渡す！
+robotamaFunction(...robotamaDev);
+
+// &lt; 実行結果 &gt;
+// (3) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]
+//  3
+// ロボ玉試作1号機
+// ロボ玉試作2号機
+// ロボ玉試作3号機
+// undefined</code></pre></div>
+
+<h2>【おまけ】可変長引数を利用した Method の使い方</h2>
+
+<p>最後に、可変長引数を利用したMethodの使い方を見ていきましょう。</p>
+
+<p>可変長引数に対応したArray.prototype.push()に対して「 ... 」(Spread-構文)で配列の中身をまとめて引数として渡してみます！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; おまけ: 可変長引数を利用した Method の使い方 &gt;
+
+const robotamaDevloper = [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;];
+const robotama = [];
+
+// 1. 配列を展開して、push =&gt; まとめて Push
+robotama.push(...robotamaDevloper);
+
+console.log({robotama});
+// robotama: (3) [&#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;]</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://takamints.hatenablog.jp/entry/varg-on-es6-modern-javascript">JavaScriptで可変長引数を扱うモダンな書き方 - 銀の弾丸</a></li><li><a href="https://wp-p.info/tpl_rep.php?cat=js-application&amp;fl=r12">引数と可変長引数とargumentsについて</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+<p></p>
+
+</article>
+</main>
+</body>
+</html>

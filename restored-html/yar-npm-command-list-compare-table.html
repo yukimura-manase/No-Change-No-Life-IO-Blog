@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yarn install と yarn add と npm install の違いとは？ yarn と npm のコマンドの一覧・比較表 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">yarn install と yarn add と npm install の違いとは？ yarn と npm のコマンドの一覧・比較表</h1>
+<p class="post-meta">公開: 2023-05-28｜最終更新: 2023-05-28</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、yarn install と yarn add と npm install の違いについて解説します。</p>
+
+<p>また、 yarn と npm のコマンドの一覧・比較表も作成したので、解説していきます。</p>
+
+<h2 class="wp-block-heading">yarn install と yarn add と npm install の違いとは？ yarn と npm の違いとは？</h2>
+
+<h3 class="wp-block-heading">yarn install と yarn add と npm install の違いとは？</h3>
+
+<p>まずは、<code>yarn install</code>と<code>yarn add</code>の違いについて説明します。</p>
+
+<p><code>yarn</code>の場合は<code>npm</code>と違って、<code>package.json</code>ファイルに記載された依存パッケージをインストールするコマンドと、</p>
+
+<p>新しいパッケージを追加するためのコマンドが分離されています。</p>
+
+<p><code>yarn install</code>は、<code>package.json</code>ファイルに記載された依存パッケージをインストールするためのコマンドです。</p>
+
+<p>このコマンドを実行すると、<code>yarn.lock</code>ファイルと<code>node_modules</code>ディレクトリの内容に基づいてパッケージがインストールされます。</p>
+
+<p><code>yarn.lock</code>ファイルは、正確なバージョンのパッケージがインストールされるようにするためのものであり、</p>
+
+<p>他の開発者と同じ環境を構築する際に重要な役割を果たします。</p>
+
+<p>ちなみに、<code>yarn.lock</code>の役割は<code>package-lock.json</code>と同様です。</p>
+
+<p>一方、<code>yarn add</code>は、新しいパッケージを追加するためのコマンドです。</p>
+
+<p>例えば、プロジェクトに新しいライブラリやツールを追加したい場合に使用します。</p>
+
+<p><code>yarn add</code>コマンドを使用すると、新しいパッケージが自動的にpackage.jsonに追加され、依存関係が解決されます。</p>
+
+<p>まとめると、次のとおりです。</p>
+
+<ol><li> <code>yarn install</code>： <code>package.json</code>ファイルに記載された依存パッケージをインストールするコマンド</li>
+
+<li><code>yarn add</code>： 新しいパッケージを追加するためのコマンド</li>
+
+<li><code>npm install</code> ： 上記をどちらも1コマンドでこなしている。</li>
+</ol>
+
+<h3 class="wp-block-heading">yarn と npm の違いとは？</h3>
+
+<p><code>yarn</code>も<code>npm</code>もNodeのパッケージの管理ツールであり、同様の機能を提供していますが、いくつかの違いがあります。</p>
+
+<p>基本的には、後発のyarnの方が、npmの弱点を改善しているポジションにあります。</p>
+
+<p>ただ、昨今は、npmも強化されているので、優劣はつけられないような話も聞きます。</p>
+
+<p>一般的に、<code>yarn</code> と <code>npm</code> の違いとしてピックアップされるのは、次のとおりです。</p>
+
+<ol><li>パフォーマンス： yarn はパッケージの依存関係を解決するために並列処理を使用し、インストールの速度を向上させています。<ul><li>依存関係の解決においてキャッシュを利用することで、再度同じパッケージをインストールする際の時間とディスク使用量を削減します。</li>
+</ul>
+</li>
+
+<li>セキュリティチェック： yarn はパッケージのインストール時に自動的にセキュリティスキャンを実行し、脆弱性のあるパッケージを検出します。<ul><li>これにより、安全なパッケージの使用を促進します。</li>
+</ul>
+</li>
+</ol>
+
+<p>まとめると、yarn は、パッケージのインストール速度やセキュリティの改善に焦点を当てており、</p>
+
+<p>高速なパッケージの追加が可能であることや、安全性を強みにnpmと差別化しています。</p>
+
+<p>また、yarnとnpmは、コマンドの使用方法やinstall方法に若干の違いがありますが、</p>
+
+<p>互換性があり、npmのプロジェクト設定ファイル（package.json）をそのまま使うことができます。</p>
+
+<h2 class="wp-block-heading">yarn と npm のコマンドの一覧・比較表</h2>
+
+<p>yarn と npm のコマンドの一覧・比較表は、次のとおりです。</p>
+
+<p>基本的には、同じ単語を使っていますが、少し表現が違うものもあるので、注意が必要です。</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>コマンド</th><th>yarn</th><th>npm</th></tr></thead><tbody><tr><td>インストール <br>(package.json に記載があるものを追加する)</td><td><code>yarn install</code></td><td><code>npm install</code></td></tr><tr><td>インストール (パッケージを指定して追加)</td><td><code>yarn add</code> <code>&lt;package></code></td><td><code>npm install</code> <code>&lt;package></code></td></tr><tr><td>アンインストール</td><td><code>yarn remove &lt;package&gt;</code></td><td><code>npm uninstall &lt;package&gt;</code></td></tr><tr><td>アップデート</td><td><code>yarn upgrade &lt;package&gt;</code></td><td><code>npm update &lt;package&gt;</code></td></tr><tr><td>バージョン確認</td><td><code>yarn --version</code></td><td><code>npm --version</code></td></tr><tr><td>キャッシュ操作</td><td><code>yarn cache clean</code></td><td><code>npm cache clean</code></td></tr><tr><td>スクリプト実行</td><td><code>yarn run &lt;script&gt;</code></td><td><code>npm run &lt;script&gt;</code></td></tr><tr><td>パッケージ情報</td><td><code>yarn info &lt;package&gt;</code></td><td><code>npm info &lt;package&gt;</code></td></tr><tr><td>パッケージ検索</td><td><code>yarn search &lt;package&gt;</code></td><td><code>npm search &lt;package&gt;</code></td></tr><tr><td>パッケージ一覧</td><td><code>yarn list</code></td><td><code>npm list</code></td></tr><tr><td>脆弱性チェック</td><td><code>yarn audit</code></td><td><code>npm audit</code></td></tr><tr><td>脆弱性の修正</td><td><code>yarn audit fix</code></td><td><code>npm audit fix</code></td></tr></tbody></table></figure>
+
+<h3 class="wp-block-heading">dependencies と devDependencies の 追加フラグの違い</h3>
+
+<p>npmでは<code>--save</code> で、パッケージを<code>dependencies</code>（本番環境に必要なパッケージ）に追加して、</p>
+
+<p><code>--save-dev</code>フラグで、<code>devDependencies</code>（開発時に必要なパッケージ）に追加します。</p>
+
+<p>ただ、yarnではこれらの代わりに、<code>yarn add --dev</code>コマンドで、<code>dependencies</code>（本番環境に必要なパッケージ）に追加して、</p>
+
+<p> 通常の<code>yarn add</code>コマンドで、<code>devDependencies</code>（開発時に必要なパッケージ）に追加します。</p>
+
+<p>つまり、npmの<code>npm install --save &lt;package></code>コマンドは、yarnでは<code>yarn add &lt;package></code>と等価です。</p>
+
+<p>どちらの方法でも依存関係の保存が行われ、<code>package.json</code>ファイルが更新されます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># Dev環境のみで、使用する Styled_Components の型定義ファイルを npm で Install
+npm install --save-dev @types/styled-components
+
+# Dev環境のみで、使用する Styled_Components の型定義ファイルを yarn で Install
+yarn add --dev @types/styled-components</code></pre></div>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 本番環境に必要なパッケージとして、Expressを npm で Install
+npm install express --save
+
+# 本番環境に必要なパッケージとして、Expressを yarn で Install
+yarn add express</code></pre></div>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2 class="wp-block-heading">JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【JavaScript入門】indexOf()とlastIndexOf()の違いは？ | 配列のindex検索 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【JavaScript入門】indexOf()とlastIndexOf()の違いは？ | 配列のindex検索</h1>
+<p class="post-meta">公開: 2022-07-16｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、JavaScriptの配列-MethodであるindexOf()とlastIndexOf()の違いについて解説して行きます。</p>
+
+<h2>Array.prototype.indexOf()</h2>
+
+<p><span class="keiko_red">indexOfは、引数の値で配列内を検索して「最初」に発見した要素のindex番号を返してくれるメソッド</span>です。</p>
+
+<blockquote class="wp-block-quote"><p>indexOf() メソッドは引数に与えられた内容と同じ内容を持つ最初の配列要素の添字を返します。</p><p>存在しない場合は -1 を返します。</p><cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf">MDN: Array.prototype.indexOf()</a></cite></blockquote>
+
+<p>MDNを元に、indexOfメソッドの基本的な機能をまとめると次のようなものになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.indexOf() - 基本的な使い方</span><pre><code>構文: array.indexOf(searchElement, fromIndex);
+
+引数: searchElement, fromIndex(省略可)
+1. searchElement: 検索する配列要素
+2. fromIndex: 検索を始める位置 => 「どの位置から検索するのか？」 = 「Start-Index」の指定
+
+実行結果(返り値): 見つかった「最初」の配列要素のindex番号を返却する。見つからなかった場合は -1 を返却する。</code></pre></div>
+
+<p>ポイントは、<span class="keiko_red">検索して見つかった「最初」のTargetのindex番号を返してくれる点</span>と、</p>
+
+<p><span class="keiko_blue">第二引数のindexは「どの位置から検索するのか？」と言う「検索を始める位置」(Start-Index)である</span>という点の2点です。</p>
+
+<p>それでは、実際にCodeで確認して行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; indexOf Sample-Code &gt;
+
+// 1. ロボ玉が、3匹います。
+const robotamaArray = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 2. indexOfは、引数の値で配列内を検索して「最初」に発見した要素のindex番号を返す！
+const foundFirstIndex = robotamaArray.indexOf(&#39;ロボ玉&#39;);
+console.log({foundFirstIndex});
+// {foundFirstIndex: 0}
+
+// 3. 第二引数にindex番号を指定すると「その位置から検索」して「最初」に見つけた要素のindex番号を返す！
+const foundFirstIndexFrom1 = robotamaArray.indexOf(&#39;ロボ玉&#39;, 1);
+console.log({foundFirstIndexFrom1});
+// {foundFirstIndexFrom1: 2}</code></pre></div>
+
+<h2>Array.prototype.lastIndexOf()</h2>
+
+<p><span class="keiko_blue">lastIndexOfは、引数の値で配列内を検索して「最後」に発見した要素のindex番号を返してくれるメソッドです。</span></p>
+
+<blockquote class="wp-block-quote"><p><strong><code>lastIndexOf()</code></strong>&nbsp;メソッドは、配列中で与えられた要素が見つかった最後の添字を返します。</p><p>もし存在しなければ -1 を返します。</p><p>配列は&nbsp;<code>fromIndex</code>&nbsp;から逆向きに検索されます。</p><cite>引用元： <a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf">MDN: Array.prototype.lastIndexOf()</a></cite></blockquote>
+
+<p>MDNを元に、lastIndexOfメソッドの基本的な機能をまとめると次のようなものになります。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>Array.prototype.lastIndexOf() - 基本的な使い方</span><pre><code>構文: array.lastIndexOf(searchElement, fromIndex);
+
+引数: searchElement, fromIndex(省略可)
+1. searchElement: 検索する配列要素
+2. fromIndex: 検索の終了させる位置 => 「どの位置まで検索をするのか？」 = 「Finish-Index」の指定
+
+実行結果(返り値): 見つかった「最後」の配列要素のindex番号を返却する。見つからなかった場合は -1 を返却する。</code></pre></div>
+
+<p>ポイントは、<span class="keiko_red">検索して見つかった「最後」のTargetのindex番号を返してくれる点</span>と、</p>
+
+<p><span class="keiko_blue">第二引数のindexは「どの位置まで検索をするのか？」と言う「検索を終了させる位置」(Finish-Index)である</span>という点の2点です。</p>
+
+<p>それでは、実際にCodeで確認して行きましょう。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; lastIndexOf Sample-Code &gt;
+
+// 1. ロボ玉が、3匹います。
+const robotamaArray = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 2. lastIndexOfは、引数の値で配列内を検索して「最後」に発見した要素のindex番号を返す！
+const foundLastIndex = robotamaArray.lastIndexOf(&#39;ロボ玉&#39;);
+console.log({foundLastIndex});
+// {foundLastIndex: 4}
+
+// 3. 第二引数にindex番号を指定すると「その位置まで検索」して「最後」に見つけた要素のindex番号を返す！
+const foundLastIndexFrom1 = robotamaArray.lastIndexOf(&#39;ロボ玉&#39;, 3);
+console.log({foundLastIndexFrom1});
+// {foundLastIndexFrom1: 2}</code></pre></div>
+
+<h2>Sample-Code &amp; 要点まとめ</h2>
+
+<p>要点をまとめたSample-Codeを用意しました。ぜひConsoleで試してみてください ！</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// &lt; indexOf と lastIndexOf の違い Sample-Code &gt;
+
+// 1. ロボ玉が、3匹います。
+const robotamaArray = [&#39;ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉&#39;, &#39;ロボ玉試作3号機&#39;];
+
+// 2. 配列同士の比較のために、CopyのArrayを作っておきます！
+// =&gt; この後実行する「 splice() 」は破壊的メソッドで、indexの位置がずれるため。
+const copyRobotamaArray = [...robotamaArray];
+
+// 3. indexOfは、引数の値で配列内を検索して「最初」に発見した要素のindex番号を返す！
+const foundFirstIndex = robotamaArray.indexOf(&#39;ロボ玉&#39;);
+console.log({foundFirstIndex});
+// {foundFirstIndex: 0}
+
+// 4. lastIndexOfは、引数の値で配列内を検索して「最後」に発見した要素のindex番号を返す！
+const foundLastIndex = robotamaArray.lastIndexOf(&#39;ロボ玉&#39;);
+console.log({foundLastIndex});
+// {foundLastIndex: 4}
+
+// 5. indexOfで「最初」に見つけた「ロボ玉」を消す！
+robotamaArray.splice(foundFirstIndex, 1);
+
+console.log(JSON.stringify(robotamaArray));
+// [&quot;ロボ玉試作1号機&quot;,&quot;ロボ玉&quot;,&quot;ロボ玉試作2号機&quot;,&quot;ロボ玉&quot;,&quot;ロボ玉試作3号機&quot;]
+
+// 6. lastIndexOfで「最後」に見つけた「ロボ玉」を消す！
+copyRobotamaArray.splice(foundLastIndex, 1);
+
+console.log(JSON.stringify(copyRobotamaArray));
+// [&quot;ロボ玉&quot;,&quot;ロボ玉試作1号機&quot;,&quot;ロボ玉&quot;,&quot;ロボ玉試作2号機&quot;,&quot;ロボ玉試作3号機&quot;]
+</code></pre></div>
+
+<h2>まとめ</h2>
+
+<ol><li>Array.prototype.indexOf() は、配列を検索して、最初に発見した要素のindex番号を返す！</li><li>第二引数に、index番号を指定することで、どこから検索を始めるのか指定することができる。</li><li>Array.prototype.lastIndexOf() は、配列を検索して、最後に発見した要素のindex番号を返す！</li><li>第二引数に、index番号を指定することで、どの位置まで検索をするのか指定することができる。</li></ol>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf">MDN: Array.prototype.indexOf()</a></li><li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf">MDN: Array.prototype.lastIndexOf()</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

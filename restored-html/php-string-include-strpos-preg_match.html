@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHPで特定の文字列が含まれているかを調べる・確認する方法(strpos, mb_strpos, preg_match) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">PHPで特定の文字列が含まれているかを調べる・確認する方法(strpos, mb_strpos, preg_match)</h1>
+<p class="post-meta">公開: 2023-01-24｜最終更新: 2024-03-09</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPで特定の文字列が含まれているかを調べる・確認する方法(strpos, mb_strpos, preg_match)について解説していきます。</p>
+
+<h2 class="wp-block-heading">PHPで特定の文字列が含まれているかを調べる・確認する方法</h2>
+
+<p>PHPで特定の文字列が含まれているかを調べる・確認するには、strpos関数かpreg_match関数を使用します。</p>
+
+<h3 class="wp-block-heading">strpos関数で特定の文字列が含まれているかを調べる</h3>
+
+<p>strpos関数で特定の文字列が含まれているかを調べる場合は、<code>strpos(対象文字列, 特定の文字列)</code> といった形で使います。</p>
+
+<p>また、返り値は、該当の文字列があったらその文字列の位置番号(0始まり)であり、該当の文字列がなかったら<code>false</code>を返す仕様です。</p>
+
+<p>なので、「 === 」を使った「型も含めた厳密-Check」にしないと想定外の動きになってしまいます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$moji_list = [&#39;group@ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;, &#39;group@猫&#39;, &#39;白桃さん&#39;, &#39;ももちゃん&#39;];
+
+foreach ($moji_list as $moji) {
+
+    // 厳密-Checkにしないと、整数の「0」がfalseに変換されてしまいます・・・
+    if (strpos($moji, &#39;group@&#39;) === false)  echo &#39;なし&#39; . &quot;\n&quot;;
+    else echo &#39;あり&#39; . &quot;\n&quot;;
+}
+
+// [ 実行結果 ] 
+// あり
+// なし
+// なし
+// なし
+// あり
+// なし
+// なし</code></pre></div>
+
+<h3 class="wp-block-heading">strpos関数を使用する際の注意点 (厳密な型Check と マルチバイト文字の場合)</h3>
+
+<p>先述のとおり、strpos関数では、「 === 」を使った「型も含めた厳密-Check」にしないと想定外の動きになってしまいます。</p>
+
+<p>このことは、PHP-Manualにも警告として記載があります。</p>
+
+<blockquote class="wp-block-quote">
+<p><strong>strpos</strong></p>
+<p>strpos — 文字列内の部分文字列が最初に現れる場所を見つける</p>
+<p><strong>[ 説明 ]</strong></p>
+<p><strong>strpos</strong>(string <code>$haystack</code>, string <code>$needle</code>, int <code>$offset</code> = 0): int|false</p>
+<p>文字列 <code>haystack</code> の中で、 <code>needle</code> が最初に現れる位置を探します。</p>
+<p><strong>[ 戻り値 ]</strong></p>
+<p>needle が見つかった位置を、 <code>haystack</code> 文字列の先頭 (offset の値とは無関係) からの相対位置で返します。 </p>
+<p>文字列の開始位置は 0 であり、1 ではないことに注意しましょう。</p>
+<p>needle が見つからない場合は <strong><code>false</code></strong> を返します。</p>
+<p><strong>[ 警告 ]</strong></p>
+<p>この関数は論理値 <strong><code>false</code></strong> を返す可能性がありますが、<strong><code>false</code></strong> として評価される値を返す可能性もあります。 </p>
+<p>詳細については <a href="https://www.php.net/manual/ja/language.types.boolean.php">論理値</a>の セクションを参照してください。</p>
+<p>この関数の返り値を調べるには <a href="https://www.php.net/manual/ja/language.operators.comparison.php">===演算子</a> を 使用してください。</p>
+<cite>引用元: <a href="https://www.php.net/manual/ja/function.strpos"><a href="https://www.php.net/manual/ja/function.strpos">PHP-Manual:strpos</a></a> </cite></blockquote>
+
+<p>試しに型まではCheckしない「 == 」を使って先述のコードを実行すると、実行結果がすべて「なし」になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$moji_list = [&#39;group@ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;, &#39;group@猫&#39;, &#39;白桃さん&#39;, &#39;ももちゃん&#39;];
+
+foreach ($moji_list as $moji) {
+
+    // NG-パターン
+    if (strpos($moji, &#39;group@&#39;) == false)  echo &#39;なし&#39; . &quot;\n&quot;;
+    else echo &#39;あり&#39; . &quot;\n&quot;;
+}
+
+// [ 実行結果 ] 
+// なし
+// なし
+// なし
+// なし
+// なし
+// なし
+// なし</code></pre></div>
+
+<p>また、<span class="keiko_blue">マルチバイト文字列(日本語などの全角系文字)に対する判定を実施する際</span>は<code>mb_strpos()</code>を使って判定しましょう。</p>
+
+<p>ちなみに、PHPの組子も関数で<code>mb</code>が接頭辞な関数をよく見ますが、</p>
+
+<p>この<code>mb</code>はマルチバイトの略で<code>mb_strpos()</code>は<code>strpos()</code>のマルチバイト対応バージョンという意味です。</p>
+
+<h3 class="wp-block-heading">preg_match関数で正規表現にマッチするかで調べる</h3>
+
+<p>preg_match関数 は、<code>preg_match(正規表現, 対象文字列)</code> で正規表現にマッチするか調べます。</p>
+
+<p>対象文字列が pattern にマッチした場合に 1 を返します。 </p>
+
+<p>マッチしなかった場合は 0 を返します。 失敗した場合に false を返します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+$moji_list = [&#39;group@ロボ玉&#39;, &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39;, &#39;group@猫&#39;, &#39;白桃さん&#39;, &#39;ももちゃん&#39;];
+
+foreach ($moji_list as $moji) {
+
+    if (preg_match(&#39;/group@/&#39;, $moji))  echo &#39;あり&#39; . &quot;\n&quot;;
+    else echo &#39;なし&#39; . &quot;\n&quot;;
+}
+
+// [ 実行結果 ] 
+// あり
+// なし
+// なし
+// なし
+// あり
+// なし
+// なし</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.strpos">PHP-Manual:strpos</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.preg-match.php">PHP-Manual: preg_match</a></li>
+
+<li><a href="https://www.php.net/manual/ja/function.mb-strpos">PHP-Manual: mb_strpos</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

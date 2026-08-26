@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【React】useEffectの使い方・どんな時に使うのか？ 発火タイミングやメリットについて解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【React】useEffectの使い方・どんな時に使うのか？ 発火タイミングやメリットについて解説</h1>
+<p class="post-meta">公開: 2022-11-24｜最終更新: 2023-04-08</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、ReactのHooksである useEffectの使い方や、発火タイミング・メリットについて解説していきます。</p>
+
+<h2 class="wp-block-heading">useEffectとは？</h2>
+
+<p><strong>useEffect</strong>とは、<strong>コンポーネントの画面生成後または、更新後に自動実行する関数処理を設定するHooks</strong>です。</p>
+
+<p>基本的には、<span class="keiko_blue">設定した第1引数の関数処理が、コンポーネントが画面に描写された後や更新されたら実行</span>されます。</p>
+
+<p>このコンポーネントの画面生成(画面レンダリング)や更新が、<strong>useEffect</strong>を理解するためのポイントです。</p>
+
+<p>Reactでは、コンポーネントが画面の構成パーツとしてレンダリングされます。</p>
+
+<p>また、stateやpropsの変更は検知されて、その変更は即時反映されます。</p>
+
+<p>そういった<strong>コンポーネントのレンダリング(画面生成)や部分的な再レンダリング(再生成)でuseEffect</strong>は動きます。</p>
+
+<h2 class="wp-block-heading">useEffectの構文・使い方は？</h2>
+
+<p><strong>useEffect</strong>の構文は、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>useEffect の構文</span><pre><code>useEffect( コールバック関数, &#91; 監視する値(依存関係の値)の配列 ] );</code></pre></div>
+
+<p>第1引数にコールバック関数、第2引数は任意で配列を設定できます。</p>
+
+<p><span class="keiko_red">第</span><span class="keiko_red">2</span><span class="keiko_red">引数の配列内の値によって、useEffectの第1引数に渡したコールバック関数の実行タイミングが変化</span>します。</p>
+
+<p>この実行タイミングの変化が、<strong>useEffect</strong>のポイントです。</p>
+
+<p>次の <strong>useEffect</strong> の SampleCodeでは、4パターンの <strong>useEffect</strong> を使っています。</p>
+
+<p>ポイントは、<span class="keiko_blue">第1引数に設定したコールバック関数の実行タイミングを第2引数によって制御している</span>点です。</p>
+
+<p><strong>useEffect</strong> の発火タイミングについては、別途、解説します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>import { useState, useEffect } from &#39;react&#39;;
+
+const containerStyle = {
+    textAlign: &quot;center&quot;,
+  };
+  
+  const buttonStyle = {
+    margin: &quot;20px&quot;
+  };
+
+export const UseEffectSample = ()=&gt;{
+
+
+    const [count, setCount] = useState(0);
+    const [count2, setCount2] = useState(0);
+
+    // 1. 第2引数なし: Component の生成後や state 変更の度に呼び出される
+    useEffect(() =&gt; {
+        console.log(&#39;Component の生成後や state 変更の度に呼び出される useEffect()&#39;);
+    });
+
+    // 2. 第2引数・空配列: Component の生成後に1度だけ呼び出される
+    useEffect(() =&gt; {
+        console.log(&#39;Component の生成後に1度だけ呼び出される useEffect()&#39;);
+    }, []);
+  
+    // 3. 第2引数の count の変更を監視している
+    useEffect(()=&gt;{
+      console.log(&#39;Robotama を監視している useEffect() が実行されました&#39;);
+    },[count]);
+
+    // 4. 第2引数の count2 の変更を監視している
+    useEffect(()=&gt;{
+        console.log(&#39;Gunmar を監視している useEffect() が実行されました&#39;);
+    },[count2]);
+
+    useEffect(()=&gt;{
+        console.log(&#39;--------------------- 1回分のレンダリング完了 --------------------------&#39;);
+    });
+
+    return (
+      &lt;div style={containerStyle}&gt;
+        &lt;h1&gt;useEffect-Sample&lt;/h1&gt;
+        &lt;h2&gt;Robotama-Counter: { count }&lt;/h2&gt;
+        &lt;h2&gt;Gunmar-Counter: { count2 }&lt;/h2&gt;
+        &lt;button onClick={() =&gt; setCount(count + 1)} style={buttonStyle}&gt;Robotama +&lt;/button&gt;
+        &lt;button onClick={() =&gt; setCount2(count2 + 1)} style={buttonStyle}&gt;Gunmar +&lt;/button&gt;
+      &lt;/div&gt;
+    );
+  
+};</code></pre></div>
+
+<h3 class="wp-block-heading"><strong>最初の画面レンダリング後</strong></h3>
+
+<p>最初の画面レンダリング後は、コンポーネント内のすべての <strong>useEffect</strong> のコールバック関数が実行されているのがわかります。</p>
+
+<p>このように、<strong>useEffect</strong>では、<span class="keiko_blue">コンポーネントが画面にマウントされた後(画面にレンダリング後)に必ずコールバック関数が実行されます。</span></p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/11/useEffect-1-1024x258.png" alt="" class="wp-image-1765"/></figure>
+
+<h3 class="wp-block-heading">監視しているstateの変更による<strong>再レンダリング後</strong> Ver. count</h3>
+
+<p>「 Robotama + 」ボタンをClickすると、<strong>count</strong> という stateが更新されます。</p>
+
+<p>すると、<strong><strong>count</strong></strong>を監視している <strong>useEffect</strong> とコンポーネントが生成・更新されたら起動する <strong>useEffect</strong> の2つのコールバック関数が実行されます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/11/useEffect-2-1024x231.jpg" alt="" class="wp-image-1766"/></figure>
+
+<h3 class="wp-block-heading">監視しているstateの変更による<strong>再レンダリング後</strong> Ver. count2</h3>
+
+<p>「 Gunmar + 」ボタンをClickすると、<strong>count2</strong> という stateが更新されます。</p>
+
+<p>すると、<strong>count2</strong>を監視している <strong>useEffect</strong> とコンポーネントが生成・更新されたら起動する <strong>useEffect</strong> の2つのコールバック関数が実行されます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/11/useEffect-3-1024x260.jpg" alt="" class="wp-image-1767"/></figure>
+
+<h2 class="wp-block-heading">useEffectの発火タイミングは？</h2>
+
+<p>ここまでの解説で <strong>useEffect</strong>の使い方や実行タイミングは、わかってきたと思いますが、ここでまとめておきます。</p>
+
+<p><strong>useEffect</strong> の発動タイミングは、<strong>useEffect </strong>を設定したコンポーネントの<strong>「最初の画面レンダリング後」</strong>か</p>
+
+<p><strong>「state・props 変更等による再レンダリング後」</strong>の2パターンになります。</p>
+
+<p>ポイントは、<span class="keiko_blue">第1引数に設定したコールバック関数の実行タイミングを第2引数によって制御</span>できる点です。</p>
+
+<h3 class="wp-block-heading">useEffectの発火タイミングまとめ</h3>
+
+<p><strong>useEffect</strong>の発火タイミングを簡単にまとめると、次のようになります。</p>
+
+<ol><li>第2引数なし: Component の生成後や state・props の変更の度にコールバック関数が発火する</li>
+
+<li>第2引数が空配列: Component の生成後に1度だけコールバック関数が発火する</li>
+
+<li>第2引数あり: 監視対象の変更の度にコールバック関数が発火する</li>
+</ol>
+
+<p>注意してほしいのは、<span class="keiko_blue">Componentが画面にマウントされた後(画面にレンダリング後)に必ずコールバック関数が実行される</span>という点です。</p>
+
+<p>ただ、初回のレンダリング後にだけコールバック関数を実行するようにしたり、監視する対象を設定して、その値の変更があった時だけコールバック関数を実行するなど・・・</p>
+
+<p><strong>コールバック関数の実行タイミングを調整できる</strong>点が、<strong>useEffect</strong>のポイントです。</p>
+
+<h3 class="wp-block-heading">第2引数なし: Component の生成後や state・props の変更の度にコールバック関数が発火する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 1. 第2引数なし: Component の生成後や state 変更の度に設定した関数実行
+useEffect(() =&gt; {
+    console.log(&#39;Component の生成後や state 変更の度に呼び出される useEffect()&#39;);
+});</code></pre></div>
+
+<h3 class="wp-block-heading">第2引数が空配列: Component の生成後に1度だけコールバック関数が発火する</h3>
+
+<p>第2引数を<code>[]</code>(空配列) にすることで、コンポーネントの更新によるuseEffectの停止をすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>// 2. 第2引数が空配列: Component の生成後に1度だけ設定した関数実行
+useEffect(() =&gt; {
+    console.log(&#39;Component の生成後に1度だけ呼び出される useEffect()&#39;);
+}, []);</code></pre></div>
+
+<h3 class="wp-block-heading">第2引数あり: 監視stateの変更の度にコールバック関数が発火する</h3>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const [count, setCount] = useState(0);
+const [count2, setCount2] = useState(0);
+
+// 1. 第2引数の count の変更を監視している
+useEffect(()=&gt;{
+    console.log(&#39;count を監視している useEffect() が実行されました&#39;);
+},[count]);
+
+// 2. 第2引数の count2 の変更を監視している
+useEffect(()=&gt;{
+    console.log(&#39;count2 を監視している useEffect() が実行されました&#39;);
+},[count2]);</code></pre></div>
+
+<h2 class="wp-block-heading">useEffectの使い方と注意点・まとめ</h2>
+
+<p>ここまで出ててきた、<strong>useEffect</strong> の使い方と注意点をまとめていきます。</p>
+
+<ol><li>コンポーネントが画面にレンダリング(生成)されたり、部分的に再生成されたら設定した関数を実行します。</li>
+
+<li>第2引数によって、コールバック関数の実行タイミングを調整できます。</li>
+
+<li>useEffect は、1つのコンポーネント内で複数使用することができます。</li>
+
+<li>useEffect内で、stateの更新関数を実行してしまうと「無限ループ」が発生するので注意です。</li>
+</ol>
+
+<p>1番注意すべきなのは、<strong>useState</strong> の更新関数を <strong>useEffect</strong> 内で実行してしまうことです。</p>
+
+<p>コンポーネント内の <strong>state</strong> の変更を検知してしまう <strong>useEffect</strong> 内で、<strong>state</strong>の更新を実行すると、</p>
+
+<p>その変更を検知して <strong>useEffect</strong> が起動して、また <strong>state</strong> を更新して、また <strong>useEffect</strong> が起動して・・・</p>
+
+<p>このように<span class="keiko_blue">「無限state更新」と「無限useEffect」(無限ループ)が発生するので、<strong>useEffect</strong> の中で基本的に <strong>state</strong> の更新関数を実行しない</span>ようにしましょう。</p>
+
+<p>ただし、第2引数で特定の <strong>state</strong> を監視して、その監視 <strong>state</strong> 以外の <strong>state</strong>を更新するのは無限ループが起こりません。</p>
+
+<h2 class="wp-block-heading">useEffect に対するよくある Q &amp; A</h2>
+
+<h3 class="wp-block-heading">useEffectのメリットとは？</h3>
+
+<p><span class="keiko_blue">関数処理の実行タイミングを制御できる</span>点が、<strong>useEffect</strong> のメリットです。</p>
+
+<p>特定の値が更新された時だけ処理を行うように設定したり、コンポーネントの初回作成時だけ処理を実行するようにしたりなどの実行タイミング制御ができます。</p>
+
+<h3 class="wp-block-heading">なぜAPIとの通信で、useEffectが使われるのですか？</h3>
+
+<p>APIとの通信で、1回だけデータを取得する必要があるものは、</p>
+
+<p>コンポーネントの初回の生成(レンダリング)後のタイミングで取得すればちょうどいいので、よく使用されるのだと思います。</p>
+
+<h3 class="wp-block-heading">useEffectは、どんな時に使うのか？</h3>
+
+<p>コンポーネントが画面にレンダリングされたタイミングや、特定の値が変更されたタイミングで特定の処理を実行したいときに使います。</p>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">React関連の書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798063983&amp;linkId=da0414fd349b4bc4f556768f58512e89"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297129167&amp;linkId=b76f83b7fc85a9f1b52e5e55eaab41a5"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09BV2HGN3&amp;linkId=8fc6b57be9309aea1e9827262a2a5d7a"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839980179&amp;linkId=0e85f23879217a5f8b691e8767d5ed54"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=486354359X&amp;linkId=e5bbac07daaaaadaccb3b394418900f2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873117887&amp;linkId=42f2fb7fa3dbe066c2d5a01907067756"></iframe>
+
+<h2 class="wp-block-heading">プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3 class="wp-block-heading">自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3 class="wp-block-heading">『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3 class="wp-block-heading">【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3 class="wp-block-heading">エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3 class="wp-block-heading">『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://tyotto-good.com/blog/basic-useeffect">【React Hooks】useEffectの基本的な動きを理解して使いこなそう</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

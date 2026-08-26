@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP入門】型を変換する方法 | キャスト(Cast)について解説 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP入門】型を変換する方法 | キャスト(Cast)について解説</h1>
+<p class="post-meta">公開: 2022-08-14｜最終更新: 2022-08-14</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、PHPの型を変換する・キャスト(Cast)の方法について解説していきます。</p>
+
+<h2>PHPのCast(型変換)方法</h2>
+
+<p><span class="keiko_blue">PHPは、JavaScriptやPythonと同じく「動的な型付け言語」なので、値が代入されて初めて型が確定</span>します。</p>
+
+<p>$number = 12;</p>
+
+<p>と代入することで、$numberは int型になります。</p>
+
+<p>ただ、この「$number = 12」を後から文字列として扱いたい場合は、次のようにすることで型変換(Cast)をすることができます。</p>
+
+<p>$stringNum = (string)$number;</p>
+
+<p>上記のように、<span class="keiko_red">値の前に「 (変換する型名) 」を記述することで、型を変換</span><span class="keiko_red">(</span><span class="keiko_red">C</span><span class="keiko_red">a</span><span class="keiko_red">s</span><span class="keiko_red">t</span><span class="keiko_red">)</span><span class="keiko_red">することができます。</span></p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// 1. 最初から integer を string として Setする。
+$strNum = (string)12;
+echo gettype($strNum) . &quot;\n&quot;; // string
+
+// 2. 後から integer を string として Castする。
+$number = 12;
+$stringNum = (string)$number;
+echo gettype($stringNum) . &quot;\n&quot;; // string</code></pre></div>
+
+<h2>基本的な型変換(スカラー型: Integer, String, Boolean, Double の4つの型)</h2>
+
+<p>PHPの型には、スカラー型と複合型、特殊型の3カテゴリーがあります。</p>
+
+<p>スカラー型は、Integer, String, Boolean, Doubleの4つで、型の変換に関しては、次のような形で実施できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+// &lt; PHPのCast(型変換)方法 Ver. スカラー型 &gt;
+
+$number = 12;
+
+$string = &#39;12&#39;;
+
+$boolean = true;
+
+$double = 12.34;
+
+// Cast(型変換)していく！
+
+// 1. Int型をString型にCastする！(Int =&gt; String)
+$numToString = (string)$number;
+echo &#39;$numToString = &#39;, &quot;${numToString} の型は、&quot;, gettype($numToString) .&quot;です。\n&quot;;
+
+// 2. Int型からBoolean型にCastする！(Int =&gt; Boolean)
+$numToBool = (bool)$number;
+echo &#39;$numToBool = &#39;, &quot;${numToBool} の型は、&quot;, gettype($numToBool) . &quot;です。\n&quot;;
+
+echo &#39;--------------------------------------------------------------------------------------------&#39; . &quot;\n&quot;;
+
+// 3. String型をInt型にCastする！(String =&gt; Int)
+$stringToNum = (int)$string;
+echo &#39;$stringToNum = &#39;, &quot;${stringToNum} の型は、&quot;, gettype($stringToNum) .&quot;です。\n&quot;;
+
+// 4. String型をBoolean型にCastする！(String =&gt; Boolean)
+$stringToBool = (bool)$string;
+echo &#39;$stringToBool = &#39;, &quot;${stringToBool} の型は、&quot;, gettype($stringToBool) . &quot;です。\n&quot;;
+
+echo &#39;--------------------------------------------------------------------------------------------&#39; . &quot;\n&quot;;
+
+// 5. Boolean型からInt型にCastする！(Boolean =&gt; Int)
+$boolToNum = (int)$boolean;
+echo &#39;$boolToNum = &#39;, &quot;${boolToNum} の型は、&quot;, gettype($boolToNum) .&quot;です。\n&quot;;
+
+// 6. Boolean型からString型にCastする！(Boolean =&gt; String)
+$boolToString = (string)$boolean;
+echo &#39;$boolToString = &#39;, &quot;${boolToString} の型は、&quot;, gettype($boolToString) .&quot;です。\n&quot;;
+
+echo &#39;--------------------------------------------------------------------------------------------&#39; . &quot;\n&quot;;
+
+// 7. Int型をDouble型にCastする！(Int =&gt; Double)
+$numToDouble = (float)$number;
+echo &#39;$numToDouble = &#39;, &quot;${numToDouble} の型は、&quot;, gettype($numToDouble) .&quot;です。\n&quot;;
+
+// 8. Double型をInt型にCastする！(Double =&gt; Int)
+$doubleToNum = (int)$double;
+echo &#39;$doubleToNum = &#39;, &quot;${doubleToNum} の型は、&quot;, gettype($doubleToNum) .&quot;です。\n&quot;;
+</code></pre></div>
+
+<p>コマンドラインでの実行結果は、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>コマンドライン・実行結果</span><pre><code>$numToString = 12 の型は、stringです。
+$numToBool = 1 の型は、booleanです。
+--------------------------------------------------------------------------------------------
+$stringToNum = 12 の型は、integerです。
+$stringToBool = 1 の型は、booleanです。
+--------------------------------------------------------------------------------------------
+$boolToNum = 1 の型は、integerです。
+$boolToString = 1 の型は、stringです。
+--------------------------------------------------------------------------------------------
+$numToDouble = 12 の型は、doubleです。
+$doubleToNum = 12 の型は、integerです。</code></pre></div>
+
+<h2>配列とObjectの型変換(複合型)</h2>
+
+<p>配列やObjectは、PHPでは複合型と呼ばれるカテゴリーに入ります。</p>
+
+<p>型の変換に関しては、次のような形で実施できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// [ 配列 ]
+$array = [ &#39;ロボ玉試作1号機&#39;, &#39;ロボ玉試作2号機&#39;, &#39;ロボ玉試作3号機&#39; ];
+
+// [ 連想配列 ]
+$associative_array = [
+    &#39;name&#39; =&gt; &#39;ロボ玉&#39;,
+    &#39;from&#39; =&gt; &#39;グンマー帝国&#39;,
+    &#39;like&#39; =&gt; &#39;ひま種&#39;,
+];
+
+// [ Object ]
+class Robotama {
+    public $name = &#39;ロボ玉&#39;;
+    public $robotama_flag = true;
+    public function hello() {
+        echo &#39;ロボ玉なのだ！&#39;;
+    }
+}
+
+$robotamaInstance = new Robotama;
+
+$arrayToObject = (object)$array;
+echo json_encode($arrayToObject, JSON_UNESCAPED_UNICODE), &quot; の型は、&quot;, gettype($arrayToObject) . &quot;です。\n&quot;;
+echo &#39;--------------------------------------------------------------------------------------------&#39; . &quot;\n&quot;;
+
+$arrayToObject2 = (object)$associative_array;
+echo json_encode($arrayToObject2, JSON_UNESCAPED_UNICODE), &quot; の型は、&quot;, gettype($arrayToObject2) . &quot;です。\n&quot;;
+echo &#39;--------------------------------------------------------------------------------------------&#39; . &quot;\n&quot;;
+
+$objectToArray = (array)$robotamaInstance;
+echo json_encode($objectToArray, JSON_UNESCAPED_UNICODE), &quot; の型は、&quot;, gettype($objectToArray) . &quot;です。\n&quot;;
+echo &#39;--------------------------------------------------------------------------------------------&#39; . &quot;\n&quot;;
+</code></pre></div>
+
+<p>コマンドラインでの実行結果は、次のとおりです。</p>
+
+<div class="wp-block-sgb-codebox pre_tag"><span><i class="fa fa-code"></i>コマンドライン・実行結果</span><pre><code>{"0":"ロボ玉試作1号機","1":"ロボ玉試作2号機","2":"ロボ玉試作3号機"} の型は、objectです。
+--------------------------------------------------------------------------------------------
+{"name":"ロボ玉","from":"グンマー帝国","like":"ひま種"} の型は、objectです。
+--------------------------------------------------------------------------------------------
+{"name":"ロボ玉","robotama_flag":true} の型は、arrayです。
+--------------------------------------------------------------------------------------------</code></pre></div>
+
+<p>Pointは、2つあります。</p>
+
+<ol><li><span class="keiko_blue">Array から Object に変換すると、「key: value」を「 index or 連想配列のkey 」で作成</span>してくれる！</li><li><span class="keiko_red">Object から Array に変換すると、連想配列</span>になっている！</li></ol>
+
+<p>配列やObjectの型変換は、実施することも多いと思いますのでポイントを押さえて活用してみてください。</p>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/yukachin0414/items/be56b43a78fd3832333d">【PHP/キャスト】型指定を意識する</a></li><li><a href="https://wepicks.net/phpref-objecttype/#page-datatype">PHP の オブジェクト型(object) について</a></li><li><a href="https://www.php.net/manual/ja/language.types.type-juggling.php">型の相互変換</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

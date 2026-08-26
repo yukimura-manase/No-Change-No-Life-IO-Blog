@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DockerでReact・TypeScript環境を構築する方法(ハンズオン講座) | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">DockerでReact・TypeScript環境を構築する方法(ハンズオン講座)</h1>
+<p class="post-meta">公開: 2023-04-15｜最終更新: 2023-04-18</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、DockerでReact・TypeScript環境を構築する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">DockerでReact・TypeScript環境を構築する方法(ハンズオン講座)</h2>
+
+<p>プロジェクトでDocker上でReact・TypeScriptを使用していますが、ゼロイチでDockerでReact・TypeScript環境を構築したことがなかったので、調べながら環境構築の方法をまとめておきました。</p>
+
+<p>Dockerについて学習中なので、Dockerに関して細かく説明を記載してありますが、ご了承ください。</p>
+
+<h3 class="wp-block-heading">プロジェクト・ディレクトリの作成と移動</h3>
+
+<p>まずは、次のコマンドでプロジェクト・ディレクトリの作成と移動をします。</p>
+
+<p>プロジェクト・ディレクトリ名は、自由に決めてください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>mkdir プロジェクト名 && cd プロジェクト名</code></pre></div>
+
+<h3 class="wp-block-heading">Dockerfileを作成する</h3>
+
+<p><code>Dockerfile</code>は、Dockerイメージをビルドするための設定ファイルです。</p>
+
+<p>次のコマンドで、<code>Dockerfile</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch Dockerfile && open Dockerfile</code></pre></div>
+
+<p>openした<code>Dockerfile</code>の内容は、次の内容をコピペしてください。</p>
+
+<p>ただし、使用するバージョンは&nbsp;<a href="https://nodejs.org/ja/" target="_blank" rel="noreferrer noopener">node公式</a>&nbsp;の推奨版をご確認ください。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-plain" data-file="Dockerfile"><code>FROM node:18.16.0-alpine
+WORKDIR /usr/src/app</code></pre></div>
+
+<p>この<code>Dockerfile</code>はNode.jsアプリケーションを実行するためのDockerイメージを作成するためのものであり、</p>
+
+<p>Node.jsのランタイム環境を提供し、<code>/usr/src/app</code> ディレクトリにアプリケーションファイルをコピーするように指定しています。</p>
+
+<ol><li><code>FROM</code> コマンドは、ビルドするDockerイメージのベースとなるイメージを指定しています。</li>
+
+<li><code>WORKDIR</code> コマンドは、コンテナ内で作業するディレクトリを <code>/usr/src/app</code> に設定しています。<ul><li><code>WORKDIR</code>で指定されたPathは、イメージ内でアプリケーションを実行するためのディレクトリとして使用されます。</li>
+
+<li>以降のRUNやCOPYコマンドで指定されたファイルやディレクトリは、このディレクトリ内にコピーされるようになります。</li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading"><strong>docker-compose.yml</strong> を作成する</h3>
+
+<p><code>docker-compose.yml</code> は、Docker Composeを使用して、複数のDockerコンテナを定義し、それらを構成・連携するための設定ファイルです。</p>
+
+<p>次のコマンドで、<code>docker-compose.yml</code>を作成して開きます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>touch docker-compose.yml && open docker-compose.yml</code></pre></div>
+
+<p>openした<code>docker-compose.yml</code>の内容は、次の内容をコピペしてください。</p>
+
+<p>YAMLファイルは、JSONと違いコメントができるので、コメントを細かく記しています。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-file="docker-compose.yml" data-lang="Bash"><code># versionは、3系
+version: &#39;3&#39;
+# Serviceを設定する
+services:
+  # Service名は、自由に決めていい
+  frontend:
+    # DockerfileまでのPath
+    build: .
+    # 環境変数を定義する
+    environment:
+      # Node.jsのグローバル変数: 開発用途なのでdevelopmentを指定
+      - NODE_ENV=development
+    # ホストマシン:コンテナ =&gt; ファイルを共有するための設定
+    volumes:
+      - ./:/usr/src/app
+    # Dockerコンテナ内で実行されるコマンドを指定する
+    command: sh -c &#39;cd frontend && yarn start&#39;
+    # ホストマシンPort番号:コンテナのPost番号
+    ports:
+      - 8000:3000
+    # CLI画面の操作をできるようにする
+    tty: true</code></pre></div>
+
+<p>今回の<code>docker-compose.yml</code> の内容を解説します。</p>
+
+<ol><li><code>version</code> は、Docker Composeのバージョンを指定しています。</li>
+
+<li><code>services</code> は、構築するサービスを動かすための各要素をネストさせて定義します。<ul><li>最初にサービス名を定義して、続けて設定内容を記述していきます。</li>
+</ul>
+</li>
+
+<li><code>build</code> コマンドは、Dockerfileを使用してイメージをビルドするためのPath設定を行います。<ul><li><code>.</code> は、Dockerfileがあるディレクトリ(Path)を指定しています。</li>
+
+<li>今回の場合、Docker Composeは現在のディレクトリのDockerfileを使用してイメージを構築します。</li>
+</ul>
+</li>
+
+<li><code>environment</code> コマンドは、環境変数を定義するために使用されます。<ul><li><code>NODE_ENV</code> を <code>development</code> に設定しています。</li>
+</ul>
+</li>
+
+<li><code>volumes</code> コマンドは、ホストマシンとDockerコンテナの間でファイルを共有するために使用されます。<ul><li>ホストマシンのカレントディレクトリを、Dockerコンテナの <code>/usr/src/app</code> ディレクトリにマウントしています。</li>
+</ul>
+</li>
+
+<li><code>command</code> コマンドは、Dockerコンテナ内で実行されるコマンドを指定します。<ul><li><code>sh</code> コマンドを使用して、<code>frontend</code>ディレクトリに移動し、<code>yarn start</code> を実行してアプリケーションを起動しています。</li>
+</ul>
+</li>
+
+<li><code>ports</code> コマンドは、Dockerコンテナとホストマシンのポートをマッピングするために使用されます。<ul><li>今回は、ホストマシンの8000番ポートをDockerコンテナの3000番ポートにマッピングしています。</li>
+</ul>
+</li>
+
+<li><code>tty</code> コマンドは、Dockerコンテナ内でTTYを有効にするために使用されます。<ul><li>最後の行のTTYを有効にすることで、CLIの標準入出力がLockされずに機能して、コンテナ内でコマンドが実行できるようになります。</li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading">(余談) Dockerの ttyコマンドとは？</h3>
+
+<p>Dockerの <code>tty</code> コマンドは、<span class="keiko_blue">コンテナ内のTTY（テレタイプ）デバイスを有効にするためのコマンド</span>です。</p>
+
+<p>TTYは、コンピューターとユーザーの間で通信を行うための古典的な手段の1つであり、コンピューターからの出力を受信し、ユーザーからの入力を送信することができます。</p>
+
+<p>Dockerコンテナ内でTTYを有効にすることで、コンテナ内でのコマンドの実行時に、標準入出力のコマンドライン画面が、Lockされずに使用することができます。</p>
+
+<p>コンテナ内で <code>docker run</code> コマンドを実行した際に、コンテナ内のターミナルでコマンドを実行することができます。</p>
+
+<h3 class="wp-block-heading">docker-composeでDockerfileからimageをビルドする</h3>
+
+<p><code>docker-compose build</code>コマンドは、Dockerファイルから imageを作成してくれるコマンドです。</p>
+
+<p>コンテナは作成しないので、注意です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose build</code></pre></div>
+
+<p>このコマンドを実行すると、Dockerfileに従って各サービスのDockerイメージがビルドされ、イメージ名とタグ名が作成されます。</p>
+
+<p><code>docker image ls</code> で、buildされたimageを確認すると次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>insta_word_cloud_app % docker image ls
+REPOSITORY                         TAG       IMAGE ID       CREATED         SIZE
+insta_word_cloud_app-frontend      latest    32f9a111b134   6 seconds ago   173MB</code></pre></div>
+
+<h3 class="wp-block-heading">React・TypeScriptのAppテンプレートを作成する</h3>
+
+<p>次のコマンドで、<code>frontend</code> サービス内でReact・TypeScriptのAppを作成するために必要なコマンドをDocker コンテナ内で実行させます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose run --rm frontend sh -c &#39;npx create-react-app frontend --template typescript&#39;</code></pre></div>
+
+<p>上記のコマンドでは、Docker Composeによって定義された <code>frontend</code> サービス内で、一時的なコンテナを起動して、その中で指定されたコマンドを実行しています。</p>
+
+<p>詳細な説明は、次のとおりです。</p>
+
+<ol><li><code>docker-compose run</code> コマンドを使用して、<code>frontend</code> サービスを実行。</li>
+
+<li><code>--rm</code> オプションで、コマンドの実行が終了したらコンテナを自動的に削除されるように設定。</li>
+
+<li><code>sh -c</code> で、実行するコマンドを指定する。</li>
+
+<li><code>npx create-react-app frontend --template typescript</code> は一時的なコンテナ内で実行されるコマンドです。<ul><li>このコマンドは、React・TypeScriptのAppを作成するために使用されます。</li>
+</ul>
+</li>
+</ol>
+
+<h3 class="wp-block-heading">Docker コンテナを実行する</h3>
+
+<p>次のコマンドで、Docker Composeファイルに定義されたサービスをバックグラウンドで起動できます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose up -d</code></pre></div>
+
+<p><code>docker-compose up -d</code> コマンドは、Docker Composeファイルに定義されたサービスをバックグラウンドで起動するために使用されます。</p>
+
+<p>このコマンドを実行すると、Docker Composeファイルに定義されたすべてのサービスが起動し、Dockerイメージが必要に応じて自動的にダウンロードされます。</p>
+
+<p>また<code>docker-compose down</code> コマンドを使用して、すべてのコンテナを停止し、削除することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker-compose down</code></pre></div>
+
+<h3 class="wp-block-heading">最終的な動作確認</h3>
+
+<p>Dockerコンテナの起動状況は<code>docker container ps</code>で確認できます。</p>
+
+<p>localhost: 8000 から Containerの3000番Portにコネクションがあることがわかります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>docker container ps 
+CONTAINER ID   IMAGE                           COMMAND                  CREATED          STATUS          PORTS                               NAMES
+ba6f52ee8084   insta_word_cloud_app-frontend   &quot;docker-entrypoint.s…&quot;   7 seconds ago    Up 5 seconds    0.0.0.0:8000-&gt;3000/tcp              insta_word_cloud_app-frontend-1</code></pre></div>
+
+<p>今回は <a href="http://localhost:8000/">http://localhost:8000/</a> にアクセスして、次のようなReactAppが立ち上がっていれば成功です。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/04/ReactApp-1024x544.jpg" alt="" class="wp-image-2528"/></figure>
+
+<p><code>volume</code> マウントによる Docker ContainerとLocalのファイル共有もしているので、</p>
+
+<p>プロジェクトには、次のような<code>frontend</code> のディレクトリができているはずです。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2023/04/Dir-550x1024.png" alt="" class="wp-image-2529"/></figure>
+
+<h2 class="wp-block-heading">Dockerの学習・参考書</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4839972745&amp;linkId=2bfb626f7e7de53591892122b0f1314d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005525&amp;linkId=f3e48c9dacf186acee214650beb19db8"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4296106422&amp;linkId=206925fb4a6f51cb965d5208bbf3f131"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798065919&amp;linkId=6648ae7abfa08da40196e5cbf591c2d9"></iframe>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/kashimuuuuu/items/b5f35057dfe1980d053a">DockerでReact+TypeScriptの環境を構築する手順</a></li>
+
+<li><a href="https://zenn.dev/wakkunn/articles/2fa2943d1fc58f">【Docker】React+TypeScriptのDocker環境を構築する</a></li>
+
+<li><a href="https://note.com/hiropython/n/ne4c5611d1d01">DockerでReactとTypeScriptの開発環境構築の仕方</a></li>
+
+<li><a href="https://qiita.com/kurokawa516/items/2be4d40a49bc06d14876">DockerでReact, TypeScript環境を構築する</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

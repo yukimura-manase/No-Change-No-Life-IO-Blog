@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Linux】Linux-CLI初心者に送る・基本的なLinuxコマンドまとめ | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Linux】Linux-CLI初心者に送る・基本的なLinuxコマンドまとめ</h1>
+<p class="post-meta">公開: 2022-11-22｜最終更新: 2023-01-06</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、Linux-CLI初心者に送る・基本的なLinuxコマンドについて解説していきます。</p>
+
+<p>紹介するコマンドは、pwd, ls, clear, cd, mkdir, rmdir, touch, cat, cp, mv, rm の11コマンドです。</p>
+
+<p>どれもよく使用するコマンドなので、実際に使いながら覚えていきましょう。</p>
+
+<h2>pwd：現在のディレクトリ（カレントディレクトリ）を確認する</h2>
+
+<p><strong>pwd</strong> は <strong>print working directory</strong> の略で、今いる作業ディレクトリのルートからのPathを出力するLinuxコマンドです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ pwd
+
+# [ 実行結果 ]
+/home/robotama</code></pre></div>
+
+<h2>ls：ディレクトリの内容を表示</h2>
+
+<p><strong>ls</strong> は<strong> list segments </strong>の略で、現在のディレクトリに配置されているファイルやディレクトリの情報を表示します。</p>
+
+<p>オプションを付与せず、<strong>ls</strong> だけを実行すると、ファイル名・ディレクトリ名の情報だけを次のように表示します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ ls
+
+# [ 実行結果 ]
+Gunma.txt         Robotama.sh
+Robotama-Project  Robotama.txt</code></pre></div>
+
+<h3>ls -l : ファイルの詳細情報も同時に表示</h3>
+
+<p><strong>l</strong> オプションを付与すると、ファイル名・ディレクトリ名だけでなく権限設定などの詳細情報も同時に表示します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ ls -l
+
+# [ 実行結果 ]
+合計 20
+-rw-r--r-- 1 robotama robotama     0 10月 11 11:03 Robotama.sh
+-rw-r--r-- 1 robotama robotama   15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 2 robotama robotama 4096 11月 15 11:03 Robotama-Project
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt</code></pre></div>
+
+<h3>ls -al : すべてのファイルを詳細付きで表示できます。</h3>
+
+<p><strong>a </strong>と <strong>l</strong> オプションを同時に実行すると、すべてのファイル(隠しファイルを含む)を詳細付きで表示できます。</p>
+
+<p>これを使って、確認するのが間違いないです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ ls -al
+
+# [ 実行結果 ]
+合計 72
+drwxr-xr-x 8 robotama robotama  4096 11月 15 11:03 .
+drwxr-xr-x 3 root     root      4096  1月 17  2022 ..
+drwxr-xr-x 2 root     root      4096  7月 11 14:35 .aws
+-rw------- 1 robotama robotama 11606 11月 14 16:22 .bash_history
+-rw-r--r-- 1 robotama robotama   220  1月 17  2022 .bash_logout
+-rw-r--r-- 1 robotama robotama  3795  1月 17  2022 .bashrc
+drwxr-xr-x 4 robotama robotama  4096  1月 18  2022 .cache
+drwx------ 4 robotama robotama  4096  1月 18  2022 .config
+drwxr-xr-x 5 robotama robotama  4096  7月 11 14:25 .local
+-rw-r--r-- 1 robotama robotama   807  1月 17  2022 .profile
+drwxr-xr-x 2 root     root      4096  1月 17  2022 .rpmdb
+-rw-r--r-- 1 robotama robotama     0  1月 17  2022 .sudo_as_admin_successful
+-rw-r--r-- 1 robotama robotama    15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 2 robotama robotama  4096 11月 15 11:03 Robotama-Project
+-rw-r--r-- 1 robotama robotama     0 10月 11 11:03 Robotama.sh
+-rw-r--r-- 1 robotama robotama    31 10月 11 10:27 Robotama.txt</code></pre></div>
+
+<h2>clear: コンソールの出力情報をclearする</h2>
+
+<p>コマンドの実行で、コマンドラインの出力情報が多くなってきたら、<strong>clear</strong> コマンドを使いましょう。</p>
+
+<p>出力情報をclearして、最初の1行だけの状態になります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ clear</code></pre></div>
+
+<h2>cd：ディレクトリを移動する</h2>
+
+<p>Linuxのファイルシステムは階層構造になっていて、最上部の「/（ルート）」の下に各ディレクトリが配置されています。</p>
+
+<p>ディレクトリを移動するには「cd」コマンドを利用します。</p>
+
+<figure class="wp-block-table"><table><tbody><tr><td><strong>cd コマンド</strong></td><td><strong>コマンド実行結果</strong></td></tr><tr><td>cd 「移動ディレクトリまでのPath」</td><td>指定ディレクトリまで移動</td></tr><tr><td>cd /</td><td>ルートディレクトリまで移動</td></tr><tr><td>cd ../ または cd ..</td><td>１つ上のディレクトリに移動</td></tr><tr><td>cd ../..</td><td>２つ上のディレクトリに移動</td></tr></tbody></table></figure>
+
+<p><strong>cd 「移動ディレクトリまでのPath」</strong>の実行Sampleです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ ls -l
+合計 20
+-rw-r--r-- 1 robotama robotama   15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 2 robotama robotama 4096 11月 15 11:03 Robotama-Project
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt
+
+# Robotama-Projectディレクトリに移動する
+robotama@Company20180115-1:~$ cd Robotama-Project
+
+robotama@Company20180115-1:~/Robotama-Project$</code></pre></div>
+
+<p><strong>cd / </strong>の実行Sampleです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># cd / =&gt; ルートディレクトリへ移動
+robotama@Company20180115-1:~$ cd /
+
+robotama@Company20180115-1:/$ ls -l
+合計 416
+drwxr-xr-x   2 root root   4096  1月 17  2022 bin
+drwxr-xr-x   2 root root   4096  5月 21  2019 boot
+drwxr-xr-x   8 root root   2740 11月 15 11:01 dev
+drwxr-xr-x 102 root root   4096 11月 15 11:01 etc
+drwxr-xr-x   3 root root   4096  1月 17  2022 home
+-rwxr-xr-x   3 root root 632096  2月 11  2022 init
+drwxr-xr-x  20 root root   4096  7月 11 14:17 lib
+drwxr-xr-x   2 root root   4096  7月 11 14:15 lib64
+drwx------   2 root root  16384  4月 11  2019 lost+found
+drwxr-xr-x   2 root root   4096  5月 21  2019 media
+drwxr-xr-x   7 root root   4096  1月 20  2022 mnt
+drwxr-xr-x   2 root root   4096  5月 21  2019 opt
+dr-xr-xr-x 163 root root      0 11月 15 11:01 proc
+drwx------   2 root root   4096  5月 21  2019 root
+drwxr-xr-x   8 root root    160 11月 15 11:01 run
+drwxr-xr-x   2 root root  12288  1月 17  2022 sbin
+drwxr-xr-x   2 root root   4096  3月 21  2019 snap
+drwxr-xr-x   2 root root   4096  5月 21  2019 srv
+dr-xr-xr-x  11 root root      0 11月 15 11:01 sys
+drwxrwxrwt   3 root root   4096  7月 11 14:43 tmp
+drwxr-xr-x  11 root root   4096  1月 17  2022 usr
+drwxr-xr-x  13 root root   4096  5月 21  2019 var</code></pre></div>
+
+<p><strong>cd ../</strong> の実行Sampleです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># １つ上のディレクトリに移動する
+robotama@Company20180115-1:~/Robotama-Project$ cd ../
+
+robotama@Company20180115-1:~$</code></pre></div>
+
+<p><strong>cd ../../</strong> の実行Sampleです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 新しいディレクトリを作成する
+robotama@Company20180115-1:~/Robotama-Project$ mkdir Robotama-ProtoType-1
+
+# 作成したディレクトリに移動する
+robotama@Company20180115-1:~/Robotama-Project$ cd Robotama-ProtoType-1
+
+# 2つ上のディレクトリに移動する
+robotama@Company20180115-1:~/Robotama-Project/Robotama-ProtoType-1$ cd ../../
+
+robotama@Company20180115-1:~$</code></pre></div>
+
+<h2>mkdir・rmdir：ディレクトリの作成・削除</h2>
+
+<p><strong>mkdir</strong> コマンドは <strong>make directory</strong> の略で、<strong>rmdir</strong>コマンドは <strong>remove directory</strong> の略です。</p>
+
+<p>それぞれ、名前の通りの効果を持つLinuxコマンドになります。</p>
+
+<ol><li>mkdir ディレクトリ名: ディレクトリを作成</li>
+
+<li>rmdir ディレクトリ名: ディレクトリを削除</li>
+</ol>
+
+<p><strong>mkdir</strong>コマンドの実行Sample</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># mkdir でディレクトリを作成する
+robotama@Company20180115-1:~$ mkdir Gunmar-Banzai
+
+robotama@Company20180115-1:~$ ls -l
+合計 24
+-rw-r--r-- 1 robotama robotama     0 10月 11 11:03 Robotama.sh
+-rw-r--r-- 1 robotama robotama   15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 2 robotama robotama 4096 11月 15 11:46 Gunmar-Banzai
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt</code></pre></div>
+
+<p><strong>rmdir</strong>コマンドの実行Sample</p>
+
+<p>rmdir コマンドの注意点として、ディレクトリの中にファイルが存在するとエラーになります。</p>
+
+<p>なので、ファイルが入っているディレクトリを削除する場合は、</p>
+
+<p><strong>「 rm ファイル名 」</strong>で1つ1つファイルを削除して、最後に <strong>rmdir</strong> でディレクトリを削除するか、</p>
+
+<p>後述する <strong>rm</strong> コマンドの<strong>「-r」オプション</strong>を使って、ディレクトリを中身ごと一括で削除するかのどちらかになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># rmdir で指定したディレクトリを削除する
+robotama@Company20180115-1:~$ rmdir Gunmar-Banzai
+
+robotama@Company20180115-1:~$ ls -l
+合計 20
+-rw-r--r-- 1 robotama robotama     0 10月 11 11:03 Robotama.sh
+-rw-r--r-- 1 robotama robotama   15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt</code></pre></div>
+
+<h2>touch: ファイル作成コマンド</h2>
+
+<p><strong>touch</strong> コマンドは、ファイルを作成するためのコマンドです。</p>
+
+<p>「 touch ファイル名 」でファイルを作成することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 「 touch ファイル名 」でファイルを作成する
+robotama@Company20180115-1:~$ touch Gunma.txt
+
+robotama@Company20180115-1:~$ ls -l
+合計 20
+-rw-r--r-- 1 robotama robotama   15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama    0 11月 15 11:49 Robotama.sh
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt</code></pre></div>
+
+<h2>cat: ファイルの中身を出力するコマンド</h2>
+
+<p><strong>cat</strong> コマンドは、ファイルの中身を出力するコマンドです。</p>
+
+<p>「cat ファイル名 」でファイルの中身を出力することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># ファイルの中身を確認する catコマンド
+
+robotama@Company20180115-1:~$ cat Gunma.txt
+Gunma-Robotama</code></pre></div>
+
+<h2>cp: ファイル、ディレクトリのコピー</h2>
+
+<p><strong>cp</strong> コマンドは、ファイル、ディレクトリのコピーをするためのコマンドです。</p>
+
+<h3>「cp ファイル名 コピー先」でファイルを、コピー先にコピー</h3>
+
+<p>「cp ファイル名 コピー先」でファイルを、コピー先にコピーすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 1. コピー先のディレクトリ Gunma-Project を作成する
+robotama@Company20180115-1:~$ mkdir Gunma-Project
+
+robotama@Company20180115-1:~$ ls -l
+合計 24
+drwxr-xr-x 2 robotama robotama 4096 11月 15 13:27 Gunma-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 11:56 Gunma.txt
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama    0 11月 15 11:49 Robotama.sh
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt
+
+# 2. Gunma.txt を Gunma-Project に Copy
+robotama@Company20180115-1:~$ cp Gunma.txt ./Gunma-Project
+
+robotama@Company20180115-1:~$ cd Gunma-Project
+
+# 3. Copyされているかどうかを確認する
+robotama@Company20180115-1:~/Gunma-Project$ ls -l
+合計 4
+-rw-r--r-- 1 robotama robotama 62 11月 15 13:32 Gunma.txt</code></pre></div>
+
+<h3>「cp -a ディレクトリ名 コピー先」でディレクトリをコピー先にコピー</h3>
+
+<p>「cp -a ディレクトリ名 コピー先」でディレクトリをコピー先にコピーすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 1. cp -a ディレクトリ名 コピー先
+robotama@Company20180115-1:~$ cp -a Robotama-Project ./Gunma-Project
+
+robotama@Company20180115-1:~$ cd Gunma-Project
+
+# 2. Robotama-Project が Copy されているかどうかを確認する
+robotama@Company20180115-1:~/Gunma-Project$ ls -l
+合計 8
+-rw-r--r-- 1 robotama robotama   62 11月 15 13:32 Gunma.txt
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project</code></pre></div>
+
+<h2>mv: ファイル名・ディレクトリ名の変更 or ファイル・ディレクトリの移動</h2>
+
+<p>mvコマンドは、ファイル名・ディレクトリ名を変更するためか、</p>
+
+<p>ファイル・ディレクトリを移動するためのどちらかの目的で使用するコマンドです。</p>
+
+<p>mv は moveの略です。</p>
+
+<h3>「mv ファイル名/ディレクトリ名 変更後の名称」でファイル名・ディレクトリ名の変更</h3>
+
+<p>「mv ファイル名/ディレクトリ名 変更後の名称」でファイル名・ディレクトリ名の変更をすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~/Gunma-Project$ ls -l
+合計 8
+-rw-r--r-- 1 robotama robotama   62 11月 15 13:32 Gunma.txt
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+
+# 1. mv ディレクトリ名 変更後のディレクトリ名
+robotama@Company20180115-1:~/Gunma-Project$ mv Robotama-Project Gunma-Robotama-Project
+
+robotama@Company20180115-1:~/Gunma-Project$ ls -l
+合計 8
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Gunma-Robotama-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 13:32 Gunma.txt
+
+# 2. mv ファイル名 変更後のファイル名 (拡張子も変更可能)
+robotama@Company20180115-1:~/Gunma-Project$ mv Gunma.txt GunmarTeikoku.html
+
+robotama@Company20180115-1:~/Gunma-Project$ ls -l
+合計 8
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Gunma-Robotama-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 13:32 GunmarTeikoku.html
+</code></pre></div>
+
+<h3>「mv ファイル名/ディレクトリ名 移動先のPath」でファイル・ディレクトリの移動</h3>
+
+<p>「mv ファイル名/ディレクトリ名 移動先のPath」でファイル・ディレクトリを移動することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ ls -l
+合計 24
+drwxr-xr-x 3 robotama robotama 4096 11月 15 13:38 Gunma-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 11:56 Gunma.txt
+-rw-r--r-- 1 robotama robotama    0 11月 15 13:40 Robotama-Gunma.js
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama    0 11月 15 11:49 Robotama.sh
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt
+
+# 1. mv ファイル名 移動先のPath
+robotama@Company20180115-1:~$ mv Robotama-Gunma.js ./Gunma-Project
+
+# 2. 移動したので、Robotama-Gunma.js は消えています。
+robotama@Company20180115-1:~$ ls -l
+合計 24
+drwxr-xr-x 3 robotama robotama 4096 11月 15 13:41 Gunma-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 11:56 Gunma.txt
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama    0 11月 15 11:49 Robotama.sh
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt
+
+robotama@Company20180115-1:~$ cd Gunma-Project
+
+# 3. 指定した Gunma-Project に Robotama-Gunma.js は移動しています。
+robotama@Company20180115-1:~/Gunma-Project$ ls -l
+合計 8
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Gunma-Robotama-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 13:32 GunmarTeikoku.html
+-rw-r--r-- 1 robotama robotama    0 11月 15 13:40 Robotama-Gunma.js
+robotama@Company20180115-1:~/Gunma-Project$
+
+</code></pre></div>
+
+<p>ディレクトリの移動もファイルと同様です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code>robotama@Company20180115-1:~$ ls -l
+合計 28
+drwxr-xr-x 3 robotama robotama 4096 11月 15 13:41 Gunma-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 11:56 Gunma.txt
+drwxr-xr-x 2 robotama robotama 4096 11月 15 13:43 PuruPuru-Robotama
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama    0 11月 15 11:49 Robotama.sh
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt
+
+
+# 1. mv ディレクトリ名 移動先のPath
+robotama@Company20180115-1:~$ mv PuruPuru-Robotama ./Gunma-Project
+
+# 2. 移動したので、PuruPuru-Robotama は消えています。
+robotama@Company20180115-1:~$ ls -l
+合計 24
+drwxr-xr-x 4 robotama robotama 4096 11月 15 13:43 Gunma-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 11:56 Gunma.txt
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Robotama-Project
+-rw-r--r-- 1 robotama robotama    0 11月 15 11:49 Robotama.sh
+-rw-r--r-- 1 robotama robotama   31 10月 11 10:27 Robotama.txt
+
+robotama@Company20180115-1:~$ cd Gunma-Project
+
+# 3. 指定した Gunma-Project に PuruPuru-Robotama は移動しています。
+robotama@Company20180115-1:~/Gunma-Project$ ls -l
+合計 12
+drwxr-xr-x 3 robotama robotama 4096 11月 15 11:34 Gunma-Robotama-Project
+-rw-r--r-- 1 robotama robotama   62 11月 15 13:32 GunmarTeikoku.html
+drwxr-xr-x 2 robotama robotama 4096 11月 15 13:43 PuruPuru-Robotama
+-rw-r--r-- 1 robotama robotama    0 11月 15 13:40 Robotama-Gunma.js
+robotama@Company20180115-1:~/Gunma-Project$
+</code></pre></div>
+
+<h2>rm: ファイルを含むディレクトリの削除</h2>
+
+<p><strong>rm</strong>コマンドで、ファイルを削除することができます。</p>
+
+<p>rm は、removeの略です。</p>
+
+<p><strong>「 rm ファイル名 」</strong>で指定ファイルの削除を実行します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 1. 削除前
+robotama@Company20180115-1:~$ ls -l
+合計 12
+-rw-r--r-- 1 robotama robotama    15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 2 robotama robotama  4096 11月 15 11:03 Robotama-Project
+-rw-r--r-- 1 robotama robotama     0 10月 11 11:03 Robotama.sh      # 削除-Target
+-rw-r--r-- 1 robotama robotama    31 10月 11 10:27 Robotama.txt
+robotama@Company20180115-1:~$
+
+# 2.「rm ファイル名」で指定ファイルの削除を実行する
+robotama@Company20180115-1:~$ rm Robotama.sh
+
+# 3. 削除後
+robotama@Company20180115-1:~$ ls -l
+合計 12
+-rw-r--r-- 1 robotama robotama    15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 2 robotama robotama  4096 11月 15 11:03 Robotama-Project
+-rw-r--r-- 1 robotama robotama    31 10月 11 10:27 Robotama.txt
+</code></pre></div>
+
+<p><strong>rm</strong> コマンドに<strong>「-r」オプション</strong>を付けることで、<span class="keiko_blue">ディレクトリ全体を一気に削除する事も可能</span>でrす。</p>
+
+<p><strong>rmdir</strong> でディレクトリを削除しようとしても、中にファイルが存在するとエラーになります。</p>
+
+<p>なので、中にファイルが存在するディレクトリを削除する場合は、</p>
+
+<p><strong>「 rm -r ディレクトリ 」</strong>でディレクトリを中身ごとすべて削除するか、</p>
+
+<p><strong>「 rm ファイル名 」</strong>で1つ1つファイルを削除して、最後に <strong>rmdir</strong> でディレクトリを削除するかのどちらかになります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-bash" data-lang="Bash"><code># 1. 削除前
+robotama@Company20180115-1:~$ ls -l
+合計 12
+-rw-r--r-- 1 robotama robotama    15 10月 11 10:44 Gunma.txt
+drwxr-xr-x 2 robotama robotama  4096 11月 15 11:03 Robotama-Project # 削除-Target
+-rw-r--r-- 1 robotama robotama    31 10月 11 10:27 Robotama.txt
+robotama@Company20180115-1:~$
+
+# 2.「rm -r ディレクトリ名」で指定ディレクトリを中身ごとすべて削除する
+robotama@Company20180115-1:~$ rm -r Robotama-Project
+
+# 3. 削除後
+robotama@Company20180115-1:~$ ls -l
+合計 12
+-rw-r--r-- 1 robotama robotama    15 10月 11 10:44 Gunma.txt
+-rw-r--r-- 1 robotama robotama    31 10月 11 10:27 Robotama.txt
+</code></pre></div>
+
+<h2>関連記事</h2>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-cli-echo.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-command-curl.html
+</div></figure>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./linux-chmod.html
+</div></figure>
+
+<h2>プログラミング学習・エンジニア転職関連の情報</h2>
+
+<h3>自宅で現役エンジニアから学べる『TechAcademy』 (エンジニア転職保証)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" rel="nofollow">
+<img border="0" width="728" height="90" alt="" src="https://www23.a8.net/svt/bgt?aid=221123589801&amp;wid=001&amp;eno=01&amp;mid=s00000016188001120000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=3NNG1X+D8W8C2+3GWO+6O1Z5" alt="">
+
+<h3>『GEEK JOBキャンプ』スピード転職コース（無料）</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=221123589804&amp;wid=001&amp;eno=01&amp;mid=s00000018706001006000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=3NNG1X+DAOJ5E+40C4+5ZMCH" alt="">
+
+<h3>【IT道場】入校時0円！ 就職目的プログラミングスクール</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+DML78Y+53W0+609HT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=221123589824&amp;wid=001&amp;eno=01&amp;mid=s00000023832001009000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+DML78Y+53W0+609HT" alt="">
+
+<h3>エンジニア転職なら100％「自社開発」求人に強い【クラウドリンク】</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" rel="nofollow">
+<img border="0" width="300" height="300" alt="" src="https://www25.a8.net/svt/bgt?aid=221124595626&amp;wid=001&amp;eno=01&amp;mid=s00000022804001010000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNGTV+ACPDGY+4VYG+60H7L" alt="">
+
+<h3>『techgym』 (Python特化・無料)</h3>
+
+<a href="https://px.a8.net/svt/ejp?a8mat=3NNG1X+C2MGDU+4PGA+BY641" rel="nofollow">
+<img border="0" width="936" height="120" alt="" src="https://www21.a8.net/svt/bgt?aid=221123589730&amp;wid=001&amp;eno=01&amp;mid=s00000021961002007000&amp;mc=1"></a>
+<img border="0" width="1" height="1" src="https://www14.a8.net/0.gif?a8mat=3NNG1X+C2MGDU+4PGA+BY641" alt="">
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>Linux関連書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B09Y49MS88&amp;linkId=8be7cc2c0ae721eadcd2006e6fd8c3ef"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B07SQ67RLG&amp;linkId=26461ec6c75c7983e89d3da1e19c3876"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297122677&amp;linkId=681d39a2064b1be54fd90cd4d46f2d14"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://dogandrun.hatenablog.jp/entry/2013/11/30/181606">【超初心者Linux】第2夜：基本コマンドを使いながら覚えるのれす！(pwd,cd,ls,mkdir,rmdir,cp,mv,rm)</a></li>
+</ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

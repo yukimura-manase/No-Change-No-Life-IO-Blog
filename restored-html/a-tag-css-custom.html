@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【aタグ CSS】クリック範囲を広げる・下線を消す・文字色を変えない | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【aタグ CSS】クリック範囲を広げる・下線を消す・文字色を変えない</h1>
+<p class="post-meta">公開: 2022-10-11｜最終更新: 2022-10-11</p>
+<article>
+ <p>こんにちは、フロントエンドエンジニアのまさにょんです。</p>
+
+<p>今回は、aタグのクリック範囲を広げる・下線を消す・文字色を変えないようにCSSでカスタマイズする方法について解説します。</p>
+
+<h2>aタグをCSSでカスタマイズする</h2>
+
+<p>aタグをCSSでカスタマイズする方法を1つ1つ解説します。</p>
+
+<p>最後に、SampleCodeもあるので、ぜひ活用してください。</p>
+
+<h3>クリック範囲を広げる</h3>
+
+<p>aタグのクリック範囲を広げる時は、CSSでaタグに「 display: block 」を設定します。</p>
+
+<p>Block要素になることで、要素の領域が画面幅いっぱいに広がります。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>display: block; /* aタグのクリック範囲を広げる  */</code></pre></div>
+
+<h3>下線を消す</h3>
+
+<p>aタグの下線を消すには、CSSでaタグに「 text-decoration: none 」を設定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>text-decoration: none; /* 下線を消す */</code></pre></div>
+
+<h3>文字色を変えない</h3>
+
+<p>aタグの色を変えない(青色などのリンクの色にしない)ようにするには、CSSでaタグに「 color:inherit 」を設定します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-css" data-lang="CSS"><code>color:inherit; /* 親要素から文字色を継承する  */</code></pre></div>
+
+<h2>SampleCode全文とHTML実行イメージ</h2>
+
+<p>SampleCodeのHTMLを実行すると次のような画面になります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/10/aTagSample-1024x600.png" alt="" class="wp-image-1386"/></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;style&gt;
+    .parent {
+    color: white;
+}
+.nochage-nolife-io {
+    display: block; /* aタグのクリック範囲を広げる  */
+    color:inherit; /* 親要素から文字色を継承する  */
+    text-decoration: none; /* 下線を消す */
+
+    background-color: orange;
+}
+&lt;/style&gt;
+
+&lt;h1&gt;aタグのカスタマイズ方法まとめ | クリック範囲を広げる &lt;/h1&gt;
+
+&lt;h2&gt;1.「text-decoration: none」で下線を消す&lt;/h2&gt;
+
+&lt;p&gt;aタグの下線を消すには、CSSでaタグに[ text-decoration: none ]を設定する&lt;/p&gt;
+
+&lt;h2&gt;2.「color:inherit」で文字の色を親要素から継承する&lt;/h2&gt;
+
+&lt;p&gt;aタグの色を変えないようにするには、CSSでaタグに[ color:inherit ]を設定する&lt;/p&gt;
+
+&lt;h2&gt;3.「display: block」でaタグのクリック範囲を広げる&lt;/h2&gt;
+
+&lt;p&gt;aタグのクリック範囲を広げる時は、CSSでaタグに[ display: block ]を設定する&lt;/p&gt;
+
+&lt;div class=&quot;parent&quot;&gt;
+    &lt;a class=&quot;nochage-nolife-io&quot; href=&quot;https://masanyon.com/&quot;&gt;『No Change No Life I/O』&lt;/a&gt;
+&lt;/div&gt;</code></pre></div>
+
+<h2>おすすめ書籍(HTML&amp;CSS編)</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4797398892&amp;linkId=e3f97949dee99c538348f501b398fa60"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4844336355&amp;linkId=fd00626adbc8fcf6c10257ef6740808f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=B084MBQ8W1&amp;linkId=54ad1ef05b33e61fdd36b898c05cb2ec"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4774187801&amp;linkId=e57f05dfa350b7e83d27c7007fa15124"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

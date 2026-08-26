@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Cookie実装】JavaScriptでCookieの利用同意と拒否のFooterバナーを作る | GDPR対策・合法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Cookie実装】JavaScriptでCookieの利用同意と拒否のFooterバナーを作る | GDPR対策・合法</h1>
+<p class="post-meta">公開: 2022-09-06｜最終更新: 2022-09-07</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptでGDPR対策ともなる合法なCookieの利用同意と拒否のFooterバナーを作る方法について解説します。</p>
+
+<p>以前にJavaScriptでのCookieの操作について解説しているので、気になる方はそちらもCheckしてみてください！</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-cookie.html
+</div><figcaption>【 JavaScriptでCookieの操作をする 】</figcaption></figure>
+
+<h2>Cookieバナーの仕様を定義する</h2>
+
+<p>Cookieとは、WebサーバーやJavaScriptからユーザーのブラウザへ送信・保存されるデータのことです。</p>
+
+<p>この<span class="keiko_blue">Cookieのデータを活用することによってWebサイトを閲覧したユーザーを識別でき、再訪問者かどうかを判断できる</span>ようになっています。</p>
+
+<p>そのため、Cookieは個人情報と位置付けられており、また「足あと」とも表現されます。</p>
+
+<p>GDPR（一般データ保護規則）や改正個人情報保護法により、Cookieが個人情報相当とみなされて規制されるようになったので、Cookieを使用するためにはユーザーの同意が必要となりました。</p>
+
+<p>また、<span class="keiko_red">拒否権がないCookieのバナーやPopupは違法になるので注意</span>が必要です。</p>
+
+<blockquote class="wp-block-quote"><p><strong>Cookie同意取得は何が正解なのか</strong></p><p>Cookie規制により、同意取得バナーを表示しているWebサイトが近年増えている。</p><p>しかし、バナーを表示したからといって全てが解決するというわけではない。 </p><p>というのも、<span class="keiko_red">法令に遵守している同意取得バナーを表示させないと違法なる</span>からだ。</p><p>・「サイトの閲覧＝同意」のようにユーザーに取得可否の選択権がないもの</p><p>・「Cookie ウォール」と呼ばれる同意がないとサイト閲覧できないもの</p><p>・同意拒否ボタンの場所がわかりにくいもの</p><p>・同意拒否理由をきくもの</p><p><span class="keiko_blue">日本のWebサイトを見ると「拒否ボタン」がないバナーを導入している企業が多い。</span></p><p><span class="keiko_red">しかし、ユーザーに拒否権のないバナーは違法だ。 </span></p><p>また、拒否手続きの手間を増やす手法も違法となるため、注意しなければならない。</p><p>対してオプトイン方式は、事前にデータ取得の同意可否を行う方式だ。</p><p>NGバナーとは違い、オプトイン方式であれば「拒否ボタン」を表示できるなど、確実にユーザーに選択権がある。</p><p>そのため、改正個人情報保護法はもちろん、Cookie規制が厳しいGDPR対策としても非常に有効だ。</p><p></p><cite>引用元： <a href="https://acompany.tech/privacytechlab/alert-as-cookie-consent/">Cookieの同意取得の仕組みは？同意管理について分析してみた</a></cite></blockquote>
+
+<h2>Cookieの利用同意と拒否のFooterバナーを作る・実装ロジック</h2>
+
+<p>今回のCookieの利用同意と拒否のFooterポップアップを作るにあたって、こちらの記事を参考にさせていただきました。</p>
+
+<p><a href="https://itblogger-note.blogspot.com/2021/06/cookie-consent-popup.html">【コピペで実装】Cookie使用同意のポップアップ3選</a></p>
+
+<p>上記の記事では、Cookieには保存せず「LocalStarage」を使っていた点と、</p>
+
+<p>先述の仕様の定義で挙げた「拒否ボタン」や拒否の場合の処理などが実装されていなかったので、その点を改造していきます。</p>
+
+<p>Cookie同意UserはCookieに保存する点と、Cookie拒否UserはCookieデータをすべて削除&amp;拒否情報をSettionStorageで管理している点が実装の注目ポイントです。</p>
+
+<p>実装ロジックは、まとめると次のとおりです。</p>
+
+<h3>実装ロジック</h3>
+
+<ol><li>同意ボタンでCookieデータをSetする。</li><li>拒否ボタンでは、Cookieデータをすべて削除する(いつの間にかCookieもすべて破棄する)。さらに、sessionStorageにrejectFlagをSetする。</li><li>初回アクセスや、Sessionが切れたらCookieバナーを表示する。</li><li>FlagでStatusを管理する。</li><li>Cookie同意Userは、CookieデータのSetを確認してFlagのON/OFFを実施する。</li><li>cookieSetFlagが立っているUserは、Cookie同意済みUser</li><li>rejectFlagが立っているUserは、Cookie-拒否User</li><li>2つのFlagがどちらも立っていないUserは、初回アクセスUserか、有効期限・Session切れUser</li><li>2つのFlagが立っていなければ、Cookieバナーを表示する。</li></ol>
+
+<h2>Cookieの利用同意と拒否のFooterバナーのSample-Code全文</h2>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Cookie-Footer-Test🔥&lt;/title&gt;
+
+    &lt;style&gt;
+        .cookie-consent {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 12px;
+            color: #fff;
+            background: rgba(0,0,0,.7);
+            padding: 1.2em;
+            box-sizing: border-box;
+            visibility: hidden;
+        }
+        .cookie-consent.is-show {
+            visibility: visible;
+        }
+        .policy-link, :link, :visited, :hover, :active {
+            color: rgb(0, 136, 255);
+            font-size: 15px;
+            text-decoration: none;
+        }
+        .cookie-agree, .cookie-reject {
+            color: #fff;
+            background: dodgerblue;
+            padding: .5em 1.5em;
+            margin-left: 20px;
+        }
+        .cookie-agree:hover, .cookie-reject:hover {
+            cursor: pointer;
+        }
+        /* パッと消える */
+        .cc-hide1 {
+            display: none;
+        }
+        /* ゆっくり消える */
+        .cc-hide2 {
+            animation: hide 1s linear 0s;
+            animation-fill-mode: forwards;
+        }
+        @keyframes hide {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        /* メディアクエリ */
+        @media screen and (max-width: 600px) {
+            .cookie-consent {
+                flex-direction: column;
+            }
+            .cookie-text {
+                margin-bottom: 1em;
+            }
+        }
+      &lt;/style&gt;
+      
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Cookie-Footerを作るロボ玉🔥&lt;/h1&gt;
+
+    &lt;h2&gt;Cookieのポイント&lt;/h2&gt;
+
+    &lt;h3&gt;1. Cookieには、同意/拒否 ができる仕様となっていなければならない&lt;/h3&gt;
+    &lt;p&gt;利用規約 & 同意・拒否ボタンの実装&lt;/p&gt;
+
+    &lt;h3&gt;2. Cookieを拒否したのに裏側で収集してはいけない&lt;/h3&gt;
+    &lt;p&gt;拒否ボタンを押したらCookieを削除する&lt;/p&gt;
+    &lt;p&gt;SystemのどこかでCookieを使用しているかもしれないので、ここで明示的にすべて削除する&lt;/p&gt;
+    
+    &lt;h3&gt;参考・引用&lt;/h3&gt;
+    &lt;ol&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://itblogger-note.blogspot.com/2021/06/cookie-consent-popup.html&quot; target=&quot;_blank&quot;&gt;【コピペで実装】Cookie使用同意のポップアップ3選&lt;/a&gt;
+        &lt;/li&gt;
+        &lt;li&gt;
+            &lt;a href=&quot;https://acompany.tech/privacytechlab/alert-as-cookie-consent/&quot; target=&quot;_blank&quot;&gt;Cookieの同意取得の仕組みは？同意管理について分析してみた&lt;/a&gt;
+        &lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;div class=&quot;cookie-consent&quot;&gt;
+        &lt;div class=&quot;cookie-text&quot;&gt;
+            当サイトではCookieを使用します。Cookieの使用に関する詳細は
+            &lt;span class=&quot;policy-link&quot;&gt;
+                &lt;a href=&quot;https://masanyon.com/privacy-policy/&quot; target=&quot;_blank&quot; &gt;「プライバシーポリシー」&lt;/a&gt;
+            &lt;/span&gt;
+            をご覧ください。
+            &lt;br&gt;
+            クッキーを受け入れるか拒否するか選択してください。
+        &lt;/div&gt;
+        &lt;div class=&quot;cookie-agree&quot;&gt;同意する&lt;/div&gt;
+        &lt;div class=&quot;cookie-reject&quot;&gt;拒否する&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;script type=&#39;text/javascript&#39;&gt;
+        (function() {
+            console.log(&#39;即時関数&#39;);
+
+            // DOM-Elementを取得しておく
+            const cookieConsent = document.querySelector(&#39;.cookie-consent&#39;);
+            const cookieAgree = document.querySelector(&#39;.cookie-agree&#39;);
+            const cookieReject = document.querySelector(&#39;.cookie-reject&#39;);
+
+            // Cookieを拒否した時用のFlag
+            const rejectFlag = sessionStorage.getItem(&#39;rejectFlag&#39;);
+            console.log({rejectFlag});
+
+            const cookieData = document.cookie;
+            console.log({cookieData});
+
+            // CookieをSetしているかどうかを判定するためのFlag
+            let cookieSetFlag = false;
+
+            // 綺麗に分割するために「&#39;; &#39;」(セミコロン&半角スペース)で区切る！
+            const cookieDataList = cookieData.split(&#39;; &#39;);
+            console.log({cookieDataList});
+
+            for (const cookie of cookieDataList) {
+                const cookieSplit = cookie.split(&#39;=&#39;);
+                console.log({cookieSplit});
+
+                if (cookieSplit[0] === &#39;robotama-cookie&#39;) cookieSetFlag = true;
+                console.log({cookieSetFlag});
+            }
+
+            // Cookieの有効期限（日）をSetする
+            const expire = 31;
+
+            // 1. Yes Cookie-Set-Function =&gt; 引数は有効期限(日)
+            function SetCookie(expire){
+                const current = new Date();
+                expire = current.getTime() + expire * 24 * 3600 * 1000;
+
+                // CookieにDataをSetする
+                document.cookie = `robotama-cookie=robotama-read; expire=${expire}`;
+            }
+
+            // 2. Cookieを拒否したときに、Cookieをすべて削除するFunction
+            function DeleteAllCookie(){
+                const maxAgeZero = &#39;max-age=0&#39;;
+
+                for (const cookie of cookieDataList) {
+                    const cookieSplit = cookie.split(&#39;=&#39;);
+
+                    document.cookie = `${cookieSplit[0]}=; ${maxAgeZero}`;
+                }
+            }
+
+            // 3. Popup表示のFunction
+            function PopupDisplay(){
+                cookieConsent.classList.add(&#39;is-show&#39;);
+            }
+
+            if (cookieSetFlag) {
+                console.log(&#39;cookieSetFlagが立っている！Cookie同意済みUser&#39;);
+            } else {
+                if (rejectFlag) {
+                    console.log(&#39;rejectFlagが立っている！Cookie-拒否User&#39;);
+                } else {
+                    console.log(&#39;2つのFlagが立っていない！初回Access-Userか、有効期限切れUser&#39;);
+                    PopupDisplay();
+                }
+            }
+
+            // Cookie同意ボタンにイベントを追加する
+            cookieAgree.addEventListener(&#39;click&#39;, ()=&gt; {
+                cookieConsent.classList.add(&#39;cc-hide2&#39;);
+                SetCookie(expire);
+            });
+            
+            // Cookie拒否ボタンにイベントを追加する
+        cookieReject.addEventListener(&#39;click&#39;, ()=&gt; {
+            cookieConsent.classList.add(&#39;cc-hide2&#39;);
+
+            // Cookie拒否Userは、SessionStorageで管理
+            // Sessionが切れれば、また表示される
+            sessionStorage.setItem(&#39;rejectFlag&#39;, true);
+            DeleteAllCookie();
+        });
+           
+        }());
+    &lt;/script&gt;
+        
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+
+<h2>Cookieの利用同意と拒否のFooterバナーのHTMLイメージ</h2>
+
+<p>上記のHTMLを実行すると、このような画面になります。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Cookie-Footer2-1024x612.jpg" alt="" class="wp-image-967"/><figcaption>【 Cookie-Footerイメージ 】</figcaption></figure>
+
+<p><span class="keiko_red">CookieやSession(セッションストレージ)を削除したい場合は、DevToolsのアプリケーション画面から削除や編集ができます。</span></p>
+
+<p>セッションやCookieをTestをしたいときに役立ちます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Cookie-Footer3-1024x456.jpg" alt="" class="wp-image-968"/><figcaption>【 DevToolsのアプリケーション画面 】</figcaption></figure>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://acompany.tech/privacytechlab/alert-as-cookie-consent/">Cookieの同意取得の仕組みは？同意管理について分析してみた</a></li><li><a href="https://itblogger-note.blogspot.com/2021/06/cookie-consent-popup.html">【コピペで実装】Cookie使用同意のポップアップ3選</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

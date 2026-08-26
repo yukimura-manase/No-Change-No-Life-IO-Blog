@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScriptで、URLのPath文字列にクエリパラメーター(?)があるかどうかの判定や作成する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">JavaScriptで、URLのPath文字列にクエリパラメーター(?)があるかどうかの判定や作成する方法</h1>
+<p class="post-meta">公開: 2023-07-16｜最終更新: 2024-01-28</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、JavaScriptで、URLのPath文字列にクエリパラメーター(?)があるかどうかの判定や作成する方法について解説していきます。</p>
+
+<h2 class="wp-block-heading">URLのPath文字列にクエリパラメーター(?)があるかどうかの判定や作成する方法</h2>
+
+<p>以前に『【JavaScript】URLのクエリパラメーターの作り方と取得や削除する方法』という記事を書いていますが、今回の内容は、また別の内容になります。</p>
+
+<p>この後の説明を Checkした上で、要件にあった記事を読んでてみてください。</p>
+
+<figure class="wp-block-embed is-type-wp-embed is-provider-no-change-no-life-i-o wp-block-embed-no-change-no-life-i-o"><div class="wp-block-embed__wrapper">
+./javascript-url-query-parameter.html
+</div></figure>
+
+<p>上記の記事で、説明した JavaScriptでクエリパラメーターを作成する方法を要約すると次のとおりです。</p>
+
+<ol><li><code>URLSearchParams()</code> を使って、JavaScript の<code>Object</code>からクエリパラメーターを作る方法</li>
+
+<li><code>URL</code>インスタンスを作成してから、<code>searchParams</code>プロパティ(<code>URLSearchParams</code>と同じ機能)を使って、<code>URL</code> に対してクエリパラメーターの作成・取得・削除(Set・Get・Delete)などをする方法</li>
+</ol>
+
+<p>そして、今回、説明する内容は、URLインスタンスなどは使用せず、URLのPath文字列に対して、</p>
+
+<p>クエリパラメーター(?)があるかどうかの判定や、作成する方法について説明していきます。</p>
+
+<p>今回の記事で、説明する内容をまとめると次のとおりです。</p>
+
+<ol><li>正規表現で、クエリパラメーター(?)があるかどうかの判定をする方法。</li>
+
+<li>クエリパラメーター(?)の部分や、その前のURL部分を取得する方法。</li>
+
+<li>Path文字列の末尾にCacheBuster (キャッシュ無効化)のタイムスタンプを追加する方法。</li>
+
+<li>クエリパラメーター文字列を JavaScript Object に変換する方法。</li>
+
+<li>JavaScript Object をクエリパラメーター文字列に変換する方法。</li>
+</ol>
+
+<p>上記の内容の入れずれかを確認したい場合は、この記事が適しています。</p>
+
+<h3 class="wp-block-heading">クエリパラメーター(?)があるかどうかの判定をする方法</h3>
+
+<p>次のような <code>url.match(/\?(.*)/)</code> の正規表現で、クエリパラメーター(?)があるかどうかの判定をすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const url = &quot;https://masanyon.com/path?param1=value1¶m2=value2&quot;;
+
+if (url.match(/\?(.*)/)) {
+  console.log(&quot;?あり&quot;);
+} else {
+  console.log(&quot;?なし&quot;);
+}</code></pre></div>
+
+<h3 class="wp-block-heading">クエリパラメーター(?)の部分や、その前のURL部分を取得する方法</h3>
+
+<p>次のようにすることで、URL文字列の中からクエリパラメーターの部分だけを取得したり、その前のURL部分だけを取得したりすることができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/** 1. 完全なURL文字列パターン */
+const url = &quot;https://masanyon.com/path?param1=value1¶m2=value2&quot;;
+
+/** 1-1. クエリパラメーターより前の URL部分だけを取得する */
+const path = url.substring(0, url.indexOf(&quot;?&quot;));
+console.log(&quot;path&quot;, path);
+// path https://masanyon.com/path
+
+/** 1-2. クエリパラメーターの部分だけを取得する */
+const queryParameters = url.match(/\?(.*)/)[1];
+console.log(&quot;queryParameters&quot;, queryParameters);
+// queryParameters param1=value1¶m2=value2
+
+// 1-3. ちなみに、url.match(/\?(.*)/) の実行結果は、次のとおり ?付きも取得することができる
+console.log(&quot;url.match(/?(.*)/)&quot;, url.match(/\?(.*)/));
+// [ &quot;?param1=value1¶m2=value2&quot;, &quot;param1=value1¶m2=value2&quot; ]
+
+/** 2. 部分的なURL文字列パターン */
+const url2 = &quot;/path?param1=value1¶m2=value2&quot;;
+
+/** 2-1. クエリパラメーターより前の URL部分だけを取得する */
+const path2 = url2.substring(0, url2.indexOf(&quot;?&quot;));
+console.log(&quot;path2&quot;, path2);
+// path2 /path
+
+/** 2-2. クエリパラメーターの部分だけを取得する */
+const queryParameters2 = url2.match(/\?(.*)/)[1];
+console.log(&quot;queryParameters2&quot;, queryParameters2);
+// queryParameters2 param1=value1¶m2=value2</code></pre></div>
+
+<p>部分的なPath文字列でも、解析可能なのは<code>URL</code>インスタンスなどを使用する方法ではなく、正規表現 or <code>indexOf</code>などを使用したパターンになります。</p>
+
+<p><code>indexOf</code>でもクエリパラメーター(?)の部分を取得することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>const url = &quot;robotama/path?key1=value1&key2=value2&quot;;
+
+/** Path から、QueryParameterの部分だけを取得する */
+const queryString = url.slice(url.indexOf(&quot;?&quot;) + 1);
+console.log(&quot;queryString&quot;, queryString);
+// queryString key1=value1&key2=value2</code></pre></div>
+
+<h3 class="wp-block-heading">Path文字列の末尾にCacheBuster (キャッシュ無効化)のタイムスタンプを追加する方法</h3>
+
+<p>ここまでの内容の総まとめで、URLのPath文字列の末尾にタイムスタンプのクエリパラメーターを追加する関数を作成しました。</p>
+
+<p>つまり、CacheBuster (キャッシュ無効化)のためのURLを作成する関数です。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/** 既存のクエリパラメーターありパターン */
+const url = &quot;/robotama/?key1=value1&key2=value2&quot;;
+
+/** 既存のクエリパラメーターなしパターン */
+const url2 = &quot;/maritama&quot;;
+
+/** CacheBusterをするための URLを作成する Fucntion */
+function createNoCacheUrl(url) {
+  // ?ありの場合 =&gt; 既存の QueryParameter が存在する場合
+  if (url.match(/\?(.*)/)) {
+    /** ?より前の Path部分 */
+    const path = url.substring(0, url.indexOf(&quot;?&quot;));
+    /** QueryParameter部分 */
+    const queryParameter = url.match(/\?(.*)/)[1];
+    /** 既存の QueryParameterたちに、TimeStamp を追加する */
+    const newUrl = `${path}?${queryParameter}&time=${Date.now()}`;
+    return newUrl;
+  } else {
+    return `${url}?time=${Date.now()}`;
+  }
+}
+
+/** キャッシュを無効化する キャッシュバスターURL */
+const cacheBusterUrl = createNoCacheUrl(url);
+console.log(&quot;cacheBusterUrl&quot;, cacheBusterUrl);
+// cacheBusterUrl /robotama/?key1=value1&key2=value2&time=1689493443712
+
+/** キャッシュを無効化する キャッシュバスターURL */
+const cacheBusterUrl2 = createNoCacheUrl(url2);
+console.log(&quot;cacheBusterUrl2&quot;, cacheBusterUrl2);
+// cacheBusterUrl2 /maritama?time=1689493443712</code></pre></div>
+
+<h3 class="wp-block-heading">クエリパラメーター文字列を JavaScript Object に変換する方法</h3>
+
+<p>クエリパラメーター文字列をJavaScript Objectに変換する方法は、次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/** クエリパラメーター文字列 */
+const queryString = &quot;?key1=value1&key2=value2&quot;;
+
+/** クエリパラメーター文字列を JS_Objectに変換する */
+const paramObj = [...new URLSearchParams(queryString).entries()].reduce(
+  (obj, e) =&gt; ({ ...obj, [e[0]]: e[1] }),
+  {}
+);
+console.log(&quot;paramObj&quot;, paramObj);
+// paramObj {key1: &#39;value1&#39;, key2: &#39;value2&#39;}</code></pre></div>
+
+<h3 class="wp-block-heading">JavaScript Object をクエリパラメーター文字列に変換する方法</h3>
+
+<p>先ほどの逆で、JavaScript Object をクエリパラメーター文字列に変換する方法は次のとおりです。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-js" data-lang="JavaScript"><code>/** クエリパラメーター文字列 */
+const queryString = &quot;?key1=value1&key2=value2&quot;;
+
+/** クエリパラメーター文字列を JS_Objectに変換する */
+const paramObj = [...new URLSearchParams(queryString).entries()].reduce(
+  (obj, e) =&gt; ({ ...obj, [e[0]]: e[1] }),
+  {}
+);
+console.log(&quot;paramObj&quot;, paramObj);
+// paramObj {key1: &#39;value1&#39;, key2: &#39;value2&#39;}
+
+// タイムスタンプを JS_Objectに追加する
+paramObj.time = Date.now();
+
+/** JS_Objectを QueryParameterに戻す */
+const urlSearchParam = new URLSearchParams(paramObj).toString();
+console.log(&quot;urlSearchParam&quot;, urlSearchParam);
+// urlSearchParam key1=value1&key2=value2&time=1689494222825</code></pre></div>
+
+<h2 class="wp-block-heading">Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2 class="wp-block-heading">参考・引用</h2>
+
+<ol><li><a href="https://qiita.com/ttiger55/items/22e0f676ff6101336eaf">JavaScriptでURLパラメーターをライブラリ無しでワンライナーで処理してみる。</a></li>
+</ol>
+
+<h2 class="wp-block-heading">最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

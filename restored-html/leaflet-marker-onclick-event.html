@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【Leaflet入門】LeafletでMarkerにclickイベントを追加する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【Leaflet入門】LeafletでMarkerにclickイベントを追加する方法</h1>
+<p class="post-meta">公開: 2022-09-18｜最終更新: 2022-09-18</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、LeafletでMarkerにclickイベントを追加する方法について解説していきます。</p>
+
+<h2>Markerにclickイベント実装イメージ</h2>
+
+<p>今回、実装するMarkerのclickイベントを実装すると、次のようにコンソールに情報が出力されます。</p>
+
+<p><span class="keiko_blue">Markerのclickイベントを活用すると、Markerがclickされたら特定の処理をするような実装</span>をすることができます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/Marker-Event-1024x743.jpg" alt="" class="wp-image-1118"/></figure>
+
+<h2>Markerにclickイベントを追加する実装のSampleCode</h2>
+
+<p><span class="keiko_red">MarkerのInstanceに対して、.on('click', CallBackFunc) でClickイベントの関数を登録</span>することができます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-html" data-lang="HTML"><code>&lt;html lang=&quot;ja&quot; style=&quot;height: 100%; margin: 0;&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+
+    &lt;!-- LeafletのLibraryをLoadする --&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;./node_modules/leaflet/dist/leaflet.css&quot; /&gt;
+    &lt;script src=&quot;./node_modules/leaflet/dist/leaflet.js&quot;&gt;&lt;/script&gt;
+
+    &lt;title&gt;Leaflet-MarkerEvent&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;!-- Leafletを全面表示で設定する --&gt;
+&lt;body style=&quot;height: 100%; margin: 0; overflow: hidden;&quot;&gt;
+    &lt;div id=&quot;map&quot; style=&quot;height: 100%; width:100%;&quot; &gt;&lt;/div&gt;
+&lt;/body&gt;
+
+&lt;script&gt;
+
+    // [ Leaflet で Marker-Click-Eventを実装する ]
+
+    // 1. Marker情報を保持するList
+    const markerList = [];
+
+    // 2. Map-Instanceを作成する
+    const map = L.map(&#39;map&#39;, {
+        doubleClickZoom: false,
+        scrollWheelZoom: false,
+        boxZoom: false,
+        tap: false,
+        keyboard: false, 
+        zoomControl: false,
+    })
+    .setView([51.5, -0.09], 3);
+
+    L.tileLayer(&#39;https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png&#39;, {
+        attribution: &#39;&copy; &lt;a href=&quot;https://www.openstreetmap.org/copyright&quot;&gt;OpenStreetMap&lt;/a&gt; contributors&#39;,
+        maxZoom: 5, // maxZoom: ズームレベルの最大値を指定します。
+        minZoom: 2,  // minZoom: ズームレベルの最小値を指定します。
+    }).addTo(map);
+
+    // Clickイベントで発火する関数
+    function ClickEvent (e){
+        console.log(`${e.target.name} のCountry-Code = ${e.target.country_code}`);;
+    }
+
+    // 3. Marker-Instanceに対して、.on(&#39;click&#39;, CallBackFunc) でClickイベントの関数を登録！
+    const japan = L.marker([35.68, 139.69]).addTo(map).on(&#39;click&#39;, (e) =&gt; {
+        ClickEvent(e);
+    });
+
+    // 4. 追加したい値をSetする。
+    japan.country_code = 1;
+    japan.name = &#39;日本&#39;;
+
+    console.log({japan});
+
+    markerList.push(japan);
+
+    const britain = L.marker([51.5, -0.09]).addTo(map).on(&#39;click&#39;, (e) =&gt; {
+        ClickEvent(e);
+    });
+
+    britain.country_code = 2;
+    britain.name = &#39;イギリス&#39;;
+
+    const buttonTag = `
+        &lt;button 
+            type=&quot;button&quot; 
+            onclick=&quot;location.href=&#39;https://masanyon.com/&#39;&quot; 
+            style=&quot;margin-top: 5px;&quot;
+        &gt;
+            No Change No Life I/O
+        &lt;/button&gt;
+    `;
+
+    const america = L.marker([38.9, -77.01]).addTo(map)
+    .bindPopup(`外部サイト『No Change No Life I/O』にPage遷移します🔥 &lt;br&gt; ${buttonTag}`)
+    .on(&#39;click&#39;, () =&gt; { console.log(&#39;アメリカ合衆国、万歳🔥&#39;); });
+
+    const germany = L.marker([52.5, 13.4]).addTo(map)
+    .bindPopup(`外部サイト『No Change No Life I/O』にPage遷移します🔥 &lt;br&gt; ${buttonTag}`)
+    .on(&#39;click&#39;, () =&gt; { console.log(&#39;ドイツの科学は、世界一ぃぃぃぃぃぃぃぃ🔥&#39;); });
+
+
+    // [ 参考・引用 ]
+    // 1. Leaflet マーカークリックイベント
+    // https://www.achiachi.net/blog/leaflet/clickevent
+
+
+&lt;/script&gt;
+
+&lt;/html&gt;</code></pre></div>
+
+<h2>JavaScript書籍 Ver. 中級-上級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4873119707&amp;linkId=9e6219f80eb83f1f3568b327a1ceed6f"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4297103680&amp;linkId=16e5dd8ce5957df465e8a11574445a3d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=479816027X&amp;linkId=6965c2bc84b3ae5e3dd43b70c286f14c"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295600288&amp;linkId=4168e57413a9f9a4627083ab3ea43d6d"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4048930737&amp;linkId=8ee7606c7b2b5ace11446ccca10f1784"></iframe>
+
+<h2>JavaScript書籍 Ver. 初級者向け</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4295005924&amp;linkId=957ebb475a70cc69f83bc5250ee79aa7"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798169838&amp;linkId=c8ed7ffcca22894362662e8a03b0f2b2"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4815601577&amp;linkId=9e93192112b4bda21d5490e485dae571"></iframe>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.achiachi.net/blog/leaflet/clickevent">Leaflet マーカークリックイベント</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>

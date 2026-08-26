@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【PHP】HTMLタグの属性の値をPHP内で取得する方法 | No Change No Life I/O</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="site-header"><a href="./index.html">&larr; 記事一覧</a>&ensp;No Change No Life I/O</header>
+<main>
+<h1 class="post-title">【PHP】HTMLタグの属性の値をPHP内で取得する方法</h1>
+<p class="post-meta">公開: 2022-09-14｜最終更新: 2022-09-15</p>
+<article>
+ <p>こんにちはフロントエンドエンジニアのまさにょんです！</p>
+
+<p>今回は、APIやDBからHTML情報などを取得するような時に、その取得したHTMLタグ情報から属性の値を取得する方法について解説します。</p>
+
+<h2>HTMLタグの属性の値をPHP内で取得する方法</h2>
+
+<p>最近、Webサイト制作で使ったConcrete5と言うCMSでの機能実装にあたって、DBから取得した<span class="keiko_blue">HTMLタグ情報から属性に紐づく属性値を取得する</span>必要がありました。</p>
+
+<p>すなわち<span class="keiko_blue">「 属性名="属性値" 」とある時の「 "属性値" 」の部分が欲しい</span>と言うことです。</p>
+
+<p>今回の実装では imgタグの src属性の値がほしかったので、src="value" の 「 "value" 」を取得する処理を作ったと言うことです。</p>
+
+<p>その際に、使ったPHPの処理ロジックを記録がてら残しておきます。</p>
+
+<p>今回は、<span class="keiko_red">次の3つのPHPのメソッドを使って、HTMLタグから属性情報を取得</span>しました。</p>
+
+<ol><li>explode: 文字列を文字列により分割する</li><li>preg_grep: パターンにマッチする配列の要素を返す</li><li>str_replace: 検索文字列に一致したすべての文字列を置換する</li></ol>
+
+<h2>SampleCode全文 &amp; sample.php 実行イメージ</h2>
+
+<p>まずは、SampleCode全文と今回のSampleの実行イメージです。</p>
+
+<p>VSCodeの「<a href="https://marketplace.visualstudio.com/items?itemName=brapifra.phpserver">PHP-Server</a>」と言う拡張機能を使用すると、簡単にPHPファイルを実行できるのでおすすめです。</p>
+
+<p>今回は、<span class="keiko_blue">imgタグの src属性と aタグの href属性を取得</span>してみます。</p>
+
+<figure class="wp-block-image size-large"><img src="../wp-content/uploads/2022/09/PHP-HTML-Attribute-1024x589.jpg" alt="" class="wp-image-1061"/><figcaption>【 sample.php 実行イメージ 】</figcaption></figure>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-file="sample.php" data-lang="PHP"><code>
+&lt;h1&gt;[ PHP でタグの属性の値を取得する方法 href属性や src属性の値を取得して、他のTag の属性値に再利用する ]&lt;/h1&gt;
+
+&lt;h2&gt;explode, preg_grep, str_replace を活用します🔥&lt;/h2&gt;
+
+&lt;?php
+
+// APIなどでDBからタグ情報などを取得していると想定する。
+$a_tag = &#39;&lt;a href=&quot;https://masanyon.com/&quot; target=&quot;_blank&quot; &gt;記事はこちら！&lt;/a&gt;&#39;;
+
+$img_tag = &#39;&lt;img src=&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot; alt=&quot;ロボ玉&quot; width=&quot;550&quot; height=&quot;400&quot;&gt;&#39;;
+
+
+// 1. explode で「半角スペース」を境に分割する！
+$a_split_result = explode(&quot; &quot;, $a_tag);
+var_export($a_split_result);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    // array (
+    //     0 =&gt; &#39;&lt;a&#39;,
+    //     1 =&gt; &#39;href=&quot;https://masanyon.com/&quot;&#39;,
+    //     2 =&gt; &#39;target=&quot;_blank&quot;&#39;,
+    //     3 =&gt; &#39;&gt;記事はこちら！&lt;/a&gt;&#39;,
+    //   )
+
+
+$img_split_result = explode(&quot; &quot;, $img_tag);
+var_export($img_split_result);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    // array (
+    //     0 =&gt; &#39;&lt;img&#39;,
+    //     1 =&gt; &#39;src=&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot;&#39;,
+    //     2 =&gt; &#39;alt=&quot;ロボ玉&quot;&#39;,
+    //     3 =&gt; &#39;width=&quot;550&quot;&#39;,
+    //     4 =&gt; &#39;height=&quot;400&quot;&gt;&#39;,
+    //   )
+
+
+// 2. preg_grep で抽出する属性を検索する
+$href = preg_grep(&#39;/href=/&#39;, $a_split_result);
+var_export($href);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+//  array (
+//     1 =&gt; &#39;href=&quot;https://masanyon.com/&quot;&#39;,
+//   )
+
+// 文字列が文字列で包まれていることに注意！
+
+$src = preg_grep(&#39;/src=/&#39;, $img_split_result);
+var_export($src);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+//   array (
+//     1 =&gt; &#39;src=&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot;&#39;,
+//   )
+
+// 文字列が文字列で包まれていることに注意！
+
+
+// 3. str_replace で文字列中の指定した文字を削除
+foreach ($href as $value) {
+    $val = str_replace(&#39;href=&#39;, &#39;&#39;, $value);
+    var_export($val);
+    // &#39;&quot;https://masanyon.com/&quot;&#39;
+
+    echo &quot;\n&quot;;
+    ?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    ?&gt;
+    &lt;div&gt;
+        &lt;h3&gt;No Change No Life I/O🔥&lt;/h3&gt;
+
+        &lt;!-- 文字列が文字列で包まれているので、href属性に対するPHPタグをクオーテーションで囲まなくてOK！ --&gt;
+        &lt;a href=&lt;?php echo $val; ?&gt; target=&quot;_blank&quot; &gt;記事はこちら！&lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;?php
+}
+
+foreach ($src as $value) {
+    $val = str_replace(&#39;src=&#39;, &#39;&#39;, $value);
+    var_export($val);
+    // &#39;&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot;&#39;
+
+    echo &quot;\n&quot;;
+    ?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    ?&gt;
+
+    &lt;div&gt;
+        &lt;!-- 文字列が文字列で包まれているので、src属性に対するPHPタグをクオーテーションで囲まなくてOK！ --&gt;
+        &lt;img src=&lt;?php echo $val; ?&gt; alt=&quot;ロボ玉&quot; width=&quot;550&quot; height=&quot;400&quot;&gt;
+    &lt;/div&gt;  
+    &lt;div&gt;
+        &lt;small&gt;©️ 2022 神聖グンマー帝国 ロボ玉教団🔥&lt;/small&gt;
+    &lt;/div&gt;
+
+    &lt;?php
+}</code></pre></div>
+
+<h2>explode でタグの空白を境に分割する</h2>
+
+<p>まずは、explode() でHTMLタグを「半角スペース」を境に分割していきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+
+// APIなどでDBからタグ情報などを取得していると想定する。
+$a_tag = &#39;&lt;a href=&quot;https://masanyon.com/&quot; target=&quot;_blank&quot; &gt;記事はこちら！&lt;/a&gt;&#39;;
+
+$img_tag = &#39;&lt;img src=&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot; alt=&quot;ロボ玉&quot; width=&quot;550&quot; height=&quot;400&quot;&gt;&#39;;
+
+
+// 1. explode で「半角スペース」を境に分割する！
+$a_split_result = explode(&quot; &quot;, $a_tag);
+var_export($a_split_result);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    // array (
+    //     0 =&gt; &#39;&lt;a&#39;,
+    //     1 =&gt; &#39;href=&quot;https://masanyon.com/&quot;&#39;,
+    //     2 =&gt; &#39;target=&quot;_blank&quot;&#39;,
+    //     3 =&gt; &#39;&gt;記事はこちら！&lt;/a&gt;&#39;,
+    //   )
+
+
+$img_split_result = explode(&quot; &quot;, $img_tag);
+var_export($img_split_result);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    // array (
+    //     0 =&gt; &#39;&lt;img&#39;,
+    //     1 =&gt; &#39;src=&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot;&#39;,
+    //     2 =&gt; &#39;alt=&quot;ロボ玉&quot;&#39;,
+    //     3 =&gt; &#39;width=&quot;550&quot;&#39;,
+    //     4 =&gt; &#39;height=&quot;400&quot;&gt;&#39;,
+    //   )</code></pre></div>
+
+<h2>preg_grep で抽出する属性を検索する</h2>
+
+<p>次にpreg_grep() を使って、抽出する属性を検索します。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// ・・・省略・・・
+
+// 2. preg_grep で抽出する属性を検索する
+$href = preg_grep(&#39;/href=/&#39;, $a_split_result);
+var_export($href);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+//  array (
+//     1 =&gt; &#39;href=&quot;https://masanyon.com/&quot;&#39;,
+//   )
+
+// 文字列が文字列で包まれていることに注意！
+
+$src = preg_grep(&#39;/src=/&#39;, $img_split_result);
+var_export($src);
+echo &quot;\n&quot;;
+?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+//   array (
+//     1 =&gt; &#39;src=&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot;&#39;,
+//   )
+
+// 文字列が文字列で包まれていることに注意！
+</code></pre></div>
+
+<h2>str_replace で文字列中の指定した文字を削除</h2>
+
+<p>最後に str_replace() を使って、文字列中の指定した文字を削除します。</p>
+
+<p>今回は「 属性名="属性値" 」の「 "属性値" 」の部分が欲しいので「 属性名= 」の部分を削っていきます。</p>
+
+<div class="hcb_wrap"><pre class="prism undefined-numbers lang-php" data-lang="PHP"><code>&lt;?php
+
+// ・・・省略・・・
+
+// 3. str_replace で文字列中の指定した文字を削除
+foreach ($href as $value) {
+    $val = str_replace(&#39;href=&#39;, &#39;&#39;, $value);
+    var_export($val);
+    // &#39;&quot;https://masanyon.com/&quot;&#39;
+
+    echo &quot;\n&quot;;
+    ?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    ?&gt;
+    &lt;div&gt;
+        &lt;h3&gt;No Change No Life I/O🔥&lt;/h3&gt;
+
+        &lt;!-- 文字列が文字列で包まれているので、href属性に対するPHPタグをクオーテーションで囲まなくてOK！ --&gt;
+        &lt;a href=&lt;?php echo $val; ?&gt; target=&quot;_blank&quot; &gt;記事はこちら！&lt;/a&gt;
+    &lt;/div&gt;
+
+    &lt;?php
+}
+
+foreach ($src as $value) {
+    $val = str_replace(&#39;src=&#39;, &#39;&#39;, $value);
+    var_export($val);
+    // &#39;&quot;../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg&quot;&#39;
+
+    echo &quot;\n&quot;;
+    ?&gt; &lt;br&gt;&lt;br&gt; &lt;?php
+    ?&gt;
+
+    &lt;div&gt;
+        &lt;!-- 文字列が文字列で包まれているので、src属性に対するPHPタグをクオーテーションで囲まなくてOK！ --&gt;
+        &lt;img src=&lt;?php echo $val; ?&gt; alt=&quot;ロボ玉&quot; width=&quot;550&quot; height=&quot;400&quot;&gt;
+    &lt;/div&gt;  
+    &lt;div&gt;
+        &lt;small&gt;©️ 2022 神聖グンマー帝国 ロボ玉教団🔥&lt;/small&gt;
+    &lt;/div&gt;
+
+    &lt;?php
+}</code></pre></div>
+
+<h2>Twitterやってます！Follow Me！</h2>
+
+<div class="wp-block-sgb-hero"><div class="header-image" style="background-image:url(../wp-content/uploads/2022/08/6d4f415fd1a8072759496b22c610ae7d-scaled.jpg)"><div class="header-image__shade" style="background-color:rgba(0, 0, 0, 0)"></div><div class="header-image__text"><p class="header-image__headline">神聖グンマー帝国の逆襲🔥</p><p class="header-image__descr">神聖グンマー帝国の科学は、世界一ぃぃぃぃぃぃ！！！！！</p><div class="header-image__btn"><div class="wp-block-sgb-btn-group"></div>
+
+<ul class="wp-block-social-links aligncenter"></ul>
+</div></div></div></div>
+
+<h2>PHP / Laravel書籍</h2>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4897978858&amp;linkId=a28c06af06af4bc72f8a258870bf8059"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_top&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4865940650&amp;linkId=4b25ef69a10998a6730d2f2102d8b217"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798168491&amp;linkId=5e6fce6c200f07d3dd26736c7143bfba"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798060992&amp;linkId=475ec34abfec550c1ce365ef35cf8625"></iframe>
+
+<iframe sandbox="allow-popups allow-scripts allow-modals allow-forms allow-same-origin" style="width:120px;height:240px;" marginwidth="0" marginheight="0" scrolling="no" frameborder="0" src="//rcm-fe.amazon-adsystem.com/e/cm?lt1=_blank&amp;bc1=000000&amp;IS2=1&amp;bg1=FFFFFF&amp;fc1=000000&amp;lc1=0000FF&amp;t=yukimuramanas-22&amp;language=ja_JP&amp;o=9&amp;p=8&amp;l=as4&amp;m=amazon&amp;f=ifr&amp;ref=as_ss_li_til&amp;asins=4798059072&amp;linkId=64ae80cdd070042e934f56400cecfd5c"></iframe>
+
+<h2>参考・引用</h2>
+
+<ol><li><a href="https://www.php.net/manual/ja/function.explode">PHP-Manual: explode</a></li><li><a href="https://www.php.net/manual/ja/function.preg-grep">PHP-Manual: preg_grep</a></li><li><a href="https://www.php.net/manual/ja/function.str-replace">PHP-Manual: str_replace</a></li></ol>
+
+<h2>最近の投稿</h2>
+
+
+</article>
+</main>
+</body>
+</html>
