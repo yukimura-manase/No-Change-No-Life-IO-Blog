@@ -1,0 +1,255 @@
+{
+ "jsarray": [
+  {"section": "判定系メソッド（some / every / 空判定 / 型判定）", "pos": "end",
+   "imgs": [
+    {"f": "result.png", "cap": "Object かどうか・配列かどうかの判定結果"},
+    {"f": "obj.png", "cap": "`==` / `===` での Object 比較は参照の比較になり、中身が同じでも false になる"},
+    {"f": "deepEqual.png", "cap": "再帰的に中身を比較する deepEqual 関数の実行結果"}
+   ]},
+  {"section": "削除・置換・重複排除（splice / delete / Set）", "pos": "end",
+   "imgs": [{"f": "test-1024x234.png", "cap": "indexOf で位置を特定し splice で削除・置換した実行結果"}]}
+ ],
+ "jslang": [
+  {"section": "非同期処理（Promise / async・await）", "pos": "end",
+   "imgs": [
+    {"f": "Promise-1.png", "cap": "Promise により 2 番目の処理の完了後に 3 番目へ移る"},
+    {"f": "reject-1.png", "cap": "reject 実行で PromiseState が rejected に変わり、catch 節がないとエラーになる"},
+    {"f": "try-catch-finally-basic.png", "cap": "try-catch-finally の各ブロックの実行順とログ出力"}
+   ]},
+  {"section": "制御構文とループ", "pos": "end",
+   "imgs": [{"f": "for_of-1024x212.png", "cap": "TypeScript の for-of + entries() で発生する Type IterableIterator エラー"}]},
+  {"section": "文字列処理とケース変換", "pos": "end",
+   "imgs": [{"f": "1784f88da26beb266fccb76c487f8ebc.png", "cap": "`\\n` を含む文字列の画面表示（CSS の white-space 指定が必要）"}]},
+  {"section": "Deep Copy とデータ初期化", "pos": "end",
+   "imgs": [
+    {"f": "deepCopy1-1024x784.jpg", "cap": "再帰関数による Deep Copy の実行結果"},
+    {"f": "deepCopy2-1024x926.jpg", "cap": "JSON.parse(JSON.stringify()) では関数がコピーされない"}
+   ]}
+ ],
+ "jsdom": [
+  {"section": "要素・テキスト・属性・class・スタイルの操作", "pos": "end",
+   "imgs": [
+    {"f": "DOM-Delete-Sample-1024x458.jpg", "cap": "removeChild / innerHTML による要素削除のデモ画面"},
+    {"f": "4947a65252207ddcb56f0b7c231bc45e-1024x592.jpg", "cap": "element.style で CSS を変更するデモ画面"}
+   ]},
+  {"section": "イベント登録と実行タイミング", "pos": "end",
+   "imgs": [
+    {"f": "Add-Event.png", "cap": "onclick / ondblclick などイベントハンドラ登録のデモ画面"},
+    {"f": "page-load-js-1024x478.jpg", "cap": "ページ読み込み系イベントの発火順をコンソールで確認した結果"}
+   ]},
+  {"section": "スクロール操作と読了判定", "pos": "end",
+   "imgs": [
+    {"f": "Scroll-All-Image-1024x582.jpg", "cap": "最後までスクロールしないと同意ボタンを押せない利用規約の実装"},
+    {"f": "Click-Middle-Scroll-Nav-1024x567.jpg", "cap": "scrollIntoView で対象要素を画面中央へスクロールする Nav"}
+   ]},
+  {"section": "Cookie と Web Storage", "pos": "end",
+   "imgs": [
+    {"f": "Cookie-Footer2-1024x612.jpg", "cap": "Cookie の利用同意・拒否を選ばせる Footer バナー（GDPR 対応）"},
+    {"f": "Cookie-Popup-1024x468.png", "cap": "同じ用途を Popup で実装した場合の表示"},
+    {"f": "aef52559dac37b1b979a488058e0ac4e-1024x500.jpg", "cap": "DevTools のアプリケーション画面から Cookie を確認・編集・削除できる"}
+   ]},
+  {"section": "通信・非同期・タイマー・Web Worker", "pos": "end",
+   "imgs": [
+    {"f": "Fetch-API-1-1024x738.png", "cap": "Fetch API の GET 通信の Response（response.ok が true）"},
+    {"f": "Post-JSON-1024x653.png", "cap": "application/json 形式で POST した際の Response"}
+   ]},
+  {"section": "デバッグ・ダイアログ・ブラウザ機能の小技", "pos": "end",
+   "imgs": [
+    {"f": "console-table-1024x296.png", "cap": "console.table() は配列・Object を表形式で出力する"},
+    {"f": "Log-Level.png", "cap": "Log-Level ごとの表示色の違い（log・info は黒、warn は黄、error は赤）"},
+    {"f": "Grouping.png", "cap": "console.group() でログをグループ化すると所属関係が読み取りやすくなる"},
+    {"f": "confirm.png", "cap": "confirm() で表示される Yes / No の確認ダイアログ"},
+    {"f": "open_dialog-1024x792.png", "cap": "dialog タグで実装したモーダル（showModal() で中央に表示）"}
+   ]}
+ ],
+ "react": [
+  {"section": "useEffect の発火タイミング制御", "pos": "end",
+   "imgs": [
+    {"f": "useEffect-1-1024x258.png", "cap": "最初のレンダリング後は、すべての useEffect のコールバックが実行される"},
+    {"f": "useEffect-2-1024x231.jpg", "cap": "監視中の state 更新後は、その state を依存配列に持つ useEffect のみ発火する"}
+   ]},
+  {"section": "MUI コンポーネント実装パターン", "pos": "end",
+   "imgs": [
+    {"f": "CheckSwitch.png", "cap": "MUI の Switch コンポーネント（ON / OFF のトグル）"},
+    {"f": "SelectBox-1024x495.png", "cap": "options を props で受け取る SelectBox コンポーネント"},
+    {"f": "EditTable2-1024x338.png", "cap": "編集可能 Table の EditMode（◯ / ー で true / false を切り替える）"},
+    {"f": "after_image_set-1024x643.jpg", "cap": "画像アップロード Component（Upload 後は枠内にプレビューを表示）"}
+   ]},
+  {"section": "CSS in JS（styled-components / Emotion）とアニメーション", "pos": "end",
+   "imgs": [{"f": "loading_svg.png", "cap": "keyframes + transform: rotate() で回転させる Loading 用の SVG"}]},
+  {"section": "環境構築（CRA / Next.js・ESLint・Prettier）と Referrer 取得", "pos": "end",
+   "imgs": [
+    {"f": "React-Dev-1024x908.png", "cap": "create-react-app で作成した React アプリの初期表示"},
+    {"f": "ncnl_io_3-1.png", "cap": "document.referrer をコンソールで実行して参照元を確認した結果"}
+   ]}
+ ],
+ "vue": [
+  {"section": "Atomic Component の Props 設計パターン", "pos": "end",
+   "imgs": [
+    {"f": "mobileHeader.png", "cap": "Mobile 版 Header にのみ表示するハンバーガーメニュー"},
+    {"f": "hamburger-833x1024.png", "cap": "クリックで Menu 画面を開いた状態"}
+   ]},
+  {"section": "ファイル入力とプレビュー表示（$refs・URL.createObjectURL）", "pos": "end",
+   "imgs": [
+    {"f": "No_Image.png", "cap": "ProfileBar コンポーネント（ImageIcon を Set する前）"},
+    {"f": "Image_Set.png", "cap": "画像を選択して Set した後の表示"}
+   ]}
+ ],
+ "php": [
+  {"section": "文字列操作", "pos": "end",
+   "imgs": [{"f": "PHP-HTML-Attribute-1024x589.jpg", "cap": "img の src と a の href を PHP 側で取り出した実行結果"}]}
+ ],
+ "python": [
+  {"section": "環境構築とコマンド（pyenv / pip / Jupyter）", "pos": "end",
+   "imgs": [
+    {"f": "notebook-1024x345.png", "cap": "jupyter notebook で起動した Jupyter Notebook の画面"},
+    {"f": "lab-1024x554.jpg", "cap": "jupyter lab で起動した Jupyter Lab の画面"}
+   ]},
+  {"section": "import 系エラーの解決", "pos": "end",
+   "imgs": [
+    {"f": "error-1024x160.png", "cap": "「インポート “XXXXX” をソースから解決できませんでした」の表示"},
+    {"f": "Pylance-1024x358.jpg", "cap": "発生元は Python の言語サポート拡張 Pylance"}
+   ]}
+ ],
+ "docker": [
+  {"section": "Docker の基本概念と環境構築フロー", "pos": "end",
+   "imgs": [{"f": "engine-components-flow-1024x653.png", "cap": "Docker Engine の 3 要素（Docker CLI / REST API / Docker デーモン）"}]},
+  {"section": "言語・ミドルウェア別の環境構築", "pos": "end",
+   "imgs": [
+    {"f": "ReactApp-1024x544.jpg", "cap": "React・TypeScript 環境（localhost:8000 → Container の 3000 番）"},
+    {"f": "NuxtJS_app-1024x598.png", "cap": "Nuxt.js 環境（localhost:3001 → Container の 3000 番）"},
+    {"f": "StorybookTop-1024x538.jpg", "cap": "Next.js 環境に同梱した Storybook（localhost:6006）"},
+    {"f": "HelloNginx.png", "cap": "Nginx 環境（localhost:80 でマウントした HTML を配信）"}
+   ]}
+ ],
+ "htmlcss": [
+  {"section": "メディアクエリとレスポンシブ対応", "pos": "end",
+   "imgs": [
+    {"f": "min-width-1024x953.png", "cap": "min-width: 768px 指定時（768px 以上で適用される Style）"},
+    {"f": "max-width-1024x986.png", "cap": "max-width: 767px 指定時（767px 以下で適用される Style）"}
+   ]},
+  {"section": "position プロパティの使い分けと要素の重ね合わせ", "pos": "end",
+   "imgs": [
+    {"f": "css-position.webp", "cap": "top / right / bottom / left による位置指定の関係"},
+    {"f": "Text_Overray-1024x672.jpg", "cap": "親に relative・子に absolute を指定して画像の上に Text を重ねた例"},
+    {"f": "InstaIcon.png", "cap": "複数の要素を重ねて組み立てた Instagram 風 Icon"}
+   ]},
+  {"section": "aタグのカスタマイズとリンク実装", "pos": "end",
+   "imgs": [
+    {"f": "aTagSample-1024x600.png", "cap": "クリック範囲の拡大・下線の除去・文字色の維持を適用した aタグ"},
+    {"f": "alphabet-Separator-1024x658.png", "cap": "id を使ったページ内リンクでアルファベット順の Nav を実装した例"}
+   ]},
+  {"section": "中央寄せ・回り込み・はみ出しコンテンツのスクロール", "pos": "end",
+   "imgs": [
+    {"f": "robotama-1024x605.jpg", "cap": "親要素に text-align: center を付けて画像を中央寄せした表示"},
+    {"f": "float-sample-1024x360.png", "cap": "float: left / right による左右の回り込み"},
+    {"f": "Table-Overflow-1024x354.png", "cap": "table を div で包み wrapper に overflow を指定した横スクロール"},
+    {"f": "scroll_box-1024x382.jpg", "cap": "ページ内に埋め込んだスクロールボックス"}
+   ]},
+  {"section": "画像の表示調整（サイズ・アスペクト比・背景画像）", "pos": "end",
+   "imgs": [
+    {"f": "object-fit-robotama-1024x337.jpg", "cap": "object-fit の値による表示の違い（fill / cover / contain / scale-down）"},
+    {"f": "robotama-img-1024x504.jpg", "cap": "高画質の元画像を width / height の指定だけで拡大・縮小した表示"},
+    {"f": "imageTest-572x1024.jpg", "cap": "background-image と mask-image による表示（SVG Icon の色を変更）"}
+   ]},
+  {"section": "hover 演出と CSS アニメーション", "pos": "end",
+   "imgs": [
+    {"f": "hover_MSG_1-1024x739.jpg", "cap": "hover 前の状態"},
+    {"f": "hover_MSG_2-1024x705.jpg", "cap": "hover 中は背景を暗くし、画像の上に文字を表示する"},
+    {"f": "highlight-1024x282.png", "cap": "hover 時に透明な緑色の背景を当てたハイライト表示"},
+    {"f": "LoadingPopup-1024x648.png", "cap": "CSS アニメーションによる Loading Popup"}
+   ]},
+  {"section": "HTML の基礎（script タグの位置・その他の定型）", "pos": "end",
+   "imgs": [
+    {"f": "pan_list_sample-1024x342.png", "cap": "「 > 」区切りのパンくずリストの実装結果"},
+    {"f": "Copyright-Sample-1024x852.jpg", "cap": "copyright 表記の実装例"}
+   ]}
+ ],
+ "linux": [
+  {"section": "IPアドレスの確認と VPN 接続 (Mac)", "pos": "end",
+   "imgs": [
+    {"f": "VPN_Image.jpeg", "cap": "VPN は拠点間を仮想の専用線で結ぶ仕組み"},
+    {"f": "VPN-1024x698.jpg", "cap": "システム設定 > ネットワーク >「VPN構成を追加」から設定する"},
+    {"f": "VPN_Order-1024x728.jpg", "cap": "グローバル IP が変わらない場合は「サービスの順序を設定」で VPN を上位にする"}
+   ]}
+ ],
+ "devtools": [
+  {"section": "Git/GitHub: 新規プロジェクトを Git 管理して GitHub に Push する流れ", "pos": "end",
+   "imgs": [
+    {"f": "GitHub-1.png", "cap": "GitHub 右上のプラスタブから「New repository」を選ぶ"},
+    {"f": "GitHub-4-1024x106.png", "cap": "作成後の画面に表示される SSH の Path（git remote add で使用する）"}
+   ]},
+  {"section": "Git/GitHub: クローンとリモートブランチの取得", "pos": "end",
+   "imgs": [{"f": "GitHub-Clone-1024x547.jpg", "cap": "Code ボタンの SSH タブに表示される Path を git clone に渡す"}]},
+  {"section": "VSCode: Live Server でリアルタイムプレビュー", "pos": "end",
+   "imgs": [
+    {"f": "Path-1-1024x694.jpg", "cap": "HTML ファイル上の右クリックから「Open with Live Server」を選ぶ"},
+    {"f": "Go-Live.png", "cap": "導入すると VSCode 右下に「Go Live」が表示される"}
+   ]},
+  {"section": "VSCode: 保存時の自動整形（settings.json）", "pos": "end",
+   "imgs": [
+    {"f": "Prettier-1024x691.jpg", "cap": "JavaScript / TypeScript 向けのフォーマッター拡張『Prettier - Code formatter』"},
+    {"f": "setting_json.png", "cap": "設定画面右上の「設定(JSON)を開く」から settings.json を編集する"}
+   ]},
+  {"section": "VSCode: リモートサーバー接続（SFTP / Remote-SSH）", "pos": "end",
+   "imgs": [
+    {"f": "VSCode-SFTP-5.png", "cap": "コマンドパレットの SFTP: Config で .vscode/sftp.json が作られる"},
+    {"f": "VSCode-SFTP-6.jpg", "cap": "右クリックの「Upload Folder」でリモートサーバーへ送る"},
+    {"f": "SSH-Extention-1024x565.png", "cap": "Remote-SSH（Microsoft 製）の拡張機能"}
+   ]}
+ ],
+ "web": [
+  {"section": "HTTP 基礎", "pos": "end",
+   "imgs": [{"f": "about-http-1024x313.png", "cap": "HTTP リクエストと HTTP レスポンスの流れ"}]},
+  {"section": "Apache 設定 (.htaccess)", "pos": "end",
+   "imgs": [{"f": "cd0b117d2675f2b01ce6e6cf0813a697-1024x498.png", "cap": ".htpasswd に貼り付ける ID と暗号化 Password を生成するツール"}]},
+  {"section": "SVG の実装 Tips", "pos": "end",
+   "imgs": [
+    {"f": "SVG_Test.png", "cap": "text タグに font-family=\"Arial\" を明示した SVG ボタン"},
+    {"f": "check_circle-1024x593.jpg", "cap": "SVG Viewer で SVG ファイルの表示を確認できる"}
+   ]},
+  {"section": "Markdown 記法の要点", "pos": "end",
+   "imgs": [{"f": "Markdown_2-1024x639.jpg", "cap": "VSCode の「プレビューを横に表示」で md ファイルを確認する"}]},
+  {"section": "その他 (AWS 略称 / Lighthouse / Web ツール)", "pos": "end",
+   "imgs": [
+    {"f": "LightHouse-1-1024x569.jpg", "cap": "DevTools の Lighthouse で測定モードと項目を選ぶ"},
+    {"f": "LightHouse-SEO-1024x487.png", "cap": "SEO の Score 測定結果と改善のヒント"}
+   ]}
+ ],
+ "leaflet": [
+  {"section": "地図の基本セットアップ（Map インスタンスとタイルレイヤー）", "pos": "top",
+   "imgs": [{"f": "WorldMap-1024x592.jpg", "cap": "首都に Marker を立てた世界地図（この節のコードで作れる状態）"}]},
+  {"section": "Marker と Popup の基本", "pos": "end",
+   "imgs": [{"f": "Gunma-Robotama-1024x757.jpg", "cap": "Marker をクリックすると Popup が表示される"}]},
+  {"section": "Marker のクリックイベントと一括生成", "pos": "end",
+   "imgs": [
+    {"f": "Marker-Event-1024x743.jpg", "cap": "クリックした Marker の独自プロパティをコンソールへ出力した結果"},
+    {"f": "Marker-Point-1024x593.jpg", "cap": "座標の配列をループして Marker を一括生成した世界地図"}
+   ]},
+  {"section": "Marker アイコンのカスタマイズ（L.icon）", "pos": "end",
+   "imgs": [
+    {"f": "WorldMap-1-1024x596.jpg", "cap": "Default の Marker アイコン"},
+    {"f": "Robotama-World-1-1024x591.jpg", "cap": "L.icon で独自画像に差し替えた Marker"}
+   ]},
+  {"section": "操作制限オプションと地図の固定埋め込み", "pos": "end",
+   "imgs": [{"f": "Leaflet-Map-1024x490.jpg", "cap": "User 操作の 8 オプションをすべて false にした固定表示の地図"}]},
+  {"section": "表示範囲の制限と worldCopyJump", "pos": "end",
+   "imgs": [
+    {"f": "WorldMap-2-1024x596.jpg", "cap": "maxBounds の範囲外へ移動しようとすると強制的に戻される"},
+    {"f": "WorldMap-1024x596.jpg", "cap": "worldCopyJump なしでは、左右に連続する「コピー」側に Marker が現れない"}
+   ]},
+  {"section": "地図タイルの切り替えとレスポンシブ表示", "pos": "end",
+   "imgs": [
+    {"f": "Tile-Switch-1024x749.jpg", "cap": "L.control.layers による地図タイルの切り替え UI"},
+    {"f": "Map-PC-1024x552.jpg", "cap": "レスポンシブ対応の PC 表示"},
+    {"f": "Map-SmartPhone-666x1024.jpg", "cap": "同じ地図のスマホ表示"}
+   ]}
+ ],
+ "mind": [
+  {"section": "その他（用語解説・雑記）", "pos": "end",
+   "imgs": [
+    {"f": "sapce-ham2-1024x520.jpg", "cap": "画像生成 AI で作った画像を SUZURI で商品化した例"},
+    {"f": "purupuru-robotama-1024x768.jpg", "cap": "ブログのマスコットキャラクター「ロボ玉」"}
+   ]}
+ ]
+}
